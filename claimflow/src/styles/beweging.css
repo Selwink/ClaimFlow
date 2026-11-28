@@ -931,6 +931,33 @@ html[data-sfeer="aurora"][data-glas] :is(.knop-zacht,.pr-k2,.chipknop,.segment b
 html[data-sfeer="aurora"][data-glas] :is(.paginakop h1 em.sier,.pr-groet h1 b,.bord-kop h1 em){background-image:linear-gradient(95deg,#A8F0FA,#E3D6FF 55%,#FF9E95) !important}
 html[data-sfeer="aurora"][data-glas] .paginakop::after{opacity:.6}
 @media (prefers-reduced-transparency: reduce){html[data-glas] :is(.kaart,.pr-kaart,.pf-band,.tabbalk){-webkit-backdrop-filter:none !important;backdrop-filter:none !important;background:#2A2F86 !important}}
-html[data-sfeer="aurora"][data-glas] .tabbalk .tab.active{color:#fff !important;background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,.08)) !important;border-color:rgba(255,255,255,.55) !important}
+html[data-sfeer="aurora"][data-glas] .tabbalk .tab.active{color:#fff !important}
 html[data-sfeer="aurora"][data-glas] .tabbalk .tab.active::after{background:#fff !important}
-html[data-sfeer="aurora"][data-glas] .mc-claim{background:rgba(255,255,255,.1) !important;border:1px solid rgba(255,255,255,.25) !important}
+
+/* ===== Medipoint-kleuren in de app (roze, turquoise, blauwgrijs, geel, rood), bovenop Glas en Aurora ===== */
+:root{--mp-roze:#F7D4DB;--mp-teal:#55B8CC;--mp-navy:#3E4A66;--mp-geel:#F2B33D;--mp-rood:#DA2F24}
+/* totaaltegel: turquoise glas met de boog van medipoint.nl */
+html[data-sfeer] .pr .pr-held.pr-held{background:radial-gradient(120% 90% at 0% 0%,rgba(150,225,238,.55),transparent 55%),linear-gradient(150deg,rgba(85,184,204,.78),rgba(46,140,165,.62) 60%,rgba(62,74,102,.55)) !important}
+html[data-sfeer] .pr .pr-held.pr-held::after{content:"";position:absolute;right:-18%;top:-40%;width:62%;height:180%;border-radius:50% 0 0 50%/50% 0 0 50%;background:rgba(255,255,255,.1);pointer-events:none;animation:none}
+/* Flow-balk: blauwgrijs */
+html[data-sfeer] .pr .pr-flow.pr-flow{background:linear-gradient(130deg,rgba(62,74,102,.82),rgba(44,52,78,.7)) !important}
+/* kleine cijferkaarten: elk een eigen Medipoint-kleur */
+html[data-sfeer] .pr .pr-cij .pr-c:nth-child(1){--k:var(--mp-roze) !important}
+html[data-sfeer] .pr .pr-cij .pr-c:nth-child(2){--k:var(--mp-teal) !important}
+html[data-sfeer] .pr .pr-cij .pr-c:nth-child(3){--k:var(--mp-geel) !important}
+html[data-sfeer] .pr .pr-cij .pr-c:nth-child(4){--k:var(--mp-rood) !important}
+html[data-sfeer] .pr .pr-c::before{height:5px !important}
+/* maanddoel: rode Medipoint-bloem achter de gouden ring */
+html .pr .pr-doeltegel .pr-dt-ring{position:relative;background:none !important;margin:10px 0 8px}
+html .pr .pr-doeltegel .pr-dt-ring::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,var(--mp-rood) 72%,transparent 74%),conic-gradient(var(--mp-geel) var(--p),rgba(255,255,255,.45) 0)}
+html .pr .pr-doeltegel .pr-dt-ring::before{content:"";position:absolute;inset:-16%;z-index:-1;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='83.0' cy='50.0' r='14' fill='%23DA2F24'/><circle cx='78.6' cy='66.5' r='14' fill='%23DA2F24'/><circle cx='66.5' cy='78.6' r='14' fill='%23DA2F24'/><circle cx='50.0' cy='83.0' r='14' fill='%23DA2F24'/><circle cx='33.5' cy='78.6' r='14' fill='%23DA2F24'/><circle cx='21.4' cy='66.5' r='14' fill='%23DA2F24'/><circle cx='17.0' cy='50.0' r='14' fill='%23DA2F24'/><circle cx='21.4' cy='33.5' r='14' fill='%23DA2F24'/><circle cx='33.5' cy='21.4' r='14' fill='%23DA2F24'/><circle cx='50.0' cy='17.0' r='14' fill='%23DA2F24'/><circle cx='66.5' cy='21.4' r='14' fill='%23DA2F24'/><circle cx='78.6' cy='33.5' r='14' fill='%23DA2F24'/><circle cx='50' cy='50' r='36' fill='%23DA2F24'/></svg>") center/contain no-repeat;filter:drop-shadow(0 10px 16px rgba(150,20,20,.45))}
+html[data-sfeer] .pr .pr-doeltegel.pr-doeltegel{background:linear-gradient(160deg,rgba(242,179,61,.6),rgba(242,179,61,.18)) !important}
+/* LGAR-tegel: kleurstreep bovenaan */
+html .pr .pr-lgar{position:relative;overflow:hidden}
+html .pr .pr-lgar::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,var(--mp-roze) 0 12%,var(--mp-teal) 12% 30%,var(--mp-navy) 30% 46%,var(--mp-geel) 46% 62%,var(--mp-rood) 62%)}
+/* statuslabels in Medipoint-tinten */
+html[data-sfeer] .pr .pr-st.pr-s-i{background:var(--mp-geel) !important;color:#3A2A04 !important}
+html[data-sfeer] .pr .pr-st.pr-s-n{background:var(--mp-roze) !important;color:#7A1E2C !important}
+html[data-sfeer] .pr .pr-st.pr-s-o{background:var(--mp-teal) !important;color:#062F38 !important}
+/* termijnbalkjes turquoise, over termijn rood */
+html[data-sfeer] .pr .pr-term u{background:var(--mp-teal) !important}html[data-sfeer] .pr .pr-term u.over{background:var(--mp-rood) !important}
