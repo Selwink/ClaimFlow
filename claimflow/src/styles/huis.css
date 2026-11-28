@@ -205,3 +205,8 @@ html[data-huis] .paginakop h1{font-style:normal !important}
   .hd-rt b{font-size:14px}.hd-rt small{font-size:11.5px}
   .hd-rr{gap:7px}.hd-ring{width:22px;height:22px}.hd-st{font-size:10px;padding:3px 7px}.hd-bd{min-width:0;font-size:13px}
 }
+
+/* badge en uitbesteed netjes bij grote bedragen */
+.hd-bloem span{display:grid;justify-items:center;text-align:center;line-height:1.1}
+.hd-bloem .hd-bl-b{display:block;font-size:1.25em;font-weight:800;letter-spacing:-.03em;white-space:nowrap;margin-bottom:2px}
+@media (max-width:600px){.hd-bloem{width:104px;height:104px;top:118px}.hd-bloem span{font-size:10.5px;width:72px}.hd-partners,.hd-uitpil{display:none}.hd-tt{gap:4px}}
