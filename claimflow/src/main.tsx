@@ -13,6 +13,7 @@ import "./styles/layout-c.css";
 import "./styles/thema-eco.css";
 import "./styles/thema-medi.css";
 import "./styles/thema-prime.css";
+import "./styles/huis.css";
 
 zetKleur(leesKleur());
 startWeergave();
