@@ -332,6 +332,10 @@ h2 em,h1 em,.m-groet em{font-family:'Instrument Serif',Georgia,serif;font-weight
 .m-stap span.ja i{background:linear-gradient(140deg,var(--teal),var(--navy));border-color:rgba(143,227,240,.7)}
 .ring{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:radial-gradient(closest-side,#15182c 70%,transparent 72%),conic-gradient(var(--teal-l) 45%,rgba(255,255,255,.12) 0)}
 @media (max-width:860px){.m-plek{display:none}.paneel{grid-template-columns:minmax(0,1fr);min-height:0}.m-zij{display:none}.m-rij,.m-detail{grid-template-columns:minmax(0,1fr)}.m-bord{grid-template-columns:minmax(0,1fr)}.m-kol{min-height:0}.m-kaart.vlieg{animation:none}.m-claim{grid-template-columns:34px minmax(0,1fr) auto}.m-claim .eur{display:none}}
+
+/* holografische opbouw (Medipoint-kleuren) */
+.holo-kader{margin-top:34px;border-radius:30px;overflow:hidden;border:1px solid var(--rand);box-shadow:0 0 0 6px rgba(255,122,110,.08),0 60px 120px -50px rgba(0,0,0,.95)}
+.holo-kader iframe{display:block;width:100%;aspect-ratio:3/2;border:0;background:#E4E7ED}
 </style>
 <style>body{margin:0}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
@@ -350,6 +354,13 @@ h2 em,h1 em,.m-groet em{font-family:'Instrument Serif',Georgia,serif;font-weight
   </div></div></div>
 
   <div class="band" aria-hidden="true" style="margin-top:28px"><div class="loop" id="loop"></div></div>
+
+  <section id="opbouw"><div class="wrap">
+    <span class="eyebrow">Zo werkt het</span>
+    <h2>Van bon tot geld terug, <em>vanzelf opgebouwd</em>.</h2>
+    <p class="lead">Scan de LGAR-bon en ClaimFlow zet de rest klaar: claim, termijn, leverancier en rapportage. Tik op het scherm om het nog een keer te zien.</p>
+    <div class="holo-kader"><iframe src="holo.html" title="ClaimFlow bouwt een claim op: navigatie, LGAR-scan, claims en rapportage" loading="lazy"></iframe></div>
+  </div></section>
 
   <section><div class="wrap probleem">
     <div><span class="eyebrow">Het probleem</span><h2>Garantie is geld. Alleen ligt het in een <em>map</em>.</h2><p class="lead">Elke vergeten termijn is een reparatie die je zelf betaalt. Niet omdat je het niet weet, maar omdat niemand het bijhoudt.</p></div>
