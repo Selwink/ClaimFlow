@@ -37,9 +37,14 @@ export function HuisDash() {
     const geh = actief.filter((c) => statusVan(c) === "gehonoreerd").length, afg = actief.filter((c) => statusVan(c) === "afgewezen").length;
     const doorl = actief.filter((c) => !c.uitbesteed).map(doorlooptijd).filter((x): x is number => x != null);
     const laat = actief.filter((c) => overTermijn(c, inst.dagen)).sort((a, b) => (dagenOpen(b)?.dagen ?? 0) - (dagenOpen(a)?.dagen ?? 0));
+    const jaarVan = (c: Claim) => (claimMaand(c) || afgehandeldOp(c) || "").slice(0, 4);
+    const ditJaar = actief.filter((c) => jaarVan(c) === jaar);
+    const uitL = ditJaar.filter((c) => c.uitbesteed);
+    const eigenSom = som(ditJaar.filter((c) => !c.uitbesteed)), uitSom = som(uitL);
+    const partners = [...new Set(uitL.map((c) => (c.leverancier || "").trim()).filter(Boolean))].slice(0, 2);
     const laatste = [...actief].sort((a, b) => (b.bijgewerkt || b.datum || "").localeCompare(a.bijgewerkt || a.datum || "")).slice(0, 5);
     return {
-      open, scans, ingediend, terug, laat, laatste, n: actief.length,
+      open, scans, ingediend, terug, laat, laatste, n: actief.length, jaar, nJaar: ditJaar.length, eigenSom, uitSom, uitN: uitL.length, partners,
       graad: geh + afg ? Math.round((geh / (geh + afg)) * 100) : null,
       doorloop: doorl.length ? Math.round(doorl.reduce((a, b) => a + b, 0) / doorl.length) : null,
     };
@@ -106,6 +111,21 @@ export function HuisDash() {
           <Link to="/rapportage"><small>Deze maand</small><b className="hd-goud" data-tel={gm.bedrag} data-voor="€ ">€ {heel(gm.bedrag)}</b></Link>
           <Link to="/leveranciers"><small>Honorering</small><b className="hd-goud" data-tel={d.graad ?? 0} data-na="%">{d.graad ?? 0}%</b></Link>
         </div>
+      </div>
+
+      <div className="hd-tot hd-in" data-s="uit">
+        <Link to="/rapportage" className="hd-tt hd-tt-tot">
+          <span className="hd-ey">Totaal geclaimd · {d.jaar}</span>
+          <b className="hd-groot" data-tel={d.eigenSom + d.uitSom} data-voor="€ ">€ {heel(d.eigenSom + d.uitSom)}</b>
+          <span className="hd-split" aria-hidden="true"><i style={{ flex: d.eigenSom || 0.001 }} /><i style={{ flex: d.uitSom || 0.001 }} /></span>
+          <small><b>{d.nJaar}</b> {d.nJaar === 1 ? "claim" : "claims"} · eigen € {heel(d.eigenSom)} · uitbesteed € {heel(d.uitSom)}</small>
+        </Link>
+        <Link to="/uitbesteed" className="hd-tt hd-tt-uit">
+          <span className="hd-ey">Uitbesteed · {d.jaar}</span>
+          <b className="hd-groot" data-tel={d.uitSom} data-voor="€ ">€ {heel(d.uitSom)}</b>
+          <small><b>{d.uitN}</b> {d.uitN === 1 ? "claim" : "claims"}{d.partners.length ? ` · ${d.partners.join(" & ")}` : ""} · {d.eigenSom + d.uitSom ? Math.round((d.uitSom / (d.eigenSom + d.uitSom)) * 100) : 0}% van het totaal</small>
+          <span className="hd-uitpil">Leverancier pakt dit zelf op</span>
+        </Link>
       </div>
 
       <div className="hd-reis hd-in" data-s="uit" aria-label="De reis van je claims">
