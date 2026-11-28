@@ -210,3 +210,33 @@ html[data-huis] .paginakop h1{font-style:normal !important}
 .hd-bloem span{display:grid;justify-items:center;text-align:center;line-height:1.1}
 .hd-bloem .hd-bl-b{display:block;font-size:1.25em;font-weight:800;letter-spacing:-.03em;white-space:nowrap;margin-bottom:2px}
 @media (max-width:600px){.hd-bloem{width:104px;height:104px;top:118px}.hd-bloem span{font-size:10.5px;width:72px}.hd-partners,.hd-uitpil{display:none}.hd-tt{gap:4px}}
+
+/* ===== professioneler: Nu doen-balk, rustiger kop, fijnere details ===== */
+.hd-nu{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;margin-top:16px;padding:14px 16px 14px 20px;border-radius:18px;background:#fff;border:1px solid var(--hd-rand);box-shadow:var(--hd-sch);position:relative;overflow:hidden;transition:transform .3s cubic-bezier(.2,.9,.3,1.3);
+  transform:translateY(calc(var(--sp,0) * -24px));opacity:calc(1 + var(--sp,0) * 1.2)}
+.hd-nu.hd-in:not(.aan){opacity:0}
+.hd-nu:hover{transform:translateY(-2px)}
+.hd-nu::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--nk)}
+.hd-nu-rood{--nk:#DA2F24}.hd-nu-geel{--nk:#E8A91C}.hd-nu-groen{--nk:#1E9A5A}
+.hd-nu-lab{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:var(--nk);white-space:nowrap}
+.hd-nu-lab i{width:8px;height:8px;border-radius:50%;background:var(--nk);box-shadow:0 0 0 4px color-mix(in srgb,var(--nk) 18%,transparent)}
+.hd-nu-t{display:grid}.hd-nu-t b{font-size:16px;font-weight:800;letter-spacing:-.02em;color:var(--hd-ink) !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hd-nu-t small{color:var(--hd-z);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd-nu-k{padding:9px 14px;border-radius:12px;background:var(--hd-ink);color:#fff;font-weight:700;font-size:13px;white-space:nowrap}
+.hd-nu-rood .hd-nu-k{background:#DA2F24;box-shadow:0 8px 16px -8px rgba(218,47,36,.8)}
+/* fijnere details */
+.hd-snel a{border-color:var(--hd-rand) !important;box-shadow:var(--hd-sch) !important;animation:none !important}
+.hd-tt,.hd-kaart,.hd-ban,.hd-lijst,.hd-reis{border-radius:22px}
+.hd-tt-tot{background:radial-gradient(120% 90% at 0% 0%,rgba(150,225,238,.35),transparent 55%),linear-gradient(150deg,#3E9FB5,#2B7F94 55%,#1F5F70)}
+.hd-tt-uit{background:radial-gradient(120% 90% at 100% 0%,rgba(255,180,170,.3),transparent 55%),linear-gradient(150deg,#C8352B,#A3231B 60%,#6E1218)}
+.hd-groot{font-style:normal !important;text-shadow:none}
+.hd-kaart::after,.hd-lijst::after{opacity:.3}
+.hd-pil::before{animation-duration:9s}
+@media (max-width:600px){
+  .hd-ey{font-size:9.5px;letter-spacing:.12em}
+  .hd-groet{gap:10px}.hd-groet h1{font-size:1.65rem}
+  .hd-nu{grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:12px 12px 12px 16px;margin-top:12px}
+  .hd-nu-lab{grid-column:1/-1;font-size:11px}
+  .hd-nu-t b{font-size:14px;white-space:normal}.hd-nu-t small{font-size:11.5px}
+  .hd-nu-k{padding:8px 11px;font-size:12px}
+  .hd-beeld{height:120px}.hd-bloem{top:70px}
+}

@@ -108,7 +108,7 @@ export function HuisDash() {
         </div>
         <div className="hd-snel">
           <Link to="/claims"><small>Open</small><b data-tel={d.open.length}>{d.open.length}</b></Link>
-          <Link to="/rapportage"><small>Deze maand</small><b className="hd-goud" data-tel={gm.bedrag} data-voor="€ ">€ {heel(gm.bedrag)}</b></Link>
+          <Link to="/claims"><small>Onderweg</small><b className="hd-goud" data-tel={som(d.ingediend)} data-voor="€ ">€ {heel(som(d.ingediend))}</b></Link>
           <Link to="/leveranciers"><small>Honorering</small><b className="hd-goud" data-tel={d.graad ?? 0} data-na="%">{d.graad ?? 0}%</b></Link>
         </div>
       </div>
@@ -127,6 +127,21 @@ export function HuisDash() {
           <span className="hd-uitpil">Leverancier pakt dit zelf op</span>
         </Link>
       </div>
+
+      {(() => {
+        const klaar = actief.filter((c) => statusVan(c) === "nieuw" && !c.uitbesteed);
+        const [lab, titel, sub, naar, knop, kl] = eerst
+          ? ["Nu doen", `${titelVan(eerst)} staat ${(dg(eerst) ?? 0) - inst.dagen} ${(dg(eerst) ?? 0) - inst.dagen === 1 ? "dag" : "dagen"} over de termijn`, `${eerst.leverancier || "Leverancier"}${eerst.bedrag ? ` · € ${heel(Number(eerst.bedrag))}` : ""} · vraag informatie op bij de VAM`, `/claims/${eerst.id}`, "Open claim", "rood"]
+          : klaar.length ? ["Nu doen", `${klaar.length} ${klaar.length === 1 ? "claim is" : "claims zijn"} klaar om in te dienen`, klaar.slice(0, 2).map(titelVan).join(", ") + (klaar.length > 2 ? " …" : ""), "/bord", "Naar het Flow-bord", "geel"]
+          : ["Op schema", "Alles staat op schema", `Deze maand ${euroKort(gm.bedrag)} geclaimd`, "/rapportage", "Rapportage", "groen"];
+        return (
+          <Link to={naar} className={`hd-nu hd-nu-${kl} hd-in`} data-s="uit">
+            <span className="hd-nu-lab"><i />{lab}</span>
+            <span className="hd-nu-t"><b>{titel}</b><small>{sub}</small></span>
+            <span className="hd-nu-k">{knop} <span aria-hidden="true">→</span></span>
+          </Link>
+        );
+      })()}
 
       <div className="hd-reis hd-in" data-s="uit" aria-label="De reis van je claims">
         <div className="hd-stap ok"><i>✓</i><span><b>Scan</b><small>{d.scans} {d.scans === 1 ? "bon" : "bonnen"} deze week</small></span></div>
@@ -151,8 +166,7 @@ export function HuisDash() {
             <span className="hd-ey">Garantie · {dezeMaand().slice(0, 4)}</span>
             <h2>Claims<i>.</i></h2>
             <div className="hd-tag">Wat kapot gaat, <em>komt terug.</em></div>
-            <p>{eerst ? <><b>{titelVan(eerst)}</b> staat {(dg(eerst) ?? 0) - inst.dagen} dagen over de termijn bij {eerst.leverancier || "de leverancier"}. Vraag informatie op bij de VAM.</>
-              : <>Alles staat op schema. Scan een LGAR-bon, dien de claim in en ClaimFlow bewaakt de termijn van {inst.dagen} dagen.</>}</p>
+            <p>Scan een LGAR-bon, dien de claim in bij de leverancier en ClaimFlow bewaakt de termijn van {inst.dagen} dagen. Deze maand al <b>{euroKort(gm.bedrag)}</b> geclaimd.</p>
             <Link to="/claims" className="hd-pil">Bekijk alle {d.n} claims <span aria-hidden="true">→</span></Link>
             <div className="hd-kpi">
               <span><b className="hd-goud" data-tel={d.terug} data-voor="€ ">€ {heel(d.terug)}</b><small>teruggehaald dit jaar</small></span>
