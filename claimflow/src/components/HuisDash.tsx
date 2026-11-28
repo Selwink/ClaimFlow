@@ -123,7 +123,7 @@ export function HuisDash() {
         <Link to="/uitbesteed" className="hd-tt hd-tt-uit">
           <span className="hd-ey">Uitbesteed · {d.jaar}</span>
           <b className="hd-groot" data-tel={d.uitSom} data-voor="€ ">€ {heel(d.uitSom)}</b>
-          <small><b>{d.uitN}</b> {d.uitN === 1 ? "claim" : "claims"}{d.partners.length ? ` · ${d.partners.join(" & ")}` : ""} · {d.eigenSom + d.uitSom ? Math.round((d.uitSom / (d.eigenSom + d.uitSom)) * 100) : 0}% van het totaal</small>
+          <small><b>{d.uitN}</b> {d.uitN === 1 ? "claim" : "claims"}{d.partners.length ? <span className="hd-partners"> · {d.partners.join(" & ")}</span> : ""} · {d.eigenSom + d.uitSom ? Math.round((d.uitSom / (d.eigenSom + d.uitSom)) * 100) : 0}% van het totaal</small>
           <span className="hd-uitpil">Leverancier pakt dit zelf op</span>
         </Link>
       </div>
@@ -146,7 +146,7 @@ export function HuisDash() {
               <g className="hd-px hd-px4"><path d="M560 40c-30 10-40 40-30 70 20-10 35-40 30-70zM540 30c-25 0-45 20-50 45 25 0 45-20 50-45z" fill="#4FA56C" /></g>
             </svg>
           </div>
-          <Bloem>{euroKort(gm.bedrag)}<br />geclaimd<br />deze maand</Bloem>
+          <Bloem><b className="hd-bl-b">{euroKort(gm.bedrag)}</b>deze maand</Bloem>
           <div className="hd-t">
             <span className="hd-ey">Garantie · {dezeMaand().slice(0, 4)}</span>
             <h2>Claims<i>.</i></h2>
