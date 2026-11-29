@@ -9,9 +9,33 @@ import { claimMaand, geclaimdDezeMaand } from "../lib/team";
 import { Icon } from "./Icon";
 import { openPalet } from "./Palet";
 import { metRegel } from "../lib/claims";
+import { wachtOpVam } from "../lib/vam";
 import { laterDatum, laterTekst, NAGEBELD, VAM_GEVRAAGD, werkbak, type Taak } from "../lib/werkbak";
 
 /** "Nu doen": one task at a time with the button that does it; after doing it the next task slides in. */
+/** Flow at the top of Home: the living orb with today's real numbers. */
+function FlowHero() {
+  const { actief, inst } = useStore();
+  const d = useMemo(() => {
+    const taken = werkbak(actief, inst.dagen).filter((t) => t.bak !== "wacht");
+    const vam = actief.filter(wachtOpVam).length;
+    const onderweg = actief.filter((c) => isOpen(c) && statusVan(c) === "ingediend" && !c.uitbesteed);
+    return { taken: taken.length, nu: taken.filter((t) => t.bak === "nu").length, vam, bedrag: som(onderweg), n: onderweg.length };
+  }, [actief, inst.dagen]);
+  const kop = d.taken ? `${d.taken} ${d.taken === 1 ? "ding" : "dingen"} voor vandaag` : "Alles staat op schema";
+  return (
+    <div className="fh hd-in" data-s="uit">
+      <span className="fh-orb" aria-hidden="true"><i className="fh-ring" /><i className="fh-ring b" /><i className="fh-r" /><i className="fh-k" /></span>
+      <div className="fh-t">
+        <span className="fh-ey">Flow · vandaag</span>
+        <b>{kop}{d.vam ? <>, <em>{d.vam} {d.vam === 1 ? "wacht" : "wachten"} op VAM</em></> : null}</b>
+        <small>{d.n ? <>{euroKort(d.bedrag)} onderweg bij leveranciers ({d.n} {d.n === 1 ? "claim" : "claims"})</> : "Geen claims onderweg"}{d.nu ? ` · ${d.nu} met voorrang` : ""}</small>
+      </div>
+      <Link to={d.vam && !d.taken ? "/claims?tab=vam" : "/claims"} className="fh-k-link">{d.taken ? "Bekijk" : d.vam ? "Wacht op VAM" : "Claims"} →</Link>
+    </div>
+  );
+}
+
 function NuDoen() {
   const { actief, inst, magBewerken, bewaar, zetStatus, naam } = useStore();
   const taken = useMemo(() => werkbak(actief, inst.dagen).filter((t) => t.bak !== "wacht"), [actief, inst.dagen]);
@@ -160,6 +184,8 @@ export function HuisDash() {
           <Link to="/leveranciers"><small>Honorering</small><b className="hd-goud" data-tel={d.graad ?? 0} data-na="%">{d.graad ?? 0}%</b></Link>
         </div>
       </div>
+
+      <FlowHero />
 
       <div className="hd-tot hd-in" data-s="uit">
         <Link to="/rapportage" className="hd-tt hd-tt-tot">

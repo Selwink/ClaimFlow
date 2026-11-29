@@ -3,169 +3,206 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="ClaimFlow bewaakt elke garantietermijn en leest je LGAR-bon in seconden in.">
-<meta name="theme-color" content="#F6DCDD">
-<title>ClaimFlow · Garantieclaims op tijd</title>
+<title>ClaimFlow · Kapot onderdeel? Flow regelt de rest</title>
+<meta name="description" content="ClaimFlow van Medipoint Meppel: garantieclaims voor kapotte onderdelen van hulpmiddelen. Scan de bon, Flow bewaakt de termijn en leest de VAM-mail.">
 <link rel="icon" href="../icon-192.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="theme-color" content="#F4F3F9">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Fira+Sans:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion: de bordeaux dashboard-plaat 1 op 1, met ClaimFlow-inhoud en jouw eigen bovenbalk
-   IDEA een donkerrood dashboard: iconenrail links, uitgelichte claim met getekende rolstoel, kaartenrij, statistiek-blob, team-rail rechts
-   PICTURE de uitgelichte claim (oranje-rood vlak, figuur die uit de kaart steekt) en de statistiek met vloeiende blob
-   COLOUR bordeaux #5A1F27 / #4A1820 / #3B1219, kaarten #6B2730, oranje-rood #E2533C → #F07A4A, roze achter #F6DCDD; balk: navy glas
-   TYPE Poppins 400-600 (zoals plaat), Fira Sans voor de ClaimFlow-balk
-   LAYOUT laptop: rail 60 | midden | rechts 230 | team-rail 60, alles in een afgerond venster op roze; telefoon: alles onder elkaar */
-:root{--bg:#F6DCDD;--f:#4E1A22;--f2:#5C2029;--k:#6A2731;--k2:#7A2E38;--t:#FFF2EF;--z:rgba(255,226,222,.62);--zz:rgba(255,226,222,.4);--o:#E9533B;--o2:#F2814E;color-scheme:dark}
+:root{--ink:#0E0F14;--sub:#4A4E5C;--rood:#D3261D;--teal:#3FB2C6;--paars:#7C5AD6;--goud:#E8A91C;--groen:#1E9A5A}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);font:14px/1.5 'Poppins',system-ui,sans-serif;color:var(--t);padding:28px max(3vw,12px) 40px}
-.venster{max-width:1240px;margin:0 auto;border-radius:30px;background:var(--f);padding:14px;box-shadow:0 40px 80px -30px rgba(90,20,30,.6);display:grid;grid-template-columns:62px minmax(0,1fr) 64px;gap:14px}
-/* bovenbalk uit de app */
-.top{grid-column:1/-1;position:relative;display:flex;align-items:center;gap:16px;padding:10px 10px 10px 12px;border-radius:26px;background:linear-gradient(180deg,#1B1838,#15122C);border:1.5px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 16px 30px -18px #000}
-.top .lg{width:46px;height:46px;flex:none;filter:drop-shadow(0 0 10px rgba(76,199,90,.45))}
-.top b.nm{font:700 24px 'Fira Sans';letter-spacing:-.01em;color:#F3F2FA}
-.top .zk{flex:1;max-width:560px;display:flex;align-items:center;gap:12px;height:46px;padding:0 18px;border-radius:16px;background:rgba(255,255,255,.04);border:1.5px solid rgba(255,255,255,.12);color:rgba(220,218,240,.6);font:500 17px 'Fira Sans'}
-.top .zk svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
-.top .rech{margin-left:auto;display:flex;gap:10px;align-items:center}
-.top .ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.06);color:#E6E4F5}.top .ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
-.top .av{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;font:700 20px 'Fira Sans';color:#fff;background:linear-gradient(160deg,#6FC4CF,#4A9BA8);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
-.streep{position:absolute;left:46px;right:46px;bottom:-6px;height:5px;border-radius:0 0 4px 4px;display:flex;overflow:hidden}.streep i{flex:1}.streep i:last-child{flex:6}
-.datum{grid-column:1/-1;margin:6px 6px -4px;font:500 12px 'JetBrains Mono';letter-spacing:.24em;text-transform:uppercase;color:var(--z)}
-/* rails */
-.rail{border-radius:22px;background:#3E141A;display:flex;flex-direction:column;align-items:center;gap:20px;padding:18px 0}
-.rail svg{width:20px;height:20px;fill:none;stroke:var(--z);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.rail .a svg{stroke:var(--o)}
-.rail .plus{margin-top:auto;width:40px;height:40px;border-radius:12px;border:1.5px dashed rgba(233,83,59,.6);display:grid;place-items:center}.rail .plus i{width:22px;height:22px;border-radius:50%;background:var(--o);display:grid;place-items:center;color:#fff;font-style:normal;font-weight:700}
-.team{display:grid;gap:14px;align-content:start}
-.team .blk{border-radius:22px;background:#3E141A;display:flex;flex-direction:column;align-items:center;gap:14px;padding:14px 0}
-.ava{position:relative;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:12px;color:#fff;border:2px solid #3E141A;box-shadow:0 0 0 2px rgba(255,255,255,.12)}
-.ava.on::after{content:"";position:absolute;right:-2px;top:-2px;width:9px;height:9px;border-radius:50%;background:#3ED07A;border:2px solid #3E141A}
-.team small{font-size:9px;color:var(--z);margin-top:-10px}
-/* midden */
-.mid{display:grid;grid-template-columns:minmax(0,1fr) 236px;gap:14px;align-content:start}
-.groet{grid-column:1/-1;display:flex;align-items:center;gap:14px}
-.groet span{color:var(--z);font-size:15px}.groet b{font-weight:600;color:var(--t)}
-.held{position:relative;height:196px;border-radius:22px;background:linear-gradient(110deg,#E85A3E,#D94B3A 45%,#B53838);overflow:visible;padding:20px 22px}
-.held::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(80% 120% at 90% 30%,rgba(255,180,120,.35),transparent 60%);pointer-events:none}
-.held>*{position:relative;z-index:1}
-.held .chips{display:flex;gap:6px;align-items:center}
-.held .chip{background:#fff;color:#5A1F27;font-size:11px;font-weight:600;padding:3px 10px;border-radius:999px}
-.held .rnd{width:22px;height:22px;border-radius:50%;background:#2B0E13;display:grid;place-items:center;font-size:10px}
-.held h2{margin:10px 0 4px;font-size:28px;font-weight:600;letter-spacing:-.01em}
-.held p{margin:0;max-width:240px;font-size:11px;line-height:1.5;opacity:.9}
-.held .ond{display:flex;gap:8px;align-items:center;margin-top:12px}
-.held .ond .ava{width:28px;height:28px;margin-right:-14px;border-color:#D94B3A}
-.held .ond .pil{margin-left:18px;background:#fff;color:#5A1F27;font-size:11px;font-weight:600;padding:4px 12px;border-radius:999px}
-.figuur{position:absolute;right:-6px;bottom:0;width:58%;height:122%;z-index:2;pointer-events:none}
-.punten{position:absolute;right:12px;top:10px;display:flex;gap:4px;z-index:3}.punten i{width:14px;height:3px;border-radius:3px;background:rgba(255,255,255,.4)}.punten i.a{width:24px;background:#fff}
-.lijst3{display:grid;gap:10px;align-content:start}
-.li{display:flex;align-items:center;gap:10px;padding:8px;border-radius:16px;background:var(--k)}
-.li .th{width:42px;height:42px;border-radius:12px;flex:none;display:grid;place-items:center}
-.li .th svg{width:30px;height:30px}
-.li b{font-size:11.5px;font-weight:600}.li small{display:block;color:var(--zz);font-size:10.5px}
-.li .pijl{margin-left:auto;width:24px;height:24px;display:grid;place-items:center;color:var(--z)}
-.sk{display:flex;justify-content:space-between;align-items:baseline;margin:6px 2px 0}.sk h3{margin:0;font-size:15px;font-weight:500}.sk a{font-size:11px;color:var(--zz);text-decoration:none}
-.nieuw{display:grid;grid-template-columns:1fr 1fr .45fr;gap:12px}
-.ng{position:relative;height:160px;border-radius:20px;overflow:hidden;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 14px 24px -14px rgba(0,0,0,.6)}
-.ng svg.bg{position:absolute;inset:0;width:100%;height:100%}
-.ng>*:not(svg){position:relative}
-.ng h4{margin:0;font-size:17px;font-weight:600}.ng p{margin:2px 0 0;font-size:9.5px;line-height:1.35;opacity:.85;max-width:150px}
-.ng .tl{position:absolute;top:12px;left:12px;width:28px;height:28px;border-radius:50%;background:var(--o);display:grid;place-items:center;font-size:10px}
-.ng .tr{position:absolute;top:12px;right:12px;width:28px;height:28px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--o);font-size:12px;font-weight:700}
-.ng.leeg{background:var(--k);opacity:.6;justify-content:center;align-items:center}
-.ng.leeg i{width:30px;height:30px;border-radius:50%;background:#fff;color:#5A1F27;display:grid;place-items:center;font-style:normal;font-weight:700}
-.dl{display:flex;align-items:center;gap:14px;padding:10px;border-radius:18px;background:linear-gradient(100deg,#D84C3B 0 40%,#7A2E38 40%)}
-.dl .bon{width:52px;height:52px;border-radius:12px;background:#fff;display:grid;place-items:center;color:#D3261D;font:700 10px 'Poppins';text-align:center;line-height:1.1}
-.dl b{font-size:12px}.dl small{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:6px;background:rgba(0,0,0,.25);font-size:9.5px}
-.dl .tijd{margin-left:auto;text-align:right;font-size:11px}.dl .tijd small{display:block;background:none;padding:0;color:var(--zz);margin:0}
-.dl .kn{display:flex;gap:6px}.dl .kn i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:10px}
-.stat{grid-row:span 3;border-radius:22px;background:linear-gradient(180deg,#6A2731,#4E1A22);padding:16px;display:grid;justify-items:center;align-content:center;gap:14px}
-.blob{position:relative;width:170px;height:170px}
-.blob svg{position:absolute;inset:0;width:100%;height:100%;animation:draai 18s linear infinite}
-@keyframes draai{to{transform:rotate(1turn)}}
-.blob .kern{position:absolute;inset:26px;border-radius:50%;background:#2E0E14;display:grid;place-items:center;text-align:center;box-shadow:inset 0 0 20px rgba(0,0,0,.6)}
-.blob .kern small{font-size:9px;color:var(--zz)}.blob .kern b{display:block;font-size:20px;font-weight:600}
-.drie{display:flex;gap:16px}.drie div{display:grid;justify-items:center;gap:6px;font-size:11px;font-weight:500}.drie i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:13px}
-@media(max-width:1000px){.venster{grid-template-columns:minmax(0,1fr)}.rail,.team{display:none}.mid{grid-template-columns:minmax(0,1fr)}.stat{grid-row:auto}.top .nm{display:none}}
-@media(max-width:1000px){.mid>*{grid-column:1/-1 !important}.held{margin-top:6px}}
-@media(max-width:620px){body{padding:12px 8px}.held{height:auto;min-height:230px}.figuur{width:48%;height:auto;bottom:-6px;right:-10px}.held h2{font-size:24px}.top .av{width:44px;height:44px}.top .lg{width:42px;height:42px}.nieuw{grid-template-columns:1fr 1fr}.ng.leeg{display:none}.figuur{width:52%;opacity:.95}.held p{max-width:55%}.top .zk{font-size:15px}.top .rech .ic{display:none}}
-@media(prefers-reduced-motion:reduce){.blob svg{animation:none}}
-.inl{display:inline-flex;align-items:center;height:44px;padding:0 16px;border-radius:14px;background:#E9533B;color:#fff;font:600 14px Poppins;text-decoration:none;box-shadow:0 10px 20px -10px #E9533B;white-space:nowrap}@media(max-width:620px){.inl{display:none}}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:16px/1.55 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:clip;
+  background:radial-gradient(38% 30% at 82% 6%,rgba(124,90,214,.42),transparent 70%),radial-gradient(40% 34% at 4% 14%,rgba(246,160,182,.7),transparent 70%),radial-gradient(42% 36% at 96% 52%,rgba(63,178,198,.5),transparent 70%),radial-gradient(44% 40% at 10% 80%,rgba(232,169,28,.3),transparent 70%),linear-gradient(165deg,#F4F3F9,#EFEAF3) fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:radial-gradient(rgba(14,15,20,.06) 1px,transparent 1px);background-size:22px 22px;-webkit-mask:linear-gradient(180deg,#000,transparent 60%);mask:linear-gradient(180deg,#000,transparent 60%)}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right))}
+.gl{position:relative;background:linear-gradient(145deg,rgba(255,255,255,.76),rgba(255,255,255,.32));border-radius:28px;box-shadow:inset 0 2px 0 #fff,0 40px 60px -36px rgba(40,30,90,.5);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.gl::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;background:linear-gradient(120deg,#fff,rgba(124,90,214,.6),rgba(63,178,198,.55),rgba(246,160,182,.7),#fff);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.irid{background:linear-gradient(95deg,var(--rood),var(--paars) 45%,var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:18px;padding:0 24px;font-weight:800;font-size:16px;color:#fff;text-decoration:none;background:linear-gradient(135deg,#E8392F,#B4241B);box-shadow:0 18px 30px -16px var(--rood);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.zw{background:var(--ink);box-shadow:0 18px 30px -18px rgba(0,0,0,.6)}
+.btn.lt{background:rgba(255,255,255,.85);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(14,15,20,.1)}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;background:rgba(255,255,255,.82);color:#3E4A66;box-shadow:inset 0 0 0 1px rgba(14,15,20,.08)}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--paars);box-shadow:0 0 0 4px rgba(124,90,214,.18)}
+/* nav */
+header{position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top)}
+header::before{content:"";position:absolute;inset:0;background:rgba(244,243,249,.7);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);z-index:-1}
+.nav{display:flex;align-items:center;gap:26px;min-height:72px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--rood);text-decoration:none}
+.logo img{width:36px;height:36px;border-radius:11px;box-shadow:0 8px 16px -8px var(--groen)}
+.nav nav{display:flex;gap:24px}
+.nav nav a{font-size:15px;font-weight:600;color:#3E4A66;text-decoration:none}
+.nav .sp{flex:1}
+.nav .btn{min-height:44px;padding:0 18px;font-size:15px}
+@media(max-width:860px){.nav nav{display:none}}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;padding:clamp(24px,5vw,56px) 0 30px}
+h1{font-size:clamp(44px,6.6vw,84px);font-weight:800;letter-spacing:-.05em;line-height:.98;margin:20px 0 18px}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--sub);margin:0 0 26px;max-width:32em}
+.knoppen{display:flex;gap:12px;flex-wrap:wrap}
+.feiten{display:flex;gap:32px;flex-wrap:wrap;margin-top:34px}
+.feiten b{display:block;font-size:30px;font-weight:800;letter-spacing:-.03em}
+.feiten small{color:var(--sub);font-size:14px}
+.beeld{position:relative;min-height:540px;display:grid;place-items:center}
+.beeld .vlak{position:absolute;inset:24px 6px 18px 26px;border-radius:40px}
+.stoel{position:relative;z-index:2;width:min(100%,470px);height:auto;animation:zweef 6s ease-in-out infinite}
+.call{position:absolute;z-index:3;padding:10px 14px;border-radius:16px;font-size:13px;color:var(--sub)}
+.call b{display:block;font-size:14px;color:var(--ink)}
+.c1{right:0;top:58%}.c2{left:0;top:30%}.c3{left:30px;bottom:24px;display:flex;align-items:center;gap:12px}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.beeld{min-height:420px}.c3{display:none}}
+@media(max-width:600px){.beeld{min-height:300px}.stoel{width:260px}.beeld .vlak{inset:10px 20px}.call{font-size:11.5px;padding:7px 10px;border-radius:12px}.call b{font-size:12.5px}.c1{top:56%}.c2{top:18%}h1{margin-top:14px}}
+/* orb */
+.orb{position:relative;border-radius:50%;flex:none}
+.orb .r{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,#7C5AD6,#3FB2C6,#E8A91C,#F6A0B6,#D3261D,#7C5AD6);animation:draai 9s linear infinite;box-shadow:0 0 40px rgba(124,90,214,.45),0 0 90px rgba(63,178,198,.3)}
+.orb .k{position:absolute;inset:9%;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff,rgba(255,255,255,.9) 34%,rgba(255,255,255,.35) 72%)}
+.orb .ring{position:absolute;inset:-16%;border-radius:50%;border:1.5px solid rgba(124,90,214,.3);animation:puls 3s ease-out infinite}
+.orb .ring.b{animation-delay:1.5s}
+@keyframes draai{to{transform:rotate(360deg)}}
+@keyframes puls{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+@keyframes zweef{50%{transform:translateY(-10px)}}
+@keyframes scan{from{transform:translateY(0)}to{transform:translateY(300px)}}
+.scan{animation:scan 3.6s ease-in-out infinite alternate}
+@media(prefers-reduced-motion:reduce){.orb .r,.orb .ring,.scan,.stoel{animation:none}}
+/* sections */
+section{padding:clamp(36px,6vw,72px) 0 0}
+h2{font-size:clamp(30px,3.6vw,44px);letter-spacing:-.035em;line-height:1.05;margin:0 0 10px}
+.sub{color:var(--sub);margin:0 0 26px;max-width:42em;font-size:17px}
+.stappen{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.stap{padding:24px;display:grid;gap:8px;align-content:start}
+.stap .n{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-weight:800;color:#fff}
+.stap b{font-size:19px}.stap p{margin:0;font-size:15px;color:var(--sub)}
+@media(max-width:900px){.stappen{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.stappen{grid-template-columns:minmax(0,1fr)}}
+.flow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,44px);align-items:center;padding:clamp(24px,4vw,44px)}
+.flow ul{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.flow li{display:flex;gap:12px;align-items:flex-start;font-size:16px}
+.flow li i{flex:none;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;color:#fff;font-style:normal;font-size:13px;font-weight:800;background:var(--groen);margin-top:1px}
+@media(max-width:700px){.flow{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:left}}
+.kaarten{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.kaart{padding:24px;display:grid;gap:8px;align-content:start}
+.kaart .ic{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:20px}
+.kaart b{font-size:18px}.kaart p{margin:0;color:var(--sub);font-size:15px}
+.kaart small{font-size:12px;font-weight:800;color:var(--paars);letter-spacing:.06em;text-transform:uppercase}
+@media(max-width:900px){.kaarten{grid-template-columns:minmax(0,1fr)}}
+.slot{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:clamp(24px,4vw,40px)}
+.slot h2{margin:0}
+footer{padding:40px 0 calc(30px + env(safe-area-inset-bottom));color:var(--sub);font-size:14px}
+footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.mobiel{display:none}
+@media(max-width:600px){.mobiel{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;gap:8px;padding:8px;border-radius:24px}.mobiel .btn{flex:1}footer{padding-bottom:110px}}
 </style>
 </head>
 <body>
+<header><div class="w nav">
+  <a class="logo" href="./"><img src="../icon-192.png" alt="">ClaimFlow</a>
+  <nav><a href="#hoe">Hoe het werkt</a><a href="#flow">Flow</a><a href="#kan">Wat het kan</a><a href="#straks">Straks</a></nav>
+  <span class="sp"></span>
+  <a class="btn zw" href="../">Inloggen →</a>
+</div></header>
 
-<div class="venster">
-  <header class="top">
-    <svg class="lg" viewBox="0 0 512 512" aria-label="ClaimFlow"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4CC75A"/><stop offset="1" stop-color="#1E7A2C"/></linearGradient></defs><rect width="512" height="512" rx="116" fill="url(#g1)"/><path d="M349 170a128 128 0 1 0 9 180" fill="none" stroke="#fff" stroke-width="44" stroke-linecap="round"/><path d="M392 210 L378 126 L306 180 Z" fill="#fff" stroke="#fff" stroke-width="14" stroke-linejoin="round"/><path d="M206 258l36 36 72-78" fill="none" stroke="#D9F99D" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <b class="nm">ClaimFlow</b>
-    <span class="zk"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Zoeken</span>
-    <span class="rech"><span class="ic"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20h4"/></svg></span><a class="av" href="../" title="Inloggen in de app" style="text-decoration:none">S</a><a href="../" class="inl">Inloggen →</a></span>
-    <span class="streep" aria-hidden="true"><i style="background:#F7D4DB"></i><i style="background:#6CC8CA"></i><i style="background:#3E4A66"></i><i style="background:#F2B33D"></i><i style="background:#DA2F24"></i></span>
-  </header>
-  <div class="datum" id="datum">Zondag 29 november · Vestiging Meppel</div>
-
-  <nav class="rail" aria-label="Menu">
-    <span class="a"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9H15v-6H9v6H3z"/></svg></span>
-    <svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>
-    <svg viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></svg>
-    <svg viewBox="0 0 24 24"><path d="M3 21V10l6 4V10l6 4V6l6 3v12z"/></svg>
-    <svg viewBox="0 0 24 24"><path d="M4 20V14M9 20V10M14 20V12M19 20V6"/></svg>
-    <svg viewBox="0 0 24 24"><path d="M5 4h10l4 4v12H5zM15 4v4h4"/></svg>
-    <svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
-    <span class="plus"><i>+</i></span>
-  </nav>
-
-  <main class="mid">
-    <div class="groet"><span>Goedemorgen, <b>SELWIN</b></span></div>
-    <section class="held">
-      <div class="chips"><span class="chip">⚠ Over termijn</span><span class="rnd">✉</span><span class="rnd">☎</span></div>
-      <h2>Vela Salsa</h2>
-      <p>Seat support bij Sowecare. Staat 8 dagen over de termijn van 42 dagen. Vraag informatie op bij de VAM.</p>
-      <div class="ond"><span class="ava" style="background:#5E4AA8">SO</span><span class="ava" style="background:#2E9CB2">S</span><span class="pil">€ 507 · ink 2486858</span></div>
-      <div class="punten"><i class="a"></i><i></i><i></i></div>
-      <svg class="figuur" viewBox="0 0 300 260" aria-hidden="true">
-        <defs><linearGradient id="st" x1="0" x2="1"><stop offset="0" stop-color="#FFE7C9"/><stop offset="1" stop-color="#FFB27A"/></linearGradient></defs>
-        <ellipse cx="170" cy="250" rx="120" ry="10" fill="rgba(0,0,0,.25)"/>
-        <g fill="none" stroke="#2B0E13" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><circle cx="140" cy="190" r="56"/><circle cx="250" cy="226" r="16"/><path d="M90 40l26 90h104l34 96M116 130l-14 60M220 130V70h46"/></g>
-        <g fill="none" stroke="url(#st)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><circle cx="140" cy="190" r="56"/><circle cx="140" cy="190" r="10"/><circle cx="250" cy="226" r="16"/><path d="M90 40l26 90h104l34 96M116 130l-14 60M220 130V70h46"/></g>
-        <circle cx="140" cy="190" r="40" fill="none" stroke="#FFD9A8" stroke-width="2" stroke-dasharray="4 8" opacity=".7"/>
-        <g transform="translate(40 20) rotate(-14)"><rect width="70" height="92" rx="6" fill="#FBFAF6"/><text x="9" y="18" font-family="Poppins" font-weight="700" font-size="9" fill="#D3261D">LGAR-bon</text><g fill="#DCD9CF"><rect x="9" y="28" width="50" height="4" rx="2"/><rect x="9" y="38" width="40" height="4" rx="2"/><rect x="9" y="48" width="46" height="4" rx="2"/></g><text x="9" y="78" font-family="Poppins" font-weight="700" font-size="10" fill="#1B1B1F">€ 507</text></g>
-      </svg>
-    </section>
-    <div class="lijst3">
-      <div class="li"><span class="th" style="background:#F2B33D"><svg viewBox="0 0 40 40"><rect x="10" y="6" width="20" height="28" rx="3" fill="#fff"/><path d="M14 14h12M14 19h9M14 24h11" stroke="#D3261D" stroke-width="2"/></svg></span><span><b>Invacare bed</b><small>Indienen · Direct Healthcare</small></span><span class="pijl">›</span></div>
-      <div class="li"><span class="th" style="background:#6CC8CA"><svg viewBox="0 0 40 40"><circle cx="17" cy="24" r="8" fill="none" stroke="#fff" stroke-width="3"/><path d="M11 8l4 12h12l4 10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></span><span><b>Vela Tango 700E</b><small>Indienen · Eureva</small></span><span class="pijl">›</span></div>
-      <div class="li"><span class="th" style="background:#5E4AA8"><svg viewBox="0 0 40 40"><path d="M14 10c-3 0-5 3-3 7 3 6 8 11 14 14 4 2 7 0 7-3l-5-4-3 2c-3-1-6-4-7-7l2-3z" fill="#fff"/></svg></span><span><b>Invacare Aviva</b><small>Nabellen · 37 dagen</small></span><span class="pijl">›</span></div>
+<main class="w">
+  <div class="hero">
+    <div>
+      <span class="chip"><i></i>Medipoint Meppel · garantie, maar dan vanzelf</span>
+      <h1>Kapot onderdeel?<br><span class="irid">Flow regelt de rest.</span></h1>
+      <p class="lead">Scan de LGAR-bon van het kapotte onderdeel. ClaimFlow vult de claim in, bewaakt de termijn van 42 dagen, leest de mail van VAM en laat zien wanneer het geld binnenkomt.</p>
+      <div class="knoppen"><a class="btn" href="../">Open de app</a><a class="btn lt" href="#hoe">Zo werkt het</a></div>
+      <div class="feiten"><div><b>42 dagen</b><small>termijn bewaakt</small></div><div><b>1 tik</b><small>VAM-mail verwerken</small></div><div><b>0 papier</b><small>alles in de app</small></div></div>
     </div>
-
-    <div class="sk"><h3>Nieuwe claims</h3><a href="#">Bekijk alle</a></div>
-    <div class="sk" style="grid-column:2"><h3>Jouw statistiek</h3><a href="#">→</a></div>
-    <div class="nieuw">
-      <article class="ng" style="background:radial-gradient(90% 90% at 70% 20%,#5C2A33,#2B0E13)"><svg class="bg" viewBox="0 0 200 160" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="rgba(255,190,170,.35)" stroke-width="6" stroke-linecap="round"><circle cx="120" cy="92" r="32"/><path d="M90 20l12 44h52l18 50"/></g></svg><span class="tl">▶</span><span class="tr">!</span><h4>Küschall 4</h4><p>Wiel blokkeert. Umotion. Nieuw sinds 2 dagen, bon gekoppeld.</p></article>
-      <article class="ng" style="background:radial-gradient(90% 90% at 40% 20%,#F2814E,#B53838)"><svg class="bg" viewBox="0 0 200 160" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="rgba(255,240,220,.45)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M30 120h140M40 120V90h100l20 30M60 90l20-20h40"/><circle cx="60" cy="130" r="8"/><circle cx="150" cy="130" r="8"/></g></svg><h4 style="font-size:13px">Mercado Medic:<br>Jukmotor</h4></article>
-      <article class="ng leeg"><i>›</i></article>
+    <div class="beeld">
+      <div class="gl vlak"></div>
+      <svg class="stoel" id="stoel" viewBox="0 0 340 300" role="img" aria-label="Werkstoel met middenkolom, de kolom is gemarkeerd als kapot onderdeel"></svg>
+      <div class="call gl c1"><b style="color:#D3261D">● Kolom · stuk</b>garantieclaim klaar</div>
+      <div class="call gl c2"><b style="color:#B8860B">● Zitting</b>nog in garantie</div>
+      <div class="call gl c3"><span class="orb" style="width:40px;height:40px"><span class="ring"></span><span class="ring b"></span><span class="r"></span><span class="k"></span></span><span><b>Flow: klaar om in te dienen</b>termijn loopt nog 40 dagen</span></div>
     </div>
-    <section class="stat">
-      <div class="blob"><svg viewBox="0 0 200 200"><defs><linearGradient id="bl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0715A"/><stop offset=".5" stop-color="#F2C9B0"/><stop offset="1" stop-color="#8E6BE0"/></linearGradient></defs><path d="M100 14c26 0 52 10 66 30 14 22 22 46 14 70-8 26-28 46-54 56-24 9-52 6-74-8-22-14-36-40-36-66 0-26 14-52 36-68 14-10 30-14 48-14z" fill="url(#bl)"/></svg><div class="kern"><div><small>Totaal geclaimd</small><b>€ 48.279</b></div></div></div>
-      <div class="drie"><div><i style="background:#E9533B">€</i>€ 40k</div><div><i style="background:#FFF2E6;color:#5A1F27">✓</i>91%</div><div><i style="background:#8E6BE0">↗</i>€ 8k</div></div>
-    </section>
-    <div class="sk"><h3>Laatste LGAR-bon</h3><a href="#">Bekijk alle</a></div>
-    <div class="dl"><span class="bon">LGAR<br>BON</span><span><b>Vela Tango 700E</b><br><small>Eureva · € 780</small></span><span class="tijd">2 min. geleden<small>6 van 6 velden herkend</small></span><span class="kn"><i style="background:var(--o)">▶</i><i style="background:#fff;color:#5A1F27">✓</i></span></div>
-  </main>
+  </div>
 
-  <aside class="team" aria-label="Team en leveranciers">
-    <div class="blk"><span class="ava on" style="background:#4A9BA8">S</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="rgba(255,226,222,.62)" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 19a6 6 0 0 1 12 0M14 19a5 5 0 0 1 7-4"/></svg>
-      <span class="ava on" style="background:#C9478E">M</span><small>online</small><span class="ava" style="background:#B5651D">W</span><span class="ava on" style="background:#2F7D55">B</span><span class="ava" style="background:#7262E8">A</span></div>
-    <div class="blk"><span class="ava" style="background:#7262E8">EU</span><span class="ava" style="background:#5E4AA8">SO</span><span class="ava" style="background:#C9478E">UC</span><span class="ava" style="background:#1F7FA0">UM</span></div>
-  </aside>
-</div>
-<p style="text-align:center;color:#8A4A52;font-size:12px;margin-top:18px">ClaimFlow · Garantieclaims · Medipoint Meppel · cijfers en claims op deze pagina zijn voorbeelden · <a href="../" style="color:#B53838">Inloggen in de app</a></p>
+  <section id="hoe">
+    <h2>Vier stappen, <span class="irid">één flow</span></h2>
+    <p class="sub">We claimen alleen het kapotte onderdeel. VAM controleert de claim en laat weten wat we met het onderdeel mogen doen.</p>
+    <div class="stappen">
+      <div class="gl stap"><span class="n" style="background:#3FB2C6">1</span><b>Scan</b><p>Foto of pdf van de LGAR-bon. Leverancier, nummers, storing en bedrag vullen zichzelf in.</p></div>
+      <div class="gl stap"><span class="n" style="background:#E8A91C">2</span><b>Claim</b><p>De werkvoorbereider dient de claim in bij de leverancier. De termijn van 42 dagen loopt vanaf nu.</p></div>
+      <div class="gl stap"><span class="n" style="background:#7C5AD6">3</span><b>VAM</b><p>Plak de mail van VAM: Flow leest of het onderdeel retour moet, bewaard wordt of weg mag.</p></div>
+      <div class="gl stap"><span class="n" style="background:#D3261D">4</span><b>Geld terug</b><p>Flow laat zien wanneer het geld naar verwachting binnenkomt en seint als een leverancier stil is.</p></div>
+    </div>
+  </section>
+
+  <section id="flow">
+    <div class="gl flow">
+      <span class="orb" style="width:150px;height:150px"><span class="ring"></span><span class="ring b"></span><span class="r"></span><span class="k"></span></span>
+      <div>
+        <h2>Flow denkt mee</h2>
+        <p class="sub" style="margin:0">Flow is de assistent in ClaimFlow. Hij kijkt elke dag naar alle claims en zegt wat je nu het beste kunt doen.</p>
+        <ul>
+          <li><i>✓</i>Seint bij claims die over de termijn dreigen te gaan</li>
+          <li><i>✓</i>Leest de geplakte VAM-mail en zet het besluit goed</li>
+          <li><i>✓</i>Voorspelt per leverancier wanneer het geld komt</li>
+          <li><i>✓</i>Zoekt een claim op framenummer met je camera</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="kan">
+    <h2>Alles wat je nodig hebt</h2>
+    <p class="sub">Op je telefoon in de werkplaats en op de computer op kantoor.</p>
+    <div class="kaarten">
+      <div class="gl kaart"><span class="ic" style="background:#D3261D">◎</span><b>Bon scannen</b><p>LGAR-pdf of foto: de app leest de gegevens en bewaart de bon bij de claim.</p></div>
+      <div class="gl kaart"><span class="ic" style="background:#E8A91C">◷</span><b>Termijn in beeld</b><p>Elke claim heeft een balk met de dagen die nog over zijn. Over termijn wordt rood.</p></div>
+      <div class="gl kaart"><span class="ic" style="background:#7C5AD6">◆</span><b>VAM-terugkoppeling</b><p>Wacht op VAM, retour, bewaren of mag weg: per claim zichtbaar, met een eigen tab.</p></div>
+      <div class="gl kaart"><span class="ic" style="background:#3FB2C6">⌕</span><b>Snel zoeken</b><p>Op naam, leverancier, inkoop-, voorziening- of framenummer, of met de camera.</p></div>
+      <div class="gl kaart"><span class="ic" style="background:#1E9A5A">↗</span><b>Rapportage</b><p>Wat er per maand en per leverancier terugkomt, en wat uitbesteed is.</p></div>
+      <div class="gl kaart"><span class="ic" style="background:#3E4A66">☰</span><b>Samen werken</b><p>De werkvoorbereider vult in, het team kijkt mee. Een tijdlijn per claim laat zien wie wat deed.</p></div>
+    </div>
+  </section>
+
+  <section id="straks">
+    <h2>Straks <span class="irid">nog slimmer</span></h2>
+    <p class="sub">Waar ClaimFlow naartoe groeit. Deze onderdelen zitten nog niet in de app.</p>
+    <div class="kaarten">
+      <div class="gl kaart"><small>Volgende stap</small><b>VAM-mail automatisch</b><p>Flow leest de mail van VAM direct uit de mailbox, zonder plakken.</p></div>
+      <div class="gl kaart"><small>Toekomst</small><b>Camera herkent het onderdeel</b><p>Richt je telefoon op het hulpmiddel en Flow ziet welk onderdeel stuk is.</p></div>
+      <div class="gl kaart"><small>Toekomst</small><b>Digitale tweeling</b><p>Elk hulpmiddel als model met garantie per onderdeel, zodat je claimt voordat de garantie verloopt.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="gl slot"><h2>Klaar om nooit meer<br>een claim te vergeten?</h2><a class="btn" href="../">Open ClaimFlow →</a></div>
+  </section>
+</main>
+
+<footer><div class="w"><span><b>ClaimFlow</b> · Medipoint Meppel</span><span>Scan · Claim · Geld terug</span></div></footer>
+<div class="mobiel gl"><a class="btn" href="../">Open de app</a><a class="btn lt" href="#hoe">Hoe werkt het</a></div>
+
 <script>
-{ const d = new Date(), dg = ['Zondag', 'Maandag', 'Dinsdag', 'Woensdag', 'Donderdag', 'Vrijdag', 'Zaterdag'], u = d.getHours();
-  document.getElementById('datum').textContent = `${dg[d.getDay()]} ${d.toLocaleDateString('nl-NL', { day: 'numeric', month: 'long' })} · Vestiging Meppel`;
-  document.querySelector('.groet span').innerHTML = `${u < 12 ? 'Goedemorgen' : u < 18 ? 'Goedemiddag' : 'Goedenavond'}, <b>SELWIN</b>`; }
+{
+const bas=[[70,262],[276,258],[110,226],[236,222],[176,274]];
+document.getElementById('stoel').innerHTML=`<defs><linearGradient id="fr" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#3FB2C6"/><stop offset=".55" stop-color="#7C5AD6"/><stop offset="1" stop-color="#F6A0B6"/></linearGradient>
+<linearGradient id="glas" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".6" stop-color="#E9E2FA" stop-opacity=".6"/><stop offset="1" stop-color="#D6F1F5" stop-opacity=".65"/></linearGradient>
+<radialGradient id="hot"><stop offset="0" stop-color="#D3261D" stop-opacity=".6"/><stop offset="1" stop-color="#D3261D" stop-opacity="0"/></radialGradient>
+<linearGradient id="beam" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3FB2C6" stop-opacity="0"/><stop offset=".5" stop-color="#3FB2C6" stop-opacity=".55"/><stop offset="1" stop-color="#3FB2C6" stop-opacity="0"/></linearGradient>
+<clipPath id="cl"><rect width="340" height="300"/></clipPath></defs>
+<ellipse cx="172" cy="286" rx="150" ry="11" fill="rgba(40,30,90,.14)"/><ellipse cx="172" cy="286" rx="122" ry="7" fill="none" stroke="#3FB2C6" stroke-opacity=".5" stroke-width="1.5"/>
+<g stroke-linecap="round" stroke-linejoin="round">
+<rect x="118" y="66" width="12" height="60" rx="4" fill="url(#fr)"/>
+<rect x="96" y="6" width="98" height="94" rx="34" fill="url(#glas)" stroke="url(#fr)" stroke-width="4"/><path d="M110 22h70" stroke="#fff" stroke-width="6" opacity=".9"/>
+<path d="M90 120V86" stroke="url(#fr)" stroke-width="7" fill="none"/><rect x="60" y="74" width="62" height="14" rx="7" fill="url(#fr)"/>
+<rect x="126" y="142" width="90" height="16" rx="6" fill="#3E4A66"/>
+<rect x="84" y="112" width="174" height="40" rx="20" fill="url(#glas)" stroke="#E8A91C" stroke-width="4"/><path d="M100 122h140" stroke="#fff" stroke-width="5" opacity=".9"/>
+<path d="M252 116V82" stroke="url(#fr)" stroke-width="7" fill="none"/><rect x="222" y="70" width="64" height="14" rx="7" fill="url(#fr)"/>
+<rect x="150" y="154" width="42" height="26" rx="6" fill="#3E4A66"/>
+<circle cx="171" cy="206" r="50" fill="url(#hot)"/><rect x="158" y="176" width="26" height="64" rx="6" fill="#D3261D"/><path d="M171 182V234" stroke="#fff" stroke-width="2.5" stroke-dasharray="4 7"/>
+<g fill="none" stroke="url(#fr)" stroke-width="12">${bas.map(([x,y])=>`<path d="M171 240L${x} ${y}"/>`).join('')}</g>
+${bas.map(([x,y])=>`<circle cx="${x}" cy="${y+7}" r="11" fill="#2A2A30"/><circle cx="${x}" cy="${y+7}" r="4" fill="#8E9099"/>`).join('')}
+<path d="M80 252C48 220 44 160 34 104" fill="none" stroke="url(#fr)" stroke-width="5"/><circle cx="34" cy="96" r="9" fill="#7C5AD6"/></g>
+<g clip-path="url(#cl)"><g class="scan"><rect x="-10" y="-20" width="360" height="44" fill="url(#beam)"/><line x1="-10" y1="2" x2="350" y2="2" stroke="#3FB2C6" stroke-width="1.5"/></g></g>`;
+}
 </script>
 </body>
 </html>
