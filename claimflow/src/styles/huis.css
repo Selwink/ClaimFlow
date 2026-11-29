@@ -1027,3 +1027,43 @@ html[data-huis] .hd :is(.hd-snel a,.hd-tt,.hd-nu,.hd-reis,.hd-kaart,.hd-ban,.hd-
 html[data-huis] .hd .hd-nu :is(.hd-nu-k,a,button){border-color:rgba(255,255,255,.5) !important}
 html[data-huis] .hd :is(.hd-snel a,.hd-tt,.hd-direct>*){box-shadow:4px 4px 0 rgba(255,255,255,.35),0 14px 26px -14px rgba(40,30,90,.45) !important}
 html[data-huis] .hd :is(.hd-snel a,.hd-tt,.hd-direct>*):active{box-shadow:1px 1px 0 rgba(255,255,255,.35) !important}
+
+/* ===== Home: professioneler (rustiger, strakker, consequent) ===== */
+html[data-huis] body::before{filter:saturate(1) !important}
+html[data-huis] .hd{font-family:'Plus Jakarta Sans',system-ui,sans-serif !important}
+/* één rand- en schaduwstijl voor alle blokken */
+html[data-huis] .hd :is(.hd-snel a,.hd-tt,.hd-nu,.hd-reis,.hd-kaart,.hd-ban,.hd-direct>*,.hd-lijst){border:1px solid rgba(14,15,20,.08) !important;box-shadow:0 1px 2px rgba(14,15,20,.05),0 12px 28px -18px rgba(14,15,20,.28) !important;border-radius:20px !important}
+html[data-huis] .hd :is(.hd-snel a,.hd-tt,.hd-direct>*):active{box-shadow:0 1px 2px rgba(14,15,20,.08) !important;transform:scale(.98)}
+/* kop: geen monospace of schuinschrift */
+html[data-huis] .hd .hd-ey{font-family:'Plus Jakarta Sans',sans-serif !important;letter-spacing:.06em !important;font-size:12px !important;font-weight:700 !important;color:#6b6e7a !important}
+html[data-huis] .hd .hd-groet h1{font-weight:800 !important;letter-spacing:-.035em !important}
+html[data-huis] .hd .hd-groet h1 em{font-family:inherit !important;font-style:normal !important;font-weight:800 !important;background:none !important;-webkit-text-fill-color:#D3261D !important;color:#D3261D !important}
+/* kerncijfers: wit met gekleurd cijfer en een accentstreep */
+html[data-huis] .hd .hd-snel a{background:#fff !important;color:#0E0F14 !important;position:relative;overflow:hidden;padding:10px 16px 10px 18px !important}
+html[data-huis] .hd .hd-snel a::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:3px;background:var(--pk)}
+html[data-huis] .hd .hd-snel a small{color:#6b6e7a !important;-webkit-text-fill-color:#6b6e7a !important;opacity:1 !important;text-shadow:none !important;font-weight:700;letter-spacing:.04em}
+html[data-huis] .hd .hd-snel a b{color:var(--pk) !important;-webkit-text-fill-color:var(--pk) !important;text-shadow:none !important}
+html[data-huis] .hd .hd-snel a:nth-child(1){--pk:#C81E14}
+html[data-huis] .hd .hd-snel a:nth-child(2){--pk:#B7790A}
+html[data-huis] .hd .hd-snel a:nth-child(3){--pk:#12804A}
+/* totaalkaarten: diep en effen */
+html[data-huis] .hd .hd-tt-tot{background:linear-gradient(160deg,#0F7E93,#0A5566) !important}
+html[data-huis] .hd .hd-tt-uit{background:linear-gradient(160deg,#2A2B36,#17181F) !important}
+html[data-huis] .hd .hd-tt::before{opacity:.35}
+html[data-huis] .hd .hd-split i:last-child{background:#E8A91C !important}
+/* Nu doen: wit met dunne rode lijn */
+html[data-huis] .hd .hd-nu{background:#fff !important;box-shadow:inset 3px 0 0 #D3261D,0 12px 28px -18px rgba(14,15,20,.28) !important}
+html[data-huis] .hd .hd-nu :is(a,button){border:1px solid rgba(14,15,20,.12) !important;border-radius:12px !important}
+html[data-huis] .hd .hd-nu .hd-nu-k,html[data-huis] .hd .hd-nu a.hd-nu-k{background:#0E0F14 !important;border-color:#0E0F14 !important;box-shadow:none !important}
+/* reis: rustig wit */
+html[data-huis] .hd .hd-reis{background:#fff !important}
+html[data-huis] .hd .hd-stap:nth-child(1) i,html[data-huis] .hd .hd-stap:nth-child(2) i{background:#0F7E93 !important}
+html[data-huis] .hd .hd-stap:nth-child(3) i{background:#D3261D !important}
+/* tegels en labels minder fel */
+html[data-huis] .hd .hd-direct>*{filter:none !important}
+html[data-huis] .hd .hd-st{filter:none !important}
+html[data-huis] .hd .hd-lijst{background:#fff !important}
+html[data-huis] .hd .hd-snel a:is(:nth-child(1),:nth-child(2),:nth-child(3)){background:#fff !important}
+html[data-huis] .hd .hd-tt .hd-ey{color:rgba(255,255,255,.75) !important}
+html[data-huis] body .hd .hd-groet h1 em,html[data-huis] body .hd h1 em{font-family:'Plus Jakarta Sans',system-ui,sans-serif !important;font-style:normal !important;letter-spacing:-.035em !important}
+html[data-huis] .hd .hd-nu .hd-nu-acties :is(a,button):not(.hd-nu-k){background:#F4F4F7 !important;border-color:transparent !important}
