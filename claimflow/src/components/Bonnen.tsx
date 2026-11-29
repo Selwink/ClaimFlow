@@ -109,6 +109,7 @@ export function Bonnen({ claim, ingebed }: { claim: Claim; ingebed?: boolean }) 
                 <span className="bon-hoofd-zoom"><Icon naam="zoek" maat={16} /> Tik om te vergroten</span>
               </button>
             )}
+            {ingebed && <p className="bon-storing bon-storing-los"><small>Storing</small><span>{(claim.storing || "").trim() || "Nog niet ingevuld"}</span></p>}
             {(aantal > 1 || bezig) && (
               <div className="bonnen-raster">
                 {bonnen.slice(1).map((b, i) => (
@@ -143,7 +144,7 @@ export function Bonnen({ claim, ingebed }: { claim: Claim; ingebed?: boolean }) 
 function DigitaleBon({ claim, scan, magBewerken, kies, stil }: { claim: Claim; scan?: string; magBewerken: boolean; kies: () => void; stil?: boolean }) {
   const regels: Array<[string, string | undefined]> = [
     ["Leverancier", claim.leverancier], ["Inkoopnummer", claim.inkoopnummer], ["Type", claim.type], ["Onderdeel", claim.onderdeel],
-    ["Storing", claim.storing], ["Framenummer", claim.frame], ["Voorziening", claim.voorziening], ["Datum", claim.datum ? datum(claim.datum) : undefined],
+    ["Framenummer", claim.frame], ["Voorziening", claim.voorziening], ["Datum", claim.datum ? datum(claim.datum) : undefined],
   ];
   const bedrag = claim.bedrag ? `€ ${Number(claim.bedrag).toLocaleString("nl-NL", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : "—";
   return (
@@ -151,6 +152,7 @@ function DigitaleBon({ claim, scan, magBewerken, kies, stil }: { claim: Claim; s
       <button type="button" className="bon-digi" onClick={() => magBewerken && kies()} disabled={!magBewerken} aria-label={magBewerken ? "Originele bon koppelen" : "Gegevens van de bon"}>
         <span className="bon-digi-kop"><b>LGAR · Garantiebon</b><small>Digitale weergave</small></span>
         <dl>{regels.filter(([, w]) => w && String(w).trim()).map(([k, w]) => <div key={k}><dt>{k}</dt><dd>{w}</dd></div>)}</dl>
+        <span className="bon-storing"><small>Storing</small><span>{(claim.storing || "").trim() || "Nog niet ingevuld"}</span></span>
         <span className="bon-digi-tot"><span>Bedrag</span><b>{bedrag}</b></span>
         <span className="bon-digi-tand" aria-hidden="true" />
       </button>

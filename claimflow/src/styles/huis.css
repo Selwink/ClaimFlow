@@ -504,3 +504,8 @@ html[data-huis] .d3-v5{--c:rgba(124,90,214,.28);--z:.4;--m:-50;--r:.1;width:54px
   .gegevens-met-bon{grid-template-columns:minmax(0,1fr);gap:18px}
   .bon-ingebed .bon-digi{width:min(100%,300px)}
 }
+/* storing op de bon */
+.bonnen .bon-storing{display:grid;gap:4px;margin-top:12px;padding:10px 12px;border-radius:10px;background:rgba(218,47,36,.07);border-left:3px solid #DA2F24;text-align:left}
+.bonnen .bon-storing small{font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:#DA2F24 !important;font-weight:800;text-shadow:none !important}
+.bonnen .bon-storing span{color:#2A2E3A !important;font-weight:600;line-height:1.4;overflow-wrap:anywhere;white-space:pre-line;text-shadow:none !important}
+.bonnen .bon-storing-los{margin:12px 0 0;background:rgba(255,255,255,.6)}
