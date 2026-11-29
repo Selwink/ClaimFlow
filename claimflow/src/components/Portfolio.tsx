@@ -6,6 +6,7 @@ import { isOpen, som, statusVan, titelVan } from "../lib/claims";
 import { euro, euroKort } from "../lib/format";
 import { teruggehaaldPerMaand } from "../lib/team";
 import { Icon } from "./Icon";
+import { SnelZoek } from "./SnelZoek";
 import { LogoMerk } from "./LogoMerk";
 import { openPalet } from "./Palet";
 import type { IconNaam } from "./Icon";
@@ -99,12 +100,15 @@ function MenuDropdown() {
   );
 }
 
-/** Top band: only the dropdown menu and the logo — everything else lives in the menu. */
+/** Top band: dropdown menu, logo, search and + new claim — everything else lives in the menu. */
 export function PfBand() {
+  const { magBewerken } = useStore();
   return (
     <header className="pf-band">
       <MenuDropdown />
       <Link to="/" className="pf-logo" aria-label="Home"><LogoMerk maat={30} /><b className="pf-woord">ClaimFlow</b></Link>
+      <SnelZoek />
+      {magBewerken && <span className="pf-acties"><Link to="/nieuw" className="pf-plus" aria-label="Nieuwe claim" title="Nieuwe claim"><Icon naam="plus" maat={20} /></Link></span>}
       <i className="pf-streep" aria-hidden="true"><b /><b /><b /><b /><b /></i>
     </header>
   );
