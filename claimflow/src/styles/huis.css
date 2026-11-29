@@ -296,3 +296,21 @@ html[data-huis] .paginakop h1 em.sier-heel{font-family:'Plus Jakarta Sans',syste
 html[data-huis] :is(.segment button[aria-checked="true"],.pil.aan,[role="tab"][aria-selected="true"].pil){background:var(--cf-ink) !important;color:#fff !important}
 html[data-huis] .detail-kop p{color:var(--cf-z) !important;opacity:1 !important;text-shadow:none !important}
 html[data-huis] .lev-letters{background:#17181F !important;color:#fff !important;border-radius:12px !important}
+
+/* ===== Glas-achtig: zachte kleurwolken achter doorzichtige kaarten (Huisstijl) ===== */
+html[data-huis],html[data-huis] body{background:#EEF0F4 !important}
+html[data-huis] body::before{content:"" !important;position:fixed !important;inset:0 !important;z-index:-1 !important;pointer-events:none !important;opacity:1 !important;filter:none !important;animation:none !important;
+  background:radial-gradient(42% 32% at 92% 6%,rgba(63,178,198,.38),transparent 70%),radial-gradient(38% 30% at 4% 30%,rgba(246,180,195,.5),transparent 70%),radial-gradient(40% 32% at 96% 62%,rgba(232,169,28,.24),transparent 70%),radial-gradient(42% 36% at 10% 92%,rgba(211,38,29,.16),transparent 70%),radial-gradient(50% 40% at 55% 45%,rgba(124,90,214,.10),transparent 70%) !important}
+html[data-huis] :is(.hd-snel a,.hd-nu,.hd-reis,.hd-kaart,.hd-lijst,.pf-band,.tabbalk,.kaart,.levkaart,.kpi:not(.kpi-donker),.tabelkader,.instelrij,.bord-kol,.cp,.mc,.teller){
+  background:rgba(255,255,255,.58) !important;border:1px solid rgba(255,255,255,.85) !important;
+  -webkit-backdrop-filter:blur(22px) saturate(1.6) !important;backdrop-filter:blur(22px) saturate(1.6) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 1px 2px rgba(18,19,24,.04),0 14px 34px -22px rgba(18,19,24,.3) !important}
+html[data-huis] .hd-kaart .hd-t{background:transparent}
+html[data-huis] .hd-stap i{box-shadow:0 0 0 4px rgba(255,255,255,.7),0 4px 10px -4px rgba(46,140,165,.6) !important}
+html[data-huis] .hd-tt-tot{background:linear-gradient(160deg,rgba(14,107,128,.88),rgba(10,74,89,.92)) !important;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.25) !important}
+html[data-huis] .hd-tt-uit{background:linear-gradient(160deg,rgba(42,43,51,.86),rgba(22,22,28,.9)) !important;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.18) !important}
+html[data-huis] .claimtabel tr:hover td{background:rgba(255,255,255,.5) !important}
+@media (prefers-reduced-transparency: reduce){html[data-huis] :is(.hd-snel a,.hd-nu,.hd-reis,.hd-kaart,.hd-lijst,.pf-band,.tabbalk,.kaart){background:#fff !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}}
+html[data-huis] body::before{background:radial-gradient(46% 36% at 92% 4%,rgba(63,178,198,.55),transparent 70%),radial-gradient(42% 34% at 2% 28%,rgba(246,170,188,.65),transparent 70%),radial-gradient(44% 36% at 98% 60%,rgba(232,169,28,.35),transparent 70%),radial-gradient(46% 40% at 8% 92%,rgba(211,38,29,.24),transparent 70%),radial-gradient(52% 42% at 55% 42%,rgba(124,90,214,.16),transparent 70%) !important}
+html[data-huis] :is(.hd-snel a,.hd-nu,.hd-reis,.hd-kaart,.hd-lijst,.pf-band,.tabbalk,.kaart,.levkaart,.kpi:not(.kpi-donker),.tabelkader,.instelrij,.bord-kol,.cp,.mc,.teller){background:rgba(255,255,255,.46) !important}
+html[data-huis] body{background:transparent !important}
