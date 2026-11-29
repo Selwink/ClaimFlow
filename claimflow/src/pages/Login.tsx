@@ -61,83 +61,70 @@ function LoginFormulier() {
   const kijkToetsen = (e: KeyboardEvent<HTMLInputElement>) => setHoofdletters(e.getModifierState?.("CapsLock") ?? false);
 
   return (
-    <main className="lg2">
-      <div className="lg2-aurora" aria-hidden="true" />
-      <div className="lg2-korrel" aria-hidden="true" />
-      <div className="lg2-wrap">
-        <header className="lg2-nav">
-          <span className="lg2-logo"><LogoMerk maat={30} />ClaimFlow</span>
-          <a className="lg2-navlink" href={`${BASIS}site/`}>Over ClaimFlow</a>
-        </header>
-
-        <div className="lg2-raster">
-          <section className="lg2-held" aria-label="Over ClaimFlow">
-            <span className="lg2-ey">Medipoint Meppel · Garantieclaims</span>
-            <h1>Wat kapot gaat, <span className="lg2-glans">komt terug.</span></h1>
-            <p className="lg2-lead">ClaimFlow bewaakt elke garantietermijn en leest je LGAR-bon in seconden in. Jij dient in, de app onthoudt de rest.</p>
-            <p className="lg2-print"><span>42 dagen bewaakt</span><span>LGAR scannen</span><span>Rapportage per leverancier</span></p>
-            <div className="lg2-demo" aria-hidden="true">
-              <span className="lg2-demo-ring"><svg viewBox="0 0 76 76"><circle cx="38" cy="38" r="30" className="b" /><circle cx="38" cy="38" r="30" className="v" pathLength="100" transform="rotate(-90 38 38)" /></svg></span>
-              <span className="lg2-demo-t"><b>Speling kolom 700E</b><small>Eureva · ink 2455457</small></span>
-              <span className="lg2-demo-st"><i className="in">Ingediend</i><i className="ok">Gehonoreerd ✓</i></span>
-            </div>
-          </section>
-
-          {wachtOp ? (
-            <div className="lg2-kaart" role="status">
-              <span className="lg2-wacht"><Icon naam="klok" maat={26} /></span>
-              <h2>Account aangemaakt</h2>
-              <p className="lg2-uitleg">Bedankt, {wachtOp.split(" ")[0]}. Een beheerder krijgt een melding en moet je account nog goedkeuren. Daarna log je in met je naam en wachtwoord.</p>
-              <button type="button" className="lg2-knop glas" onClick={() => { setWachtOp(""); wissel("inloggen"); }}>Naar inloggen</button>
-            </div>
-          ) : (
-          <form className={`lg2-kaart${schud ? " schud" : ""}`} key={`${stand}-${schud}`} onSubmit={verstuur} noValidate>
-            <span className="lg2-ey">{stand === "aanmelden" ? "Nieuw account" : stand === "herstel" ? "Wachtwoord" : "Welkom terug"}</span>
-            <h2>{stand === "aanmelden" ? "Account maken" : stand === "herstel" ? "Nieuw wachtwoord" : "Inloggen"}</h2>
-            <p className="lg2-uitleg">{stand === "herstel" ? "Dit werkt nadat de beheerder een nieuw wachtwoord voor je heeft toegestaan in Beheer." : "Vul je eigen naam in en de vestigingscode. Heb je nog geen account, dan maakt de app die nu voor je aan."}</p>
-
-            <label className="lg2-veld">
-              <span>Naam</span>
-              <span className="lg2-in"><Icon naam="persoon" maat={18} /><input name="username" value={naam} onChange={(e) => { setNaam(e.target.value); setFout(""); }} autoComplete="username" autoCapitalize="words"
-                placeholder={stand === "aanmelden" ? "Voor- en achternaam" : "Je naam"} enterKeyHint="next" maxLength={40} /></span>
+    <main className="lg3">
+      <i className="lg3-bol b1" aria-hidden="true" /><i className="lg3-bol b2" aria-hidden="true" /><i className="lg3-bol b3" aria-hidden="true" /><i className="lg3-bol b4" aria-hidden="true" />
+      <a className="lg3-terug" href={`${BASIS}site/`} aria-label="Naar de website"><Icon naam="terug" maat={22} /></a>
+      <div className="lg3-kolom">
+        <div className="lg3-logo" aria-hidden="true"><LogoMerk maat={92} /></div>
+        {wachtOp ? (
+          <div className="lg3-kaart" role="status">
+            <h1>Account aangemaakt</h1>
+            <p className="lg3-sub">Wacht op goedkeuring</p>
+            <p className="lg3-uitleg">Bedankt, {wachtOp.split(" ")[0]}. Een beheerder krijgt een melding en moet je account nog goedkeuren. Daarna log je in met je naam en de vestigingscode.</p>
+            <button type="button" className="lg3-knop" onClick={() => { setWachtOp(""); wissel("inloggen"); }}><span>Naar inloggen</span><i aria-hidden="true"><Icon naam="pijl" maat={18} /></i></button>
+          </div>
+        ) : (
+          <form className={`lg3-kaart${schud ? " schud" : ""}`} key={`${stand}-${schud}`} onSubmit={verstuur} noValidate>
+            <h1>{stand === "aanmelden" ? "Account maken" : stand === "herstel" ? "Nieuw wachtwoord" : "Welkom terug"}</h1>
+            <p className="lg3-sub">{stand === "herstel" ? "Kies een nieuw wachtwoord" : "Log in om verder te gaan"}</p>
+            {stand === "herstel" && <p className="lg3-uitleg">Dit werkt nadat de beheerder een nieuw wachtwoord voor je heeft toegestaan in Beheer.</p>}
+            <label className="lg3-veld">
+              <span className="lg3-ic"><Icon naam="persoon" maat={20} /></span>
+              <input name="username" value={naam} onChange={(e) => { setNaam(e.target.value); setFout(""); }} autoComplete="username" autoCapitalize="words"
+                placeholder={stand === "aanmelden" ? "Voor- en achternaam" : "Je naam"} aria-label="Naam" enterKeyHint="next" maxLength={40} />
             </label>
             {stand !== "inloggen" && (
-            <label className="lg2-veld">
-              <span>{nieuwWachtwoord ? "Kies een wachtwoord" : "Wachtwoord"}</span>
-              <span className="lg2-in"><Icon naam="slot" maat={18} />
-                <input ref={pwVeld} name="password" type={zien ? "text" : "password"} value={pw} enterKeyHint={nieuwWachtwoord ? "next" : "go"}
+              <label className="lg3-veld">
+                <span className="lg3-ic"><Icon naam="slot" maat={20} /></span>
+                <input ref={pwVeld} name="password" type={zien ? "text" : "password"} value={pw} enterKeyHint={nieuwWachtwoord ? "next" : "go"} aria-label={nieuwWachtwoord ? "Kies een wachtwoord" : "Wachtwoord"}
+                  placeholder={nieuwWachtwoord ? "Kies een wachtwoord" : "Wachtwoord"}
                   onChange={(e) => { setPw(e.target.value); setFout(""); }} onKeyUp={kijkToetsen} onKeyDown={kijkToetsen}
                   autoComplete={nieuwWachtwoord ? "new-password" : "current-password"} autoCapitalize="off" autoCorrect="off" spellCheck={false}
                   aria-invalid={!!fout} aria-describedby={nieuwWachtwoord ? "pw-sterkte" : hoofdletters ? "pw-caps" : undefined} />
-                <button type="button" className="lg2-oog" onClick={() => setZien(!zien)} aria-label={zien ? "Wachtwoord verbergen" : "Wachtwoord tonen"} aria-pressed={zien}>
-                  <Icon naam={zien ? "oogDicht" : "oog"} maat={19} />
+                <button type="button" className="lg3-oog" onClick={() => setZien(!zien)} aria-label={zien ? "Wachtwoord verbergen" : "Wachtwoord tonen"} aria-pressed={zien}>
+                  <Icon naam={zien ? "oogDicht" : "oog"} maat={20} />
                 </button>
-              </span>
-              {nieuwWachtwoord && (
-                <span className="lg2-sterkte" id="pw-sterkte" aria-live="polite">
-                  <span aria-hidden="true">{[1, 2, 3, 4].map((n) => <i key={n} className={pw.length >= MIN && st.score >= n ? `aan s${st.score}` : ""} />)}</span>
-                  <small>{st.tekst || `Minstens ${MIN} tekens`}</small>
-                </span>
-              )}
-            </label>
+              </label>
             )}
-            <label className="lg2-veld">
-              <span>Vestigingscode</span>
-              <span className="lg2-in"><Icon naam="slot" maat={18} /><input type="password" value={code} onChange={(e) => { setCode(e.target.value); setFout(""); }} autoComplete="off" autoCapitalize="off" autoCorrect="off"
-                spellCheck={false} enterKeyHint="go" aria-describedby="code-uitleg" /></span>
-              <small className="lg2-hint" id="code-uitleg">De code van je vestiging. Vraag hem aan je werkvoorbereider.</small>
+            {nieuwWachtwoord && (
+              <span className="lg3-sterkte" id="pw-sterkte" aria-live="polite">
+                <span aria-hidden="true">{[1, 2, 3, 4].map((n) => <i key={n} className={pw.length >= MIN && st.score >= n ? `aan s${st.score}` : ""} />)}</span>
+                <small>{st.tekst || `Minstens ${MIN} tekens`}</small>
+              </span>
+            )}
+            <label className="lg3-veld">
+              <span className="lg3-ic"><Icon naam="slot" maat={20} /></span>
+              <input type="password" value={code} onChange={(e) => { setCode(e.target.value); setFout(""); }} autoComplete="off" autoCapitalize="off" autoCorrect="off"
+                spellCheck={false} enterKeyHint="go" placeholder="Vestigingscode" aria-label="Vestigingscode" aria-describedby="code-uitleg" />
             </label>
-            {hoofdletters && !fout && <p className="lg2-hint" id="pw-caps"><Icon naam="waarschuwing" maat={14} /> Caps Lock staat aan</p>}
-            {fout && <p className="lg2-fout" role="alert">{fout}</p>}
-            <button className="lg2-knop rood" disabled={bezig}>
-              {bezig ? <><span className="mini-spinner" aria-hidden="true" /> Even geduld…</> : <>{KNOP[stand]} <Icon naam="pijl" maat={18} /></>}
+            <div className="lg3-rij">
+              <span className="lg3-vink"><i aria-hidden="true"><Icon naam="vink" maat={14} /></i>30 dagen ingelogd</span>
+              {stand === "inloggen" ? <span className="lg3-hint" id="code-uitleg">Code? Vraag je werkvoorbereider</span>
+                : <button type="button" className="lg3-link" onClick={() => wissel("inloggen")}>Terug naar inloggen</button>}
+            </div>
+            {hoofdletters && !fout && <p className="lg3-hint" id="pw-caps"><Icon naam="waarschuwing" maat={14} /> Caps Lock staat aan</p>}
+            {fout && <p className="lg3-fout" role="alert">{fout}</p>}
+            <button className="lg3-knop" disabled={bezig}>
+              <span>{bezig ? "Even geduld…" : KNOP[stand]}</span>
+              <i aria-hidden="true">{bezig ? <span className="mini-spinner" /> : <Icon naam="pijl" maat={18} />}</i>
             </button>
-            {stand === "herstel" && <button type="button" className="lg2-link" onClick={() => wissel("inloggen")}>Terug naar inloggen</button>}
-            <p className="lg2-tip"><Icon naam="slot" maat={14} /> Je blijft 30 dagen ingelogd op dit apparaat.</p>
+            <div className="lg3-of"><span>Nog geen account?</span></div>
+            <p className="lg3-uitleg" style={{ textAlign: "center", margin: 0 }}>Vul je eigen naam en de vestigingscode in, dan maakt de app er een voor je aan.</p>
           </form>
-          )}
-        </div>
+        )}
+        <p className="lg3-motto">Scan <b>·</b> Claim <b>·</b> Geld terug</p>
       </div>
+      <p className="lg3-hoek" aria-hidden="true">Wat kapot<br />gaat, komt<br />terug<i /></p>
     </main>
   );
 }
