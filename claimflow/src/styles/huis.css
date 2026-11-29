@@ -240,3 +240,59 @@ html[data-huis] .paginakop h1{font-style:normal !important}
   .hd-nu-k{padding:8px 11px;font-size:12px}
   .hd-beeld{height:120px}.hd-bloem{top:70px}
 }
+
+/* ===================== Ronde 1 nieuwe app: rustige kleuren en strakke indeling op alle pagina's ===================== */
+html[data-huis]{--cf-bg:#F7F6F3;--cf-ink:#121318;--cf-z:#5B5D66;--cf-zz:#8E9099;--cf-lijn:rgba(18,19,24,.08);--cf-rood:#D3261D;--cf-teal:#0E6B80;--cf-teal2:#3FB2C6;--cf-geel:#E8A91C;--cf-groen:#1E9A5A;
+  --cf-sch:0 1px 2px rgba(18,19,24,.05),0 10px 30px -20px rgba(18,19,24,.28)}
+html[data-huis],html[data-huis] body{background:var(--cf-bg) !important}
+html[data-huis] body::before{background:none !important}
+/* koppen: strak, geen kleurverloop-sierletter meer behalve één accent */
+html[data-huis] .paginakop h1{font-size:clamp(1.6rem,2.8vw,2.2rem) !important;font-weight:800 !important;letter-spacing:-.04em !important;color:var(--cf-ink) !important}
+html[data-huis] .paginakop h1 em.sier{background:none !important;-webkit-text-fill-color:var(--cf-teal) !important;color:var(--cf-teal) !important;filter:none !important;font-size:1em !important}
+html[data-huis] .paginakop::after{display:none !important}
+html[data-huis] .paginakop small.bovenschrift{color:var(--cf-zz) !important}
+/* kaarten, tabellen, knoppen */
+html[data-huis] :is(.kaart,.levkaart,.kpi:not(.kpi-donker),.tabelkader,.instelrij,.bord-kol,.cp,.mc,.teller){background:#fff !important;border:1px solid var(--cf-lijn) !important;border-radius:18px !important;box-shadow:var(--cf-sch) !important}
+html[data-huis] .claimtabel th{font:600 11px 'Plus Jakarta Sans',sans-serif !important;letter-spacing:.06em !important;text-transform:uppercase !important;color:var(--cf-zz) !important;background:transparent !important;border-bottom:1px solid var(--cf-lijn) !important}
+html[data-huis] .claimtabel td{border-bottom:1px solid var(--cf-lijn) !important}
+html[data-huis] .claimtabel tr:hover td{background:var(--cf-bg) !important}
+html[data-huis] :is(.knop-rood,.zij-nieuw,.pf-plus){border-radius:12px !important;background:var(--cf-rood) !important;box-shadow:0 8px 16px -8px var(--cf-rood) !important}
+html[data-huis] .tab-plus{background:var(--cf-rood) !important;box-shadow:0 10px 20px -8px var(--cf-rood) !important}
+html[data-huis] :is(.knop-zacht,.pil,.chipknop){border-radius:10px !important;background:#fff !important;border:1px solid var(--cf-lijn) !important;color:var(--cf-ink) !important}
+html[data-huis] :is(.pil[aria-pressed="true"],.pil.actief,.segment button[aria-checked="true"],.segment button[aria-pressed="true"]){background:var(--cf-ink) !important;color:#fff !important;border-color:var(--cf-ink) !important}
+/* statuschips: zacht vlak met stip, rood alleen voor te laat */
+html[data-huis] .chip{display:inline-flex !important;align-items:center;gap:6px;border-radius:999px !important;font-weight:700 !important;font-size:11.5px !important;padding:3px 9px !important;border:0 !important}
+html[data-huis] .chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+html[data-huis] .chip-rood{background:var(--cf-rood) !important;color:#fff !important}
+html[data-huis] .chip-oker{background:rgba(232,169,28,.15) !important;color:#996700 !important}
+html[data-huis] .chip-turk{background:rgba(63,178,198,.14) !important;color:#0E6B80 !important}
+html[data-huis] .chip-groen{background:rgba(30,154,90,.12) !important;color:#16784A !important}
+html[data-huis] .chip-grijs{background:var(--cf-lijn) !important;color:var(--cf-z) !important}
+/* claimpagina: rustige kop zonder gekleurde band */
+html[data-huis] .detail-kop{background:transparent !important;color:var(--cf-ink) !important;box-shadow:none !important;padding-bottom:6px !important}
+html[data-huis] .detail-kop::before,html[data-huis] .detail-kop::after{display:none !important}
+html[data-huis] .detail-kop :is(h1,h2,small,span,a,b){color:var(--cf-ink) !important;text-shadow:none !important}
+html[data-huis] .detail-kop h1{font-style:normal !important;font-weight:800 !important;letter-spacing:-.04em !important}
+html[data-huis] .detail-kop small{color:var(--cf-zz) !important}
+html[data-huis] .terugknop{background:#fff !important;border:1px solid var(--cf-lijn) !important;border-radius:10px !important;color:var(--cf-ink) !important}
+html[data-huis] .lev-logo{background:#17181F !important;border-radius:12px !important;box-shadow:var(--cf-sch) !important}
+/* tellers bovenaan Claims */
+html[data-huis] .teller{padding:4px !important;gap:4px}
+html[data-huis] .teller button,html[data-huis] .teller a{border-radius:12px !important}
+html[data-huis] .teller [aria-selected="true"]{background:var(--cf-bg) !important;box-shadow:inset 0 -3px 0 var(--cf-rood) !important}
+/* zoekbalken en velden */
+html[data-huis] :is(.zoekbalk input,.zoekbalk,.veld input,.veld select,.veld textarea,input.zoek){border-radius:10px !important;border:1px solid var(--cf-lijn) !important;background:#fff !important;box-shadow:none !important}
+html[data-huis] :is(.veld input,.veld select,.veld textarea):focus{border-color:var(--cf-teal2) !important;box-shadow:0 0 0 3px rgba(63,178,198,.18) !important}
+/* Home in dezelfde rustige kleuren */
+html[data-huis] .hd-tt-tot{background:linear-gradient(160deg,var(--cf-teal),#0A4A59) !important}
+html[data-huis] .hd-tt-uit{background:linear-gradient(160deg,#2A2B33,#16161C) !important}
+html[data-huis] .hd-tt::after{opacity:.5}
+html[data-huis] .hd-nu-k{border-radius:10px}
+html[data-huis] .hd-direct>*{border-radius:16px}
+html[data-huis] .hd-sign{display:none}
+html[data-huis] .detail-raster,html[data-huis] .detail-hoofd{margin-top:14px !important}
+html[data-huis] .detail-kop{min-height:0 !important;height:auto !important}
+html[data-huis] .paginakop h1 em.sier-heel{font-family:'Plus Jakarta Sans',system-ui,sans-serif !important;font-style:normal !important;font-weight:800 !important;-webkit-text-fill-color:var(--cf-ink) !important;color:var(--cf-ink) !important;font-size:1em !important;letter-spacing:-.04em !important}
+html[data-huis] :is(.segment button[aria-checked="true"],.pil.aan,[role="tab"][aria-selected="true"].pil){background:var(--cf-ink) !important;color:#fff !important}
+html[data-huis] .detail-kop p{color:var(--cf-z) !important;opacity:1 !important;text-shadow:none !important}
+html[data-huis] .lev-letters{background:#17181F !important;color:#fff !important;border-radius:12px !important}
