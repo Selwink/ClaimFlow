@@ -4,7 +4,7 @@ import { useStore } from "../state/Store";
 import { Icon } from "../components/Icon";
 import { LogoMerk } from "../components/LogoMerk";
 import { BASIS } from "../lib/config";
-import { Voorpagina } from "../components/Voorpagina";
+import { type IconNaam } from "../components/Icon";
 
 type Stand = "inloggen" | "aanmelden" | "herstel";
 const MIN = 8;
@@ -20,7 +20,7 @@ function sterkte(pw: string): { score: number; tekst: string } {
   return { score: s, tekst: pw.length < MIN ? `Nog ${MIN - pw.length} tekens` : ["Zwak", "Redelijk", "Goed", "Sterk", "Sterk"][s] };
 }
 
-function LoginFormulier() {
+function LoginFormulier({ uitleg }: { uitleg: () => void }) {
   const { naInloggen } = useStore();
   const [stand, setStand] = useState<Stand>("inloggen");
   const [naam, setNaam] = useState("");
@@ -120,6 +120,7 @@ function LoginFormulier() {
             </button>
             <div className="lg3-of"><span>Nog geen account?</span></div>
             <p className="lg3-uitleg" style={{ textAlign: "center", margin: 0 }}>Vul je eigen naam en de vestigingscode in, dan maakt de app er een voor je aan.</p>
+            <button type="button" className="lg3-link" style={{ justifySelf: "center" }} onClick={uitleg}>Wat kun je met ClaimFlow?</button>
           </form>
         )}
         <p className="lg3-motto">Scan <b>·</b> Claim <b>·</b> Geld terug</p>
@@ -129,9 +130,56 @@ function LoginFormulier() {
   );
 }
 
-/** Start page before login (design "Element"); "Inloggen" opens the form. Remembered for this browser session. */
+const KAN: Array<{ ic: IconNaam; k: string; t: string; s: string }> = [
+  { ic: "camera", k: "#D3261D", t: "Scan de LGAR-bon", s: "Maak een foto of kies de pdf. Leverancier, nummers, storing en bedrag vullen zichzelf in." },
+  { ic: "klok", k: "#E8A91C", t: "Termijn bewaakt", s: "Elke claim heeft 42 dagen. Je ziet hoeveel dagen er nog zijn en krijgt een seintje voordat het te laat is." },
+  { ic: "bord", k: "#7C5AD6", t: "Volg elke claim", s: "Van nieuw naar ingediend naar gehonoreerd. Op het Flow-bord sleep je claims naar de volgende stap." },
+  { ic: "zoek", k: "#3FB2C6", t: "Alles snel terugvinden", s: "Zoek op frame-, inkoop- of voorzieningnummer, of richt je camera op de sticker van het hulpmiddel." },
+  { ic: "grafiek", k: "#1E9A5A", t: "Zie wat het oplevert", s: "Hoeveel je per maand en per leverancier terugkrijgt, en wat de leverancier zelf oppakt (uitbesteed)." },
+  { ic: "notitie", k: "#3E4A66", t: "Samen werken", s: "De werkvoorbereider vult in, het team kijkt mee. Notities en een tijdlijn per claim laten zien wie wat deed." },
+];
+
+/** What you can do with ClaimFlow — shown before the login form, once per browser session. */
+function Uitleg({ verder }: { verder: () => void }) {
+  return (
+    <main className="lg3 uit">
+      <i className="lg3-bol b1" aria-hidden="true" /><i className="lg3-bol b2" aria-hidden="true" /><i className="lg3-bol b3" aria-hidden="true" /><i className="lg3-bol b4" aria-hidden="true" />
+      <a className="lg3-terug" href={`${BASIS}site/`} aria-label="Naar de website"><Icon naam="terug" maat={22} /></a>
+      <button type="button" className="uit-snel" onClick={verder}>Inloggen <Icon naam="pijl" maat={16} /></button>
+      <div className="uit-kolom">
+        <header className="uit-kop">
+          <div className="uit-logo" aria-hidden="true"><LogoMerk maat={54} /></div>
+          <p className="uit-ey">ClaimFlow · Medipoint Meppel</p>
+          <h1>Garantieclaims zonder papierwerk</h1>
+          <p className="uit-lead">Van kapotte rolstoel tot geld terug van de leverancier. Dit kun je met de app:</p>
+        </header>
+        <ol className="uit-reis" aria-label="Zo werkt het">
+          {[["Scan", "de bon"], ["Claim", "bij de leverancier"], ["Geld terug", "binnen de termijn"]].map(([a, b], i) => (
+            <li key={a}><i>{i + 1}</i><b>{a}</b><small>{b}</small></li>
+          ))}
+        </ol>
+        <ul className="uit-raster">
+          {KAN.map((x, i) => (
+            <li key={x.t} style={{ ["--k" as string]: x.k, ["--i" as string]: i }}>
+              <span className="uit-ic"><Icon naam={x.ic} maat={22} /></span>
+              <b>{x.t}</b>
+              <p>{x.s}</p>
+            </li>
+          ))}
+        </ul>
+        <div className="uit-voet">
+          <button type="button" className="lg3-knop" onClick={verder}><span>Inloggen</span><i aria-hidden="true"><Icon naam="pijl" maat={18} /></i></button>
+          <p>Nog geen account? Op de volgende pagina maak je er een met je naam en de vestigingscode.</p>
+        </div>
+      </div>
+    </main>
+  );
+}
+
+/** Before login: first the explanation page (once per browser session), then the form. */
 export function Login() {
-  const [formulier, setFormulier] = useState(() => { return true });
-  const open = () => { try { sessionStorage.setItem("claimflow-voorpagina", "gezien"); } catch { /* geen opslag */ } setFormulier(true); window.scrollTo(0, 0); };
-  return formulier ? <LoginFormulier /> : <Voorpagina onInloggen={open} />;
+  const SLEUTEL = "claimflow-uitleg";
+  const [formulier, setFormulier] = useState(() => { try { return sessionStorage.getItem(SLEUTEL) === "gezien"; } catch { return false; } });
+  const naarFormulier = () => { try { sessionStorage.setItem(SLEUTEL, "gezien"); } catch { /* geen opslag */ } setFormulier(true); window.scrollTo(0, 0); };
+  return formulier ? <LoginFormulier uitleg={() => { setFormulier(false); window.scrollTo(0, 0); }} /> : <Uitleg verder={naarFormulier} />;
 }
