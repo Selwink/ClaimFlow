@@ -4,7 +4,6 @@ import { dagenOpen, geenBedrag, isOpen, labelVan, levKleur, levLetters, overTerm
 import { euro, euroKort, periodLabel } from "../lib/format";
 import { Icon } from "./Icon";
 import { StatusPil } from "./ui";
-import { BonKnop, useBonLijst } from "./Bonnen";
 import { logoVan } from "../lib/levlogo";
 
 export type SorteerVeld = "titel" | "leverancier" | "inkoopnummer" | "bedrag" | "status" | "dagen";
@@ -65,7 +64,6 @@ interface LijstProps {
 /** Desktop table, matching the "werkplek coördinator" screen in the concept. */
 export function ClaimTabel({ claims, termijn, geselecteerd, wissel, alles, sortering, setSortering, open, actiefId }: LijstProps) {
   const nav = useNavigate();
-  const metBon = useBonLijst();
   const kolom = (veld: SorteerVeld, label: string, cls?: string) => {
     const actief = sortering?.veld === veld;
     return (
@@ -101,7 +99,7 @@ export function ClaimTabel({ claims, termijn, geselecteerd, wissel, alles, sorte
                   <input type="checkbox" aria-label={`Selecteer ${titelVan(c)}`} checked={!!geselecteerd?.has(c.id)} onChange={() => wissel(c.id)} />
                 </td>
               )}
-              <td><a href={`/claims/${c.id}`} onClick={(e) => { e.preventDefault(); e.stopPropagation(); if (open) open(c.id); else nav(`/claims/${c.id}`); }} className="rij-titel">{titelVan(c)}</a>{metBon.has(c.id) && <BonKnop claim={c} klein />}
+              <td><a href={`/claims/${c.id}`} onClick={(e) => { e.preventDefault(); e.stopPropagation(); if (open) open(c.id); else nav(`/claims/${c.id}`); }} className="rij-titel">{titelVan(c)}</a>
                 <span className="rij-sub">{periodLabel(c.periode)}{c.uitbesteed ? " · uitbesteed" : ""}</span></td>
               <td>{c.leverancier || <span className="t-zacht">—</span>}</td>
               <td className="mono kol-tablet">{c.inkoopnummer || <span className="t-oker">ontbreekt</span>}
@@ -135,7 +133,6 @@ function Avatar({ naam }: { naam?: string }) {
 /** Phone card list: supplier, title, numbers, amount + status, and a deadline bar for open claims. */
 export function ClaimKaarten({ claims, termijn, geselecteerd, wissel, kiesModus }: LijstProps) {
   const nav = useNavigate();
-  const metBon = useBonLijst();
   return (
     <ul className="kaartlijst ck-lijst">
       {claims.map((c) => {
@@ -168,7 +165,6 @@ export function ClaimKaarten({ claims, termijn, geselecteerd, wissel, kiesModus 
                 </span>
               )}
             </button>
-            {metBon.has(c.id) && <BonKnop claim={c} klein />}
           </li>
         );
       })}
