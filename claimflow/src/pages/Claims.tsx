@@ -64,7 +64,7 @@ export function Claims() {
         : `${n}: ${t.tekst.toLowerCase()}`;
       return { id: t.claim.id, tekst };
     }
-    if (vam.length) return { id: vam[0].id, tekst: `${vam.length} ${vam.length === 1 ? "claim wacht" : "claims wachten"} op VAM. Plak hun mail zodra die binnen is.` };
+    if (vam.length) return { id: vam[0].id, tekst: `${vam.length} ${vam.length === 1 ? "claim wacht" : "claims wachten"} op VAM. Leg het besluit vast zodra VAM antwoordt.` };
     return null;
   }, [actief, inst.dagen]);
   const actieveFilters = (periode ? 1 : 0) + (lev ? 1 : 0) + (groep !== "geen" ? 1 : 0) + (sortering.veld !== "dagen" ? 1 : 0);

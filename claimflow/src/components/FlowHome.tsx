@@ -59,7 +59,7 @@ export function FlowHome() {
           {eerst
             ? <Link to={`/claims/${eerst.id}`} className="fhm-call c1"><b className="r">● {titelVan(eerst)}</b><span>{(dagenOpen(eerst)?.dagen ?? 0) - inst.dagen} dagen over de termijn</span></Link>
             : <span className="fhm-call c1"><b className="g">● Alles binnen termijn</b><span>{meervoud(d.open.length, "open claim", "open claims")}</span></span>}
-          <Link to="/claims?tab=vam" className="fhm-call c2"><b className="p">● {d.vam.length ? `${d.vam.length} wacht op VAM` : "Geen VAM-vragen"}</b><span>{d.vam.length ? "plak de mail zodra die binnen is" : "alles teruggekoppeld"}</span></Link>
+          <Link to="/claims?tab=vam" className="fhm-call c2"><b className="p">● {d.vam.length ? `${d.vam.length} wacht op VAM` : "Geen VAM-vragen"}</b><span>{d.vam.length ? "nog geen besluit van VAM" : "alles teruggekoppeld"}</span></Link>
         </div>
       </div>
 
@@ -76,7 +76,7 @@ export function FlowHome() {
           <div className="fhm-kaart">
             <div className="fhm-kop"><b>Wacht op VAM</b><Link to="/claims?tab=vam">Alle →</Link></div>
             {d.vam.length ? d.vam.slice(0, 4).map((c) => (
-              <Link key={c.id} to={`/claims/${c.id}`} className="fhm-rij"><i style={{ background: "#7C5AD6" }} /><span><b>{titelVan(c)}</b><small>{c.leverancier || "—"}</small></span><em>Mail plakken</em></Link>
+              <Link key={c.id} to={`/claims/${c.id}`} className="fhm-rij"><i style={{ background: "#7C5AD6" }} /><span><b>{titelVan(c)}</b><small>{c.leverancier || "—"}</small></span><em>Bekijk</em></Link>
             )) : <p className="fhm-leeg">Niets open bij VAM.</p>}
           </div>
           <div className="fhm-kaart">
