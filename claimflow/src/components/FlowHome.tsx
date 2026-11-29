@@ -44,6 +44,30 @@ export function FlowHome() {
   // real activity from the claims' timelines: the logbook around Flow
   const log = useMemo(() => actief.flatMap((c) => (c.notities || []).map((n) => ({ c, n })))
     .sort((x, y) => (y.n.d || "").localeCompare(x.n.d || "")).slice(0, 4), [actief]);
+  const mens = (t: string, naar?: string) => {
+    if (naar) return `Status: ${naar === "ingediend" ? "ingediend bij leverancier" : naar === "gehonoreerd" ? "gehonoreerd" : naar === "afgewezen" ? "afgewezen" : "nieuw"}`;
+    const later = t.match(/^Werkbak: Later tot (\d{4}-\d{2}-\d{2})/); if (later) return `Opgeschoven tot ${korteDatum(later[1])}`;
+    if (t.startsWith("Werkbak: Leverancier nagebeld")) return "Leverancier nagebeld";
+    if (t.startsWith("Werkbak: Weer opgepakt")) return "Weer opgepakt";
+    if (/^VAM: Informatie opgevraagd/.test(t)) return "VAM om informatie gevraagd";
+    if (/^VAM: Onderdeel retour/.test(t)) return "VAM: onderdeel retour sturen";
+    if (/^VAM: Onderdeel vernietigen/.test(t)) return "VAM: onderdeel mag weg";
+    if (/^VAM: Onderdeel bewaren/.test(t)) return "VAM: onderdeel bewaren";
+    if (/^Claim vastgelegd uit/.test(t)) return "Claim gescand van LGAR-bon";
+    if (/^Claim (aangemaakt|vastgelegd)/.test(t)) return "Nieuwe claim aangemaakt";
+    return t.length > 60 ? `${t.slice(0, 58)}…` : t;
+  };
+  const wanneer = (iso: string) => {
+    const dagen = Math.round((Date.parse(`${new Date().toISOString().slice(0, 10)}T12:00:00`) - Date.parse(`${iso.slice(0, 10)}T12:00:00`)) / 864e5);
+    return dagen <= 0 ? "vandaag" : dagen === 1 ? "gisteren" : dagen < 7 ? `${dagen} d` : korteDatum(iso.slice(0, 10));
+  };
+  const perLev = useMemo(() => {
+    const m = new Map<string, { n: number; bedrag: number }>();
+    d.onderweg.forEach((c) => { const l = (c.leverancier || "Onbekend").trim(); const o = m.get(l) || { n: 0, bedrag: 0 }; m.set(l, { n: o.n + 1, bedrag: o.bedrag + (Number(c.bedrag) || 0) }); });
+    return [...m.entries()].sort((a, b) => b[1].bedrag - a[1].bedrag).slice(0, 4);
+  }, [d.onderweg]);
+  const sinds = (c: typeof d.vam[number]) => { const ing = (c.notities || []).find((n) => n.naar === "ingediend")?.d || c.datum; return ing ? wanneer(ing) : ""; };
+  const nieuwN = d.open.filter((c) => statusVan(c) === "nieuw").length;
   const kleur = (t: string, naar?: string) => naar === "gehonoreerd" ? "#1E9A5A" : naar === "ingediend" ? "#3FB2C6" : naar === "afgewezen" ? "#D3261D" : /^VAM/.test(t) ? "#7C5AD6" : /^Claim/.test(t) ? "#D3261D" : "#E8A91C";
 
   return (
@@ -58,7 +82,7 @@ export function FlowHome() {
           <p className="fx-zin"><b>{flow}.</b>{d.vam.length ? <> <em>{d.vam.length} {d.vam.length === 1 ? "wacht" : "wachten"} op VAM.</em></> : null}</p>
           <button type="button" className="fx-stem" onClick={openPalet}><span className="fx-mic" aria-hidden="true"><i /><i /><i /><i /></span>Zeg of typ iets tegen Flow…<kbd>Ctrl K</kbd></button>
           <div className="fhm-knoppen">
-            <a href="#nu" className="fhm-btn">Wat vraagt Flow <Icon naam="pijl" maat={18} /></a>
+            <a href="#nu" className="fhm-btn">Nu doen <Icon naam="pijl" maat={18} /></a>
             {magBewerken && <Link to="/nieuw" className="fhm-btn lt"><Icon naam="plus" maat={18} /> Claim</Link>}
           </div>
         </div>
@@ -66,7 +90,7 @@ export function FlowHome() {
         <div className="fx-paneel p1">
           <div className="fhm-kop"><b>Logboek</b><span className="fx-live"><i />live</span></div>
           {log.length ? log.map(({ c, n }, i) => (
-            <Link key={i} to={`/claims/${c.id}`} className="fx-log"><span className="t">{n.d ? korteDatum(n.d.slice(0, 10)) : ""}</span><i style={{ background: kleur(n.t, n.naar) }} /><span className="x"><b>{n.t.replace(/^VAM:\s*/, "VAM: ").slice(0, 60)}</b><small>{titelVan(c)}{n.w ? ` · ${n.w}` : ""}</small></span></Link>
+            <Link key={i} to={`/claims/${c.id}`} className="fx-log"><span className="t">{n.d ? wanneer(n.d) : ""}</span><i style={{ background: kleur(n.t, n.naar) }} /><span className="x"><b>{mens(n.t, n.naar)}</b><small>{titelVan(c)}{n.w ? ` · ${n.w}` : ""}</small></span></Link>
           )) : <p className="fhm-leeg">Nog geen activiteit.</p>}
         </div>
 
@@ -79,16 +103,16 @@ export function FlowHome() {
               <ul className="fx-lijst">
                 <li><i style={{ background: "#D3261D" }} />{d.laat.length} over termijn</li>
                 <li><i style={{ background: "#7C5AD6" }} />{d.vam.length} wacht op VAM</li>
-                <li><i style={{ background: "#1E9A5A" }} />{d.open.length - d.laat.length} op schema</li>
+                <li><i style={{ background: "#E8A91C" }} />{nieuwN} nog indienen</li>
               </ul>
             </div>
           </div>
         </div>
 
         <div className="fx-paneel p3">
-          <div className="fhm-kop"><b>Wacht op VAM</b><Link to="/claims?tab=vam">Alle →</Link></div>
+          <div className="fhm-kop"><b>Wacht op VAM · {d.vam.length}</b><Link to="/claims?tab=vam">Alle →</Link></div>
           {d.vam.length ? d.vam.slice(0, 3).map((c) => (
-            <Link key={c.id} to={`/claims/${c.id}`} className="fhm-rij"><i style={{ background: "#7C5AD6" }} /><span><b>{titelVan(c)}</b><small>{c.leverancier || "—"}</small></span><em>Bekijk</em></Link>
+            <Link key={c.id} to={`/claims/${c.id}`} className="fhm-rij"><i style={{ background: "#7C5AD6" }} /><span className="twee"><b>{titelVan(c)}</b><small>{c.leverancier || "—"}{sinds(c) ? ` · ingediend ${sinds(c)}` : ""}</small></span><em>{euroKort(c.bedrag)}</em></Link>
           )) : <p className="fhm-leeg">Niets open bij VAM.</p>}
         </div>
 
@@ -96,7 +120,9 @@ export function FlowHome() {
           <div className="fhm-kop"><b>Geld onderweg</b><span>{meervoud(d.onderweg.length, "claim", "claims")}</span></div>
           <b className="fx-groot">{euroKort(som(d.onderweg))}</b>
           <small className="fx-sub">{euroKort(gm.bedrag)} geclaimd deze maand · {d.graad ?? "—"}{d.graad != null ? "%" : ""} gehonoreerd</small>
-          <div className="fx-staaf">{d.geld.slice(0, 8).map(({ c, v }, i) => <i key={c.id} title={`${titelVan(c)}${v ? ` · ± ${korteDatum(v)}` : ""}`} style={{ height: `${30 + ((Number(c.bedrag) || 0) / Math.max(1, ...d.geld.map((g) => Number(g.c.bedrag) || 0))) * 70}%`, ["--i" as string]: i }} />)}</div>
+          <div className="fx-lev">{perLev.map(([l, x]) => (
+            <div key={l} className="fx-lev-r"><span>{l}<small>{x.n}×</small></span><i><b style={{ width: `${Math.max(8, (x.bedrag / Math.max(1, perLev[0][1].bedrag)) * 100)}%` }} /></i><em>{euroKort(x.bedrag)}</em></div>
+          ))}</div>
         </div>
       </div>
 
