@@ -10,11 +10,15 @@ import { Icon } from "../components/Icon";
 import { Leeg, PaginaKop } from "../components/ui";
 import { useBreed } from "../lib/useBreed";
 import { ClaimPaneel } from "../components/ClaimPaneel";
+import { wachtOpVam } from "../lib/vam";
+import { werkbak } from "../lib/werkbak";
+import { titelVan } from "../lib/claims";
 
 const TABS = [
   { id: "alle", label: "Alle" },
   { id: "aandacht", label: "Aandacht" },
   { id: "open", label: "Open" },
+  { id: "vam", label: "Wacht op VAM" },
   { id: "gehonoreerd", label: "Gehonoreerd" },
   { id: "afgewezen", label: "Afgewezen" },
 ] as const;
@@ -48,6 +52,21 @@ export function Claims() {
     setGekozen(new Set());
   };
 
+  const flowTaak = useMemo(() => {
+    const t = werkbak(actief, inst.dagen).filter((x) => x.bak !== "wacht")[0];
+    const vam = actief.filter(wachtOpVam);
+    if (t) {
+      const n = titelVan(t.claim);
+      const tekst = t.reden === "termijn" ? `${n} staat over de termijn: vraag informatie op bij VAM`
+        : t.reden === "indienen" ? `${n} is klaar om in te dienen bij ${t.claim.leverancier || "de leverancier"}`
+        : t.reden === "inkoop" ? `Vul het inkoopnummer van ${n} aan`
+        : t.reden === "stil" ? `Bel ${t.claim.leverancier || "de leverancier"} na over ${n}`
+        : `${n}: ${t.tekst.toLowerCase()}`;
+      return { id: t.claim.id, tekst };
+    }
+    if (vam.length) return { id: vam[0].id, tekst: `${vam.length} ${vam.length === 1 ? "claim wacht" : "claims wachten"} op VAM. Plak hun mail zodra die binnen is.` };
+    return null;
+  }, [actief, inst.dagen]);
   const actieveFilters = (periode ? 1 : 0) + (lev ? 1 : 0) + (groep !== "geen" ? 1 : 0) + (sortering.veld !== "dagen" ? 1 : 0);
   const wisFilters = () => { const p = new URLSearchParams(params); p.delete("periode"); p.delete("lev"); setParams(p, { replace: true }); setGroep("geen"); setSortering({ veld: "dagen", omhoog: false }); };
   const periodes = useMemo(() => [...new Set(actief.map((c) => c.periode).filter(isPeriode))].sort().reverse() as string[], [actief]);
@@ -65,7 +84,7 @@ export function Claims() {
   }, [actief, zoek, periode, lev]);
 
   const inTab = (c: Claim, t: Tab) => t === "alle" ? true : t === "aandacht" ? overTermijn(c, inst.dagen) || (isOpen(c) && !c.inkoopnummer && !c.uitbesteed)
-    : t === "open" ? isOpen(c) : statusVan(c) === t;
+    : t === "open" ? isOpen(c) : t === "vam" ? wachtOpVam(c) : statusVan(c) === t;
   const tellers = TABS.map((t) => { const l = basis.filter((c) => inTab(c, t.id)); return { ...t, n: l.length, bedrag: som(l) }; });
   const lijst = sorteer(basis.filter((c) => inTab(c, tab)), sortering);
 
@@ -92,6 +111,14 @@ export function Claims() {
         </button>
         {magBewerken && <Link to="/nieuw" className="knop knop-rood alleen-desktop"><Icon naam="plus" maat={18} /> Nieuwe claim</Link>}
       </PaginaKop>
+
+      {flowTaak && (
+        <div className="cl-flow">
+          <span className="cl-orb" aria-hidden="true" />
+          <span className="cl-flow-t"><small>Flow stelt voor</small><b>{flowTaak.tekst}</b></span>
+          <Link to={`/claims/${flowTaak.id}`} className="cl-flow-k">Bekijk</Link>
+        </div>
+      )}
 
       <div className="cl-zoek">
         <label className="cl-zoekveld"><Icon naam="zoek" maat={18} />

@@ -14,6 +14,7 @@ import { Bovenschrift, Leeg, Sheet, StatusPil } from "../components/ui";
 import { TermRing } from "../components/TermRing";
 import { logoVan } from "../lib/levlogo";
 import { Bonnen } from "../components/Bonnen";
+import { VamKaart } from "../components/VamKaart";
 import { slaBonOp } from "../components/Bonnen";
 import type { Notitie } from "../lib/types";
 import type { IconNaam } from "../components/Icon";
@@ -23,6 +24,7 @@ function tlIcoon(n: Notitie): { ic: IconNaam; toon: string } {
   if (n.soort === "status") return n.naar === "gehonoreerd" ? { ic: "vink", toon: "groen" } : n.naar === "afgewezen" ? { ic: "kruis", toon: "rood" } : n.naar === "ingediend" ? { ic: "pijl", toon: "blauw" } : { ic: "vernieuw", toon: "grijs" };
   if (/^Claim (vastgelegd|aangemaakt)/.test(n.t)) return { ic: "plus", toon: "rood" };
   if (/^Bon /.test(n.t)) return { ic: "document", toon: "paars" };
+  if (/^VAM:/.test(n.t)) return { ic: "mail", toon: "paars" };
   if (/^Foto/.test(n.t)) return { ic: "camera", toon: "paars" };
   if (/^Nagekeken/.test(n.t)) return { ic: "oog", toon: "groen" };
   if (/^Aangevuld|^Gewijzigd|bewerkt/i.test(n.t)) return { ic: "potlood", toon: "grijs" };
@@ -122,6 +124,7 @@ export function ClaimDetail() {
         </div>
 
         <div className="detail-zij">
+          {!c.uitbesteed && <VamKaart claim={c} />}
           <section className="kaart">
             <h2 className="sectiekop">Tijdlijn</h2>
             {(c.notities || []).length === 0 ? <p className="t-zacht">Nog geen notities.</p> : (
