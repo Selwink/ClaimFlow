@@ -15,7 +15,7 @@ import { GlasDash } from "../components/GlasDash";
 import { MediDash } from "../components/MediDash";
 import { DiscDash } from "../components/DiscDash";
 import { PrimeDash } from "../components/PrimeDash";
-import { FlowHome } from "../components/FlowHome";
+import { HuisDash } from "../components/HuisDash";
 import { ShowcaseKop } from "../components/Showcase";
 
 const BAKKEN: Array<{ id: Bak; label: string }> = [{ id: "nu", label: "Nu doen" }, { id: "week", label: "Deze week" }, { id: "wacht", label: "Wacht op lev." }];
@@ -97,7 +97,7 @@ export function Werkbak() {
         <Link to="/rapportage"><i className="sn-4"><Icon naam="grafiek" maat={24} /></i>Rapportage</Link>
       </nav>
       <PrimeDash />
-      <FlowHome />
+      <HuisDash />
       <DiscDash />
       <MediDash />
       <GlasDash />
