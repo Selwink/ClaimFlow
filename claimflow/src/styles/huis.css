@@ -438,3 +438,10 @@ html body .pf-menu-lijst{z-index:1000 !important;background:#FFFFFF !important;o
 .pf-cam-rij span{display:grid}.pf-cam-rij b{font-weight:700;font-size:14px}.pf-cam-rij em{font-style:normal;font-size:12px;color:#8E9099}
 @media (max-width:700px){.pf-band .pf-cam{display:none !important}}
 @media (min-width:701px){.pf-menu-cam{display:none}}
+
+/* geen onderbalk meer: het menu links doet alles */
+html[data-huis] .tabbalk{display:none !important}
+html[data-huis] .inhoud{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 32px) !important}
+html[data-huis] .pf-menu-snel{display:block}
+@media (min-width:701px){html[data-huis] .pf-menu-snel{display:none}}
+.pf-menu-cam{display:block !important}
