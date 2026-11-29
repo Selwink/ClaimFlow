@@ -666,3 +666,9 @@ html body main.inhoud:has(.cf2-wrap){overflow:clip}
 .uit-snel{position:absolute;right:18px;top:calc(env(safe-area-inset-top,0px) + 18px);display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 20px;border:0;border-radius:16px;cursor:pointer;color:#fff;font:700 15px 'Plus Jakarta Sans',sans-serif;background:linear-gradient(150deg,#E2453A,#B4241B);box-shadow:0 12px 24px -12px #D3261D}
 .uit-snel svg{fill:none;stroke:currentColor}
 @media (max-width:560px){.uit-snel{display:none}}
+/* uitloggen onderaan het menu */
+.pf-menu-uit{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px;padding:12px 10px 4px;border-top:1px solid rgba(18,19,24,.08)}
+.pf-menu-wie{display:grid;min-width:0}.pf-menu-wie b{font-size:14px;color:#121318;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pf-menu-wie em{font-style:normal;font-size:12px;color:#8E9099}
+.pf-menu-uit button{flex:none;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border:0;border-radius:12px;cursor:pointer;font:700 14px 'Plus Jakarta Sans',sans-serif;color:#B4241B;background:rgba(211,38,29,.09);box-shadow:inset 0 0 0 1px rgba(211,38,29,.18)}
+.pf-menu-uit button:hover{background:#D3261D;color:#fff}
+.pf-menu-uit button svg{fill:none;stroke:currentColor}

@@ -61,7 +61,7 @@ const MENU: Array<{ groep: string; items: Array<[string, string, IconNaam, strin
 
 /** Dropdown menu on the left of the top band: every page, grouped, opens below the button. */
 function MenuDropdown() {
-  const { magBewerken } = useStore();
+  const { magBewerken, naam, rol, uitloggen } = useStore();
   const [open, setOpen] = useState(false);
   const [pos, setPos] = useState<{ top: number; left: number }>({ top: 80, left: 16 });
   const loc = useLocation();
@@ -94,6 +94,10 @@ function MenuDropdown() {
               ))}
             </div>
           ))}
+          <div className="pf-menu-uit">
+            <span className="pf-menu-wie"><b>{naam || "Account"}</b><em>{rol === "beheer" ? "Beheerder" : "Alleen kijken"}</em></span>
+            <button type="button" onClick={() => { setOpen(false); uitloggen(); }}><Icon naam="uitloggen" maat={18} /> Uitloggen</button>
+          </div>
         </nav>
       )}
     </div>
