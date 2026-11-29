@@ -109,7 +109,6 @@ export function ClaimDetail() {
             </ol>
           </section>
 
-          {c.storing && <section className="kaart"><h2 className="sectiekop">Storing</h2><p className="doorlopend">{c.storing}</p></section>}
 
           <section className="kaart gegevens-kaart">
             <h2 className="sectiekop">Gegevens</h2>
