@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import type { Claim } from "../lib/types";
 import { STATUS_LABEL } from "../lib/types";
@@ -8,6 +8,54 @@ import { dezeMaand, euroKort } from "../lib/format";
 import { claimMaand, geclaimdDezeMaand } from "../lib/team";
 import { Icon } from "./Icon";
 import { openPalet } from "./Palet";
+import { metRegel } from "../lib/claims";
+import { laterDatum, laterTekst, NAGEBELD, VAM_GEVRAAGD, werkbak, type Taak } from "../lib/werkbak";
+
+/** "Nu doen": one task at a time with the button that does it; after doing it the next task slides in. */
+function NuDoen() {
+  const { actief, inst, magBewerken, bewaar, zetStatus, naam } = useStore();
+  const taken = useMemo(() => werkbak(actief, inst.dagen).filter((t) => t.bak !== "wacht"), [actief, inst.dagen]);
+  const [overslaan, setOverslaan] = useState<string[]>([]);
+  const [bezig, setBezig] = useState(false);
+  const [anim, setAnim] = useState(0);
+  const lijst = taken.filter((t) => !overslaan.includes(t.claim.id));
+  const t: Taak | undefined = lijst[0];
+  const gm = geclaimdDezeMaand(actief);
+  const doe = async (f: () => Promise<unknown>) => { setBezig(true); try { await f(); } finally { setBezig(false); setAnim((n) => n + 1); } };
+  const notitie = (tekst: string, melding: string) => doe(() => bewaar([metRegel(t!.claim, tekst, naam)], melding, [t!.claim]));
+  if (!t) return (
+    <div className="hd-nu hd-nu-groen hd-in aan" data-s="uit">
+      <span className="hd-nu-lab"><i />Klaar voor vandaag</span>
+      <span className="hd-nu-t"><b>Alles staat op schema</b><small>Deze maand {euroKort(gm.bedrag)} geclaimd{overslaan.length ? ` · ${overslaan.length} overgeslagen` : ""}</small></span>
+      {overslaan.length ? <button type="button" className="hd-nu-k" onClick={() => setOverslaan([])}>Opnieuw ↺</button> : <Link to="/rapportage" className="hd-nu-k">Rapportage →</Link>}
+    </div>
+  );
+  const c = t.claim, dagen = t.dagen ?? 0, kl = t.reden === "termijn" ? "rood" : t.reden === "bijna" || t.reden === "stil" ? "geel" : "geel";
+  const titel = t.reden === "termijn" ? `${titelVan(c)} staat ${dagen - inst.dagen} ${dagen - inst.dagen === 1 ? "dag" : "dagen"} over de termijn`
+    : t.reden === "indienen" ? `${titelVan(c)} is klaar om in te dienen`
+    : t.reden === "inkoop" ? `${titelVan(c)}: inkoopnummer ontbreekt`
+    : t.reden === "stil" ? `${titelVan(c)}: leverancier nabellen`
+    : `${titelVan(c)}: termijn bijna om`;
+  const sub = `${c.leverancier || "Leverancier"}${c.bedrag ? ` · € ${heel(Number(c.bedrag))}` : ""} · ${t.tekst}`;
+  const hoofd = !magBewerken ? <Link to={`/claims/${c.id}`} className="hd-nu-k">Open claim →</Link>
+    : t.reden === "termijn" ? <button type="button" className="hd-nu-k" disabled={bezig} onClick={() => void notitie(VAM_GEVRAAGD, "VAM gevraagd: claim staat bij Wacht")}>✓ VAM gevraagd</button>
+    : t.reden === "indienen" ? <button type="button" className="hd-nu-k" disabled={bezig} onClick={() => void doe(() => zetStatus([c.id], "ingediend"))}>→ Dien in</button>
+    : t.reden === "inkoop" ? <Link to={`/claims/${c.id}/bewerken`} className="hd-nu-k">Aanvullen →</Link>
+    : t.reden === "stil" ? <button type="button" className="hd-nu-k" disabled={bezig} onClick={() => void notitie(NAGEBELD, `${c.leverancier || "Leverancier"} nagebeld over ${titelVan(c)}`)}>☎ Nagebeld</button>
+    : <Link to={`/claims/${c.id}`} className="hd-nu-k">Open claim →</Link>;
+  return (
+    <div className={`hd-nu hd-nu-${kl} hd-in aan hd-nu-taak`} data-s="uit" key={`${c.id}-${anim}`}>
+      <span className="hd-nu-lab"><i />Nu doen · {lijst.length === 1 ? "laatste taak" : `1 van ${lijst.length}`}</span>
+      <span className="hd-nu-t"><b>{titel}</b><small>{sub}</small></span>
+      <span className="hd-nu-acties">
+        {hoofd}
+        <Link to={`/claims/${c.id}`} className="hd-nu-z" aria-label={`Open ${titelVan(c)}`}>Open</Link>
+        {magBewerken && t.reden !== "inkoop" && <button type="button" className="hd-nu-z" disabled={bezig} onClick={() => void notitie(laterTekst(laterDatum()), `${titelVan(c)} een week opgeschoven`)}>Later</button>}
+        {lijst.length > 1 && <button type="button" className="hd-nu-z" onClick={() => { setOverslaan((o) => [...o, c.id]); setAnim((n) => n + 1); }} aria-label="Volgende taak">›</button>}
+      </span>
+    </div>
+  );
+}
 
 const DAGEN = ["zondag", "maandag", "dinsdag", "woensdag", "donderdag", "vrijdag", "zaterdag"];
 const heel = (n: number) => new Intl.NumberFormat("nl-NL", { maximumFractionDigits: 0 }).format(Math.round(n));
@@ -128,20 +176,7 @@ export function HuisDash() {
         </Link>
       </div>
 
-      {(() => {
-        const klaar = actief.filter((c) => statusVan(c) === "nieuw" && !c.uitbesteed);
-        const [lab, titel, sub, naar, knop, kl] = eerst
-          ? ["Nu doen", `${titelVan(eerst)} staat ${(dg(eerst) ?? 0) - inst.dagen} ${(dg(eerst) ?? 0) - inst.dagen === 1 ? "dag" : "dagen"} over de termijn`, `${eerst.leverancier || "Leverancier"}${eerst.bedrag ? ` · € ${heel(Number(eerst.bedrag))}` : ""} · vraag informatie op bij de VAM`, `/claims/${eerst.id}`, "Open claim", "rood"]
-          : klaar.length ? ["Nu doen", `${klaar.length} ${klaar.length === 1 ? "claim is" : "claims zijn"} klaar om in te dienen`, klaar.slice(0, 2).map(titelVan).join(", ") + (klaar.length > 2 ? " …" : ""), "/bord", "Naar het Flow-bord", "geel"]
-          : ["Op schema", "Alles staat op schema", `Deze maand ${euroKort(gm.bedrag)} geclaimd`, "/rapportage", "Rapportage", "groen"];
-        return (
-          <Link to={naar} className={`hd-nu hd-nu-${kl} hd-in`} data-s="uit">
-            <span className="hd-nu-lab"><i />{lab}</span>
-            <span className="hd-nu-t"><b>{titel}</b><small>{sub}</small></span>
-            <span className="hd-nu-k">{knop} <span aria-hidden="true">→</span></span>
-          </Link>
-        );
-      })()}
+      <NuDoen />
 
       <div className="hd-reis hd-in" data-s="uit" aria-label="De reis van je claims">
         <div className="hd-stap ok"><i>✓</i><span><b>Scan</b><small>{d.scans} {d.scans === 1 ? "bon" : "bonnen"} deze week</small></span></div>
