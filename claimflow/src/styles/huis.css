@@ -613,3 +613,10 @@ html body form.cf2 input:is([type=date],[type=month]){padding:0 12px !important;
 }
 html body form.cf2 .veld .cf2-bedrag input:not([type=checkbox]):not([type=radio]){padding-left:46px !important}
 html body main.inhoud:has(.cf2-wrap){overflow:clip}
+/* bovenbalk: menu, logo, zoekbalk en + (ook op telefoon) */
+@media (max-width:700px){
+  html body .pf-band .pf-acties{display:flex !important;margin-left:0 !important;flex:none}
+  html body .pf-band .pf-acties .pf-plus{display:grid !important;place-items:center;width:44px;height:44px;padding:0 !important;border-radius:14px;font-size:0}
+  html body .pf-band .pf-acties .pf-plus svg{width:20px;height:20px}
+  html body .pf-band .pf-woord{display:none !important}
+}
