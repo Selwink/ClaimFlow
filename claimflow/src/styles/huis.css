@@ -1022,3 +1022,8 @@ html[data-huis] .hd :is(.hd-snel a,.hd-tt,.hd-nu,.hd-reis,.hd-kaart,.hd-ban,.hd-
 html[data-huis] .hd .hd-nu :is(.hd-nu-k,a,button){border-color:#fff !important}
 html[data-huis] .hd :is(.hd-snel a,.hd-tt,.hd-direct>*){box-shadow:4px 4px 0 #fff,0 14px 26px -14px rgba(40,30,90,.45) !important}
 html[data-huis] .hd :is(.hd-snel a,.hd-tt,.hd-direct>*):active{box-shadow:1px 1px 0 #fff !important}
+/* Home: randen en schaduwbalken doorzichtig (glas) */
+html[data-huis] .hd :is(.hd-snel a,.hd-tt,.hd-nu,.hd-reis,.hd-kaart,.hd-ban,.hd-direct>*,.hd-lijst){border-color:rgba(255,255,255,.45) !important}
+html[data-huis] .hd .hd-nu :is(.hd-nu-k,a,button){border-color:rgba(255,255,255,.5) !important}
+html[data-huis] .hd :is(.hd-snel a,.hd-tt,.hd-direct>*){box-shadow:4px 4px 0 rgba(255,255,255,.35),0 14px 26px -14px rgba(40,30,90,.45) !important}
+html[data-huis] .hd :is(.hd-snel a,.hd-tt,.hd-direct>*):active{box-shadow:1px 1px 0 rgba(255,255,255,.35) !important}
