@@ -984,3 +984,30 @@ html[data-huis] .hd :is(.hd-snel a,.hd-tt,.hd-direct>*,.hd-rij,.hd-nu-k,.fh-k-li
 html[data-huis] .hd .hd-rij{min-height:56px}
 html[data-huis] .hd .hd-nu-acties :is(a,button){min-height:44px}
 @media (hover:hover){html[data-huis] .hd :is(.hd-tt,.hd-direct>*):hover{transform:translateY(-3px)}}
+
+/* ===== Home: kleuren laten poppen ===== */
+/* achtergrondwolken voller */
+html[data-huis] body::before{filter:saturate(1.35) !important}
+/* Open / Onderweg / Honorering: elk een eigen felle kleur */
+html[data-huis] .hd .hd-snel a{border:0 !important;color:#fff !important;box-shadow:0 14px 26px -14px var(--pk),inset 0 1.5px 0 rgba(255,255,255,.45) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+html[data-huis] .hd .hd-snel a:nth-child(1){--pk:#D3261D;background:linear-gradient(140deg,#FF5A4E,#C81E14) !important}
+html[data-huis] .hd .hd-snel a:nth-child(2){--pk:#E8A91C;background:linear-gradient(140deg,#FFC94A,#E08A00) !important}
+html[data-huis] .hd .hd-snel a:nth-child(3){--pk:#1E9A5A;background:linear-gradient(140deg,#3FD38A,#12804A) !important}
+html[data-huis] .hd .hd-snel a :is(small,b){color:#fff !important;-webkit-text-fill-color:#fff !important;background:none !important;text-shadow:0 1px 2px rgba(0,0,0,.15)}
+html[data-huis] .hd .hd-snel a small{opacity:.9}
+/* totaalkaarten feller */
+html[data-huis] .hd .hd-tt-tot{background:linear-gradient(140deg,#29C3DA,#0E7C93 55%,#0A4F63) !important;box-shadow:0 22px 40px -20px rgba(14,124,147,.85),inset 0 1.5px 0 rgba(255,255,255,.45) !important}
+html[data-huis] .hd .hd-tt-uit{background:linear-gradient(140deg,#B86BFF,#7C3AED 55%,#4C1D95) !important;box-shadow:0 22px 40px -20px rgba(124,58,237,.85),inset 0 1.5px 0 rgba(255,255,255,.4) !important}
+html[data-huis] .hd .hd-split i:last-child{background:#FFD24A !important}
+/* Nu doen: duidelijke rode accentrand en warme gloed */
+html[data-huis] .hd .hd-nu{background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(255,236,233,.8)) !important;box-shadow:inset 5px 0 0 #E8392F,0 22px 40px -26px rgba(211,38,29,.6) !important}
+html[data-huis] .hd .hd-nu .hd-nu-k,html[data-huis] .hd .hd-nu a.hd-nu-k{background:linear-gradient(135deg,#E8392F,#B4241B) !important;box-shadow:0 10px 20px -10px #D3261D}
+/* reis: gekleurde stappen en een regenbooglijn */
+html[data-huis] .hd .hd-reis{background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(240,236,255,.8)) !important}
+html[data-huis] .hd .hd-stap:nth-child(1) i{background:linear-gradient(140deg,#29C3DA,#0E7C93) !important}
+html[data-huis] .hd .hd-stap:nth-child(2) i{background:linear-gradient(140deg,#B86BFF,#7C3AED) !important}
+html[data-huis] .hd .hd-stap:nth-child(3) i{background:linear-gradient(140deg,#FF5A4E,#C81E14) !important}
+/* direct-naar tegels voller */
+html[data-huis] .hd .hd-direct>*{filter:saturate(1.3) brightness(1.04);box-shadow:0 18px 30px -18px var(--a,#000) !important}
+/* lijst: statuslabels voller */
+html[data-huis] .hd .hd-st{filter:saturate(1.35)}
