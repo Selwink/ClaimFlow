@@ -917,8 +917,8 @@ html[data-huis] .fhm{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:
 .fx-tw{grid-template-columns:140px minmax(0,1fr)}.fx-stoel{width:140px}
 
 /* ===== Home 2050: claims in banen rond Flow, stembalk, HUD-panelen ===== */
-.fx-ruimte{min-height:880px}
-.fx-kern{width:min(540px,42%);top:48%;gap:10px}
+@media(min-width:1101px){.fx-ruimte{min-height:880px}}
+@media(min-width:1101px){.fx-kern{width:min(540px,42%);top:48%}}.fx-kern{gap:10px}
 .baan{position:relative;width:100%;height:300px}
 .baan-kern{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5}
 .baan-ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;border:1.5px solid rgba(124,90,214,.28);box-shadow:0 0 18px rgba(63,178,198,.15),inset 0 0 18px rgba(124,90,214,.08)}
@@ -948,3 +948,4 @@ html[data-huis] .fhm{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:
 @media(max-width:640px){.baan{height:230px}.fx-kern .fh-orb{width:96px !important;height:96px !important}.fx-stem kbd{display:none}.baan-uitleg{gap:8px;font-size:11px}}
 .baan-kern .fh-orb{display:block}.fh-orb{display:inline-block}.baan{height:320px}
 @media(max-width:640px){.baan{height:240px}.fx-kern{gap:8px}}
+@media(min-width:1101px){.fx-ruimte{min-height:800px}.fx-kern{width:min(460px,40%);top:47%}}
