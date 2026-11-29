@@ -132,11 +132,11 @@ function LoginFormulier({ uitleg }: { uitleg: () => void }) {
 
 const KAN: Array<{ ic: IconNaam; k: string; t: string; s: string }> = [
   { ic: "camera", k: "#D3261D", t: "Scan de LGAR-bon", s: "Maak een foto of kies de pdf. Leverancier, nummers, storing en bedrag vullen zichzelf in." },
-  { ic: "klok", k: "#E8A91C", t: "Termijn bewaakt", s: "Elke claim heeft 42 dagen. Je ziet hoeveel dagen er nog zijn en krijgt een seintje voordat het te laat is." },
-  { ic: "bord", k: "#7C5AD6", t: "Volg elke claim", s: "Van nieuw naar ingediend naar gehonoreerd. Op het Flow-bord sleep je claims naar de volgende stap." },
+  { ic: "tandwiel", k: "#3E4A66", t: "Alleen het kapotte onderdeel", s: "Je claimt het onderdeel dat stuk is, zoals een kolom, wiel of motor. Niet het hele hulpmiddel." },
+  { ic: "vink", k: "#7C5AD6", t: "VAM controleert", s: "VAM beoordeelt de claim en laat weten wat je met het onderdeel mag doen. Die terugkoppeling zie je bij de claim." },
+  { ic: "klok", k: "#E8A91C", t: "Termijn bewaakt", s: "Elke claim heeft 42 dagen. Je ziet hoeveel dagen er nog zijn en krijgt een seintje om bij VAM na te vragen." },
   { ic: "zoek", k: "#3FB2C6", t: "Alles snel terugvinden", s: "Zoek op frame-, inkoop- of voorzieningnummer, of richt je camera op de sticker van het hulpmiddel." },
   { ic: "grafiek", k: "#1E9A5A", t: "Zie wat het oplevert", s: "Hoeveel je per maand en per leverancier terugkrijgt, en wat de leverancier zelf oppakt (uitbesteed)." },
-  { ic: "notitie", k: "#3E4A66", t: "Samen werken", s: "De werkvoorbereider vult in, het team kijkt mee. Notities en een tijdlijn per claim laten zien wie wat deed." },
 ];
 
 /** What you can do with ClaimFlow — shown before the login form, once per browser session. */
@@ -151,10 +151,10 @@ function Uitleg({ verder }: { verder: () => void }) {
           <div className="uit-logo" aria-hidden="true"><LogoMerk maat={54} /></div>
           <p className="uit-ey">ClaimFlow · Medipoint Meppel</p>
           <h1>Garantieclaims zonder papierwerk</h1>
-          <p className="uit-lead">Van kapotte rolstoel tot geld terug van de leverancier. Dit kun je met de app:</p>
+          <p className="uit-lead">Van kapot onderdeel tot geld terug van de leverancier. Dit kun je met de app:</p>
         </header>
         <ol className="uit-reis" aria-label="Zo werkt het">
-          {[["Scan", "de bon"], ["Claim", "bij de leverancier"], ["Geld terug", "binnen de termijn"]].map(([a, b], i) => (
+          {[["Scan", "de bon"], ["Claim", "het kapotte onderdeel"], ["VAM", "controleert en koppelt terug"], ["Geld terug", "binnen de termijn"]].map(([a, b], i) => (
             <li key={a}><i>{i + 1}</i><b>{a}</b><small>{b}</small></li>
           ))}
         </ol>
