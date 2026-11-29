@@ -36,7 +36,7 @@ function FlowHero() {
   );
 }
 
-function NuDoen() {
+export function NuDoen() {
   const { actief, inst, magBewerken, bewaar, zetStatus, naam } = useStore();
   const taken = useMemo(() => werkbak(actief, inst.dagen).filter((t) => t.bak !== "wacht"), [actief, inst.dagen]);
   const [overslaan, setOverslaan] = useState<string[]>([]);
