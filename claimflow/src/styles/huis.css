@@ -949,3 +949,31 @@ html[data-huis] .fhm{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:
 .baan-kern .fh-orb{display:block}.fh-orb{display:inline-block}.baan{height:320px}
 @media(max-width:640px){.baan{height:240px}.fx-kern{gap:8px}}
 @media(min-width:1101px){.fx-ruimte{min-height:800px}.fx-kern{width:min(460px,40%);top:47%}}
+/* Home-panelen beter leesbaar */
+.fx-lev{display:grid;gap:8px;margin-top:12px}
+.fx-lev-r{display:grid;grid-template-columns:minmax(0,110px) minmax(0,1fr) auto;align-items:center;gap:10px;font-size:13px}
+.fx-lev-r span{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fx-lev-r span small{font-weight:600;color:#8E9099;margin-left:6px}
+.fx-lev-r i{height:8px;border-radius:8px;background:rgba(14,15,20,.07);overflow:hidden}
+.fx-lev-r i b{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#3FB2C6,#7C5AD6)}
+.fx-lev-r em{font-style:normal;font-weight:800;font-variant-numeric:tabular-nums}
+.fhm-rij span.twee b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.3}
+.fhm-rij em{color:#0E0F14}
+@media(max-width:640px){
+  .fx-paneel.p3{order:0}.fx-paneel.p4{order:1}.fx-paneel.p2{order:2}.fx-paneel.p1{order:3}
+  .fx-kern .fhm-knoppen{display:grid;grid-template-columns:1fr 1fr;width:100%}
+  .fx-kern .fhm-btn{justify-content:center;padding:0 12px}
+}
+/* takenlijst onder Home in dezelfde glasstijl */
+html[data-huis] .werkbak .wb-chips{margin-top:26px;gap:8px;overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap}
+html[data-huis] .werkbak .wb-chips::before{content:"Alle taken";flex:none;align-self:center;margin-right:6px;font:800 18px 'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;color:#0E0F14}
+html[data-huis] .werkbak .wb-chip{flex:none;height:40px;padding:0 6px 0 14px;border-radius:999px !important;border:0 !important;font:600 14px 'Plus Jakarta Sans',sans-serif;color:#3E4A66 !important;background:rgba(255,255,255,.75) !important;box-shadow:inset 0 0 0 1px rgba(14,15,20,.08) !important}
+html[data-huis] .werkbak .wb-chip span{min-width:26px;height:26px;border-radius:99px;display:inline-grid;place-items:center;margin-left:8px;background:rgba(14,15,20,.07);font-size:12px}
+html[data-huis] .werkbak .wb-chip.aan{background:#0E0F14 !important;color:#fff !important;box-shadow:none !important}
+html[data-huis] .werkbak .wb-chip.aan span{background:rgba(255,255,255,.2)}
+html[data-huis] .werkbak .wb-kop{font:800 15px 'Plus Jakarta Sans',sans-serif;color:#0E0F14}
+html[data-huis] .werkbak .wb-kaart{position:relative;border:0 !important;border-radius:22px !important;background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(255,255,255,.5)) !important;box-shadow:inset 0 1.5px 0 #fff,0 16px 30px -24px rgba(40,30,90,.5) !important;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+html[data-huis] .werkbak .wb-kaart.laat{box-shadow:inset 0 0 0 1.5px rgba(211,38,29,.4),0 16px 30px -24px rgba(211,38,29,.5) !important}
+html[data-huis] .werkbak .wb-kaart .wb-ic{border-radius:13px;background:linear-gradient(135deg,#7C5AD6,#3FB2C6) !important;color:#fff}
+html[data-huis] .werkbak .wb-kaart.laat .wb-ic{background:linear-gradient(135deg,#E8392F,#B4241B) !important}
+html[data-huis] .werkbak .wb-acties button{border-radius:12px !important}
