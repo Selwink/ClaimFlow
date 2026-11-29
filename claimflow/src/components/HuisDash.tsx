@@ -169,7 +169,7 @@ export function HuisDash() {
           <small><b>{d.nJaar}</b> {d.nJaar === 1 ? "claim" : "claims"} · eigen € {heel(d.eigenSom)} · uitbesteed € {heel(d.uitSom)}</small>
         </Link>
         <Link to="/uitbesteed" className="hd-tt hd-tt-uit">
-          <span className="hd-ey">Uitbesteed · {d.jaar}</span>
+          <span className="hd-ey">Uitbesteed aan leveranciers · {d.jaar}</span>
           <b className="hd-groot" data-tel={d.uitSom} data-voor="€ ">€ {heel(d.uitSom)}</b>
           <small><b>{d.uitN}</b> {d.uitN === 1 ? "claim" : "claims"}{d.partners.length ? <span className="hd-partners"> · {d.partners.join(" & ")}</span> : ""} · {d.eigenSom + d.uitSom ? Math.round((d.uitSom / (d.eigenSom + d.uitSom)) * 100) : 0}% van het totaal</small>
           <span className="hd-uitpil">Leverancier pakt dit zelf op</span>
