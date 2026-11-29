@@ -4,10 +4,9 @@ import type { Claim } from "../lib/types";
 import { useStore } from "../state/Store";
 import { isOpen, som, statusVan, titelVan } from "../lib/claims";
 import { euro, euroKort } from "../lib/format";
-import { geclaimdDezeMaand, teruggehaaldPerMaand } from "../lib/team";
+import { teruggehaaldPerMaand } from "../lib/team";
 import { Icon } from "./Icon";
 import { LogoMerk } from "./LogoMerk";
-import { SnelZoek } from "./SnelZoek";
 import { openPalet } from "./Palet";
 import type { IconNaam } from "./Icon";
 import { useNavigate } from "react-router-dom";
@@ -83,6 +82,7 @@ function MenuDropdown() {
         <nav className="pf-menu-lijst" id="pf-menu-lijst" aria-label="Alle pagina's" style={{ top: pos.top, left: pos.left }}>
           <div className="pf-menu-groep pf-menu-snel"><small>Snel</small>
             {magBewerken && <NavLink to="/nieuw" className="pf-menu-nieuw" style={{ ["--mk" as string]: "#D3261D" }}><i><Icon naam="plus" maat={18} /></i><span><b>Nieuwe claim</b><em>LGAR-bon scannen of invullen</em></span></NavLink>}
+            <button type="button" className="pf-cam-rij" onClick={() => { setOpen(false); openPalet(); }}><i style={{ color: "#5A8DEE", background: "color-mix(in srgb,#5A8DEE 13%,#fff)" }}><Icon naam="zoek" maat={18} /></i><span><b>Zoeken</b><em>Claim, leverancier of actie · Ctrl K</em></span></button>
             <span className="pf-menu-cam"><CameraZoek rij /></span>
           </div>
           {MENU.map((g) => (
@@ -99,31 +99,13 @@ function MenuDropdown() {
   );
 }
 
-const PF_NAV: Array<[string, string]> = [["/", "Home"], ["/claims", "Claims"], ["/bord", "Flow-bord"], ["/notities", "Notities"], ["/leveranciers", "Leveranciers"], ["/uitbesteed", "Uitbesteed"], ["/rapportage", "Rapportage"], ["/assistent", "Assistent"], ["/beheer", "Profiel"]];
-
-/** Top band (design "Portfolio"): date, search, + new claim, avatar — on every page, phone and computer. */
+/** Top band: only the dropdown menu and the logo — everything else lives in the menu. */
 export function PfBand() {
-  const { naam, magBewerken, rol, actief, inst } = useStore();
-  const gm = geclaimdDezeMaand(actief);
-  const dag = new Date().toLocaleDateString("nl-NL", { weekday: "long", day: "numeric", month: "short", year: "numeric" });
   return (
     <header className="pf-band">
       <MenuDropdown />
       <Link to="/" className="pf-logo" aria-label="Home"><LogoMerk maat={30} /><b className="pf-woord">ClaimFlow</b></Link>
-      <span className="pf-dag"><i aria-hidden="true">✦</i>{dag[0].toUpperCase() + dag.slice(1)}</span>
-      <SnelZoek />
-      <CameraZoek />
-      <span className="pf-acties">
-        {magBewerken && <Link to="/nieuw" className="pf-plus" aria-label="Nieuwe claim"><Icon naam="plus" maat={20} /></Link>}
-        <button type="button" className="pf-ic pf-k" onClick={openPalet} aria-label="Zoeken of doen (Ctrl K)" title="Zoeken of doen · Ctrl K"><Icon naam="zoek" maat={18} /></button>
-        <Link to="/notities" className="pf-ic" aria-label="Notities"><Icon naam="bericht" maat={18} /></Link>
-        <Link to="/beheer" className="pf-ik"><span className="pf-av">{(naam || "?").slice(0, 1).toUpperCase()}</span><span className="pf-naam"><b>{naam || "Account"}</b><small>{rol === "beheer" ? "Beheerder" : "Alleen kijken"}</small></span></Link>
-      </span>
       <i className="pf-streep" aria-hidden="true"><b /><b /><b /><b /><b /></i>
-      <nav className="pf-nav" aria-label="Hoofdmenu bovenbalk">
-        {PF_NAV.map(([naar, label]) => <NavLink key={naar} to={naar} end={naar === "/"}>{label}</NavLink>)}
-        <span className="pf-doel">Maanddoel {euroKort(gm.bedrag)} van {euroKort(inst.maanddoel || 0)} · {inst.maanddoel ? Math.round((gm.bedrag / inst.maanddoel) * 100) : 0}%{gm.uitbesteed ? ` · incl. ${euroKort(gm.uitbesteed)} uitbesteed` : ""}</span>
-      </nav>
     </header>
   );
 }

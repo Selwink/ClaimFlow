@@ -141,7 +141,7 @@ export function Bonnen({ claim, ingebed }: { claim: Claim; ingebed?: boolean }) 
 
 /** No receipt stored yet: a receipt-style card built from the claim's own details, so there is always something to look at.
  *  It says clearly that it is not the original, and administrators tap it to attach the real one. */
-function DigitaleBon({ claim, scan, magBewerken, kies, stil }: { claim: Claim; scan?: string; magBewerken: boolean; kies: () => void; stil?: boolean }) {
+export function DigitaleBon({ claim, scan, magBewerken, kies, stil }: { claim: Claim; scan?: string; magBewerken: boolean; kies: () => void; stil?: boolean }) {
   const regels: Array<[string, string | undefined]> = [
     ["Leverancier", claim.leverancier], ["Inkoopnummer", claim.inkoopnummer], ["Type", claim.type], ["Onderdeel", claim.onderdeel],
     ["Framenummer", claim.frame], ["Voorziening", claim.voorziening], ["Datum", claim.datum ? datum(claim.datum) : undefined],

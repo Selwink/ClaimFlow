@@ -1,4 +1,4 @@
-import { useMemo, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import type { Claim, Status } from "../lib/types";
 import { STATUS_LABEL } from "../lib/types";
@@ -8,6 +8,8 @@ import { useStore } from "../state/Store";
 import { onderdeelUitStoring } from "../lib/lgar";
 import { Icon } from "./Icon";
 import { isOudeNaam, levNaam } from "../lib/levnamen";
+import { DigitaleBon } from "./Bonnen";
+import { LevAvatar } from "../pages/Leveranciers";
 
 function Veld({ label, children, breed, hint }: { label: string; children: ReactNode; breed?: boolean; hint?: ReactNode }) {
   return (
@@ -71,8 +73,23 @@ export function ClaimForm({ start, knop, bezig, onBewaar, onAnnuleer, herkend }:
   const vol = (k: keyof Claim) => (String(c[k] ?? "").trim() ? " vol" : "");
   const STATUS_KLEUR: Record<string, string> = { nieuw: "#3FB2C6", ingediend: "#E8A91C", gehonoreerd: "#1E9A5A", afgewezen: "#D3261D" };
 
+  // Ctrl/Cmd+S saves on the web version
+  const formRef = useRef<HTMLFormElement>(null);
+  useEffect(() => {
+    const t = (e: KeyboardEvent) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "s") { e.preventDefault(); formRef.current?.requestSubmit(); } };
+    addEventListener("keydown", t); return () => removeEventListener("keydown", t);
+  }, []);
+  const st = (c.status || "nieuw") as Status;
+  const titel = c.type?.trim() || c.onderdeel?.trim() || "Nieuwe claim";
+
   return (
-    <form className="formulier cf2" onSubmit={verstuur} noValidate>
+    <div className="cf2-wrap">
+    <form ref={formRef} className="formulier cf2" onSubmit={verstuur} noValidate>
+      <div className="cf2-held" style={{ ["--k" as string]: STATUS_KLEUR[st] || "#3E4A66" }}>
+        <LevAvatar naam={c.leverancier?.trim() || "?"} />
+        <div className="cf2-held-t"><b>{titel}</b><small>{[c.leverancier?.trim(), c.onderdeel?.trim() && c.onderdeel.trim() !== titel ? c.onderdeel.trim() : "", c.inkoopnummer ? `ink ${c.inkoopnummer}` : ""].filter(Boolean).join(" · ") || "Vul hieronder de gegevens in"}</small></div>
+        <div className="cf2-held-r"><b>{bedrag ? euro(bedrag) : "€ —"}</b><span><i />{STATUS_LABEL[st]}</span></div>
+      </div>
       <section className="cf2-blok cf2-storing">
         <h3><span className="cf2-ic" style={{ ["--k" as string]: "#D3261D" }}><Icon naam="waarschuwing" maat={17} /></span>Wat is er kapot?</h3>
         <textarea id="cf-storing" className={`${mark("storing")}${vol("storing")}`} rows={3} value={c.storing || ""} onChange={(e) => zet("storing", e.target.value)} placeholder="Bijv. kolom maakt geluid, wiel slingert…" aria-label="Storing" />
@@ -152,7 +169,14 @@ export function ClaimForm({ start, knop, bezig, onBewaar, onAnnuleer, herkend }:
       <div className="cf2-voet">
         {onAnnuleer && <button type="button" className="cf2-annuleer" onClick={onAnnuleer}>Annuleren</button>}
         <button type="submit" className="cf2-opslaan" disabled={bezig}>{bezig ? "Bezig…" : knop} <Icon naam="vink" maat={18} /></button>
+        <kbd className="cf2-kbd">Ctrl S</kbd>
       </div>
     </form>
+    <aside className="cf2-zij" aria-label="Voorbeeld van de bon">
+      <span className="cf2-zij-kop"><i />Live voorbeeld</span>
+      <div className="bonnen bon-ingebed"><DigitaleBon claim={{ ...c, bedrag }} magBewerken={false} kies={() => undefined} stil /></div>
+      <p className="cf2-zij-tip">Zo komt de bon in de claim te staan. Alles wat je links typt, zie je hier meteen terug.</p>
+    </aside>
+    </div>
   );
 }
