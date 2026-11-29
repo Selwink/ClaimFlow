@@ -9,6 +9,7 @@ import { Logo } from "./ui";
 import { BonKijker } from "./Bonnen";
 import { ClaimPop } from "./ClaimPop";
 import { OntbreektPop } from "./Ontbreekt";
+import { Diepte } from "./Diepte";
 import { DoelGehaald } from "./Team";
 import { PfBand } from "./Portfolio";
 import { Palet, openPalet } from "./Palet";
@@ -140,6 +141,7 @@ export function Layout() {
       <BonKijker />
       <ClaimPop />
       <OntbreektPop />
+      <Diepte />
       <Palet />
       <DoelGehaald />
       <main className="inhoud" id="inhoud">

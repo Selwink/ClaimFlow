@@ -462,3 +462,31 @@ html[data-huis] .pf-menu-snel{display:block}
 .om-later{padding:9px 14px;border-radius:12px;border:1px solid rgba(18,19,24,.12);background:#fff;color:#121318;font:600 13.5px 'Plus Jakarta Sans',sans-serif;cursor:pointer}
 @media (max-width:600px){.ontbreekt-pop{left:12px;right:12px;width:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 12px)}}
 @media (prefers-reduced-motion:reduce){.ontbreekt-pop{animation:none}}
+
+/* ===== 3D-beweging over de hele app ===== */
+/* kaarten zwaaien in 3D omhoog als ze in beeld komen; daarna staan ze stil (glas blijft scherp) */
+html[data-huis] .d3:not(.d3-klaar){opacity:0;transform:perspective(1100px) translate3d(0,34px,-40px) rotateX(16deg) scale(.97);transform-origin:50% 100%;
+  transition:opacity .6s ease,transform .85s cubic-bezier(.2,.85,.25,1.08)}
+html[data-huis] .d3.d3-aan:not(.d3-klaar){opacity:1;transform:perspective(1100px) translate3d(0,0,0) rotateX(0deg) scale(1)}
+/* kantelen naar muis of vinger, met een meebewegende lichtvlek */
+html[data-huis] .d3-kant{transform:perspective(1000px) rotateX(var(--d3x,0deg)) rotateY(var(--d3y,0deg)) translateZ(0) !important;transition:transform .18s ease-out !important;z-index:2}
+html[data-huis] .d3-kant.d3-druk{transform:perspective(1000px) rotateX(var(--d3x,0deg)) rotateY(var(--d3y,0deg)) scale(.975) !important}
+html[data-huis] .inhoud :is(.kaart,.levkaart,.kpi,.mc,.teller,.hd-nu,.hd-reis,.hd-lijst,.hd-tt,.kaartlijst .taak):not(.d3){transition:transform .5s cubic-bezier(.2,.9,.3,1.2)}
+html[data-huis] .d3-kant{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),0 30px 50px -26px rgba(30,30,60,.45) !important}
+html[data-huis] :is(.hd-nu,.hd-reis,.hd-lijst,.kaart,.levkaart).d3-kant::after{background:radial-gradient(circle at var(--d3gx,50%) var(--d3gy,50%),rgba(255,255,255,.55),rgba(255,255,255,0) 42%),linear-gradient(115deg,rgba(255,255,255,.42) 0%,rgba(255,255,255,0) 32%,rgba(255,255,255,0) 70%,rgba(255,255,255,.18) 100%)}
+html[data-huis] .hd-tt.d3-kant::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at var(--d3gx,50%) var(--d3gy,50%),rgba(255,255,255,.28),transparent 45%)}
+/* zwevende glasvormen op verschillende diepte achter alles */
+.d3-lucht{display:none}
+html[data-huis] .d3-lucht{display:block;position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;perspective:900px}
+html[data-huis] .d3-v{position:absolute;display:block;border-radius:50%;will-change:transform;backface-visibility:hidden;
+  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95),rgba(255,255,255,.35) 22%,rgba(255,255,255,.06) 60%),var(--c);
+  box-shadow:inset -14px -18px 34px rgba(0,0,0,.06),inset 10px 12px 26px rgba(255,255,255,.8),0 40px 70px -40px rgba(30,30,80,.35);opacity:.75;
+  transform:translate3d(calc(var(--d3mx,0) * var(--m) * 1px),calc(var(--d3s,0) * var(--z) * -1px + var(--d3my,0) * var(--m) * 1px),0) rotate(calc(var(--d3s,0) * var(--r) * 1deg))}
+html[data-huis] .d3-v1{--c:rgba(63,178,198,.35);--z:.18;--m:-40;--r:.04;width:220px;height:220px;right:-60px;top:16vh}
+html[data-huis] .d3-v2{--c:rgba(246,160,182,.4);--z:.32;--m:30;--r:-.06;width:130px;height:130px;left:-30px;top:52vh}
+html[data-huis] .d3-v3{--c:rgba(232,169,28,.32);--z:.5;--m:-60;--r:.08;width:70px;height:70px;right:22vw;top:78vh}
+html[data-huis] .d3-v4{--c:rgba(211,38,29,.26);--z:.1;--m:20;--r:-.03;width:300px;height:300px;left:30vw;top:72vh;border-radius:42% 58% 55% 45%/48% 42% 58% 52%}
+html[data-huis] .d3-v5{--c:rgba(124,90,214,.28);--z:.4;--m:-50;--r:.1;width:54px;height:54px;left:18vw;top:30vh}
+@media (max-width:700px){html[data-huis] .d3-v1{width:150px;height:150px}html[data-huis] .d3-v4{width:200px;height:200px}html[data-huis] .d3-v3{display:none}}
+@media (prefers-reduced-motion: reduce){html[data-huis] .d3:not(.d3-klaar){opacity:1;transform:none}html[data-huis] .d3-v{transform:none}}
+@media print{.d3-lucht{display:none !important}}
