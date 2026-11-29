@@ -132,7 +132,7 @@ export function ClaimForm({ start, knop, bezig, onBewaar, onAnnuleer, herkend }:
         <h3><span className="cf2-ic" style={{ ["--k" as string]: "#1E9A5A" }}><Icon naam="euro" maat={17} /></span>Claim</h3>
         <div className="cf2-raster">
           <Veld label="Bedrag" breed hint={vast && !bedragZelf ? <span className="t-turk">Vast bedrag {euro(vast.bedrag)} bij “{vast.woord}”</span> : "Leeg laten als het bedrag later volgt."}>
-            <div className="cf2-bedrag">
+            <div className="cf2-bedrag"><span>€</span>
               <input id="cf-bedrag" className={`mono${bedrag ? " vol" : ""}`} inputMode="decimal" value={!bedragZelf && vast ? String(vast.bedrag) : bedragTekst}
                 onChange={(e) => { setBedragTekst(e.target.value); setBedragZelf(true); }} placeholder="0,00" />
             </div>

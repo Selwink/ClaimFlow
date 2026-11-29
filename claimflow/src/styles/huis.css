@@ -613,4 +613,3 @@ html body form.cf2 input:is([type=date],[type=month]){padding:0 12px !important;
 }
 html body form.cf2 .veld .cf2-bedrag input:not([type=checkbox]):not([type=radio]){padding-left:46px !important}
 html body main.inhoud:has(.cf2-wrap){overflow:clip}
-html body form.cf2 .veld .cf2-bedrag input:not([type=checkbox]):not([type=radio]){padding-left:20px !important}
