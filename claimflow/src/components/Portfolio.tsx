@@ -1,5 +1,5 @@
-import { useMemo, useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import type { Claim } from "../lib/types";
 import { useStore } from "../state/Store";
 import { isOpen, som, statusVan, titelVan } from "../lib/claims";
@@ -9,6 +9,48 @@ import { Icon } from "./Icon";
 import { LogoMerk } from "./LogoMerk";
 import { SnelZoek } from "./SnelZoek";
 import { openPalet } from "./Palet";
+import type { IconNaam } from "./Icon";
+
+const MENU: Array<{ groep: string; items: Array<[string, string, IconNaam, string]> }> = [
+  { groep: "Werk", items: [["/", "Home", "huis", "Wat er vandaag moet gebeuren"], ["/claims", "Claims", "lijst", "Alle claims met filters"], ["/bord", "Flow-bord", "bord", "Claims per status slepen"], ["/notities", "Notities", "notitie", "Alle notities"]] },
+  { groep: "Overzicht", items: [["/leveranciers", "Leveranciers", "fabriek", "Scores en totalen"], ["/uitbesteed", "Uitbesteed", "extern", "Wat de leverancier oppakt"], ["/rapportage", "Rapportage", "grafiek", "Cijfers en grafieken"], ["/datums", "Datums", "agenda", "Ontbrekende datums aanvullen"]] },
+  { groep: "Meer", items: [["/assistent", "Assistent Flow", "robot", "Vraag het Flow"], ["/prullenbak", "Prullenbak", "prullenbak", "Verwijderde claims"], ["/beheer", "Profiel", "persoon", "Account en instellingen"]] },
+];
+
+/** Dropdown menu on the left of the top band: every page, grouped, opens below the button. */
+function MenuDropdown() {
+  const [open, setOpen] = useState(false);
+  const [pos, setPos] = useState<{ top: number; left: number }>({ top: 80, left: 16 });
+  const loc = useLocation();
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => { setOpen(false); }, [loc.pathname]);
+  useEffect(() => {
+    if (!open) return;
+    const buiten = (e: PointerEvent) => { if (!ref.current?.contains(e.target as Node)) setOpen(false); };
+    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    document.addEventListener("pointerdown", buiten); document.addEventListener("keydown", esc);
+    return () => { document.removeEventListener("pointerdown", buiten); document.removeEventListener("keydown", esc); };
+  }, [open]);
+  return (
+    <div className="pf-menu" ref={ref}>
+      <button type="button" className={`pf-menu-k${open ? " open" : ""}`} aria-label="Menu" aria-expanded={open} aria-controls="pf-menu-lijst" onClick={(e) => { const r = e.currentTarget.getBoundingClientRect(); setPos({ top: r.bottom + 10, left: Math.max(12, r.left) }); setOpen((o) => !o); }}>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d={open ? "M6 6l12 12M18 6L6 18" : "M4 7h16M4 12h16M4 17h16"} /></svg>
+      </button>
+      {open && (
+        <nav className="pf-menu-lijst" id="pf-menu-lijst" aria-label="Alle pagina's" style={{ top: pos.top, left: pos.left }}>
+          {MENU.map((g) => (
+            <div key={g.groep} className="pf-menu-groep">
+              <small>{g.groep}</small>
+              {g.items.map(([naar, label, ic, sub]) => (
+                <NavLink key={naar} to={naar} end={naar === "/"}><i><Icon naam={ic} maat={18} /></i><span><b>{label}</b><em>{sub}</em></span></NavLink>
+              ))}
+            </div>
+          ))}
+        </nav>
+      )}
+    </div>
+  );
+}
 
 const PF_NAV: Array<[string, string]> = [["/", "Home"], ["/claims", "Claims"], ["/bord", "Flow-bord"], ["/notities", "Notities"], ["/leveranciers", "Leveranciers"], ["/uitbesteed", "Uitbesteed"], ["/rapportage", "Rapportage"], ["/assistent", "Assistent"], ["/beheer", "Profiel"]];
 
@@ -19,6 +61,7 @@ export function PfBand() {
   const dag = new Date().toLocaleDateString("nl-NL", { weekday: "long", day: "numeric", month: "short", year: "numeric" });
   return (
     <header className="pf-band">
+      <MenuDropdown />
       <Link to="/" className="pf-logo" aria-label="Home"><LogoMerk maat={30} /><b className="pf-woord">ClaimFlow</b></Link>
       <span className="pf-dag"><i aria-hidden="true">✦</i>{dag[0].toUpperCase() + dag.slice(1)}</span>
       <SnelZoek />

@@ -11,7 +11,8 @@ export const KLEUREN: Array<{ id: Kleur; naam: string; staal: string[] }> = [
 const SLEUTEL = "claimflow-kleur";
 
 export function leesKleur(): Kleur {
-  try { const k = localStorage.getItem(SLEUTEL) as Kleur | null; return k && KLEUREN.some((x) => x.id === k) ? k : "rood"; } catch { return "rood"; }
+  // one colour scheme only (Medipoint red)
+  return "rood";
 }
 
 export function zetKleur(k: Kleur) {
@@ -23,7 +24,8 @@ export function zetKleur(k: Kleur) {
 export type Weergave = "huis" | "glas" | "aurora" | "groen" | "aurora-auto" | "parel" | "licht" | "donker" | "auto";
 const W_SLEUTEL = "claimflow-weergave";
 export function leesWeergave(): Weergave {
-  try { const w = localStorage.getItem(W_SLEUTEL) as Weergave | null; return w === "glas" || w === "aurora" || w === "groen" || w === "aurora-auto" || w === "parel" || w === "licht" || w === "donker" || w === "auto" ? w : "huis"; } catch { return "huis"; }
+  // only one look remains: the Huisstijl glass design
+  return "huis";
 }
 const mq = () => (typeof matchMedia === "function" ? matchMedia("(prefers-color-scheme: dark)") : null);
 function pasToe(w: Weergave) {
