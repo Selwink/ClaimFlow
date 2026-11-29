@@ -977,3 +977,10 @@ html[data-huis] .werkbak .wb-kaart.laat{box-shadow:inset 0 0 0 1.5px rgba(211,38
 html[data-huis] .werkbak .wb-kaart .wb-ic{border-radius:13px;background:linear-gradient(135deg,#7C5AD6,#3FB2C6) !important;color:#fff}
 html[data-huis] .werkbak .wb-kaart.laat .wb-ic{background:linear-gradient(135deg,#E8392F,#B4241B) !important}
 html[data-huis] .werkbak .wb-acties button{border-radius:12px !important}
+/* betere touch: duidelijke tik-reactie, grotere tikvlakken, geen grijze flits */
+html[data-huis] .hd :is(a,button){-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+html[data-huis] .hd :is(.hd-snel a,.hd-tt,.hd-direct>*,.hd-rij,.hd-nu-k,.hd-ban,.fh-k-link,.hd-kaart a){transition:transform .18s cubic-bezier(.2,.9,.3,1.3),box-shadow .2s}
+html[data-huis] .hd :is(.hd-snel a,.hd-tt,.hd-direct>*,.hd-rij,.hd-nu-k,.fh-k-link,.hd-kaart a):active{transform:scale(.97)}
+html[data-huis] .hd .hd-rij{min-height:56px}
+html[data-huis] .hd .hd-nu-acties :is(a,button){min-height:44px}
+@media (hover:hover){html[data-huis] .hd :is(.hd-tt,.hd-direct>*):hover{transform:translateY(-3px)}}
