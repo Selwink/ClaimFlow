@@ -64,59 +64,80 @@ export function ClaimForm({ start, knop, bezig, onBewaar, onAnnuleer, herkend }:
     onBewaar({ ...c, type: c.type?.trim(), onderdeel: c.onderdeel?.trim() || c.type?.trim(), bedrag, inkoopnummer: inkoop });
   };
 
+  const vaak = useMemo(() => {
+    const n = new Map<string, number>(); claims.forEach((x) => { const l = (x.leverancier || "").trim(); if (l) n.set(l, (n.get(l) || 0) + 1); });
+    return [...n.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6).map(([l]) => l);
+  }, [claims]);
+  const vol = (k: keyof Claim) => (String(c[k] ?? "").trim() ? " vol" : "");
+  const STATUS_KLEUR: Record<string, string> = { nieuw: "#3FB2C6", ingediend: "#E8A91C", gehonoreerd: "#1E9A5A", afgewezen: "#D3261D" };
+
   return (
-    <form className="formulier" onSubmit={verstuur} noValidate>
-      <fieldset>
-        <legend>Hulpmiddel</legend>
-        <div className="velden">
-          <Veld label="Type"><input className={mark("type")} value={c.type || ""} onChange={(e) => zet("type", e.target.value)} placeholder="Bijv. Vela 700E" autoComplete="off" /></Veld>
-          <Veld label="Onderdeel"><input className={mark("onderdeel")} value={c.onderdeel || ""} onChange={(e) => zet("onderdeel", e.target.value)} placeholder="Bijv. kolom, wiel, jukmotor" /></Veld>
-          <Veld label="Leverancier">
-            <input className={mark("leverancier")} list="lev-lijst" value={c.leverancier || ""} onChange={(e) => zet("leverancier", e.target.value)} placeholder="Kies of typ" />
+    <form className="formulier cf2" onSubmit={verstuur} noValidate>
+      <section className="cf2-blok cf2-storing">
+        <h3><span className="cf2-ic" style={{ ["--k" as string]: "#D3261D" }}><Icon naam="waarschuwing" maat={17} /></span>Wat is er kapot?</h3>
+        <textarea id="cf-storing" className={`${mark("storing")}${vol("storing")}`} rows={3} value={c.storing || ""} onChange={(e) => zet("storing", e.target.value)} placeholder="Bijv. kolom maakt geluid, wiel slingert…" aria-label="Storing" />
+      </section>
+
+      <section className="cf2-blok">
+        <h3><span className="cf2-ic" style={{ ["--k" as string]: "#3FB2C6" }}><Icon naam="formulier" maat={17} /></span>Hulpmiddel</h3>
+        <div className="cf2-raster">
+          <Veld label="Type"><input id="cf-type" className={`${mark("type")}${vol("type")}`} value={c.type || ""} onChange={(e) => zet("type", e.target.value)} placeholder="Bijv. Vela 700E" autoComplete="off" /></Veld>
+          <Veld label="Onderdeel"><input className={`${mark("onderdeel")}${vol("onderdeel")}`} value={c.onderdeel || ""} onChange={(e) => zet("onderdeel", e.target.value)} placeholder="Bijv. kolom, wiel" /></Veld>
+          <Veld label="Leverancier" breed>
+            <input id="cf-leverancier" className={`${mark("leverancier")}${vol("leverancier")}`} list="lev-lijst" value={c.leverancier || ""} onChange={(e) => zet("leverancier", e.target.value)} placeholder="Kies hieronder of typ" />
             <datalist id="lev-lijst">{leveranciers.map((l) => <option key={l} value={l} />)}</datalist>
           </Veld>
-          <Veld label="Inkoopnummer" hint={!c.inkoopnummer ? "Mag later — de claim krijgt dan een herinnering." : undefined}>
-            <input className={`mono${mark("inkoopnummer")}`} inputMode="numeric" value={c.inkoopnummer || ""} onChange={(e) => zet("inkoopnummer", e.target.value)} />
-          </Veld>
-          <Veld label="Voorzieningnummer"><input className={`mono${mark("voorziening")}`} value={c.voorziening || ""} onChange={(e) => zet("voorziening", e.target.value)} /></Veld>
-          <Veld label="Framenummer"><input className={`mono${mark("frame")}`} value={c.frame || ""} onChange={(e) => zet("frame", e.target.value)} /></Veld>
-          <Veld label="Aankoopdatum / bouwjaar"><input className={mark("aankoop")} value={c.aankoop || ""} onChange={(e) => zet("aankoop", e.target.value)} placeholder="dd-mm-jjjj of jaar" /></Veld>
-          <Veld label="Monteur">
-            <div className="segment" role="radiogroup" aria-label="Monteur">
+          {vaak.length > 0 && <div className="cf2-chips veld-breed" role="group" aria-label="Snel kiezen">{vaak.map((l) => (
+            <button key={l} type="button" aria-pressed={(c.leverancier || "").trim().toLowerCase() === l.toLowerCase()} onClick={() => zet("leverancier", l)}>{l}</button>))}</div>}
+          <div className="veld veld-breed"><span className="veld-label">Monteur</span>
+            <div className="cf2-keus" role="radiogroup" aria-label="Monteur">
               {(["binnen", "buiten"] as const).map((l) => (
                 <button key={l} type="button" role="radio" aria-checked={(c.locatie || "binnen") === l} onClick={() => zet("locatie", l)}>
                   {l === "binnen" ? "Binnenmonteur" : "Buitenmonteur"}
                 </button>
               ))}
             </div>
-          </Veld>
-          <Veld label="Storing" breed><textarea className={mark("storing")} rows={3} value={c.storing || ""} onChange={(e) => zet("storing", e.target.value)} placeholder="Wat is er kapot?" /></Veld>
+          </div>
         </div>
-      </fieldset>
+      </section>
 
-      <fieldset>
-        <legend>Claim</legend>
-        <div className="velden">
-          <Veld label="Bedrag" hint={vast && !bedragZelf ? <span className="t-turk">Vast bedrag {euro(vast.bedrag)} bij “{vast.woord}”</span> : "Leeg laten als het bedrag later volgt."}>
-            <div className="met-voor"><span>€</span>
-              <input className="mono" inputMode="decimal" value={!bedragZelf && vast ? String(vast.bedrag) : bedragTekst}
+      <section className="cf2-blok">
+        <h3><span className="cf2-ic" style={{ ["--k" as string]: "#3E4A66" }}><Icon naam="document" maat={17} /></span>Nummers</h3>
+        <div className="cf2-raster cf2-twee">
+          <Veld label="Inkoopnummer"><input id="cf-inkoopnummer" className={`mono${mark("inkoopnummer")}${vol("inkoopnummer")}`} inputMode="numeric" value={c.inkoopnummer || ""} onChange={(e) => zet("inkoopnummer", e.target.value)} placeholder="—" /></Veld>
+          <Veld label="Framenummer"><input id="cf-frame" className={`mono${mark("frame")}${vol("frame")}`} value={c.frame || ""} onChange={(e) => zet("frame", e.target.value)} placeholder="—" /></Veld>
+          <Veld label="Voorziening"><input className={`mono${mark("voorziening")}${vol("voorziening")}`} value={c.voorziening || ""} onChange={(e) => zet("voorziening", e.target.value)} placeholder="—" /></Veld>
+          <Veld label="Bouwjaar"><input className={`${mark("aankoop")}${vol("aankoop")}`} value={c.aankoop || ""} onChange={(e) => zet("aankoop", e.target.value)} placeholder="jaar of datum" /></Veld>
+        </div>
+      </section>
+
+      <section className="cf2-blok">
+        <h3><span className="cf2-ic" style={{ ["--k" as string]: "#1E9A5A" }}><Icon naam="euro" maat={17} /></span>Claim</h3>
+        <div className="cf2-raster">
+          <Veld label="Bedrag" breed hint={vast && !bedragZelf ? <span className="t-turk">Vast bedrag {euro(vast.bedrag)} bij “{vast.woord}”</span> : "Leeg laten als het bedrag later volgt."}>
+            <div className="cf2-bedrag"><span>€</span>
+              <input id="cf-bedrag" className={`mono${bedrag ? " vol" : ""}`} inputMode="decimal" value={!bedragZelf && vast ? String(vast.bedrag) : bedragTekst}
                 onChange={(e) => { setBedragTekst(e.target.value); setBedragZelf(true); }} placeholder="0,00" />
             </div>
           </Veld>
-          <Veld label="Maand"><input type="month" value={c.periode || ""} onChange={(e) => zet("periode", e.target.value)} required /></Veld>
-          <Veld label="Ingediend op"><input type="date" value={c.datum || ""} onChange={(e) => zet("datum", e.target.value || null)} /></Veld>
-          <Veld label="Status">
-            <select value={c.status || "nieuw"} onChange={(e) => zet("status", e.target.value as Status)}>
-              {(Object.keys(STATUS_LABEL) as Status[]).map((s) => <option key={s} value={s}>{STATUS_LABEL[s]}</option>)}
-            </select>
-          </Veld>
-          <label className="vinkje veld-breed">
+          <div className="cf2-raster cf2-twee veld-breed">
+            <Veld label="Maand"><input type="month" className={vol("periode")} value={c.periode || ""} onChange={(e) => zet("periode", e.target.value)} required /></Veld>
+            <Veld label="Ingediend op"><input id="cf-datum" type="date" className={vol("datum")} value={c.datum || ""} onChange={(e) => zet("datum", e.target.value || null)} /></Veld>
+          </div>
+          <div className="veld veld-breed"><span className="veld-label">Status</span>
+            <div className="cf2-status" role="radiogroup" aria-label="Status">
+              {(Object.keys(STATUS_LABEL) as Status[]).map((s) => (
+                <button key={s} type="button" role="radio" aria-checked={(c.status || "nieuw") === s} style={{ ["--k" as string]: STATUS_KLEUR[s] || "#3E4A66" }} onClick={() => zet("status", s)}><i />{STATUS_LABEL[s]}</button>))}
+            </div>
+          </div>
+          <label className="cf2-schakel veld-breed">
             <input type="checkbox" checked={!!c.uitbesteed} onChange={(e) => zet("uitbesteed", e.target.checked)} />
-            <span><b>Uitbesteed</b> — leverancier handelt zelf af, telt niet mee in de termijn</span>
+            <span className="cf2-knopje" aria-hidden="true" />
+            <span><b>Uitbesteed</b><small>Leverancier handelt zelf af, telt niet mee in de termijn</small></span>
           </label>
-          <Veld label="Bijzonderheden" breed><textarea rows={2} value={c.bijzonderheden || ""} onChange={(e) => zet("bijzonderheden", e.target.value)} /></Veld>
+          <Veld label="Bijzonderheden" breed><textarea rows={2} className={vol("bijzonderheden")} value={c.bijzonderheden || ""} onChange={(e) => zet("bijzonderheden", e.target.value)} placeholder="Optioneel" /></Veld>
         </div>
-      </fieldset>
+      </section>
 
       {dubbel.length > 0 && (
         <div className="melding melding-oker" role="alert">
@@ -128,9 +149,9 @@ export function ClaimForm({ start, knop, bezig, onBewaar, onAnnuleer, herkend }:
       )}
       {fout && <div className="melding melding-rood" role="alert"><Icon naam="waarschuwing" /><div>{fout}</div></div>}
 
-      <div className="formulier-voet">
-        {onAnnuleer && <button type="button" className="knop knop-zacht" onClick={onAnnuleer}>Annuleren</button>}
-        <button type="submit" className="knop knop-rood knop-groot" disabled={bezig}>{bezig ? "Bezig…" : knop} <Icon naam="pijl" maat={18} /></button>
+      <div className="cf2-voet">
+        {onAnnuleer && <button type="button" className="cf2-annuleer" onClick={onAnnuleer}>Annuleren</button>}
+        <button type="submit" className="cf2-opslaan" disabled={bezig}>{bezig ? "Bezig…" : knop} <Icon naam="vink" maat={18} /></button>
       </div>
     </form>
   );
