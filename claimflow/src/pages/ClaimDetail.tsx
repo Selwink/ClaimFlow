@@ -12,7 +12,6 @@ import { leesBestand, leesVelden } from "../lib/lgar";
 import { Icon } from "../components/Icon";
 import { Bovenschrift, Leeg, Sheet, StatusPil } from "../components/ui";
 import { TermRing } from "../components/TermRing";
-import { Fotos } from "../components/Fotos";
 import { logoVan } from "../lib/levlogo";
 import { Bonnen } from "../components/Bonnen";
 import { slaBonOp } from "../components/Bonnen";
@@ -120,7 +119,6 @@ export function ClaimDetail() {
             </div>
             {c.bijzonderheden && <p className="doorlopend t-zacht">{c.bijzonderheden}</p>}
           </section>
-          <Fotos claim={c} />
         </div>
 
         <div className="detail-zij">
