@@ -1017,3 +1017,8 @@ html[data-huis] .hd .hd-nu{box-shadow:inset 5px 0 0 #E8392F,0 22px 40px -26px rg
 html[data-huis] .hd .hd-nu :is(.hd-nu-k,a,button){border:2px solid #0E0F14 !important}
 html[data-huis] .hd :is(.hd-snel a,.hd-tt,.hd-direct>*){box-shadow:4px 4px 0 #0E0F14 !important}
 html[data-huis] .hd :is(.hd-snel a,.hd-tt,.hd-direct>*):active{box-shadow:1px 1px 0 #0E0F14 !important;transform:translate(3px,3px)}
+/* Home: randen en schaduwbalken wit in plaats van zwart */
+html[data-huis] .hd :is(.hd-snel a,.hd-tt,.hd-nu,.hd-reis,.hd-kaart,.hd-ban,.hd-direct>*,.hd-lijst){border-color:#fff !important}
+html[data-huis] .hd .hd-nu :is(.hd-nu-k,a,button){border-color:#fff !important}
+html[data-huis] .hd :is(.hd-snel a,.hd-tt,.hd-direct>*){box-shadow:4px 4px 0 #fff,0 14px 26px -14px rgba(40,30,90,.45) !important}
+html[data-huis] .hd :is(.hd-snel a,.hd-tt,.hd-direct>*):active{box-shadow:1px 1px 0 #fff !important}
