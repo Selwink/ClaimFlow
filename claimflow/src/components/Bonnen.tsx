@@ -28,8 +28,8 @@ export async function slaBonOp(claimId: string, file: File, wie: string): Promis
   return uit;
 }
 
-/** The receipt on the claim page: everyone can view it; administrators can add or remove one. */
-export function Bonnen({ claim }: { claim: Claim }) {
+/** The receipt on the claim page. With `ingebed` it sits inside the Gegevens card as a picture only, without the add option. */
+export function Bonnen({ claim, ingebed }: { claim: Claim; ingebed?: boolean }) {
   const { magBewerken, naam, bewaar } = useStore();
   const toast = useToast();
   const [bonnen, setBonnen] = useState<Foto[] | null>(null);
@@ -80,16 +80,17 @@ export function Bonnen({ claim }: { claim: Claim }) {
   const aantal = bonnen?.length ?? 0;
   const scan = (claim.notities || []).find((n) => n.t.startsWith("Claim vastgelegd uit"))?.t.replace(/^Claim vastgelegd uit (scan van )?/, "");
   const huidig = open != null && bonnen ? bonnen[open] : null;
+  const Wrap = ingebed ? "div" : "section";
   return (
-    <section className="kaart bonnen">
-      <div className="fotos-kop">
+    <Wrap className={ingebed ? "bonnen bon-ingebed" : "kaart bonnen"} aria-label={ingebed ? "Bon" : undefined}>
+      {!ingebed && <div className="fotos-kop">
         <h2 className="sectiekop">Bon{aantal > 1 ? ` · ${aantal} pagina’s` : ""}</h2>
         {magBewerken && (
           <button type="button" className="knop knop-zacht knop-klein" onClick={() => kies.current?.click()} disabled={bezig}>
             <Icon naam="document" maat={16} /> {bezig ? "Opslaan…" : aantal ? "Bon toevoegen" : "Bon koppelen"}
           </button>
         )}
-      </div>
+      </div>}
       <input ref={kies} type="file" accept=".pdf,application/pdf,image/*" hidden onChange={(e) => { void voegToe(e.target.files?.[0]); e.target.value = ""; }} />
       {fout && !bezig && (
         <div className="bon-fout" role="alert">
@@ -99,7 +100,7 @@ export function Bonnen({ claim }: { claim: Claim }) {
       )}
       {bonnen === null ? <div className="bonnen-raster"><span className="foto-laden bon-laden" /></div>
         : aantal === 0 && !bezig ? (
-          <DigitaleBon claim={claim} scan={scan} magBewerken={magBewerken} kies={() => kies.current?.click()} />
+          <DigitaleBon claim={claim} scan={scan} magBewerken={magBewerken && !ingebed} stil={ingebed} kies={() => kies.current?.click()} />
         ) : (
           <>
             {bonnen[0] && (
@@ -125,7 +126,7 @@ export function Bonnen({ claim }: { claim: Claim }) {
         voet={huidig && <>
           {aantal > 1 && <button type="button" className="knop knop-zacht" disabled={open === 0} onClick={() => setOpen((i) => Math.max(0, (i ?? 0) - 1))}>Vorige</button>}
           {aantal > 1 && <button type="button" className="knop knop-zacht" disabled={open === aantal - 1} onClick={() => setOpen((i) => Math.min(aantal - 1, (i ?? 0) + 1))}>Volgende</button>}
-          {magBewerken && <button type="button" className="knop knop-zacht" onClick={() => weg(huidig)}><Icon naam="prullenbak" maat={16} /> Verwijderen</button>}
+          {magBewerken && !ingebed && <button type="button" className="knop knop-zacht" onClick={() => weg(huidig)}><Icon naam="prullenbak" maat={16} /> Verwijderen</button>}
           <a className="knop knop-rood" href={huidig.data} download={`bon-${titelVan(claim).replace(/[^\w-]+/g, "-")}-${(open ?? 0) + 1}.jpg`}><Icon naam="download" maat={16} /> Downloaden</a>
         </>}>
         {huidig && <>
@@ -133,13 +134,13 @@ export function Bonnen({ claim }: { claim: Claim }) {
           <p className="t-zacht">{[datum(huidig.datum), huidig.wie].filter(Boolean).join(" · ")}</p>
         </>}
       </Sheet>
-    </section>
+    </Wrap>
   );
 }
 
 /** No receipt stored yet: a receipt-style card built from the claim's own details, so there is always something to look at.
  *  It says clearly that it is not the original, and administrators tap it to attach the real one. */
-function DigitaleBon({ claim, scan, magBewerken, kies }: { claim: Claim; scan?: string; magBewerken: boolean; kies: () => void }) {
+function DigitaleBon({ claim, scan, magBewerken, kies, stil }: { claim: Claim; scan?: string; magBewerken: boolean; kies: () => void; stil?: boolean }) {
   const regels: Array<[string, string | undefined]> = [
     ["Leverancier", claim.leverancier], ["Inkoopnummer", claim.inkoopnummer], ["Type", claim.type], ["Onderdeel", claim.onderdeel],
     ["Storing", claim.storing], ["Framenummer", claim.frame], ["Voorziening", claim.voorziening], ["Datum", claim.datum ? datum(claim.datum) : undefined],
@@ -153,11 +154,11 @@ function DigitaleBon({ claim, scan, magBewerken, kies }: { claim: Claim; scan?: 
         <span className="bon-digi-tot"><span>Bedrag</span><b>{bedrag}</b></span>
         <span className="bon-digi-tand" aria-hidden="true" />
       </button>
-      <p className="bon-digi-uitleg">
+      {!stil && <p className="bon-digi-uitleg">
         <Icon naam="waarschuwing" maat={15} />
         <span>{scan ? <>Dit is een weergave van de gegevens. De originele bon (<b>{scan}</b>) is niet bewaard.</> : "Dit is een weergave van de gegevens. De originele bon is nog niet gekoppeld."}
           {magBewerken ? " Tik op de bon of op Bon koppelen om de foto of pdf toe te voegen." : ""}</span>
-      </p>
+      </p>}
     </div>
   );
 }

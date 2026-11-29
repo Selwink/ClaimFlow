@@ -111,16 +111,17 @@ export function ClaimDetail() {
 
           {c.storing && <section className="kaart"><h2 className="sectiekop">Storing</h2><p className="doorlopend">{c.storing}</p></section>}
 
-          <Bonnen claim={c} />
-          <Fotos claim={c} />
-
-          <section className="kaart">
+          <section className="kaart gegevens-kaart">
             <h2 className="sectiekop">Gegevens</h2>
-            <dl className="feiten">
-              {feiten.filter(([, v]) => v).map(([k, v, mono]) => (<div key={k}><dt>{k}</dt><dd className={mono ? "mono" : undefined}>{v}</dd></div>))}
-            </dl>
+            <div className="gegevens-met-bon">
+              <Bonnen claim={c} ingebed />
+              <dl className="feiten">
+                {feiten.filter(([, v]) => v).map(([k, v, mono]) => (<div key={k}><dt>{k}</dt><dd className={mono ? "mono" : undefined}>{v}</dd></div>))}
+              </dl>
+            </div>
             {c.bijzonderheden && <p className="doorlopend t-zacht">{c.bijzonderheden}</p>}
           </section>
+          <Fotos claim={c} />
         </div>
 
         <div className="detail-zij">

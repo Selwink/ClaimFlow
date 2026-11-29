@@ -3,7 +3,6 @@ import { Link, matchPath, useLocation } from "react-router-dom";
 import type { Claim } from "../lib/types";
 import { useStore } from "../state/Store";
 import { geenBedrag, isOpen, titelVan } from "../lib/claims";
-import { useBonLijst } from "./Bonnen";
 import { Icon } from "./Icon";
 
 /** What is still missing on a claim, in the words the work planner uses. */
@@ -26,15 +25,14 @@ const markeer = (k: string) => { try { sessionStorage.setItem(k, "1"); } catch {
 export function OntbreektPop() {
   const { actief, magBewerken } = useStore();
   const loc = useLocation();
-  const bonnen = useBonLijst();
   const [weg, setWeg] = useState<string | null>(null);
   const claimId = matchPath("/claims/:id", loc.pathname)?.params.id;
-  const open = useMemo(() => actief.filter((c) => isOpen(c) && !c.uitbesteed).map((c) => ({ c, mist: ontbreekt(c, bonnen) })).filter((x) => x.mist.length), [actief, bonnen]);
+  const open = useMemo(() => actief.filter((c) => isOpen(c) && !c.uitbesteed).map((c) => ({ c, mist: ontbreekt(c) })).filter((x) => x.mist.length), [actief]);
 
   let sleutel = "", inhoud: JSX.Element | null = null;
   if (claimId) {
     const c = actief.find((x) => x.id === claimId);
-    const mist = c ? ontbreekt(c, bonnen) : [];
+    const mist = c ? ontbreekt(c) : [];
     sleutel = `cf-mist-${claimId}-${mist.join(",")}`;
     if (c && mist.length) inhoud = (
       <>
@@ -42,9 +40,7 @@ export function OntbreektPop() {
         <div className="om-t"><b>Nog niet compleet</b><small>Bij deze claim ontbreekt:</small>
           <div className="om-chips">{mist.map((m) => <span key={m}>{m}</span>)}</div></div>
         <div className="om-k">
-          {magBewerken && (mist.length === 1 && mist[0] === "Bon"
-            ? <button type="button" className="om-hoofd" onClick={() => { setWeg(sleutel); markeer(sleutel); document.querySelector(".bonnen")?.scrollIntoView({ behavior: "smooth", block: "center" }); }}>Bon koppelen</button>
-            : <Link to={`/claims/${c.id}/bewerken`} className="om-hoofd" onClick={() => markeer(sleutel)}>Nu aanvullen</Link>)}
+          {magBewerken && <Link to={`/claims/${c.id}/bewerken`} className="om-hoofd" onClick={() => markeer(sleutel)}>Nu aanvullen</Link>}
           <button type="button" className="om-later" onClick={() => { setWeg(sleutel); markeer(sleutel); }}>Later</button>
         </div>
       </>
