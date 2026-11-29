@@ -61,6 +61,7 @@ const MENU: Array<{ groep: string; items: Array<[string, string, IconNaam, strin
 
 /** Dropdown menu on the left of the top band: every page, grouped, opens below the button. */
 function MenuDropdown() {
+  const { magBewerken } = useStore();
   const [open, setOpen] = useState(false);
   const [pos, setPos] = useState<{ top: number; left: number }>({ top: 80, left: 16 });
   const loc = useLocation();
@@ -80,7 +81,10 @@ function MenuDropdown() {
       </button>
       {open && (
         <nav className="pf-menu-lijst" id="pf-menu-lijst" aria-label="Alle pagina's" style={{ top: pos.top, left: pos.left }}>
-          <div className="pf-menu-groep pf-menu-cam"><small>Snel</small><CameraZoek rij /></div>
+          <div className="pf-menu-groep pf-menu-snel"><small>Snel</small>
+            {magBewerken && <NavLink to="/nieuw" className="pf-menu-nieuw" style={{ ["--mk" as string]: "#D3261D" }}><i><Icon naam="plus" maat={18} /></i><span><b>Nieuwe claim</b><em>LGAR-bon scannen of invullen</em></span></NavLink>}
+            <span className="pf-menu-cam"><CameraZoek rij /></span>
+          </div>
           {MENU.map((g) => (
             <div key={g.groep} className="pf-menu-groep">
               <small>{g.groep}</small>
