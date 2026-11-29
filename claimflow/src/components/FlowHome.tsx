@@ -10,6 +10,8 @@ import { VelaTwin } from "./VelaTwin";
 import { NuDoen } from "./HuisDash";
 import { ClaimKaarten } from "./ClaimLijst";
 import { Icon } from "./Icon";
+import { Baan, type BaanClaim } from "./Baan";
+import { openPalet } from "./Palet";
 
 const DAGEN = ["zondag", "maandag", "dinsdag", "woensdag", "donderdag", "vrijdag", "zaterdag"];
 const Orb = ({ maat }: { maat: number }) => (
@@ -43,6 +45,8 @@ export function FlowHome() {
   // real activity from the claims' timelines: the logbook around Flow
   const log = useMemo(() => actief.flatMap((c) => (c.notities || []).map((n) => ({ c, n })))
     .sort((x, y) => (y.n.d || "").localeCompare(x.n.d || "")).slice(0, 4), [actief]);
+  const baan = useMemo<BaanClaim[]>(() => d.open.slice(0, 18).map((c) => overTermijn(c, inst.dagen)
+    ? { c, ring: 0, kleur: "#D3261D" } : statusVan(c) === "ingediend" ? { c, ring: 1, kleur: wachtOpVam(c) ? "#7C5AD6" : "#3FB2C6" } : { c, ring: 2, kleur: "#E8A91C" }), [d.open, inst.dagen]);
   const kleur = (t: string, naar?: string) => naar === "gehonoreerd" ? "#1E9A5A" : naar === "ingediend" ? "#3FB2C6" : naar === "afgewezen" ? "#D3261D" : /^VAM/.test(t) ? "#7C5AD6" : /^Claim/.test(t) ? "#D3261D" : "#E8A91C";
 
   return (
@@ -51,24 +55,26 @@ export function FlowHome() {
         <svg className="fx-lijnen" viewBox="0 0 1200 760" preserveAspectRatio="none" aria-hidden="true"><g fill="none" strokeWidth="1.5" strokeDasharray="4 8"><path d="M600 330C470 260 400 190 330 160" /><path d="M600 330C730 260 800 190 870 160" /><path d="M600 400C470 470 400 540 330 580" /><path d="M600 400C730 470 800 540 870 580" /></g></svg>
 
         <div className="fx-kern">
-          <Orb maat={180} />
+          <Baan claims={baan} kern={<Orb maat={150} />} />
+          <div className="baan-uitleg" aria-hidden="true"><span><i style={{ background: "#D3261D" }} />over termijn</span><span><i style={{ background: "#7C5AD6" }} />wacht op VAM</span><span><i style={{ background: "#3FB2C6" }} />ingediend</span><span><i style={{ background: "#E8A91C" }} />nieuw</span></div>
           <span className="fhm-ey">{DAGEN[vandaag.getDay()]} {vandaag.toLocaleDateString("nl-NL", { day: "numeric", month: "long" })} · Flow</span>
           <h1>{groet}{voornaam ? <>, <span className="fhm-irid">{voornaam}.</span></> : "."}</h1>
           <p className="fx-zin"><b>{flow}.</b>{d.vam.length ? <> <em>{d.vam.length} {d.vam.length === 1 ? "wacht" : "wachten"} op VAM.</em></> : null}</p>
+          <button type="button" className="fx-stem" onClick={openPalet}><span className="fx-mic" aria-hidden="true"><i /><i /><i /><i /></span>Zeg of typ iets tegen Flow…<kbd>Ctrl K</kbd></button>
           <div className="fhm-knoppen">
             <a href="#nu" className="fhm-btn">Wat vraagt Flow <Icon naam="pijl" maat={18} /></a>
             {magBewerken && <Link to="/nieuw" className="fhm-btn lt"><Icon naam="plus" maat={18} /> Claim</Link>}
           </div>
         </div>
 
-        <div className="fx-paneel p1">
+        <div className="fx-paneel hud p1">
           <div className="fhm-kop"><b>Logboek</b><span className="fx-live"><i />live</span></div>
           {log.length ? log.map(({ c, n }, i) => (
             <Link key={i} to={`/claims/${c.id}`} className="fx-log"><span className="t">{n.d ? korteDatum(n.d.slice(0, 10)) : ""}</span><i style={{ background: kleur(n.t, n.naar) }} /><span className="x"><b>{n.t.replace(/^VAM:\s*/, "VAM: ").slice(0, 60)}</b><small>{titelVan(c)}{n.w ? ` · ${n.w}` : ""}</small></span></Link>
           )) : <p className="fhm-leeg">Nog geen activiteit.</p>}
         </div>
 
-        <div className="fx-paneel p2">
+        <div className="fx-paneel hud p2">
           <div className="fhm-kop"><b>Digitale tweeling</b><span>{eerst ? "over termijn" : "alles goed"}</span></div>
           <div className="fx-tw">
             <VelaTwin className="fx-stoel" />
@@ -83,14 +89,14 @@ export function FlowHome() {
           </div>
         </div>
 
-        <div className="fx-paneel p3">
+        <div className="fx-paneel hud p3">
           <div className="fhm-kop"><b>Wacht op VAM</b><Link to="/claims?tab=vam">Alle →</Link></div>
           {d.vam.length ? d.vam.slice(0, 3).map((c) => (
             <Link key={c.id} to={`/claims/${c.id}`} className="fhm-rij"><i style={{ background: "#7C5AD6" }} /><span><b>{titelVan(c)}</b><small>{c.leverancier || "—"}</small></span><em>Bekijk</em></Link>
           )) : <p className="fhm-leeg">Niets open bij VAM.</p>}
         </div>
 
-        <div className="fx-paneel p4">
+        <div className="fx-paneel hud p4">
           <div className="fhm-kop"><b>Geld onderweg</b><span>{meervoud(d.onderweg.length, "claim", "claims")}</span></div>
           <b className="fx-groot">{euroKort(som(d.onderweg))}</b>
           <small className="fx-sub">{euroKort(gm.bedrag)} geclaimd deze maand · {d.graad ?? "—"}{d.graad != null ? "%" : ""} gehonoreerd</small>

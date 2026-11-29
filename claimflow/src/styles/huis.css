@@ -915,3 +915,36 @@ html[data-huis] .fhm{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:
   .fx .fhm-grid{grid-template-columns:minmax(0,1fr)}
 }
 .fx-tw{grid-template-columns:140px minmax(0,1fr)}.fx-stoel{width:140px}
+
+/* ===== Home 2050: claims in banen rond Flow, stembalk, HUD-panelen ===== */
+.fx-ruimte{min-height:880px}
+.fx-kern{width:min(540px,42%);top:48%;gap:10px}
+.baan{position:relative;width:100%;height:300px}
+.baan-kern{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5}
+.baan-ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;border:1.5px solid rgba(124,90,214,.28);box-shadow:0 0 18px rgba(63,178,198,.15),inset 0 0 18px rgba(124,90,214,.08)}
+.baan-ring.r0{border-color:rgba(211,38,29,.3)}.baan-ring.r2{border-style:dashed;border-color:rgba(232,169,28,.35)}
+.baan-licht{position:absolute;left:0;top:0;border:0;padding:0;border-radius:50%;cursor:pointer;will-change:transform;
+  background:radial-gradient(circle at 35% 30%,#fff 0,color-mix(in srgb,var(--k) 55%,#fff) 30%,var(--k) 70%);box-shadow:0 0 14px var(--k),0 0 30px color-mix(in srgb,var(--k) 50%,transparent)}
+.baan-label{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);white-space:nowrap;padding:5px 10px;border-radius:10px;font:700 12px 'Plus Jakarta Sans',sans-serif;color:#0E0F14;background:rgba(255,255,255,.94);box-shadow:0 10px 20px -10px rgba(40,30,90,.5);opacity:0;pointer-events:none;transition:opacity .2s}
+.baan-label small{display:block;font-weight:600;color:#6b6e7a}
+.baan-licht:hover .baan-label,.baan-licht:focus-visible .baan-label{opacity:1}
+.baan-uitleg{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;font-size:11.5px;font-weight:600;color:#4A4E5C}
+.baan-uitleg span{display:inline-flex;align-items:center;gap:6px}.baan-uitleg i{width:8px;height:8px;border-radius:50%}
+.fx-stem{display:flex;align-items:center;gap:12px;width:100%;max-width:440px;height:52px;padding:0 10px 0 14px;border:0;border-radius:999px;cursor:pointer;font:500 15px 'Plus Jakarta Sans',sans-serif;color:#4A4E5C;
+  background:rgba(255,255,255,.85);box-shadow:inset 0 0 0 1.5px rgba(124,90,214,.25),0 16px 30px -18px rgba(40,30,90,.5)}
+.fx-stem kbd{margin-left:auto;font:700 11px ui-monospace,monospace;padding:4px 8px;border-radius:8px;background:rgba(14,15,20,.06);color:#6b6e7a}
+.fx-mic{display:inline-flex;align-items:center;gap:3px;height:30px;padding:0 9px;border-radius:999px;background:linear-gradient(135deg,#7C5AD6,#3FB2C6)}
+.fx-mic i{width:3px;border-radius:3px;background:#fff;animation:fx-golf 1.1s ease-in-out infinite}
+.fx-mic i:nth-child(1){height:8px}.fx-mic i:nth-child(2){height:16px;animation-delay:-.3s}.fx-mic i:nth-child(3){height:11px;animation-delay:-.6s}.fx-mic i:nth-child(4){height:6px;animation-delay:-.9s}
+@keyframes fx-golf{50%{transform:scaleY(.4)}}
+@media(prefers-reduced-motion:reduce){.fx-mic i{animation:none}}
+/* holografische HUD-panelen */
+.fx-paneel.hud{overflow:hidden}
+.fx-paneel.hud::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:repeating-linear-gradient(180deg,rgba(124,90,214,.05) 0 1px,transparent 1px 4px),linear-gradient(120deg,rgba(255,255,255,.35),transparent 40%)}
+.fx-paneel.hud .fhm-kop b{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#4A4E5C}
+.fx-paneel.hud .fhm-kop b::before{content:"";display:inline-block;width:6px;height:6px;border-radius:2px;margin-right:8px;vertical-align:middle;background:linear-gradient(135deg,#7C5AD6,#3FB2C6)}
+.fx-groot{font-variant-numeric:tabular-nums}
+@media(max-width:1100px){.fx-kern{width:auto}.baan{height:280px}}
+@media(max-width:640px){.baan{height:230px}.fx-kern .fh-orb{width:96px !important;height:96px !important}.fx-stem kbd{display:none}.baan-uitleg{gap:8px;font-size:11px}}
+.baan-kern .fh-orb{display:block}.fh-orb{display:inline-block}.baan{height:320px}
+@media(max-width:640px){.baan{height:240px}.fx-kern{gap:8px}}
