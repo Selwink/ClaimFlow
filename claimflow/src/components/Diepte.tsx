@@ -3,7 +3,7 @@ import { useLocation } from "react-router-dom";
 
 /** Cards that get the 3D treatment. Home's living-room card and banner keep their own tilt. */
 const KAART = ".inhoud :is(.kaart,.levkaart,.kpi,.tabelkader,.instelrij,.bord-kol,.mc,.teller,.hd-nu,.hd-reis,.hd-lijst,.hd-tt,.hd-rij,.wb-dringend,.uitb-kop,.kaartlijst>li)";
-const KANTEL = ".inhoud :is(.kaart,.levkaart,.kpi,.mc,.teller,.hd-nu,.hd-reis,.hd-lijst,.hd-tt,.kaartlijst .taak)";
+const KANTEL = ".inhoud :is(.kaart,.levkaart,.kpi,.mc,.teller,.hd-nu,.hd-reis,.hd-lijst,.hd-tt,.kaartlijst .taak,.kaartlijst .ck)";
 
 /**
  * 3D movement over the whole app:

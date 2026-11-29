@@ -9,7 +9,6 @@ import { ClaimKaarten, ClaimTabel, sorteer, type Sortering, type SorteerVeld } f
 import { Icon } from "../components/Icon";
 import { Leeg, PaginaKop } from "../components/ui";
 import { useBreed } from "../lib/useBreed";
-import { Optel } from "../components/Optel";
 import { ClaimPaneel } from "../components/ClaimPaneel";
 
 const TABS = [
@@ -40,6 +39,7 @@ export function Claims() {
   const breed = useBreed();
   const [paneel, setPaneel] = useState<string | null>(null);
   const stopKiezen = () => { setGekozen(new Set()); setKiesModus(false); };
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   const zetParam = (k: string, v: string) => {
     const p = new URLSearchParams(params);
@@ -48,6 +48,8 @@ export function Claims() {
     setGekozen(new Set());
   };
 
+  const actieveFilters = (periode ? 1 : 0) + (lev ? 1 : 0) + (groep !== "geen" ? 1 : 0) + (sortering.veld !== "dagen" ? 1 : 0);
+  const wisFilters = () => { const p = new URLSearchParams(params); p.delete("periode"); p.delete("lev"); setParams(p, { replace: true }); setGroep("geen"); setSortering({ veld: "dagen", omhoog: false }); };
   const periodes = useMemo(() => [...new Set(actief.map((c) => c.periode).filter(isPeriode))].sort().reverse() as string[], [actief]);
   const leveranciers = useMemo(() => [...new Set(actief.map((c) => c.leverancier || "").filter(Boolean))].sort(), [actief]);
 
@@ -91,51 +93,71 @@ export function Claims() {
         {magBewerken && <Link to="/nieuw" className="knop knop-rood alleen-desktop"><Icon naam="plus" maat={18} /> Nieuwe claim</Link>}
       </PaginaKop>
 
-      <div className="zoekbalk">
-        <Icon naam="zoek" maat={18} />
-        <input type="search" value={zoek} onChange={(e) => setZoek(e.target.value)} placeholder="Zoek op naam, leverancier of nummer" aria-label="Zoeken" />
+      <div className="cl-zoek">
+        <label className="cl-zoekveld"><Icon naam="zoek" maat={18} />
+          <input type="search" value={zoek} onChange={(e) => setZoek(e.target.value)} placeholder="Zoek op naam, leverancier of nummer" aria-label="Zoeken" />
+        </label>
+        <button type="button" className={`cl-filterknop${filtersOpen ? " open" : ""}`} aria-expanded={filtersOpen} aria-controls="cl-filters" onClick={() => setFiltersOpen((o) => !o)}>
+          <Icon naam="filter" maat={18} /><span>Filters</span>{actieveFilters > 0 && <em>{actieveFilters}</em>}
+        </button>
       </div>
 
-      <div className="chiprij" role="group" aria-label="Maand">
-        <button type="button" className="pil" aria-pressed={!periode} onClick={() => zetParam("periode", "")}>Alle maanden</button>
-        {periodes.slice(0, 8).map((p) => (
-          <button key={p} type="button" className="pil" aria-pressed={periode === p} onClick={() => zetParam("periode", periode === p ? "" : p)}>{periodKort(p)}</button>
-        ))}
-      </div>
-
-      <div className="teller" role="tablist" aria-label="Status">
+      <div className="cl-status" role="tablist" aria-label="Status">
         {tellers.map((t) => (
-          <button key={t.id} type="button" role="tab" aria-selected={tab === t.id} className={`teller-vak vak-${t.id}${t.n ? " heeft" : ""}`} onClick={() => zetParam("tab", t.id === "alle" ? "" : t.id)}>
-            <span className="teller-label">{t.label}</span>
-            <b><Optel waarde={t.n} ms={700} /></b>
-            <span className="teller-sub">{euroKort(t.bedrag)}</span>
+          <button key={t.id} type="button" role="tab" aria-selected={tab === t.id} className={`cl-tab cl-tab-${t.id}`} onClick={() => zetParam("tab", t.id === "alle" ? "" : t.id)}>
+            <span>{t.label}</span><b>{t.n}</b>
           </button>
         ))}
       </div>
 
-      <div className="werkbalk">
-        <select value={lev} onChange={(e) => zetParam("lev", e.target.value)} aria-label="Leverancier" className="pil pil-select">
-          <option value="">Alle leveranciers</option>
-          {leveranciers.map((l) => <option key={l} value={l}>{l}</option>)}
-        </select>
-        <div className="chiprij alleen-mobiel" role="group" aria-label="Sorteren">
-          {SORT_CHIPS.map((s) => (
-            <button key={s.veld} type="button" className="pil" aria-pressed={sortering.veld === s.veld}
-              onClick={() => setSortering({ veld: s.veld, omhoog: sortering.veld === s.veld ? !sortering.omhoog : s.veld === "titel" || s.veld === "leverancier" })}>
-              {s.label}{sortering.veld === s.veld && (sortering.omhoog ? " ↑" : " ↓")}
-            </button>
-          ))}
+      {filtersOpen && (
+        <div className="cl-filters" id="cl-filters">
+          <div className="cl-f-rij"><span className="cl-f-lab">Maand</span>
+            <div className="chiprij" role="group" aria-label="Maand">
+              <button type="button" className="pil" aria-pressed={!periode} onClick={() => zetParam("periode", "")}>Alle</button>
+              {periodes.slice(0, 8).map((p) => (
+                <button key={p} type="button" className="pil" aria-pressed={periode === p} onClick={() => zetParam("periode", periode === p ? "" : p)}>{periodKort(p)}</button>
+              ))}
+            </div>
+          </div>
+          <div className="cl-f-rij"><span className="cl-f-lab">Leverancier</span>
+            <select value={lev} onChange={(e) => zetParam("lev", e.target.value)} aria-label="Leverancier" className="pil pil-select">
+              <option value="">Alle leveranciers</option>
+              {leveranciers.map((l) => <option key={l} value={l}>{l}</option>)}
+            </select>
+          </div>
+          <div className="cl-f-rij"><span className="cl-f-lab">Sorteren</span>
+            <div className="chiprij" role="group" aria-label="Sorteren">
+              {SORT_CHIPS.map((x) => (
+                <button key={x.veld} type="button" className="pil" aria-pressed={sortering.veld === x.veld}
+                  onClick={() => setSortering({ veld: x.veld, omhoog: sortering.veld === x.veld ? !sortering.omhoog : x.veld === "titel" || x.veld === "leverancier" })}>
+                  {x.label}{sortering.veld === x.veld && (sortering.omhoog ? " ↑" : " ↓")}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="cl-f-rij"><span className="cl-f-lab">Weergave</span>
+            <div className="segment segment-klein" role="radiogroup" aria-label="Groeperen">
+              {([["geen", "Lijst"], ["maand", "Per maand"], ["leverancier", "Per leverancier"]] as const).map(([g, l]) => (
+                <button key={g} type="button" role="radio" aria-checked={groep === g} onClick={() => setGroep(g)}>{l}</button>
+              ))}
+            </div>
+          </div>
+          <div className="cl-f-voet">
+            {magBewerken && !breed && <button type="button" className="pil" aria-pressed={kiesModus} onClick={() => (kiesModus ? stopKiezen() : setKiesModus(true))}>{kiesModus ? "Klaar met selecteren" : "Meerdere selecteren"}</button>}
+            {actieveFilters > 0 && <button type="button" className="cl-wis" onClick={wisFilters}>Filters wissen</button>}
+          </div>
         </div>
-        {magBewerken && !breed && (
-          <button type="button" className="pil" aria-pressed={kiesModus} onClick={() => (kiesModus ? stopKiezen() : setKiesModus(true))}>
-            {kiesModus ? "Klaar" : "Selecteren"}
-          </button>
-        )}
-        <div className="segment segment-klein" role="radiogroup" aria-label="Groeperen">
-          {([["geen", "Lijst"], ["maand", "Per maand"], ["leverancier", "Per leverancier"]] as const).map(([g, l]) => (
-            <button key={g} type="button" role="radio" aria-checked={groep === g} onClick={() => setGroep(g)}>{l}</button>
-          ))}
-        </div>
+      )}
+
+      <div className="cl-uitkomst">
+        <span><b>{meervoud(lijst.length, "claim", "claims")}</b> · {euroKort(som(lijst))}</span>
+        {!filtersOpen && <span className="cl-actief">
+          {periode && <button type="button" onClick={() => zetParam("periode", "")}>{periodKort(periode)} ✕</button>}
+          {lev && <button type="button" onClick={() => zetParam("lev", "")}>{lev} ✕</button>}
+          {groep !== "geen" && <button type="button" onClick={() => setGroep("geen")}>{groep === "maand" ? "Per maand" : "Per leverancier"} ✕</button>}
+          <small>{SORT_CHIPS.find((x) => x.veld === sortering.veld)?.label.toLowerCase()} {sortering.omhoog ? "↑" : "↓"}</small>
+        </span>}
       </div>
 
       {lijst.length === 0 ? (

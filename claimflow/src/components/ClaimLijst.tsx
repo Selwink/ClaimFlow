@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import type { Claim } from "../lib/types";
-import { dagenOpen, geenBedrag, isOpen, labelVan, overTermijn, som, statusVan, titelVan } from "../lib/claims";
+import { dagenOpen, geenBedrag, isOpen, labelVan, levKleur, levLetters, overTermijn, som, statusVan, titelVan } from "../lib/claims";
 import { euro, euroKort, periodLabel } from "../lib/format";
 import { Icon } from "./Icon";
 import { StatusPil } from "./ui";
@@ -126,33 +126,49 @@ export function ClaimTabel({ claims, termijn, geselecteerd, wissel, alles, sorte
   );
 }
 
-/** Phone card list, matching the "Vandaag" task items in the concept. */
+function Avatar({ naam }: { naam?: string }) {
+  const logo = logoVan(naam);
+  return logo ? <span className="ck-av ck-av-logo" aria-hidden="true"><img src={logo} alt="" loading="lazy" /></span>
+    : <span className="ck-av" style={{ background: levKleur(naam) }} aria-hidden="true">{levLetters(naam || "?")}</span>;
+}
+
+/** Phone card list: supplier, title, numbers, amount + status, and a deadline bar for open claims. */
 export function ClaimKaarten({ claims, termijn, geselecteerd, wissel, kiesModus }: LijstProps) {
   const nav = useNavigate();
   const metBon = useBonLijst();
   return (
-    <ul className="kaartlijst">
+    <ul className="kaartlijst ck-lijst">
       {claims.map((c) => {
         const l = labelVan(c, termijn);
         const d = dagenOpen(c);
         const kies = !!wissel && (kiesModus || !!geselecteerd?.size);
+        const loopt = isOpen(c) && !!d && !c.uitbesteed;
+        const laat = overTermijn(c, termijn);
+        const deel = loopt ? Math.min(100, (d!.dagen / termijn) * 100) : 0;
+        const gekozen = !!geselecteerd?.has(c.id);
         return (
-          <li key={c.id} className={metBon.has(c.id) ? "met-bon" : undefined}>
-            <button type="button" className={`taak taak-st-${statusVan(c)}${c.uitbesteed ? " taak-uit" : ""}${overTermijn(c, termijn) ? " taak-laat" : ""}${geselecteerd?.has(c.id) ? " taak-gekozen" : ""}`}
-              aria-pressed={kies ? !!geselecteerd?.has(c.id) : undefined}
+          <li key={c.id}>
+            <button type="button" className={`ck ck-${l.toon}${laat ? " ck-laat" : ""}${gekozen ? " ck-gekozen" : ""}`}
+              aria-pressed={kies ? gekozen : undefined}
               onClick={() => (kies && wissel ? wissel(c.id) : nav(`/claims/${c.id}`))}
               onContextMenu={(e) => { if (wissel) { e.preventDefault(); wissel(c.id); } }}>
-              <span className={`taak-ic ic-${l.toon}`} style={isOpen(c) && d && !c.uitbesteed ? { ["--deel" as string]: `${Math.min(100, (d.dagen / termijn) * 100)}%` } : undefined}>
-                {geselecteerd?.has(c.id) ? <Icon naam="vink" /> : isOpen(c) && d && !c.uitbesteed ? <span className="taak-dagen">{d.dagen}d</span> : <Icon naam={isOpen(c) ? "klok" : "vink"} maat={18} />}
-              </span>
-              <span className="taak-t">
+              {kies ? <span className={`ck-kies${gekozen ? " aan" : ""}`} aria-hidden="true">{gekozen && <Icon naam="vink" maat={16} />}</span> : <Avatar naam={c.leverancier} />}
+              <span className="ck-t">
                 <b>{titelVan(c)}</b>
-                <span>{[c.leverancier, geenBedrag(c) ? "bedrag volgt" : euroKort(c.bedrag), c.inkoopnummer ? `ink ${c.inkoopnummer}` : "geen inkoopnr", c.frame ? `frame ${c.frame}` : "geen frame"].filter(Boolean).join(" · ")}</span>
+                <small>{c.leverancier || "Geen leverancier"}{c.inkoopnummer ? <> · <span className="mono">ink {c.inkoopnummer}</span></> : <> · <em>geen inkoopnr</em></>}</small>
               </span>
-              {logoVan(c.leverancier) && <span className="taak-logo" aria-hidden="true"><img src={logoVan(c.leverancier)!} alt="" loading="lazy" /></span>}
-              <span className={`chip chip-${l.toon}`}>{l.tekst.replace(/ \d+ d$/, "")}</span>
+              <span className="ck-r">
+                <b className="ck-bedrag">{geenBedrag(c) ? "—" : euroKort(c.bedrag)}</b>
+                <span className={`chip chip-${l.toon}`}>{l.tekst.replace(/ \d+ d$/, "")}</span>
+              </span>
+              {loopt && (
+                <span className="ck-termijn" aria-label={`${d!.dagen} van ${termijn} dagen`}>
+                  <i style={{ width: `${deel}%` }} />
+                  <small>{laat ? `${d!.dagen - termijn} ${d!.dagen - termijn === 1 ? "dag" : "dagen"} over de termijn` : `nog ${termijn - d!.dagen} ${termijn - d!.dagen === 1 ? "dag" : "dagen"} · ${d!.dagen}/${termijn}`}</small>
+                </span>
+              )}
             </button>
-            {metBon.has(c.id) && <BonKnop claim={c} />}
+            {metBon.has(c.id) && <BonKnop claim={c} klein />}
           </li>
         );
       })}
