@@ -5,6 +5,9 @@ import { euro, euroKort, periodLabel } from "../lib/format";
 import { Icon } from "./Icon";
 import { StatusPil } from "./ui";
 import { logoVan } from "../lib/levlogo";
+import { useMemo } from "react";
+import { useStore } from "../state/Store";
+import { VAM_KLEUR, VAM_KORT, doorlooptijden, korteDatum, vamVan, verwachtBinnen, wachtOpVam } from "../lib/vam";
 
 export type SorteerVeld = "titel" | "leverancier" | "inkoopnummer" | "bedrag" | "status" | "dagen";
 export interface Sortering { veld: SorteerVeld; omhoog: boolean }
@@ -133,6 +136,8 @@ function Avatar({ naam }: { naam?: string }) {
 /** Phone card list: supplier, title, numbers, amount + status, and a deadline bar for open claims. */
 export function ClaimKaarten({ claims, termijn, geselecteerd, wissel, kiesModus }: LijstProps) {
   const nav = useNavigate();
+  const { actief } = useStore();
+  const door = useMemo(() => doorlooptijden(actief), [actief]);
   return (
     <ul className="kaartlijst ck-lijst">
       {claims.map((c) => {
@@ -143,6 +148,8 @@ export function ClaimKaarten({ claims, termijn, geselecteerd, wissel, kiesModus 
         const laat = overTermijn(c, termijn);
         const deel = loopt ? Math.min(100, (d!.dagen / termijn) * 100) : 0;
         const gekozen = !!geselecteerd?.has(c.id);
+        const vam = vamVan(c);
+        const verwacht = verwachtBinnen(c, door);
         return (
           <li key={c.id}>
             <button type="button" className={`ck ck-${l.toon}${laat ? " ck-laat" : ""}${gekozen ? " ck-gekozen" : ""}`}
@@ -153,6 +160,8 @@ export function ClaimKaarten({ claims, termijn, geselecteerd, wissel, kiesModus 
               <span className="ck-t">
                 <b>{titelVan(c)}</b>
                 <small>{c.leverancier || "Geen leverancier"}{c.inkoopnummer ? <> · <span className="mono">ink {c.inkoopnummer}</span></> : <> · <em>geen inkoopnr</em></>}</small>
+                {vam ? <span className="ck-vam" style={{ ["--k" as string]: VAM_KLEUR[vam.soort] }}>◆ VAM: {VAM_KORT[vam.soort].toLowerCase()}</span>
+                  : wachtOpVam(c) ? <span className="ck-vam" style={{ ["--k" as string]: VAM_KLEUR.info }}>◆ wacht op VAM</span> : null}
               </span>
               <span className="ck-r">
                 <b className="ck-bedrag">{geenBedrag(c) ? "—" : euroKort(c.bedrag)}</b>
@@ -161,7 +170,7 @@ export function ClaimKaarten({ claims, termijn, geselecteerd, wissel, kiesModus 
               {loopt && (
                 <span className="ck-termijn" aria-label={`${d!.dagen} van ${termijn} dagen`}>
                   <i style={{ width: `${deel}%` }} />
-                  <small>{laat ? `${d!.dagen - termijn} ${d!.dagen - termijn === 1 ? "dag" : "dagen"} over de termijn` : `nog ${termijn - d!.dagen} ${termijn - d!.dagen === 1 ? "dag" : "dagen"} · ${d!.dagen}/${termijn}`}</small>
+                  <small>{laat ? `${d!.dagen - termijn} ${d!.dagen - termijn === 1 ? "dag" : "dagen"} over de termijn` : `nog ${termijn - d!.dagen} ${termijn - d!.dagen === 1 ? "dag" : "dagen"} · ${d!.dagen}/${termijn}`}{verwacht && <b className="ck-verwacht"> · geld ± {korteDatum(verwacht)}</b>}</small>
                 </span>
               )}
             </button>
