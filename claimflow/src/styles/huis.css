@@ -866,3 +866,52 @@ html[data-huis] .fhm{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:
   .fhm-btn{flex:1;justify-content:center}
 }
 @media(max-width:520px){.fhm-call span{display:none}.fhm-call.c2{left:6px;top:8px}.fhm-call.c1{right:6px;top:auto;bottom:22px}.fhm-ey{font-size:11px;letter-spacing:.1em}}
+
+/* ===== Home 2035: Flow in het midden, panelen in de ruimte ===== */
+.fx-ruimte{position:relative;min-height:760px;border-radius:34px;padding:24px;
+  background:radial-gradient(50% 45% at 50% 46%,rgba(124,90,214,.16),transparent 70%),linear-gradient(145deg,rgba(255,255,255,.4),rgba(255,255,255,.12));box-shadow:inset 0 0 0 1px rgba(255,255,255,.7)}
+.fx-ruimte::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background-image:radial-gradient(rgba(14,15,20,.07) 1px,transparent 1px);background-size:22px 22px;-webkit-mask:radial-gradient(60% 60% at 50% 50%,#000,transparent);mask:radial-gradient(60% 60% at 50% 50%,#000,transparent)}
+.fx-lijnen{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.fx-lijnen path{stroke:rgba(124,90,214,.35);animation:fx-stroom 1.6s linear infinite}
+@keyframes fx-stroom{to{stroke-dashoffset:-24}}
+.fx-kern{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);z-index:2;width:min(440px,40%);display:grid;justify-items:center;text-align:center;gap:12px}
+.fx-kern h1{margin:6px 0 0 !important;font-size:clamp(30px,3.2vw,44px) !important}
+.fx-zin{margin:0;font-size:clamp(17px,1.6vw,21px);line-height:1.3;color:#0E0F14}
+.fx-zin b{font-weight:800}.fx-zin em{font-style:normal;font-weight:800;background:linear-gradient(95deg,#D3261D,#7C5AD6 50%,#3FB2C6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fx-kern .fhm-knoppen{justify-content:center;margin-top:6px}
+.fx-paneel{position:absolute;z-index:3;width:min(340px,30%);padding:16px 18px;border-radius:26px;
+  background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(255,255,255,.4));-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:inset 0 2px 0 #fff,0 34px 56px -34px rgba(40,30,90,.55);animation:fx-zweef 7s ease-in-out infinite}
+.fx-paneel::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;background:linear-gradient(120deg,#fff,rgba(124,90,214,.6),rgba(63,178,198,.55),rgba(246,160,182,.7),#fff);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.fx-paneel.p1{left:24px;top:24px}.fx-paneel.p2{right:24px;top:24px;animation-delay:-2s}
+.fx-paneel.p3{left:24px;bottom:24px;animation-delay:-4s}.fx-paneel.p4{right:24px;bottom:24px;animation-delay:-1s}
+@keyframes fx-zweef{50%{transform:translateY(-8px)}}
+@media(prefers-reduced-motion:reduce){.fx-paneel,.fx-lijnen path{animation:none}}
+.fx-live{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#1E9A5A !important}
+.fx-live i{width:8px;height:8px;border-radius:50%;background:#1E9A5A;box-shadow:0 0 0 4px rgba(30,154,90,.18)}
+.fx-log{display:grid;grid-template-columns:48px 12px minmax(0,1fr);gap:10px;align-items:start;padding:8px 0;text-decoration:none;color:#0E0F14 !important}
+.fx-log .t{font-size:11px;color:#8E9099;padding-top:2px;white-space:nowrap}
+.fx-log>i{width:12px;height:12px;border-radius:50%;margin-top:3px;box-shadow:0 0 0 4px rgba(255,255,255,.85)}
+.fx-log .x{display:grid;min-width:0}.fx-log b{font-size:13px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.fx-log small{font-size:11.5px;color:#6b6e7a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fx-tw{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:center}
+.fx-stoel{width:120px;height:auto}
+.fx-tw-t{display:grid;text-decoration:none;color:#0E0F14 !important}.fx-tw-t b{font-size:15px;line-height:1.25}.fx-tw-t small{font-size:12px;color:#6b6e7a}
+.fx-lijst{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:5px;font-size:12.5px;color:#4A4E5C}
+.fx-lijst li{display:flex;align-items:center;gap:8px}.fx-lijst i{width:9px;height:9px;border-radius:50%}
+.fx-groot{display:block;font-size:clamp(30px,3vw,40px);font-weight:800;letter-spacing:-.04em;margin:4px 0 2px}
+.fx-sub{font-size:12.5px;color:#6b6e7a}
+.fx-staaf{display:flex;align-items:flex-end;gap:5px;height:46px;margin-top:12px}
+.fx-staaf i{flex:1;border-radius:6px;background:linear-gradient(180deg,#7C5AD6,#3FB2C6);opacity:calc(.45 + var(--i) * .07)}
+.fx .fhm-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:1100px){
+  .fx-ruimte{min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:18px}
+  .fx-lijnen{display:none}
+  .fx-kern{position:static;transform:none;width:auto;grid-column:1/-1;padding:10px 0 6px}
+  .fx-paneel{position:relative;inset:auto !important;width:auto}
+}
+@media(max-width:640px){
+  .fx-ruimte{grid-template-columns:minmax(0,1fr);padding:12px;border-radius:28px}
+  .fx-kern .fh-orb{width:120px !important;height:120px !important}
+  .fx-paneel.p1{order:3}.fx-paneel.p2{order:1}.fx-paneel.p3{order:2}.fx-paneel.p4{order:0}
+  .fx .fhm-grid{grid-template-columns:minmax(0,1fr)}
+}
+.fx-tw{grid-template-columns:140px minmax(0,1fr)}.fx-stoel{width:140px}
