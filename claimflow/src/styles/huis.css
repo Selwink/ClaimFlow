@@ -410,3 +410,31 @@ html body .pf-menu-lijst{z-index:1000 !important;background:#FFFFFF !important;o
 .lg3-hoek i{display:block;width:26px;height:2px;margin-top:8px;background:#D3261D}
 @media (max-width:520px){.lg3-hoek{display:none}.lg3-logo{width:140px;height:140px;border-radius:38px}.lg3-logo svg{width:76px;height:76px}}
 @media (prefers-reduced-motion:reduce){.lg3-kaart.schud{animation:none}}
+
+/* Nu doen met acties */
+.hd-nu-acties{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.hd-nu .hd-nu-k{border:0;cursor:pointer;font-family:inherit;text-decoration:none}
+.hd-nu-geel .hd-nu-k{background:#121318}
+.hd-nu-z{display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:36px;padding:0 12px;border-radius:10px;border:1px solid rgba(18,19,24,.12);background:rgba(255,255,255,.6);color:#121318 !important;font:600 13px 'Plus Jakarta Sans',sans-serif;cursor:pointer;text-decoration:none}
+.hd-nu-taak{animation:hd-nu-in .45s cubic-bezier(.2,.9,.25,1.1) both}
+@keyframes hd-nu-in{from{opacity:0;transform:translateX(24px)}}
+.hd-nu-k:disabled{opacity:.6}
+@media (max-width:600px){.hd-nu-acties{grid-column:1/-1;justify-content:flex-start}.hd-nu{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.hd-nu-taak{animation:none}}
+
+/* gekleurde iconen per pagina in het menu */
+.pf-menu-lijst a i{color:var(--mk,#5B5D66) !important;background:color-mix(in srgb,var(--mk,#8E9099) 13%,#fff) !important;box-shadow:inset 0 1px 0 #fff,0 4px 10px -6px var(--mk,#000) !important}
+.pf-menu-lijst a.active{background:color-mix(in srgb,var(--mk,#D3261D) 9%,transparent) !important}
+.pf-menu-lijst a.active i{background:var(--mk,#D3261D) !important;color:#fff !important}
+/* camera-zoekknop naast de zoekbalk */
+.pf-cam{order:2;flex:none;width:46px;height:46px;border-radius:14px;border:1px solid rgba(255,255,255,.8);display:grid;place-items:center;cursor:pointer;color:#0E6B80;background:linear-gradient(145deg,rgba(255,255,255,.7),rgba(255,255,255,.35));box-shadow:inset 0 1px 0 #fff,0 6px 14px -8px rgba(18,19,24,.35)}
+.pf-cam.bezig{animation:pfcam 1s ease-in-out infinite}
+@keyframes pfcam{50%{opacity:.5}}
+
+.pf-cam{order:3}
+.pf-cam-rij{display:flex;align-items:center;gap:12px;width:100%;padding:8px 10px;border:0;border-radius:12px;background:none;cursor:pointer;text-align:left;font-family:inherit;color:#121318}
+.pf-cam-rij:hover{background:rgba(14,107,128,.07)}
+.pf-cam-rij i{width:34px;height:34px;flex:none;border-radius:10px;display:grid;place-items:center;color:#0E6B80;background:color-mix(in srgb,#0E6B80 13%,#fff);box-shadow:inset 0 1px 0 #fff,0 4px 10px -6px #0E6B80}
+.pf-cam-rij span{display:grid}.pf-cam-rij b{font-weight:700;font-size:14px}.pf-cam-rij em{font-style:normal;font-size:12px;color:#8E9099}
+@media (max-width:700px){.pf-band .pf-cam{display:none !important}}
+@media (min-width:701px){.pf-menu-cam{display:none}}

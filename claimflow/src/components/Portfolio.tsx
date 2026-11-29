@@ -10,7 +10,49 @@ import { LogoMerk } from "./LogoMerk";
 import { SnelZoek } from "./SnelZoek";
 import { openPalet } from "./Palet";
 import type { IconNaam } from "./Icon";
+import { useNavigate } from "react-router-dom";
+import { useToast } from "../state/Toast";
 
+/** Find a claim by pointing the camera at the frame-number sticker (or a receipt): reads the text and matches frame, purchase, provision or claim number. */
+function CameraZoek({ rij }: { rij?: boolean }) {
+  const { actief } = useStore();
+  const nav = useNavigate();
+  const toast = useToast();
+  const inp = useRef<HTMLInputElement>(null);
+  const [bezig, setBezig] = useState(false);
+  const norm = (v?: string | null) => (v || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  const lees = async (f?: File | null) => {
+    if (!f) return;
+    setBezig(true); toast("Sticker wordt gelezen…");
+    try {
+      const { leesBestand } = await import("../lib/lgar");
+      const { tekst } = await leesBestand(f);
+      const tokens = [...new Set(tekst.toUpperCase().split(/[^A-Z0-9-]+/).map(norm).filter((t) => t.length >= 5))];
+      const raak = actief.filter((c) => [c.frame, c.inkoopnummer, c.voorziening, c.nummer].map(norm).some((v) => v.length >= 5 && tokens.some((t) => t.includes(v) || v.includes(t))));
+      if (raak.length === 1) { toast(`Gevonden: ${titelVan(raak[0])}`); nav(`/claims/${raak[0].id}`); }
+      else if (raak.length > 1) { toast(`${raak.length} claims gevonden`); nav(`/claims?zoek=${encodeURIComponent(tokens[0] || "")}`); }
+      else toast(tokens.length ? `Geen claim gevonden voor ${tokens.slice(0, 2).join(", ")}` : "Geen nummer gelezen. Probeer dichterbij en met meer licht.");
+    } catch { toast("Lezen lukte niet. Probeer het nog eens."); }
+    finally { setBezig(false); }
+  };
+  return (
+    <>
+      {rij ? (
+        <button type="button" className="pf-cam-rij" onClick={() => inp.current?.click()} disabled={bezig} style={{ ["--mk" as string]: "#0E6B80" }}>
+          <i><Icon naam="camera" maat={18} /></i><span><b>Zoek met camera</b><em>Richt op de framenummer-sticker</em></span>
+        </button>
+      ) : (
+        <button type="button" className={`pf-cam${bezig ? " bezig" : ""}`} onClick={() => inp.current?.click()} disabled={bezig} aria-label="Zoek een claim met de camera (framenummer)" title="Zoek met de camera">
+          <Icon naam="camera" maat={19} />
+        </button>
+      )}
+      <input ref={inp} type="file" accept="image/*" capture="environment" hidden onChange={(e) => { void lees(e.target.files?.[0]); e.target.value = ""; }} />
+    </>
+  );
+}
+
+/** Every page gets its own Medipoint colour. */
+const KLEUR: Record<string, string> = { "/": "#D3261D", "/claims": "#3FB2C6", "/bord": "#7C5AD6", "/notities": "#E8A91C", "/leveranciers": "#3E4A66", "/uitbesteed": "#C9478E", "/rapportage": "#1E9A5A", "/datums": "#F08A3C", "/assistent": "#5A8DEE", "/prullenbak": "#8E9099", "/beheer": "#0E6B80" };
 const MENU: Array<{ groep: string; items: Array<[string, string, IconNaam, string]> }> = [
   { groep: "Werk", items: [["/", "Home", "huis", "Wat er vandaag moet gebeuren"], ["/claims", "Claims", "lijst", "Alle claims met filters"], ["/bord", "Flow-bord", "bord", "Claims per status slepen"], ["/notities", "Notities", "notitie", "Alle notities"]] },
   { groep: "Overzicht", items: [["/leveranciers", "Leveranciers", "fabriek", "Scores en totalen"], ["/uitbesteed", "Uitbesteed", "extern", "Wat de leverancier oppakt"], ["/rapportage", "Rapportage", "grafiek", "Cijfers en grafieken"], ["/datums", "Datums", "agenda", "Ontbrekende datums aanvullen"]] },
@@ -38,11 +80,12 @@ function MenuDropdown() {
       </button>
       {open && (
         <nav className="pf-menu-lijst" id="pf-menu-lijst" aria-label="Alle pagina's" style={{ top: pos.top, left: pos.left }}>
+          <div className="pf-menu-groep pf-menu-cam"><small>Snel</small><CameraZoek rij /></div>
           {MENU.map((g) => (
             <div key={g.groep} className="pf-menu-groep">
               <small>{g.groep}</small>
               {g.items.map(([naar, label, ic, sub]) => (
-                <NavLink key={naar} to={naar} end={naar === "/"}><i><Icon naam={ic} maat={18} /></i><span><b>{label}</b><em>{sub}</em></span></NavLink>
+                <NavLink key={naar} to={naar} end={naar === "/"} style={{ ["--mk" as string]: KLEUR[naar] }}><i><Icon naam={ic} maat={18} /></i><span><b>{label}</b><em>{sub}</em></span></NavLink>
               ))}
             </div>
           ))}
@@ -65,6 +108,7 @@ export function PfBand() {
       <Link to="/" className="pf-logo" aria-label="Home"><LogoMerk maat={30} /><b className="pf-woord">ClaimFlow</b></Link>
       <span className="pf-dag"><i aria-hidden="true">✦</i>{dag[0].toUpperCase() + dag.slice(1)}</span>
       <SnelZoek />
+      <CameraZoek />
       <span className="pf-acties">
         {magBewerken && <Link to="/nieuw" className="pf-plus" aria-label="Nieuwe claim"><Icon naam="plus" maat={20} /></Link>}
         <button type="button" className="pf-ic pf-k" onClick={openPalet} aria-label="Zoeken of doen (Ctrl K)" title="Zoeken of doen · Ctrl K"><Icon naam="zoek" maat={18} /></button>

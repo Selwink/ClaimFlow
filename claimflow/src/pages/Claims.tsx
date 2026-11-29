@@ -32,7 +32,7 @@ export function Claims() {
   const tab = (TABS.some((t) => t.id === params.get("tab")) ? params.get("tab") : "alle") as Tab;
   const periode = params.get("periode") || "";
   const lev = params.get("lev") || "";
-  const [zoek, setZoek] = useState("");
+  const [zoek, setZoek] = useState(() => params.get("zoek") || "");
   const [sortering, setSortering] = useState<Sortering>({ veld: "dagen", omhoog: false });
   const [groep, setGroep] = useState<Groep>("geen");
   const [gekozen, setGekozen] = useState<Set<string>>(new Set());
