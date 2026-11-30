@@ -137,8 +137,23 @@ export function NieuweClaim() {
         <>
           <h1 className="nieuw-titel">Nieuwe claim.<br /><span>Hoe wil je beginnen?</span></h1>
           {fout && <div className="melding melding-rood" role="alert"><Icon naam="waarschuwing" /><div>{fout}</div></div>}
+          <section className="nc-scan">
+            <div className="nc-beeld" aria-hidden="true">
+              <div className="nc-bon"><b>LGAR · Garantiebon</b><i /><i /><i /><i className="kort" /><span>€ 780,00</span></div>
+              <span className="nc-straal" />
+              <span className="nc-hoek h1" /><span className="nc-hoek h2" /><span className="nc-hoek h3" /><span className="nc-hoek h4" />
+            </div>
+            <div className="nc-tekst">
+              <b>Scan de LGAR-bon</b>
+              <p>Maak een foto of kies de pdf. Leverancier, nummers, storing en bedrag vullen zich vanzelf in.</p>
+              <div className="nc-knoppen">
+                <button type="button" className="nc-btn" onClick={() => camera.current?.click()}><Icon naam="camera" maat={20} /> Foto maken</button>
+                <button type="button" className="nc-btn lt" onClick={() => bestand.current?.click()}><Icon naam="upload" maat={20} /> Pdf kiezen</button>
+              </div>
+              <small className="nc-sleep">Of sleep de pdf hierheen</small>
+            </div>
+          </section>
           <div className="opties">
-            <Optie hoofd icoon="upload" titel="LGAR-pdf inlezen" tekst="Sleep de pdf hierheen of kies een bestand — ook gescande pdf’s en foto’s. De velden vullen zich vanzelf." doe={() => bestand.current?.click()} />
             <Optie icoon="formulier" titel="LGAR-formulier invullen" tekst="Open het Microsoft-formulier, vul het in en lees daarna de pdf in."
               doe={() => { window.open(CONFIG.LGAR_FORMULIER, "_blank", "noopener"); setStap("formulier-uit"); }} />
             <Optie icoon="potlood" titel="Zelf invullen" tekst="Typ de gegevens over. Vaste bedragen worden automatisch ingevuld." doe={() => { setBron(null); setStart(leegClaim()); setStap("zelf"); }} />
