@@ -49,6 +49,7 @@ function AppRoutes() {
             <Route path="prullenbak" element={<Prullenbak />} />
             <Route path="datums" element={<Datums />} />
             <Route path="formulieren" element={<Werkplaats />} />
+            <Route path="formulieren/:soort" element={<Werkplaats />} />
             <Route path="werkplaats" element={<Navigate to="/formulieren" replace />} />
             <Route path="frame" element={<Frame />} />
             <Route path="frame/:nr" element={<Frame />} />
