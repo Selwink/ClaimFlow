@@ -10,7 +10,7 @@ import { leesBestand, leesVelden } from "../lib/lgar";
 import { mailNieuweClaim } from "../lib/mail";
 import { neemBestand } from "../lib/overdracht";
 import { ClaimForm } from "../components/ClaimForm";
-import { Icon, type IconNaam } from "../components/Icon";
+import { Icon } from "../components/Icon";
 import { Bovenschrift, Leeg } from "../components/ui";
 import { levNaam } from "../lib/levnamen";
 import { bonWacht, slaBonOp } from "../components/Bonnen";
@@ -119,13 +119,6 @@ export function NieuweClaim() {
   const drop = (e: DragEvent) => { e.preventDefault(); setSleep(false); void leesIn(e.dataTransfer.files[0]); };
   const stapNr = stap === "kies" || stap === "formulier-uit" ? 1 : 2;
 
-  const Optie = ({ icoon, titel, tekst, doe, hoofd }: { icoon: IconNaam; titel: string; tekst: string; doe: () => void; hoofd?: boolean }) => (
-    <button type="button" className={`optie${hoofd ? " optie-hoofd" : ""}`} onClick={doe}>
-      <span className="optie-ic"><Icon naam={icoon} maat={22} /></span>
-      <span className="optie-t"><b>{titel}</b><span>{tekst}</span></span>
-      <Icon naam="verder" maat={18} className="optie-pijl" />
-    </button>
-  );
 
   leesInRef.current = leesIn;
   return (
@@ -154,9 +147,32 @@ export function NieuweClaim() {
             </div>
           </section>
           <div className="opties">
-            <Optie icoon="formulier" titel="LGAR-formulier invullen" tekst="Open het Microsoft-formulier, vul het in en lees daarna de pdf in."
-              doe={() => { window.open(CONFIG.LGAR_FORMULIER, "_blank", "noopener"); setStap("formulier-uit"); }} />
-            <Optie icoon="potlood" titel="Zelf invullen" tekst="Typ de gegevens over. Vaste bedragen worden automatisch ingevuld." doe={() => { setBron(null); setStart(leegClaim()); setStap("zelf"); }} />
+            <button type="button" className="nc-kaart nc-form" onClick={() => { window.open(CONFIG.LGAR_FORMULIER, "_blank", "noopener"); setStap("formulier-uit"); }}>
+              <span className="nc-ill" aria-hidden="true">
+                <span className="nc-venster">
+                  <span className="nc-balk"><i /><i /><i /></span>
+                  <b>LGAR-formulier</b>
+                  <span className="nc-veld"><em /><span className="nc-tik" /></span>
+                  <span className="nc-veld"><em /></span>
+                  <span className="nc-vinkjes"><i className="aan" /><i className="aan" /><i /></span>
+                  <span className="nc-verstuur">Verzenden</span>
+                </span>
+                <span className="nc-cursor" />
+              </span>
+              <span className="nc-kt"><b>LGAR-formulier invullen</b><span>Open het Microsoft-formulier, vul het in en lees daarna de pdf in.</span><em>Formulier openen <Icon naam="pijl" maat={16} /></em></span>
+            </button>
+            <button type="button" className="nc-kaart nc-zelf" onClick={() => { setBron(null); setStart(leegClaim()); setStap("zelf"); }}>
+              <span className="nc-ill" aria-hidden="true">
+                <span className="nc-blok">
+                  <span className="nc-ring"><i /><i /><i /><i /></span>
+                  <span className="nc-regel r1"><small>Type</small><i /></span>
+                  <span className="nc-regel r2"><small>Storing</small><i /></span>
+                  <span className="nc-regel r3"><small>Bedrag</small><i /></span>
+                </span>
+                <span className="nc-pen" />
+              </span>
+              <span className="nc-kt"><b>Zelf invullen</b><span>Typ de gegevens over. Vaste bedragen worden automatisch ingevuld.</span><em>Begin met typen <Icon naam="pijl" maat={16} /></em></span>
+            </button>
           </div>
           {stap === "formulier-uit" && (
             <div className="melding melding-turk" role="status">

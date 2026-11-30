@@ -1305,3 +1305,43 @@ html[data-huis] .bord-kol h2,html[data-huis] .bord-kol :is(h3,b.bord-titel){font
 html[data-huis] body .bord-kop h1 em.em,html[data-huis] body header.bord-kop h1 em{font-family:'Plus Jakarta Sans',system-ui,sans-serif !important;font-style:normal !important;font-weight:800 !important;letter-spacing:-.03em !important}
 html[data-huis] body .bord-ey{font-family:'Plus Jakarta Sans',sans-serif !important;letter-spacing:.06em !important;color:var(--goud3) !important;font-weight:800 !important}
 html[data-huis] body .bord-som,html[data-huis] body .bord :is(h2,h3,b){font-style:normal !important}
+
+/* ===== Nieuwe claim: kaarten met afbeelding voor formulier en zelf invullen ===== */
+html[data-huis] .nieuw .opties{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.nc-kaart{position:relative;display:grid;grid-template-rows:auto 1fr;gap:14px;padding:16px;border-radius:24px;border:1px solid rgba(233,213,161,.45);cursor:pointer;text-align:left;color:#fff;font-family:'Plus Jakarta Sans',sans-serif;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 24px 48px -30px rgba(14,15,20,.55);transition:transform .2s}
+.nc-kaart:active{transform:scale(.98)}
+.nc-form{background:radial-gradient(120% 140% at 100% 0%,rgba(255,140,120,.3),transparent 55%),linear-gradient(160deg,#9E1B1F,#5E0E12)}
+.nc-zelf{background:radial-gradient(120% 140% at 100% 0%,rgba(201,164,92,.3),transparent 55%),linear-gradient(160deg,#2A2A31,#111116)}
+.nc-ill{position:relative;height:150px;display:grid;place-items:center}
+.nc-kt{display:grid;gap:6px;align-content:start}
+.nc-kt b{font-size:19px;font-weight:800;letter-spacing:-.02em}
+.nc-kt span{font-size:13.5px;line-height:1.45;color:rgba(255,255,255,.85)}
+.nc-kt em{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-style:normal;font-weight:800;font-size:13.5px;color:var(--goud1,#E9D5A1)}
+.nc-kt em svg{fill:none;stroke:currentColor}
+/* formulier-venster */
+.nc-venster{width:150px;padding:0 0 12px;border-radius:12px;background:#FBFAF6;color:#2A2E3A;box-shadow:0 18px 30px -14px rgba(0,0,0,.6);transform:rotate(-3deg);display:grid;gap:7px;overflow:hidden}
+.nc-balk{display:flex;gap:4px;padding:7px 9px;background:#ECE8DD}.nc-balk i{width:6px;height:6px;border-radius:50%;background:#C9C3B3}
+.nc-venster b{padding:0 11px;font-size:11px;color:#B5161B}
+.nc-veld{position:relative;margin:0 11px;height:14px;border-radius:5px;border:1.5px solid #DDD8CC;background:#fff;display:flex;align-items:center;padding:0 5px}
+.nc-veld em{display:block;height:5px;width:0;border-radius:3px;background:#9BA0AD;animation:nc-typ 3s steps(12) infinite}
+.nc-veld + .nc-veld em{animation-delay:1s}
+.nc-tik{width:1.5px;height:9px;background:#2A2E3A;margin-left:2px;animation:nc-knip 1s steps(1) infinite}
+@keyframes nc-typ{0%{width:0}60%,100%{width:70%}}
+@keyframes nc-knip{50%{opacity:0}}
+.nc-vinkjes{display:flex;gap:6px;margin:0 11px}.nc-vinkjes i{width:12px;height:12px;border-radius:4px;border:1.5px solid #CFCBBF}
+.nc-vinkjes i.aan{background:#1E9A5A;border-color:#1E9A5A;box-shadow:inset 0 0 0 2px #fff}
+.nc-verstuur{justify-self:end;margin-right:11px;padding:3px 9px;border-radius:6px;background:#B5161B;color:#fff;font-size:9px;font-weight:800}
+.nc-cursor{position:absolute;right:26%;bottom:16%;width:0;height:0;border-left:9px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent;transform:rotate(-30deg);filter:drop-shadow(0 2px 3px rgba(0,0,0,.5));animation:nc-klik 3s ease-in-out infinite}
+@keyframes nc-klik{0%,100%{transform:translate(0,0) rotate(-30deg)}50%{transform:translate(-14px,-30px) rotate(-30deg)}}
+/* zelf: notitieblok met pen */
+.nc-blok{position:relative;width:146px;padding:18px 12px 12px;border-radius:12px;background:#FBFAF6;color:#2A2E3A;box-shadow:0 18px 30px -14px rgba(0,0,0,.6);transform:rotate(3deg);display:grid;gap:9px}
+.nc-ring{position:absolute;top:-6px;left:14px;right:14px;display:flex;justify-content:space-between}.nc-ring i{width:8px;height:14px;border-radius:5px;border:2px solid #9BA0AD;background:#2A2A31}
+.nc-regel{display:grid;gap:3px}.nc-regel small{font-size:8.5px;font-weight:700;color:#9C7A35;letter-spacing:.06em;text-transform:uppercase}
+.nc-regel i{display:block;height:6px;border-radius:3px;background:#2A2E3A;width:0;animation:nc-schrijf 4s ease-in-out infinite}
+.nc-regel.r2 i{animation-delay:.6s}.nc-regel.r3 i{animation-delay:1.2s;background:#B5161B}
+@keyframes nc-schrijf{0%{width:0}35%,100%{width:85%}}
+.nc-pen{position:absolute;right:22%;top:30%;width:10px;height:70px;border-radius:3px;background:linear-gradient(180deg,#E9D5A1,#C9A45C 70%,#2A2A31 70%);transform:rotate(35deg);transform-origin:bottom;box-shadow:0 6px 10px -4px rgba(0,0,0,.6);animation:nc-penbeweeg 4s ease-in-out infinite}
+.nc-pen::after{content:"";position:absolute;bottom:-8px;left:1px;border-left:4px solid transparent;border-right:4px solid transparent;border-top:9px solid #2A2A31}
+@keyframes nc-penbeweeg{0%{transform:translate(-30px,0) rotate(35deg)}35%{transform:translate(0,4px) rotate(35deg)}36%{transform:translate(-30px,22px) rotate(35deg)}70%{transform:translate(0,26px) rotate(35deg)}100%{transform:translate(-30px,0) rotate(35deg)}}
+@media(prefers-reduced-motion:reduce){.nc-veld em,.nc-regel i{animation:none;width:70%}.nc-cursor,.nc-pen,.nc-tik{animation:none}}
+@media(max-width:560px){html[data-huis] .nieuw .opties{grid-template-columns:minmax(0,1fr)}.nc-kaart{grid-template-columns:130px minmax(0,1fr);grid-template-rows:auto;align-items:center}.nc-ill{height:130px}.nc-venster,.nc-blok{width:118px}.nc-kt b{font-size:17px}}
