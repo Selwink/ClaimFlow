@@ -1,3 +1,4 @@
+import { indienMist } from "../lib/indienen";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { Claim, Instellingen, Rol, Status } from "../lib/types";
 import { STATUS_LABEL } from "../lib/types";
@@ -50,7 +51,7 @@ interface StoreWaarde {
   vernieuw: () => Promise<void>;
 
   bewaar: (claims: Claim[], melding?: string, terug?: Claim[] | { verwijder: string }) => Promise<boolean>;
-  zetStatus: (ids: string[], naar: Status) => Promise<void>;
+  zetStatus: (ids: string[], naar: Status, zeker?: boolean) => Promise<void>;
   notitie: (id: string, tekst: string, naar?: Status) => Promise<void>;
   naarPrullenbak: (ids: string[]) => Promise<void>;
   terugzetten: (id: string) => Promise<void>;
@@ -170,9 +171,14 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const vind = (ids: string[]) => ids.map((id) => claimsRef.current.find((c) => c.id === id)).filter(Boolean) as Claim[];
 
-  const zetStatus = useCallback(async (ids: string[], naar: Status) => {
+  const zetStatus = useCallback(async (ids: string[], naar: Status, zeker?: boolean) => {
     const voor = vind(ids).filter((c) => statusVan(c) !== naar);
     if (!voor.length) return;
+    // check before submitting: new claims that miss details first show what is missing
+    if (naar === "ingediend" && !zeker) {
+      const mist = voor.filter((c) => statusVan(c) === "nieuw" && !c.uitbesteed).map((c) => ({ id: c.id, mist: indienMist(c) })).filter((x) => x.mist.length);
+      if (mist.length) { window.dispatchEvent(new CustomEvent("claimflow-indiencheck", { detail: { ids: voor.map((c) => c.id), mist } })); return; }
+    }
     const ok = await bewaar(voor.map((c) => metStatus(kopie(c), naar, naam)),
       `${voor.length === 1 ? "Claim" : `${voor.length} claims`} op ${STATUS_LABEL[naar].toLowerCase()} gezet`, voor.map(kopie));
     if (ok && (naar === "ingediend" || naar === "gehonoreerd")) popStatus(voor, naar);
