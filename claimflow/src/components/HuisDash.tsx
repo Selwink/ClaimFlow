@@ -6,12 +6,18 @@ import { useStore } from "../state/Store";
 import { afgehandeldOp, dagenOpen, doorlooptijd, isOpen, levKleur, levLetters, overTermijn, som, statusVan, titelVan } from "../lib/claims";
 import { dezeMaand, euroKort } from "../lib/format";
 import { claimMaand, geclaimdDezeMaand } from "../lib/team";
-import { IllBon, IllBord, IllDoos, IllFabriek, IllGrafiek, IllKlok, IllMunten, IllZoek } from "./HomeIll";
+import { IllBon, IllBord, IllDoos, IllFabriek, IllKlok, IllMunten, IllZoek } from "./HomeIll";
 import { openPalet } from "./Palet";
 import { metRegel } from "../lib/claims";
 import { laterDatum, laterTekst, VAM_GEVRAAGD, werkbak, type Taak } from "../lib/werkbak";
 
 /** "Nu doen": one task at a time with the button that does it; after doing it the next task slides in. */
+/** "vandaag", "gisteren", "3 dagen geleden" or a short date. */
+function wanneerGeclaimd(iso: string) {
+  const d = Math.round((Date.parse(`${new Date().toISOString().slice(0, 10)}T12:00:00`) - Date.parse(`${iso}T12:00:00`)) / 864e5);
+  return d <= 0 ? "vandaag" : d === 1 ? "gisteren" : d < 7 ? `${d} dagen geleden` : new Date(`${iso}T12:00:00`).toLocaleDateString("nl-NL", { day: "numeric", month: "short" });
+}
+
 export function NuDoen() {
   const { actief, inst, magBewerken, bewaar, zetStatus, naam } = useStore();
   const taken = useMemo(() => werkbak(actief, inst.dagen).filter((t) => t.bak !== "wacht"), [actief, inst.dagen]);
@@ -89,7 +95,10 @@ export function HuisDash() {
     const uitL = ditJaar.filter((c) => c.uitbesteed);
     const eigenSom = som(ditJaar.filter((c) => !c.uitbesteed)), uitSom = som(uitL);
     const partners = [...new Set(uitL.map((c) => (c.leverancier || "").trim()).filter(Boolean))].slice(0, 2);
-    const laatste = [...actief].sort((a, b) => (b.bijgewerkt || b.datum || "").localeCompare(a.bijgewerkt || a.datum || "")).slice(0, 5);
+    // newest claims first: the day the claim was made (timeline), then its date, then the last change
+    const gemaakt = (c: Claim) => (c.notities || []).find((n) => /^Claim (aangemaakt|vastgelegd)/.test(n.t))?.d?.slice(0, 10) || c.datum?.slice(0, 10) || (c.periode ? `${c.periode}-01` : "");
+    const laatste = [...actief].sort((a, b) => gemaakt(b).localeCompare(gemaakt(a)) || (b.bijgewerkt || "").localeCompare(a.bijgewerkt || "")).slice(0, 6)
+      .map((c) => ({ ...c, _gemaakt: gemaakt(c) }));
     return {
       open, scans, ingediend, terug, laat, laatste, n: actief.length, jaar, nJaar: ditJaar.length, eigenSom, uitSom, uitN: uitL.length, partners,
       graad: geh + afg ? Math.round((geh / (geh + afg)) * 100) : null,
@@ -259,12 +268,11 @@ export function HuisDash() {
           {magBewerken && <Link to="/nieuw" className="hd-in" data-s="" style={{ "--a": "linear-gradient(160deg,#E2453A,#B4241B)" } as CSSProperties}><IllBon /><span className="hd-dt">Nieuwe claim</span><span className="hd-pijl">→</span></Link>}
           <Link to="/bord" className="hd-in" data-s="" style={{ "--a": "linear-gradient(160deg,#5DBFD2,#3A97AD)" } as CSSProperties}><IllBord /><span className="hd-dt">Flow-bord</span><span className="hd-pijl">→</span></Link>
           <Link to="/leveranciers" className="hd-in" data-s="" style={{ "--a": "linear-gradient(160deg,#4D5874,#2C3449)" } as CSSProperties}><IllFabriek /><span className="hd-dt">Leveranciers</span><span className="hd-pijl">→</span></Link>
-          <Link to="/rapportage" className="hd-in" data-s="" style={{ "--a": "linear-gradient(160deg,#F3BE52,#D99A1E)" } as CSSProperties}><IllGrafiek /><span className="hd-dt">Rapportage</span><span className="hd-pijl">→</span></Link>
           {!magBewerken && <button type="button" onClick={openPalet} className="hd-in" data-s="" style={{ "--a": "linear-gradient(160deg,#E2453A,#B4241B)" } as CSSProperties}><IllZoek /><span className="hd-dt">Zoeken</span><span className="hd-pijl">→</span></button>}
         </nav>
 
         <section className="hd-lijst hd-in" data-s="">
-          <div className="hd-lk"><b>Laatste claims</b><Link to="/claims">Alle {d.n} →</Link></div>
+          <div className="hd-lk"><b>Laatst geclaimd</b><Link to="/claims">Alle {d.n} →</Link></div>
           <div className="hd-kol" aria-hidden="true"><span /><span>Claim</span><span>Termijn · status · bedrag</span></div>
           {d.laatste.map((c) => {
             const st = statusVan(c), te = overTermijn(c, inst.dagen), dagen = dg(c), open = isOpen(c);
@@ -274,7 +282,7 @@ export function HuisDash() {
             return (
               <Link key={c.id} to={`/claims/${c.id}`} className="hd-rij" data-s="">
                 <span className="hd-lv" style={{ background: levKleur(c.leverancier) }}>{levLetters(c.leverancier)}</span>
-                <span className="hd-rt"><b>{titelVan(c)}</b><small>{[c.leverancier, open && dagen != null ? `${dagen} / ${inst.dagen} dagen` : c.uitbesteed ? "uitbesteed" : ""].filter(Boolean).join(" · ")}</small></span>
+                <span className="hd-rt"><b>{titelVan(c)}</b><small>{[(c as Claim & { _gemaakt?: string })._gemaakt ? wanneerGeclaimd((c as Claim & { _gemaakt?: string })._gemaakt!) : "", c.leverancier, open && dagen != null ? `${dagen} / ${inst.dagen} dagen` : c.uitbesteed ? "uitbesteed" : ""].filter(Boolean).join(" · ")}</small></span>
                 <span className="hd-rr"><span className="hd-ring" data-p={`${p}%`} style={{ ["--k" as string]: rk }} /><span className="hd-st" style={{ background: bg, color: fg }}>{te ? "Over termijn" : STATUS_LABEL[st]}</span><b className="hd-bd">{c.bedrag ? `€ ${heel(Number(c.bedrag))}` : "—"}</b></span>
               </Link>
             );
