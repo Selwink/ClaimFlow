@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Icon } from "../components/Icon";
 import { PaginaKop } from "../components/ui";
 
+const LOGO = `${import.meta.env.BASE_URL}werkplaats/medipoint-logo.png`;
 const PDF = `${import.meta.env.BASE_URL}werkplaats/Bestelformulier-werkplaats.pdf`;
 
 /** One A4 order sheet, the same as the Word form: the mechanic fills in only the red part. */
@@ -10,7 +11,7 @@ function Vel() {
     <article className="wp-vel">
       <header className="wp-kop">
         <div className="wp-kop-l"><b>Bestelformulier</b><span>Werkplaats</span></div>
-        <div className="wp-kop-r">✿ medipoint</div>
+        <div className="wp-kop-r"><img src={LOGO} alt="Medipoint" /></div>
       </header>
       <p className="wp-uitleg">Monteur: vul alleen het rode deel in. De werkvoorbereider doet de rest.</p>
       <h3><i>1</i> Voor de monteur</h3>

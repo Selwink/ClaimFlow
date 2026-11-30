@@ -1,6 +1,6 @@
 const fs = require("fs");
-const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthType, AlignmentType, BorderStyle, ShadingType, VerticalAlign, HeightRule } = require("docx");
-const ROOD = "C8102E", INK = "1A1A1A", GRIJS = "6B6E7A", LIJN = "BFC3CB", LICHT = "F6F4F0";
+const { ImageRun, Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthType, AlignmentType, BorderStyle, ShadingType, VerticalAlign, HeightRule } = require("docx");
+const ROOD = "AE2535", INK = "1A1A1A", GRIJS = "6B6E7A", LIJN = "BFC3CB", LICHT = "F6F4F0";
 const W = 10466; // A4 width minus 0.7in margins
 const geen = { style: BorderStyle.NONE, size: 0, color: "FFFFFF" };
 const dun = { style: BorderStyle.SINGLE, size: 6, color: LIJN };
@@ -27,7 +27,7 @@ const header = new Table({
     new TableCell({ width: { size: 6200, type: WidthType.DXA }, borders: rand(geen), shading: { type: ShadingType.CLEAR, fill: ROOD, color: "auto" }, verticalAlign: VerticalAlign.CENTER, margins: { top: 220, bottom: 220, left: 300, right: 200 },
       children: [p([t("Bestelformulier", { size: 44, bold: true, color: "FFFFFF" })]), p([t("Werkplaats", { size: 28, color: "FFFFFF" })])] }),
     new TableCell({ width: { size: 4266, type: WidthType.DXA }, borders: { top: { style: BorderStyle.SINGLE, size: 12, color: ROOD }, bottom: { style: BorderStyle.SINGLE, size: 12, color: ROOD }, right: { style: BorderStyle.SINGLE, size: 12, color: ROOD }, left: geen }, verticalAlign: VerticalAlign.CENTER, margins: { left: 240, right: 240 },
-      children: [p([t("✿ ", { size: 40, color: ROOD }), t("medipoint", { size: 44, bold: true, color: ROOD })], { alignment: AlignmentType.CENTER })] }),
+      children: [p([new ImageRun({ type: "png", data: fs.readFileSync(__dirname + "/../claimflow/public/werkplaats/medipoint-logo.png"), transformation: { width: 190, height: 46 } })], { alignment: AlignmentType.CENTER })] }),
   ])],
 });
 
