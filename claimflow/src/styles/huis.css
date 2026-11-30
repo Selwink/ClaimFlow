@@ -1519,3 +1519,12 @@ html[data-huis] body .hd .hd-nu.hd-nu-taak .hd-nu-t small{white-space:normal !im
   html[data-huis] body .hd .hd-nu.hd-nu-taak .hd-nu-acties{grid-column:1/-1}
 }
 .lg3-scan{margin-bottom:18px}.lg3-merk{right:-14px;bottom:-14px;width:50px;height:50px}
+/* digitale bon: alles netjes onder elkaar */
+html body .bonnen .bon-digi .bon-digi-kop{display:grid !important;gap:2px;justify-items:start}
+html body .bonnen .bon-digi .bon-digi-kop b{white-space:nowrap}
+html body .bonnen .bon-digi dl{display:grid !important;grid-template-columns:max-content minmax(0,1fr) !important;column-gap:16px !important;row-gap:8px !important}
+html body .bonnen .bon-digi dl div{display:contents !important}
+html body .bonnen .bon-digi dt{grid-column:1;white-space:nowrap}
+html body .bonnen .bon-digi dd{grid-column:2;margin:0;text-align:left}
+html body .bonnen .bon-storing{text-align:left}
+html body .bonnen .bon-digi-tot{display:flex !important;justify-content:space-between;align-items:baseline}
