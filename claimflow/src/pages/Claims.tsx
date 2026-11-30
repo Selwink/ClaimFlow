@@ -60,7 +60,6 @@ export function Claims() {
       const tekst = t.reden === "termijn" ? `${n} staat over de termijn: vraag informatie op bij VAM`
         : t.reden === "indienen" ? `${n} is klaar om in te dienen bij ${t.claim.leverancier || "de leverancier"}`
         : t.reden === "inkoop" ? `Vul het inkoopnummer van ${n} aan`
-        : t.reden === "stil" ? `Bel ${t.claim.leverancier || "de leverancier"} na over ${n}`
         : `${n}: ${t.tekst.toLowerCase()}`;
       return { id: t.claim.id, tekst };
     }

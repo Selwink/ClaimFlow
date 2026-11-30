@@ -88,7 +88,7 @@ export function MaandagCheck() {
         <AgendaKnop className="mc-outlook" afspraak={() => {
           const ma = new Date(); ma.setHours(9, 0, 0, 0); ma.setDate(ma.getDate() + ((8 - ma.getDay()) % 7 || 7));
           return { titel: "Claims nakijken (ClaimFlow)", start: ma, minuten: 30, wekelijks: true,
-            tekst: `Kijk de claims na die ${LANG_OPEN_DAGEN} dagen of langer openstaan en vink ze af op Home.\nBel of mail de leverancier, of vraag informatie op bij de VAM.\nOpenen: ${appUrl()}` };
+            tekst: `Kijk de claims na die ${LANG_OPEN_DAGEN} dagen of langer openstaan en vink ze af op Home.\nVraag zo nodig informatie op bij de VAM.\nOpenen: ${appUrl()}` };
         }}><Icon naam="agenda" maat={16} /> Elke maandag in mijn agenda</AgendaKnop>
       </div>
       {!magBewerken && <p className="mc-uitleg">Alleen een beheerder kan claims afvinken.</p>}
