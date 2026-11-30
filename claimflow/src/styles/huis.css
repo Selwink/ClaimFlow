@@ -1542,3 +1542,4 @@ html body .bonnen .bon-digi-tot{display:flex !important;justify-content:space-be
 @media(max-width:600px){.hd-maand{grid-template-columns:minmax(0,1fr);gap:10px;padding:14px 16px}.hd-maand-doel small{text-align:left}}
 html[data-huis] .hd .hd-maand{margin-top:16px !important;position:relative;z-index:1}
 @media(min-width:601px){html[data-huis] body .hd .hd-nu.hd-nu-taak .hd-nu-tek{top:50%;transform:translateY(-50%);width:72px;height:72px}}
+html[data-huis] .hd .hd-groet{margin-bottom:6px !important;position:relative;z-index:2}html[data-huis] .hd .hd-groet h1{line-height:1.15 !important;padding-bottom:4px;text-shadow:0 1px 0 rgba(255,255,255,.8)}html[data-huis] .hd .hd-groet h1 em{color:#B5161B !important;-webkit-text-fill-color:#B5161B !important}
