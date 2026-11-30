@@ -107,6 +107,31 @@ export function onderdeelUitStoring(storing?: string): string | undefined {
   return storing && /spindel|speling/i.test(storing) ? "Spindel" : undefined;
 }
 
+/** Parts we recognise in a fault description; the first one found names what is broken. */
+const ONDERDELEN: Array<[RegExp, string]> = [
+  [/spindel|speling/i, "Spindel"], [/jukmotor/i, "Jukmotor"], [/kolom/i, "Kolom"], [/actuator/i, "Actuator"], [/handbediening|handschakelaar|bediening/i, "Handbediening"],
+  [/seat\s*support|zitting\s*steun/i, "Seat support"], [/zitting|zitkussen/i, "Zitting"], [/rugleuning|rugsteun/i, "Rugleuning"], [/armleuning/i, "Armleuning"],
+  [/voetsteun|beensteun/i, "Voetsteun"], [/gasveer/i, "Gasveer"], [/accu|batterij/i, "Accu"], [/lader|oplader/i, "Lader"], [/motor/i, "Motor"],
+  [/zwenkwiel/i, "Zwenkwiel"], [/achterwiel/i, "Achterwiel"], [/voorwiel/i, "Voorwiel"], [/wiel/i, "Wiel"], [/band/i, "Band"], [/rem/i, "Rem"],
+  [/stuur|joystick/i, "Joystick"], [/frame\s*breuk|gebroken\s*frame/i, "Frame"], [/bekleding/i, "Bekleding"], [/hoogteverstel/i, "Hoogteverstelling"],
+];
+/** Short fault: only what is broken, e.g. "Spindel defect". The full description goes to bijzonderheden. */
+export function kortStoring(lang?: string, onderdeel?: string): string | undefined {
+  const t = (lang || "").trim();
+  if (!t && !onderdeel) return undefined;
+  const deel = ONDERDELEN.find(([re]) => re.test(t))?.[1] || (onderdeel?.trim() || undefined);
+  if (deel) {
+    const woord = /lek|lekt/i.test(t) ? "lekt" : /scheur/i.test(t) ? "gescheurd" : /gebroken|breuk/i.test(t) ? "gebroken" : /geluid|kraakt|piept|tikt/i.test(t) ? "maakt geluid" : "defect";
+    return `${deel} ${woord}`;
+  }
+  return t.split(/[.\n;]/)[0].trim().slice(0, 60) || undefined;
+}
+/** A frame/serial number: the first code with a digit, at least 4 characters. */
+function frameCode(w?: string): string | undefined {
+  const m = (w || "").toUpperCase().match(/\b(?=[A-Z0-9-]*\d)[A-Z0-9][A-Z0-9-]{3,}\b/);
+  return m ? m[0].replace(/-+$/, "") : undefined;
+}
+
 const REGELS: Array<{ k: keyof Claim; labels: string[]; lang?: boolean }> = [
   { k: "voorziening", labels: ["voorzieningsnummer", "voorzieningnummer", "voorzienings?\\s*nr\\.?", "voorziening"] },
   { k: "frame", labels: ["framenummer", "frame\\s*nummer", "frame\\s*nr\\.?", "serienummer", "frame"] },
@@ -182,8 +207,16 @@ export function leesVelden(tekst: string, bekendeLeveranciers: string[]): Partia
     const d = uit.aankoop.match(/\d{1,2}[-/. ]\d{1,2}[-/. ]\d{2,4}|\d{4}-\d{2}-\d{2}|(?:19|20)\d{2}/)?.[0];
     if (d) uit.aankoop = d; else delete uit.aankoop;
   }
+  // Frame number: only the code itself, also when it is on the line below the label or elsewhere after "frame".
+  const fr = frameCode(uit.frame) || frameCode(tekst.match(/(?:frame|serie)\s*(?:nr\.?|nummer)?\s*[:=.]?\s*\n?\s*([A-Z0-9][A-Z0-9 -]{3,20})/i)?.[1]);
+  if (fr) uit.frame = fr; else delete uit.frame;
   const vast = onderdeelUitStoring(uit.storing);
   if (vast) uit.onderdeel = vast;
+  // Storing: only what is broken ("Spindel defect"); keep the full text in bijzonderheden.
+  if (uit.storing) {
+    const kort = kortStoring(uit.storing, uit.onderdeel);
+    if (kort && kort !== uit.storing) { if (!uit.bijzonderheden) uit.bijzonderheden = uit.storing; uit.storing = kort; }
+  }
   return uit as Partial<Claim>;
 }
 
