@@ -25,12 +25,12 @@ const header = new Table({ width: { size: W, type: WidthType.DXA }, columnWidths
 
 // ---------- details: boxed fields, label inside ----------
 const VB = 2616.5;
-const vakVeld = (label, groep, span = 1, waarde) => cel(2616 * span, [p([t(groep ? `${groep} \u00B7 ` : "", { size: 13, bold: true, color: ROOD, characterSpacing: 10 }), t(label.toUpperCase(), { size: 13, bold: true, color: GRIJS, characterSpacing: 10 })]), waarde ? p([t(waarde, { size: 20, bold: true })], { spacing: { before: 30 } }) : new Paragraph({ children: [], spacing: { before: 170 } })],
+const vakVeld = (label, groep, span = 1, waarde, hoog = 170) => cel(2616 * span, [p([t(groep ? `${groep} \u00B7 ` : "", { size: 13, bold: true, color: ROOD, characterSpacing: 10 }), t(label.toUpperCase(), { size: 13, bold: true, color: GRIJS, characterSpacing: 10 })]), waarde ? p([t(waarde, { size: 20, bold: true })], { spacing: { before: 30 } }) : new Paragraph({ children: [], spacing: { before: hoog } })],
   { borders: { top: dun, bottom: dun, left: dun, right: dun }, va: VerticalAlign.TOP, mt: 50, ml: 110, span: span > 1 ? span : undefined });
 const gegevens = new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: [2616, 2617, 2617, 2616], rows: [
   rij([vakVeld("Opdrachtgever", "", 1, "Medipoint"), vakVeld("Locatie", "", 1, "Meppel"), vakVeld("Afdeling", "", 1, "Werkplaats"), vakVeld("Kamer / gebruiker")]),
-  rij(["Merk / type", "Serienummer", "Bouwjaar", "Voorzieningnummer"].map((x) => vakVeld(x))),
-  rij([vakVeld("Keurmeester (omcirkel)", "", 2, "Mick      /      Peter      /      Victor"), vakVeld("Wentelingen", "Controller"), vakVeld("Belasting", "Controller")]),
+  rij([vakVeld("Merk bed", "", 2, undefined, 300), vakVeld("Serienummer", "", 1, undefined, 300), vakVeld("Bouwjaar", "", 1, undefined, 300)]),
+  rij([vakVeld("Voorzieningnummer"), vakVeld("Keurmeester (omcirkel)", "", 1, "Mick / Peter / Victor"), vakVeld("Wentelingen", "Controller"), vakVeld("Belasting", "Controller")]),
 ] });
 const sectieKop = (nr, tekst) => p([t(` ${nr} `, { size: 17, bold: true, color: "FFFFFF", shading: { type: ShadingType.CLEAR, fill: ROOD, color: "auto" } }), t(`  ${tekst}`, { size: 19, bold: true })], { spacing: { before: 60, after: 70 } });
 
