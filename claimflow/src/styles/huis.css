@@ -1243,3 +1243,27 @@ html[data-huis] body::before{background:
     linear-gradient(125deg,#C3C9D2 0%,#F4F5F8 22%,#B8BFC9 44%,#ECEEF2 62%,#BEC4CD 82%,#E6E9EE 100%) !important}
 html[data-huis] body::after{background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.75) 42%,transparent 58%),radial-gradient(50% 40% at 50% 40%,rgba(255,255,255,.35),transparent 70%) !important;mix-blend-mode:screen !important;opacity:.7 !important}
 html[data-huis]{background-color:#DDE1E7 !important}html[data-huis] body{background:transparent !important;background-color:transparent !important}
+
+/* ===== Premium kleuraccent: champagne-goud op zilver, diep petrol en onyx ===== */
+:root{--goud1:#E9D5A1;--goud2:#C9A45C;--goud3:#9C7A35}
+/* donkere kaarten: dun goudrandje en gouden label */
+html[data-huis] :is(.hd .hd-tt,.detail .detail-kop-binnen,.rp-k.rp-hoofd,.nc-scan){border:1px solid rgba(233,213,161,.45) !important}
+html[data-huis] :is(.hd .hd-tt,.detail .detail-kop-binnen,.rp-k.rp-hoofd) :is(.hd-ey,.bovenschrift,small:first-child){color:var(--goud1) !important;-webkit-text-fill-color:var(--goud1) !important;opacity:1 !important}
+html[data-huis] .hd .hd-tt-uit{background:radial-gradient(120% 140% at 100% 0%,rgba(201,164,92,.22),transparent 55%),linear-gradient(160deg,#25252B,#101014) !important}
+html[data-huis] .hd .hd-split i:last-child{background:linear-gradient(90deg,var(--goud1),var(--goud2)) !important}
+html[data-huis] .hd .hd-tt .hd-uitpil{border-color:rgba(233,213,161,.6) !important;color:var(--goud1) !important}
+/* begroeting: naam in diep rood met gouden punt */
+html[data-huis] .hd .hd-groet h1 em{color:#B5161B !important;-webkit-text-fill-color:#B5161B !important}
+/* primaire knoppen: onyx met gouden randje */
+html[data-huis] :is(.pf-plus,.hd .hd-nu .hd-nu-k,.cl-flow-k,.nc-btn:not(.lt)){box-shadow:inset 0 0 0 1px rgba(233,213,161,.5),0 10px 22px -12px rgba(14,15,20,.65) !important}
+html[data-huis] .nc-btn:not(.lt){background:linear-gradient(180deg,#26272F,#0E0F14) !important;color:#fff !important}
+/* witte kaarten: dun champagne-randje bovenaan */
+html[data-huis] :is(.hd .hd-nu,.hd .hd-reis,.hd .hd-lijst,.detail .kaart,.detail .ringkaart,.rp-k:not(.rp-hoofd),.rp-grafiek,.rp-lev,.ck){border-top:1.5px solid rgba(201,164,92,.45) !important}
+/* stappen en accentlijnen goud i.p.v. oranje */
+html[data-huis] .hd .hd-reis-lijn,html[data-huis] .hd .hd-reis::before{background:linear-gradient(90deg,#0F7E93,var(--goud2),#B5161B) !important}
+html[data-huis] .rp-staaf .s-open{background:linear-gradient(180deg,var(--goud1),var(--goud2)) !important}
+html[data-huis] .rp-grafiek .legenda .s-open{background:var(--goud2) !important}
+html[data-huis] .ck-termijn i{background:linear-gradient(90deg,#0F7E93,var(--goud2)) !important}
+html[data-huis] .ck-laat .ck-termijn i{background:#B5161B !important}
+/* zilveren bovenbalk met gouden haarlijn onderaan */
+html[data-huis] body .pf-band{box-shadow:inset 0 -1px 0 rgba(201,164,92,.35),0 18px 40px -28px rgba(14,15,20,.35) !important}
