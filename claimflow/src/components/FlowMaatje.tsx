@@ -152,30 +152,41 @@ function teken(stem: Stem, x: number, y: number) {
   if (stem === "let") return `<g><path d="M${x + 18} ${y - 26}l18 31h-36z" fill="#E8A91C"/><path d="M${x + 18} ${y - 15}v9" stroke="#1A1A20" stroke-width="3.6" stroke-linecap="round"/><circle cx="${x + 18}" cy="${y}" r="2.2" fill="#1A1A20"/></g>`;
   return "";
 }
-/** Robo-Flow: glossy petrol head with a screen face, bordeaux body, gold antenna and hands. */
+/** Flow as a walking-aid chair (trippelstoel): the backrest is the face screen, armrests are the arms,
+ *  the lever with its gold knob is the antenna, and it rolls on a five-star base with castors. */
 function roboSvg(stem: Stem, id: string, schaduw: boolean) {
   const zw = stem === "hallo";
+  const wiel = (x: number, y: number) => `<g><circle cx="${x}" cy="${y}" r="11" fill="url(#${id}o)"/><circle cx="${x}" cy="${y}" r="4.5" fill="url(#${id}g)"/></g>`;
   return `<defs>
   <linearGradient id="${id}h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A93AA"/><stop offset="1" stop-color="#08404D"/></linearGradient>
-  <linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C02A2F"/><stop offset="1" stop-color="#5E0E12"/></linearGradient>
+  <linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C83238"/><stop offset="1" stop-color="#6E1015"/></linearGradient>
   <radialGradient id="${id}s" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#0E5563"/><stop offset="1" stop-color="#05232B"/></radialGradient>
+  <linearGradient id="${id}o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A4C55"/><stop offset="1" stop-color="#121318"/></linearGradient>
   <linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1DCA7"/><stop offset="1" stop-color="#A9853F"/></linearGradient></defs>
-  ${schaduw ? `<ellipse cx="110" cy="248" rx="58" ry="9" fill="rgba(20,22,40,.16)"/>` : ""}
+  ${schaduw ? `<ellipse cx="110" cy="250" rx="80" ry="8" fill="rgba(20,22,40,.16)"/>` : ""}
   <g class="fm-zweef">
-   <path d="M60 170q-26 6-28 34" stroke="url(#${id}b)" stroke-width="14" stroke-linecap="round" fill="none"/>
-   <g class="${zw ? "fm-zwaai" : ""}"><path d="M160 168q30-6 34 ${zw ? -40 : 30}" stroke="url(#${id}b)" stroke-width="14" stroke-linecap="round" fill="none"/><circle cx="194" cy="${zw ? 128 : 198}" r="10" fill="url(#${id}g)"/></g>
-   <circle cx="32" cy="206" r="10" fill="url(#${id}g)"/>
-   <rect x="62" y="150" width="96" height="80" rx="34" fill="url(#${id}b)"/>
-   <path d="M76 160q34-12 68 0" stroke="rgba(255,255,255,.25)" stroke-width="5" fill="none" stroke-linecap="round"/>
-   <circle cx="110" cy="192" r="12" fill="url(#${id}g)"/><circle cx="106" cy="188" r="4" fill="rgba(255,255,255,.6)"/>
-   <line x1="110" y1="22" x2="110" y2="48" stroke="#C9A45C" stroke-width="5" stroke-linecap="round"/>
-   <circle class="fm-antenne" cx="110" cy="20" r="9" fill="url(#${id}g)"/>
-   <rect x="34" y="46" width="152" height="112" rx="46" fill="url(#${id}h)"/>
-   <rect x="26" y="88" width="14" height="30" rx="7" fill="url(#${id}g)"/><rect x="180" y="88" width="14" height="30" rx="7" fill="url(#${id}g)"/>
-   <rect x="50" y="62" width="120" height="80" rx="32" fill="url(#${id}s)"/>
-   <path d="M62 74q30-14 72-6" stroke="rgba(255,255,255,.18)" stroke-width="6" fill="none" stroke-linecap="round"/>
-   ${gezicht(stem, 110, 102, 1.25, "#7FE3F2")}
-  </g>${teken(stem, 158, 40)}`;
+   <path d="M110 206L44 226M110 206L176 226M110 206L110 236M110 206L70 218M110 206L150 218" stroke="#1E1F25" stroke-width="12" stroke-linecap="round"/>
+   <path d="M110 204L48 222M110 204L172 222" stroke="rgba(255,255,255,.14)" stroke-width="3" stroke-linecap="round"/>
+   ${wiel(44, 232)}${wiel(176, 232)}${wiel(110, 242)}
+   <rect x="98" y="160" width="24" height="50" rx="6" fill="url(#${id}o)"/>
+   <path d="M98 176h24M98 186h24M98 196h24" stroke="rgba(255,255,255,.12)" stroke-width="2"/>
+   <path d="M88 200q-46 -6 -64 -96" stroke="#1E1F25" stroke-width="5" fill="none" stroke-linecap="round"/>
+   <circle class="fm-antenne" cx="23" cy="98" r="9" fill="url(#${id}g)"/>
+   <rect x="78" y="150" width="64" height="16" rx="6" fill="url(#${id}o)"/>
+   <rect x="102" y="108" width="16" height="30" rx="5" fill="url(#${id}o)"/>
+   <path d="M54 142l4-26" stroke="#1E1F25" stroke-width="8" stroke-linecap="round"/>
+   <rect x="34" y="106" width="40" height="11" rx="5.5" fill="url(#${id}o)"/>
+   <rect x="40" y="128" width="140" height="30" rx="15" fill="url(#${id}b)"/>
+   <path d="M56 135q54-8 108 0" stroke="rgba(255,255,255,.22)" stroke-width="4" fill="none" stroke-linecap="round"/>
+   <g class="${zw ? "fm-zwaai" : ""}">
+    <path d="M166 142l-4-26" stroke="#1E1F25" stroke-width="8" stroke-linecap="round"/>
+    <rect x="146" y="106" width="40" height="11" rx="5.5" fill="url(#${id}o)"/>
+   </g>
+   <rect x="50" y="16" width="120" height="100" rx="40" fill="url(#${id}h)"/>
+   <rect x="62" y="28" width="96" height="74" rx="30" fill="url(#${id}s)"/>
+   <path d="M74 40q28-12 64-6" stroke="rgba(255,255,255,.18)" stroke-width="6" fill="none" stroke-linecap="round"/>
+   ${gezicht(stem, 110, 66, 1.2, "#7FE3F2")}
+  </g>${teken(stem, 162, 26)}`;
 }
 
 /** The robot itself, in one of its four moods. */
