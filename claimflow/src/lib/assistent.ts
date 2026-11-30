@@ -57,7 +57,7 @@ export function vraagFlow(vraag: string, claims: Claim[], inst: Instellingen): A
   if (/doel|maanddoel/.test(v)) {
     const k = new Date().toISOString().slice(0, 7);
     const geclaimd = som(actief.filter((c) => c.periode === k));
-    const p = inst.maanddoel ? Math.round((geclaimd / inst.maanddoel) * 100) : 0;
+    const p = inst.maanddoel ? Math.min(100, Math.round((geclaimd / inst.maanddoel) * 100)) : 0;
     return { tekst: geclaimd >= inst.maanddoel ? `Het maanddoel is gehaald: ${euro(geclaimd)} van ${euro(inst.maanddoel)} (${p}%).` : `Deze maand ${euro(geclaimd)} van ${euro(inst.maanddoel)} (${p}%). Nog ${euro(inst.maanddoel - geclaimd)} te gaan.` };
   }
   const woorden = v.split(/\s+/).filter((w) => w.length > 2);

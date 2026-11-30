@@ -107,7 +107,7 @@ export function DoelGehaald() {
             <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,.14)" strokeWidth="9" />
             <circle className="feest-boog" cx="60" cy="60" r="50" fill="none" stroke="url(#feest-g)" strokeWidth="9" strokeLinecap="round" transform="rotate(-90 60 60)" />
           </svg>
-          <b>{inst.maanddoel ? Math.round((maand.bedrag / inst.maanddoel) * 100) : 100}%</b>
+          <b>{inst.maanddoel ? Math.min(100, Math.round((maand.bedrag / inst.maanddoel) * 100)) : 100}%</b>
         </span>
         <small className="feest-boven">Maanddoel gehaald</small>
         <h2 id="doel-titel"><Optel waarde={maand.bedrag} opmaak={euroKort} ms={1400} /></h2>

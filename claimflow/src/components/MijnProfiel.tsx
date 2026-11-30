@@ -75,6 +75,8 @@ export function MijnProfiel() {
           <select value={p.start} onChange={(e) => zet({ start: e.target.value })}>{STARTS.map(([w, l]) => <option key={w} value={w}>{l}</option>)}</select></label>
         <label className="mp-rij"><span><b>Rustige weergave</b><small>Geen bewegingen en animaties</small></span>
           <input type="checkbox" role="switch" className="schakelaar" checked={p.rustig} onChange={(e) => zet({ rustig: e.target.checked })} /></label>
+        <label className="mp-rij"><span><b>Flow-maatje</b><small>Het robotje rechtsonder met tips en hulp</small></span>
+          <input type="checkbox" role="switch" className="schakelaar" checked={!p.maatjeUit} onChange={(e) => zet({ maatjeUit: !e.target.checked })} /></label>
       </div>
 
       <div className="mp-blok">

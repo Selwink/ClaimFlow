@@ -38,7 +38,7 @@ export function MediDash() {
   const totaal = som(d.eigen) + som(d.uit);
   const binnen = som(d.eigen.filter((c) => c.locatie !== "buiten")), buiten = som(d.eigen.filter((c) => c.locatie === "buiten"));
   const gm = geclaimdDezeMaand(actief);
-  const doel = inst.maanddoel || 0, geclaimd = gm.bedrag, pct = doel ? Math.round((geclaimd / doel) * 100) : 0;
+  const doel = inst.maanddoel || 0, geclaimd = gm.bedrag, pct = doel ? Math.min(100, Math.round((geclaimd / doel) * 100)) : 0;
   const graad = d.afg.length ? Math.round((d.geh.length / d.afg.length) * 100) : 0;
   const toon = (c: Claim) => (overTermijn(c, inst.dagen) ? ["s-rood", "VAM vragen"] : statusVan(c) === "gehonoreerd" ? ["s-teal", "Gehonoreerd"] : statusVan(c) === "afgewezen" ? ["s-grijs", "Afgewezen"] : statusVan(c) === "nieuw" ? ["s-roze", "Nieuw"] : ["s-geel", STATUS_LABEL[statusVan(c)]]);
 

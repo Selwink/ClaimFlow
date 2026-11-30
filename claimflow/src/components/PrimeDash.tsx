@@ -71,7 +71,7 @@ export function PrimeDash() {
   const totaal = som(d.eigen) + som(d.uit);
   const groei = d.vorigTot ? Math.round(((totaal - d.vorigTot) / d.vorigTot) * 100) : null;
   const gm = geclaimdDezeMaand(actief);
-  const doel = inst.maanddoel || 0, pct = doel ? Math.round((gm.bedrag / doel) * 100) : 0;
+  const doel = inst.maanddoel || 0, pct = doel ? Math.min(100, Math.round((gm.bedrag / doel) * 100)) : 0;
   const deel = totaal ? Math.round((som(d.uit) / totaal) * 100) : 0;
   const uur = new Date().getHours(), groet = uur < 6 ? "Goedenacht" : uur < 12 ? "Goedemorgen" : uur < 18 ? "Goedemiddag" : "Goedenavond";
   const vandaag = new Date();

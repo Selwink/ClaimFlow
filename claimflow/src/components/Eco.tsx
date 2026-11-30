@@ -77,7 +77,7 @@ export function EcoDashboard() {
 
   const maxDag = Math.max(1, ...d.dagen.map((x) => x.bedrag));
   const piek = d.dagen.reduce((b, x, i) => (x.bedrag > d.dagen[b].bedrag ? i : b), 0);
-  const doel = inst.maanddoel || 0, deel = doel ? d.geclaimd / doel : 0;
+  const doel = inst.maanddoel || 0, deel = doel ? Math.min(1, d.geclaimd / doel) : 0;
   const omtrek = 2 * Math.PI * 48;
   const groei = pct(d.dezeM, d.vorigeM), jaarGroei = pct(d.jaarTerug, d.vorigJaar);
 
