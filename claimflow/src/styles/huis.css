@@ -1613,3 +1613,6 @@ html[data-huis] .wp-balk .wp-print{background:#9E1B1F !important;color:#fff !imp
 .wp-wie{font-style:normal;font-weight:600;color:#AE2535;font-size:.85em}
 .wp-regels th{background:#AE2535 !important}.wp-regels td{border-color:#AE2535 !important}.wp-regels{border:2px solid #AE2535}
 @media (max-width:700px){.wp-groot.wp-zes div:nth-child(5){grid-column:span 1}}
+.wp-groot.wp-vier{grid-template-columns:1.4fr 1fr}.wp-groot.wp-vier div{padding-bottom:44px;border-left:0 !important;border-top:0 !important}
+.wp-groot.wp-vier div:nth-child(even){border-left:2px solid #AE2535 !important}.wp-groot.wp-vier div:nth-child(n+3){border-top:2px solid #AE2535 !important}
+@media print{html.wp-printen .wp-groot.wp-vier{grid-template-columns:1.4fr 1fr !important}html.wp-printen .wp-groot.wp-vier div{padding-bottom:50px}}

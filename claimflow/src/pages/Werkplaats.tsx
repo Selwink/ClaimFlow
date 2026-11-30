@@ -6,7 +6,7 @@ const LOGO = `${import.meta.env.BASE_URL}werkplaats/medipoint-logo.png`;
 const PDF = `${import.meta.env.BASE_URL}werkplaats/Garantie-en-bestelformulier.pdf`;
 
 const VOORZIENING: Array<[string, string]> = [
-  ["Voorzieningnummer", "Staat op de sticker of werkbon"], ["Type voorziening", "Bijv. rolstoel, matras, bed"], ["Jouw naam", "Voornaam is genoeg"],
+  ["Voorzieningnummer", "Staat op de sticker of werkbon"], ["Jouw naam", "Voornaam is genoeg"],
   ["Framenummer", "Op het frame of de sticker"], ["Bouwjaar", "Maand-jaar, bijv. 08-25"],
 ];
 
@@ -19,9 +19,9 @@ function Vel() {
         <div className="wp-kop-r"><img src={LOGO} alt="Medipoint" /></div>
       </header>
       <p className="wp-uitleg">Monteur: vul stap 1 t/m 3 in (het rode deel). De werkvoorbereider doet stap 4.</p>
-      <p className="wp-vink wp-waarvoor"><b>Waarvoor?</b><span>☐ Garantie (iets is kapot)</span><span>☐ Bestellen</span><span>☐ Spoed</span></p>
+      <p className="wp-vink wp-waarvoor"><b>Waarvoor?</b><span>☐ Garantie (iets is kapot)</span><span>☐ Bestellen</span></p>
       <h3><i>1</i> De voorziening</h3>
-      <div className="wp-groot wp-zes">{VOORZIENING.map(([l, h]) => <div key={l}><b>{l}</b><small>{h}</small></div>)}</div>
+      <div className="wp-groot wp-vier">{VOORZIENING.map(([l, h]) => <div key={l}><b>{l}</b><small>{h}</small></div>)}</div>
       <h3><i>2</i> Wat is er kapot?</h3>
       <div className="wp-groot wp-een"><div><b>Probleem</b><small>Alleen het kapotte onderdeel, kort: bijv. “spindel defect”</small></div></div>
       <h3><i>3</i> Wat moet er besteld worden? <em className="wp-wie">(monteur)</em></h3>

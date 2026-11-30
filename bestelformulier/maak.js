@@ -57,11 +57,11 @@ const doc = new Document({
     children: [
       header,
       p([t("Monteur: vul stap 1 t/m 3 in (het rode deel). De werkvoorbereider doet stap 4.", { size: 20, bold: true, color: ROOD })], { spacing: { before: 140, after: 40 } }),
-      p([t("Waarvoor?   ", { size: 21, bold: true, color: INK }), ...vinkje("Garantie (iets is kapot)"), ...vinkje("Bestellen"), ...vinkje("Spoed")], { spacing: { before: 120, after: 40 } }),
+      p([t("Waarvoor?   ", { size: 21, bold: true, color: INK }), ...vinkje("Garantie (iets is kapot)"), ...vinkje("Bestellen")], { spacing: { before: 120, after: 40 } }),
       kop("De voorziening", "1"),
       grootBlok([
-        [["Voorzieningnummer", "Staat op de sticker of werkbon", 4066], ["Type voorziening", "Bijv. rolstoel, matras, bed", 3400], ["Jouw naam", "Voornaam is genoeg", 3000]],
-        [["Framenummer", "Op het frame of de sticker", 4066], ["Bouwjaar", "Maand-jaar, bijv. 08-25", 6400, 380, 2]],
+        [["Voorzieningnummer", "Staat op de sticker of werkbon", 6066], ["Jouw naam", "Voornaam is genoeg", 4400]],
+        [["Framenummer", "Op het frame of de sticker", 6066], ["Bouwjaar", "Maand-jaar, bijv. 08-25", 4400]],
       ]),
       kop("Wat is er kapot?", "2"),
       grootBlok([[["Probleem", "Alleen het kapotte onderdeel, kort: bijv. \u201cspindel defect\u201d", W, 560]]]),
