@@ -27,7 +27,7 @@ export const IllKlok = () => (
 export const IllBon = () => (
   <svg className="hi hi-bon" viewBox="0 0 120 130" aria-hidden="true">
     <g transform="rotate(-4 60 65)"><rect x="18" y="10" width="84" height="108" rx="7" fill="#FBFAF6" />
-      <text x="28" y="30" fontSize="8.5" fontWeight="800" fill="#B5161B">LGAR · Garantiebon</text><path d="M28 37h64" stroke="#CFCBBF" strokeDasharray="3 3" />
+      <text x="28" y="30" fontSize="7.4" fontWeight="800" fill="#B5161B">LGAR · Garantiebon</text><path d="M28 37h64" stroke="#CFCBBF" strokeDasharray="3 3" />
       {[48, 58, 68].map((y) => <rect key={y} x="28" y={y} width={y === 68 ? 36 : 60} height="5" rx="2.5" fill="#E4E1D8" />)}
       <path d="M28 84h64" stroke="#CFCBBF" strokeDasharray="3 3" /><text x="92" y="102" textAnchor="end" fontSize="12" fontWeight="800" fill="#2A2E3A">€ 780,00</text></g>
     <rect className="hi-scan" x="6" y="16" width="108" height="3" rx="1.5" fill="#7FE3F2" />
@@ -60,5 +60,21 @@ export const IllZoek = () => (
   <svg className="hi hi-zoek" viewBox="0 0 110 90" aria-hidden="true">
     <rect x="14" y="14" width="64" height="62" rx="8" fill="#FBFAF6" />{[26, 38, 50].map((y) => <rect key={y} x="24" y={y} width="44" height="5" rx="2.5" fill="#E4E1D8" />)}
     <g className="hi-loep"><circle cx="70" cy="46" r="16" fill="rgba(127,227,242,.25)" stroke="#E9D5A1" strokeWidth="5" /><path d="M82 58l14 14" stroke="#E9D5A1" strokeWidth="7" strokeLinecap="round" /></g>
+  </svg>
+);
+export const IllVink = () => (
+  <svg className="hi hi-vink" viewBox="0 0 100 100" aria-hidden="true">
+    <circle cx="50" cy="50" r="40" fill="#FBFAF6" /><circle className="hi-draai" cx="50" cy="50" r="40" fill="none" stroke="#E9D5A1" strokeWidth="3" strokeDasharray="6 6" />
+    <path className="hi-vinkje" d="M33 51l11 11 24-25" stroke="#1E9A5A" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+  </svg>
+);
+export const IllStoel = () => (
+  <svg className="hi hi-stoel" viewBox="0 0 140 130" aria-hidden="true">
+    <ellipse cx="70" cy="122" rx="56" ry="5" fill="rgba(0,0,0,.25)" />
+    <g className="hi-zweef">
+      <rect x="48" y="4" width="44" height="40" rx="15" fill="#FBFAF6" stroke="#E9D5A1" strokeWidth="2.5" /><rect x="58" y="42" width="5" height="18" fill="#E9D5A1" />
+      <rect x="34" y="52" width="72" height="16" rx="8" fill="#FBFAF6" stroke="#E9D5A1" strokeWidth="2.5" /><rect className="hi-kolom" x="64" y="70" width="12" height="28" rx="3" fill="#E85A50" />
+      {[[30, 112], [110, 110], [46, 100], [94, 98], [70, 116]].map(([x, y]) => <g key={x}><path d={`M70 98L${x} ${y}`} stroke="#7FE3F2" strokeWidth="5" strokeLinecap="round" /><circle cx={x} cy={y + 3} r="4.5" fill="#0E0F14" /></g>)}
+    </g>
   </svg>
 );

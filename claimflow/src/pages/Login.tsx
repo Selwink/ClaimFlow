@@ -5,6 +5,7 @@ import { Icon } from "../components/Icon";
 import { LogoMerk } from "../components/LogoMerk";
 import { BASIS } from "../lib/config";
 import { type IconNaam } from "../components/Icon";
+import { IllBon, IllGrafiek, IllKlok, IllStoel, IllVink, IllZoek } from "../components/HomeIll";
 
 type Stand = "inloggen" | "aanmelden" | "herstel";
 const MIN = 8;
@@ -65,7 +66,7 @@ function LoginFormulier({ uitleg }: { uitleg: () => void }) {
       <i className="lg3-bol b1" aria-hidden="true" /><i className="lg3-bol b2" aria-hidden="true" /><i className="lg3-bol b3" aria-hidden="true" /><i className="lg3-bol b4" aria-hidden="true" />
       <a className="lg3-terug" href={`${BASIS}site/`} aria-label="Naar de website"><Icon naam="terug" maat={22} /></a>
       <div className="lg3-kolom">
-        <div className="lg3-logo" aria-hidden="true"><LogoMerk maat={92} /></div>
+        <div className="lg3-logo lg3-scan" aria-hidden="true"><IllBon /><span className="lg3-merk"><LogoMerk maat={34} /></span></div>
         {wachtOp ? (
           <div className="lg3-kaart" role="status">
             <h1>Account aangemaakt</h1>
@@ -139,6 +140,9 @@ const KAN: Array<{ ic: IconNaam; k: string; t: string; s: string }> = [
   { ic: "grafiek", k: "#1E9A5A", t: "Zie wat het oplevert", s: "Hoeveel je per maand en per leverancier terugkrijgt, en wat de leverancier zelf oppakt (uitbesteed)." },
 ];
 
+const TEK = [IllBon, IllStoel, IllVink, IllKlok, IllZoek, IllGrafiek];
+const KLR = ["bor", "pet", "onx", "bor", "pet", "gld"];
+
 /** What you can do with ClaimFlow — shown before the login form, once per browser session. */
 function Uitleg({ verder }: { verder: () => void }) {
   return (
@@ -160,8 +164,8 @@ function Uitleg({ verder }: { verder: () => void }) {
         </ol>
         <ul className="uit-raster">
           {KAN.map((x, i) => (
-            <li key={x.t} style={{ ["--k" as string]: x.k, ["--i" as string]: i }}>
-              <span className="uit-ic"><Icon naam={x.ic} maat={22} /></span>
+            <li key={x.t} className={`uk-${KLR[i]}`} style={{ ["--k" as string]: x.k, ["--i" as string]: i }}>
+              <span className="uit-tek">{TEK[i] ? (() => { const T = TEK[i]; return <T />; })() : <Icon naam={x.ic} maat={22} />}</span>
               <b>{x.t}</b>
               <p>{x.s}</p>
             </li>
