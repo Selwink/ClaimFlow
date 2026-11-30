@@ -9,6 +9,7 @@ import { Logo } from "./ui";
 import { BonKijker } from "./Bonnen";
 import { ClaimPop } from "./ClaimPop";
 import { Diepte } from "./Diepte";
+import { leesProfiel, pasProfielToe } from "../lib/profiel";
 import { DoelGehaald } from "./Team";
 import { PfBand } from "./Portfolio";
 import { Palet, openPalet } from "./Palet";
@@ -46,6 +47,13 @@ export function Layout() {
   }, [loc.pathname]);
   const aandacht = actief.filter((c) => overTermijn(c, inst.dagen)).length;
   useEffect(() => { window.scrollTo(0, 0); }, [loc.pathname]);
+  // personal profile: calm mode, and open on the chosen start page once per session
+  useEffect(() => {
+    const p = leesProfiel(naam); pasProfielToe(p);
+    let gezien = false; try { gezien = sessionStorage.getItem("claimflow-start") === "1"; sessionStorage.setItem("claimflow-start", "1"); } catch { /* geen opslag */ }
+    if (!gezien && loc.pathname === "/" && p.start && p.start !== "/") nav(p.start, { replace: true });
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [naam]);
   // the phone menu: opens from the left, closes on a choice, outside tap or Escape
   const [menuOpen, setMenuOpen] = useState(false);
   useEffect(() => { setMenuOpen(false); }, [loc.pathname]);
