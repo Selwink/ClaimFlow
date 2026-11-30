@@ -18,6 +18,7 @@ import { Uitbesteed } from "./pages/Uitbesteed";
 import { Beheer } from "./pages/Beheer";
 import { Prullenbak } from "./pages/Prullenbak";
 import { Datums } from "./pages/Datums";
+import { Frame } from "./pages/Frame";
 import { NietGevonden } from "./pages/NietGevonden";
 import { Notities } from "./pages/Notities";
 import { Assistent } from "./pages/Assistent";
@@ -46,6 +47,8 @@ function AppRoutes() {
             <Route path="beheer" element={<Beheer />} />
             <Route path="prullenbak" element={<Prullenbak />} />
             <Route path="datums" element={<Datums />} />
+            <Route path="frame" element={<Frame />} />
+            <Route path="frame/:nr" element={<Frame />} />
             <Route path="notities" element={<Notities />} />
             <Route path="assistent" element={<Assistent />} />
             <Route path="*" element={<NietGevonden />} />
