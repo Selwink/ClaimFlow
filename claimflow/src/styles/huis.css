@@ -1617,3 +1617,8 @@ html[data-huis] .wp-balk .wp-print{background:#9E1B1F !important;color:#fff !imp
 .wp-groot.wp-vier div:nth-child(even){border-left:2px solid #AE2535 !important}.wp-groot.wp-vier div:nth-child(n+3){border-top:2px solid #AE2535 !important}
 @media print{html.wp-printen .wp-groot.wp-vier{grid-template-columns:1.4fr 1fr !important}html.wp-printen .wp-groot.wp-vier div{padding-bottom:50px}}
 .wp-wvb{grid-template-columns:repeat(3,1fr) !important}.wp-wvb div:nth-child(n){border-top:0 !important}.wp-wvb div+div{border-left:1px solid #cfcfd4 !important}
+.wp-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.wp-tabs a{padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.7);border:1px solid rgba(26,26,32,.1);color:#1A1A20;text-decoration:none;font-weight:600;font-size:.88rem}
+.wp-tabs a.aan{background:#1A1A20;color:#fff;border-color:#1A1A20}
+img.wp-beeld{padding:14px !important;height:auto;aspect-ratio:auto;object-fit:contain;display:block}
+@media print{html.wp-printen img.wp-beeld{width:100% !important;height:auto !important;max-height:271mm;padding:0 !important;object-fit:contain;display:block}}

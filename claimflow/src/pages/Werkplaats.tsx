@@ -1,9 +1,16 @@
 import { useEffect, useState } from "react";
 import { Icon } from "../components/Icon";
 import { PaginaKop } from "../components/ui";
+import { Link, useParams } from "react-router-dom";
 
 const LOGO = `${import.meta.env.BASE_URL}werkplaats/medipoint-logo.png`;
-const PDF = `${import.meta.env.BASE_URL}werkplaats/Garantie-en-bestelformulier.pdf`;
+const MAP = `${import.meta.env.BASE_URL}werkplaats/`;
+/** The printable forms. The bed inspection sheet is printed from a rendered image of the Word form. */
+const FORMULIEREN = {
+  garantie: { titel: "Garantie- & bestelformulier", tekst: "Eén formulier voor garantie én bestellen. De monteur vult stap 1 t/m 3 in.", pdf: `${MAP}Garantie-en-bestelformulier.pdf` },
+  keuring: { titel: "Keuring bedden", tekst: "Keuringsformulier voor bedden: visueel, functioneel, technisch en NEN 3140.", pdf: `${MAP}Keuringsformulier-bedden.pdf` },
+} as const;
+type Soort = keyof typeof FORMULIEREN;
 
 const VOORZIENING: Array<[string, string]> = [
   ["Voorzieningnummer", "Staat op de sticker of werkbon"], ["Jouw naam", "Voornaam is genoeg"],
@@ -37,19 +44,27 @@ function Vel() {
   );
 }
 
-/** Workshop: printable forms for the mechanics. */
+/** Forms: printable sheets for the workshop. */
 export function Werkplaats() {
+  const { soort: param } = useParams();
+  const soort: Soort = param === "keuring" ? "keuring" : "garantie";
+  const f = FORMULIEREN[soort];
   const [aantal, setAantal] = useState(1);
   // print only the sheets: the class switches off the app background while printing from this page
   useEffect(() => { document.documentElement.classList.add("wp-printen"); return () => document.documentElement.classList.remove("wp-printen"); }, []);
   return (
     <div className="pagina wp">
       <div className="geen-print">
-        <PaginaKop boven="Formulieren" titel="Garantie- & bestelformulier" />
+        <PaginaKop boven="Formulieren" titel={f.titel} />
+        <nav className="wp-tabs" aria-label="Formulier kiezen">
+          {(Object.keys(FORMULIEREN) as Soort[]).map((k) => (
+            <Link key={k} to={k === "garantie" ? "/formulieren" : `/formulieren/${k}`} className={k === soort ? "aan" : ""} aria-current={k === soort ? "page" : undefined}>{FORMULIEREN[k].titel}</Link>
+          ))}
+        </nav>
         <section className="wp-balk">
           <div className="wp-balk-tekst">
-            <b>Uitprinten voor de werkplaats</b>
-            <span>Eén formulier voor garantie én bestellen. De monteur vult stap 1 t/m 3 in.</span>
+            <b>Uitprinten</b>
+            <span>{f.tekst}</span>
           </div>
           <label className="wp-aantal">Aantal vellen
             <select value={aantal} onChange={(e) => setAantal(Number(e.target.value))}>
@@ -57,10 +72,12 @@ export function Werkplaats() {
             </select>
           </label>
           <button type="button" className="knop primair wp-print" onClick={() => window.print()}><Icon naam="printer" maat={18} /> Printen</button>
-          <a className="knop" href={PDF} download><Icon naam="download" maat={18} /> Pdf</a>
+          <a className="knop" href={f.pdf} download><Icon naam="download" maat={18} /> Pdf</a>
         </section>
       </div>
-      <div className="wp-vellen">{Array.from({ length: aantal }, (_, i) => <Vel key={i} />)}</div>
+      <div className="wp-vellen">{Array.from({ length: aantal }, (_, i) => soort === "keuring"
+        ? <img key={i} className="wp-vel wp-beeld" src={`${MAP}keuring-bedden.png`} alt="Keuringsformulier bedden" />
+        : <Vel key={i} />)}</div>
     </div>
   );
 }
