@@ -84,12 +84,10 @@ const eLabel = (x, bold, b = 2300) => cel(b, [p([t(x, { bold, size: bold ? 18 : 
 const lijn = (b) => cel(b, [p([])], { borders: { bottom: stip } });
 const kaderL = (kids) => kids, rijE = (l, r, h) => rij([...l, cel(200, [p([])]), ...r], h);
 const eind = new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: EK, rows: [
-  rij([cel(EK[0] + EK[1], [p([t("7  Eindoordeel keurmeester", { bold: true, color: "FFFFFF", size: 19 })])], { span: 2, fill: ROOD, mt: 70, mb: 70, ml: 120 }), cel(200, [p([])]),
-    cel(EK[3] + EK[4], [p([t("Klant / gebruiker", { bold: true, color: "FFFFFF", size: 19 })])], { span: 2, fill: INK, mt: 70, mb: 70, ml: 120 })]),
-  rijE([cel(EK[0] + EK[1], [p([t(`${vak}  Ja, goedgekeurd`, { size: 22, bold: true, color: "1E7A46" }), t("        "), t(`${vak}  Nee, afgekeurd`, { size: 22, bold: true, color: ROOD })])], { span: 2, ml: 120, mt: 90, mb: 90, borders: { bottom: dun } })], [eLabel("Naam klant / gebruiker"), lijn(EK[4])], 380),
-  rijE([eLabel("Goedgekeurd tot", false, 2700), lijn(EK[1])], [eLabel("Datum"), lijn(EK[4])], 380),
-  rijE([eLabel("Keuringssticker aangebracht", false, 2700), cel(EK[1], [p([t(`${vak} Ja     ${vak} Nee`, { size: 18 })])])], [eLabel("Tijd"), lijn(EK[4])], 380),
-  rijE([eLabel("Handtekening keurmeester", false, 2700), lijn(EK[1])], [eLabel("Handtekening"), lijn(EK[4])], 680),
+  rij([cel(W, [p([t("7  Eindoordeel keurmeester", { bold: true, color: "FFFFFF", size: 19 })])], { span: 5, fill: ROOD, mt: 70, mb: 70, ml: 120 })]),
+  rijE([cel(EK[0] + EK[1], [p([t(`${vak}  Ja, goedgekeurd`, { size: 22, bold: true, color: "1E7A46" }), t("        "), t(`${vak}  Nee, afgekeurd`, { size: 22, bold: true, color: ROOD })])], { span: 2, ml: 120, mt: 90, mb: 90, borders: { bottom: dun } })], [eLabel("Datum keuring"), lijn(EK[4])], 420),
+  rijE([eLabel("Goedgekeurd tot", false, 2700), lijn(EK[1])], [eLabel("Handtekening keurmeester"), cel(EK[4], [p([])])], 420),
+  rijE([eLabel("Keuringssticker aangebracht", false, 2700), cel(EK[1], [p([t(`${vak} Ja     ${vak} Nee`, { size: 18 })])])], [cel(EK[3], [p([])]), lijn(EK[4])], 520),
 ] });
 
 const doc = new Document({
