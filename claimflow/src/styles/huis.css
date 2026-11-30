@@ -1626,13 +1626,18 @@ img.wp-beeld{padding:14px !important;height:auto;aspect-ratio:auto;object-fit:co
 /* ---------- Flow-maatje ---------- */
 .fm{position:fixed;z-index:60;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 16px);display:flex;flex-direction:column;align-items:flex-end;gap:10px;pointer-events:none;font-family:"Plus Jakarta Sans",system-ui,sans-serif}
 .fm>*{pointer-events:auto}
-.fm-robot{width:64px;height:72px;border:0;padding:0;background:none;cursor:pointer;filter:drop-shadow(0 10px 18px rgba(13,111,130,.35));transition:transform .2s}
+.fm-robot{width:84px;height:96px;border:0;padding:0;background:none;cursor:pointer;filter:drop-shadow(0 10px 18px rgba(13,111,130,.35));transition:transform .2s}
 .fm-robot:hover{transform:translateY(-3px) rotate(-3deg)}
 .fm-robot:focus-visible{outline:3px solid #C9A45C;outline-offset:4px;border-radius:18px}
-.fm-svg{width:100%;height:100%;display:block}.fm-svg.klein{width:34px;height:40px;flex:none}
+.fm-svg{width:100%;height:100%;display:block;overflow:visible}.fm-svg.klein{width:40px;height:44px;flex:none;background:rgba(255,255,255,.95);border-radius:14px;padding:3px}
 .fm-oog{transform-origin:center;transform-box:fill-box;animation:fm-knip 4.5s infinite}
 .fm-robot.praat .fm-antenne{animation:fm-lamp 1.2s ease-in-out infinite}
-.fm-robot.praat{animation:fm-wiebel 2.6s ease-in-out infinite}
+.fm-zweef{animation:fm-zweef 3.4s ease-in-out infinite}
+.fm-zwaai{transform-box:view-box;transform-origin:160px 166px;animation:fm-zwaai 1.1s ease-in-out infinite}
+.fm-denk circle{animation:fm-punt 1.2s infinite}.fm-denk circle:nth-child(2){animation-delay:.2s}.fm-denk circle:nth-child(3){animation-delay:.4s}
+@keyframes fm-zweef{50%{transform:translateY(-7px)}}
+@keyframes fm-zwaai{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(22deg)}}
+@keyframes fm-punt{0%,100%{opacity:.25}50%{opacity:1}}
 @keyframes fm-knip{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.12)}}
 @keyframes fm-lamp{50%{fill:#F4D58D;filter:drop-shadow(0 0 4px #F4D58D)}}
 @keyframes fm-wiebel{0%,100%{transform:rotate(0)}50%{transform:rotate(-4deg) translateY(-2px)}}

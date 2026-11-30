@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type FormEvent } from "react";
 import { Link, matchPath, useLocation, useNavigate } from "react-router-dom";
 import { useStore } from "../state/Store";
 import { vraagFlow, type Antwoord } from "../lib/assistent";
@@ -45,6 +45,7 @@ export function FlowMaatje() {
   const [uit, setUit] = useState(() => !!leesProfiel(naam).maatjeUit);
   const [berichten, setBerichten] = useState<Bericht[]>([]);
   const [vraag, setVraag] = useState("");
+  const [chatStem, setChatStem] = useState<Stem>("hallo");
   const eind = useRef<HTMLDivElement>(null);
 
   useEffect(() => { const z = () => setUit(!!leesProfiel(naam).maatjeUit); window.addEventListener("claimflow-profiel", z); return () => window.removeEventListener("claimflow-profiel", z); }, [naam]);
@@ -79,12 +80,16 @@ export function FlowMaatje() {
 
   if (uit || loc.pathname.startsWith("/assistent")) return null;
   const toonTip = !open && tip && weg !== tip.sleutel && !gezien(tip.sleutel);
+  const tipStem: Stem = tip && /^(mist|laat|vam)-/.test(tip.sleutel) ? "let" : "hallo";
+  const stem: Stem = open ? chatStem : toonTip ? tipStem : "hallo";
   const sluitTip = () => { if (tip) { zetGezien(tip.sleutel); setWeg(tip.sleutel); } };
 
   const stel = (v: string) => {
     const t = v.trim(); if (!t) return;
     setBerichten((b) => [...b, { van: "ik", tekst: t }, { van: "flow", tekst: "", antwoord: vraagMaatje(t, t, actief, inst) }]);
     setVraag(""); setOpen(true);
+    const a = vraagMaatje(t, t, actief, inst);
+    setChatStem("denk"); window.setTimeout(() => setChatStem(a.punten?.length || a.naar?.length ? "blij" : "hallo"), 700);
   };
   const tipKnop = () => { if (!tip?.knop) return; sluitTip(); if (tip.knop.naar) nav(tip.knop.naar); else if (tip.knop.vraag) stel(tip.knop.vraag); };
   const verstuur = (e: FormEvent) => { e.preventDefault(); stel(vraag); };
@@ -93,7 +98,7 @@ export function FlowMaatje() {
     <div className={`fm${open ? " open" : ""}`}>
       {open && (
         <section className="fm-chat" role="dialog" aria-label="Flow-maatje">
-          <header><FlowRobot klein /><span><b>Flow</b><small>Je maatje in ClaimFlow</small></span>
+          <header><FlowRobot klein stem={chatStem} /><span><b>Flow</b><small>Je maatje in ClaimFlow</small></span>
             <button type="button" aria-label="Sluiten" onClick={() => setOpen(false)}><Icon naam="kruis" maat={18} /></button></header>
           <div className="fm-gesprek" aria-live="polite">
             {berichten.length === 0 && <p className="fm-flow">Hoi{naam ? ` ${naam.split(" ")[0]}` : ""}! Waar kan ik mee helpen? Vraag iets of tik op een knop.</p>}
@@ -120,21 +125,61 @@ export function FlowMaatje() {
         </div>
       )}
       <button type="button" className={`fm-robot${toonTip ? " praat" : ""}`} aria-label={open ? "Flow sluiten" : "Vraag het Flow"} aria-expanded={open} onClick={() => setOpen((o) => !o)}>
-        <FlowRobot />
+        <FlowRobot stem={stem} />
       </button>
     </div>
   );
 }
 
-/** The robot itself: petrol head, bordeaux body, gold antenna, blinking eyes. */
-export function FlowRobot({ klein }: { klein?: boolean }) {
-  return (
-    <svg className={`fm-svg${klein ? " klein" : ""}`} viewBox="0 0 80 96" aria-hidden="true">
-      <line x1="40" y1="7" x2="40" y2="19" stroke="#C9A45C" strokeWidth="3" strokeLinecap="round" /><circle className="fm-antenne" cx="40" cy="7" r="5" fill="#C9A45C" />
-      <rect x="10" y="19" width="60" height="46" rx="18" fill="#0D6F82" /><rect x="16" y="27" width="48" height="30" rx="12" fill="#08404D" />
-      <ellipse className="fm-oog" cx="31" cy="42" rx="5" ry="6" fill="#7FE3F2" /><ellipse className="fm-oog" cx="49" cy="42" rx="5" ry="6" fill="#7FE3F2" />
-      <path d="M33 51q7 5 14 0" stroke="#7FE3F2" strokeWidth="2.5" fill="none" strokeLinecap="round" />
-      <rect x="20" y="67" width="40" height="25" rx="10" fill="#9E1B1F" /><circle cx="40" cy="79.5" r="4" fill="#C9A45C" />
-    </svg>
-  );
+export type Stem = "hallo" | "denk" | "blij" | "let";
+
+/** Eyes and mouth for each mood. */
+function gezicht(stem: Stem, cx: number, cy: number, sc: number, kl: string) {
+  const ox = 11 * sc, ey = cy - 2 * sc;
+  let ogen: string, mond = "";
+  if (stem === "blij") ogen = [-1, 1].map((k) => `<path d="M${cx + k * ox - 6 * sc} ${ey + 2 * sc}q${6 * sc} ${-8 * sc} ${12 * sc} 0" stroke="${kl}" stroke-width="${3.2 * sc}" fill="none" stroke-linecap="round"/>`).join("");
+  else if (stem === "denk") ogen = [-1, 1].map((k) => `<ellipse cx="${cx + k * ox + 3 * sc}" cy="${ey - 2 * sc}" rx="${4.4 * sc}" ry="${5.4 * sc}" fill="${kl}"/>`).join("");
+  else ogen = [-1, 1].map((k) => `<g class="fm-oog"><ellipse cx="${cx + k * ox}" cy="${ey}" rx="${5 * sc}" ry="${6.2 * sc}" fill="${kl}"/><circle cx="${cx + k * ox + 1.8 * sc}" cy="${ey - 2.4 * sc}" r="${1.7 * sc}" fill="#fff" opacity=".9"/></g>`).join("");
+  if (stem === "hallo" || stem === "blij") mond = `<path d="M${cx - 8 * sc} ${cy + 8 * sc}q${8 * sc} ${8 * sc} ${16 * sc} 0" stroke="${kl}" stroke-width="${3 * sc}" fill="none" stroke-linecap="round"/>`;
+  if (stem === "denk") mond = `<path d="M${cx - 5 * sc} ${cy + 10 * sc}h${9 * sc}" stroke="${kl}" stroke-width="${3 * sc}" stroke-linecap="round"/>`;
+  if (stem === "let") mond = `<ellipse cx="${cx}" cy="${cy + 10 * sc}" rx="${4 * sc}" ry="${3.4 * sc}" fill="${kl}"/>`;
+  return ogen + mond;
+}
+/** Small sign next to the head: thinking dots, a green tick or a warning. */
+function teken(stem: Stem, x: number, y: number) {
+  if (stem === "denk") return `<g class="fm-denk"><circle cx="${x}" cy="${y}" r="5" fill="#C9A45C"/><circle cx="${x + 14}" cy="${y - 10}" r="6.5" fill="#C9A45C"/><circle cx="${x + 30}" cy="${y - 22}" r="8" fill="#C9A45C"/></g>`;
+  if (stem === "blij") return `<g><circle cx="${x + 18}" cy="${y - 6}" r="17" fill="#1E9A5A"/><path d="M${x + 10} ${y - 6}l6 6 11-12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+  if (stem === "let") return `<g><path d="M${x + 18} ${y - 26}l18 31h-36z" fill="#E8A91C"/><path d="M${x + 18} ${y - 15}v9" stroke="#1A1A20" stroke-width="3.6" stroke-linecap="round"/><circle cx="${x + 18}" cy="${y}" r="2.2" fill="#1A1A20"/></g>`;
+  return "";
+}
+/** Robo-Flow: glossy petrol head with a screen face, bordeaux body, gold antenna and hands. */
+function roboSvg(stem: Stem, id: string, schaduw: boolean) {
+  const zw = stem === "hallo";
+  return `<defs>
+  <linearGradient id="${id}h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A93AA"/><stop offset="1" stop-color="#08404D"/></linearGradient>
+  <linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C02A2F"/><stop offset="1" stop-color="#5E0E12"/></linearGradient>
+  <radialGradient id="${id}s" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#0E5563"/><stop offset="1" stop-color="#05232B"/></radialGradient>
+  <linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1DCA7"/><stop offset="1" stop-color="#A9853F"/></linearGradient></defs>
+  ${schaduw ? `<ellipse cx="110" cy="248" rx="58" ry="9" fill="rgba(20,22,40,.16)"/>` : ""}
+  <g class="fm-zweef">
+   <path d="M60 170q-26 6-28 34" stroke="url(#${id}b)" stroke-width="14" stroke-linecap="round" fill="none"/>
+   <g class="${zw ? "fm-zwaai" : ""}"><path d="M160 168q30-6 34 ${zw ? -40 : 30}" stroke="url(#${id}b)" stroke-width="14" stroke-linecap="round" fill="none"/><circle cx="194" cy="${zw ? 128 : 198}" r="10" fill="url(#${id}g)"/></g>
+   <circle cx="32" cy="206" r="10" fill="url(#${id}g)"/>
+   <rect x="62" y="150" width="96" height="80" rx="34" fill="url(#${id}b)"/>
+   <path d="M76 160q34-12 68 0" stroke="rgba(255,255,255,.25)" stroke-width="5" fill="none" stroke-linecap="round"/>
+   <circle cx="110" cy="192" r="12" fill="url(#${id}g)"/><circle cx="106" cy="188" r="4" fill="rgba(255,255,255,.6)"/>
+   <line x1="110" y1="22" x2="110" y2="48" stroke="#C9A45C" stroke-width="5" stroke-linecap="round"/>
+   <circle class="fm-antenne" cx="110" cy="20" r="9" fill="url(#${id}g)"/>
+   <rect x="34" y="46" width="152" height="112" rx="46" fill="url(#${id}h)"/>
+   <rect x="26" y="88" width="14" height="30" rx="7" fill="url(#${id}g)"/><rect x="180" y="88" width="14" height="30" rx="7" fill="url(#${id}g)"/>
+   <rect x="50" y="62" width="120" height="80" rx="32" fill="url(#${id}s)"/>
+   <path d="M62 74q30-14 72-6" stroke="rgba(255,255,255,.18)" stroke-width="6" fill="none" stroke-linecap="round"/>
+   ${gezicht(stem, 110, 102, 1.25, "#7FE3F2")}
+  </g>${teken(stem, 158, 40)}`;
+}
+
+/** The robot itself, in one of its four moods. */
+export function FlowRobot({ klein, stem = "hallo" }: { klein?: boolean; stem?: Stem }) {
+  const id = "fr" + useId().replace(/[^a-zA-Z0-9]/g, "");
+  return <svg className={`fm-svg${klein ? " klein" : ""}`} viewBox="-6 -10 236 270" aria-hidden="true" dangerouslySetInnerHTML={{ __html: roboSvg(stem, id, !klein) }} />;
 }
