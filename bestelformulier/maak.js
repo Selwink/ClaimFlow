@@ -25,7 +25,7 @@ const header = new Table({
   width: { size: W, type: WidthType.DXA }, columnWidths: [6200, 4266],
   rows: [rij([
     new TableCell({ width: { size: 6200, type: WidthType.DXA }, borders: rand(geen), shading: { type: ShadingType.CLEAR, fill: ROOD, color: "auto" }, verticalAlign: VerticalAlign.CENTER, margins: { top: 220, bottom: 220, left: 300, right: 200 },
-      children: [p([t("Bestelformulier", { size: 44, bold: true, color: "FFFFFF" })]), p([t("Werkplaats", { size: 28, color: "FFFFFF" })])] }),
+      children: [p([t("Garantie- & bestelformulier", { size: 38, bold: true, color: "FFFFFF" })]), p([t("Werkplaats", { size: 28, color: "FFFFFF" })])] }),
     new TableCell({ width: { size: 4266, type: WidthType.DXA }, borders: { top: { style: BorderStyle.SINGLE, size: 12, color: ROOD }, bottom: { style: BorderStyle.SINGLE, size: 12, color: ROOD }, right: { style: BorderStyle.SINGLE, size: 12, color: ROOD }, left: geen }, verticalAlign: VerticalAlign.CENTER, margins: { left: 240, right: 240 },
       children: [p([new ImageRun({ type: "png", data: fs.readFileSync(__dirname + "/../claimflow/public/werkplaats/medipoint-logo.png"), transformation: { width: 190, height: 46 } })], { alignment: AlignmentType.CENTER })] }),
   ])],
@@ -39,12 +39,15 @@ const leegCel = (b, i) => new TableCell({ width: { size: b, type: WidthType.DXA 
 const regels = new Table({
   width: { size: W, type: WidthType.DXA }, columnWidths: kols,
   rows: [rij(["Welk onderdeel?", "Aantal"].map((x, i) => kopCel(x, kols[i]))),
-    ...Array.from({ length: 6 }, (_, r) => new TableRow({ height: { value: 640, rule: HeightRule.ATLEAST }, children: kols.map((b) => leegCel(b, r)) }))],
+    ...Array.from({ length: 5 }, (_, r) => new TableRow({ height: { value: 560, rule: HeightRule.ATLEAST }, children: kols.map((b) => leegCel(b, r)) }))],
 });
-const groot = (label, hint, breedte) => new TableCell({
-  width: { size: breedte, type: WidthType.DXA }, borders: rand({ style: BorderStyle.SINGLE, size: 12, color: ROOD }), margins: { top: 120, bottom: 120, left: 200, right: 200 },
-  children: [p([t(label, { size: 24, bold: true, color: INK })]), p([t(hint, { size: 17, color: GRIJS })]), new Paragraph({ children: [], spacing: { before: 520 } })],
+const ROODRAND = { style: BorderStyle.SINGLE, size: 12, color: ROOD };
+const groot = (label, hint, breedte, hoog = 380) => new TableCell({
+  width: { size: breedte, type: WidthType.DXA }, borders: rand(ROODRAND), margins: { top: 100, bottom: 100, left: 180, right: 180 },
+  children: [p([t(label, { size: 21, bold: true, color: INK })]), p([t(hint, { size: 15, color: GRIJS })]), new Paragraph({ children: [], spacing: { before: hoog } })],
 });
+const grootBlok = (rijen) => new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: rijen[0].map((c) => c[2]),
+  rows: rijen.map((r) => rij(r.map(([l, h, b, hoog]) => groot(l, h, b, hoog)))) });
 
 const doc = new Document({
   styles: { default: { document: { run: { font: "Arial", size: 20 } } } },
@@ -52,17 +55,22 @@ const doc = new Document({
     properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 720, bottom: 720, left: 720, right: 720 } } },
     children: [
       header,
-      p([t("Monteur: vul alleen het rode deel in. De werkvoorbereider doet de rest.", { size: 20, bold: true, color: ROOD })], { spacing: { before: 160, after: 60 } }),
-      kop("Voor de monteur", "1"),
-      blok([6466, 4000], [groot("Voorzieningnummer", "Staat op de sticker of werkbon", 6466), groot("Jouw naam", "Voornaam is genoeg", 4000)]),
-      kop("Wat moet er besteld worden?", "2"),
+      p([t("Monteur: vul alleen het rode deel in. De werkvoorbereider doet de rest.", { size: 20, bold: true, color: ROOD })], { spacing: { before: 140, after: 40 } }),
+      p([t("Waarvoor?   ", { size: 21, bold: true, color: INK }), ...vinkje("Garantie (iets is kapot)"), ...vinkje("Bestellen"), ...vinkje("Spoed")], { spacing: { before: 120, after: 40 } }),
+      kop("De voorziening", "1"),
+      grootBlok([
+        [["Voorzieningnummer", "Staat op de sticker of werkbon", 4066], ["Type voorziening", "Bijv. rolstoel, matras, bed", 3400], ["Jouw naam", "Voornaam is genoeg", 3000]],
+        [["Framenummer", "Op het frame of de sticker", 4066], ["Bouwjaar", "Maand-jaar, bijv. 08-25", 3400], ["Oude zuilnummer", "Bijv. DC Zwijndrecht, 4566", 3000]],
+      ]),
+      kop("Wat is er kapot?", "2"),
+      grootBlok([[["Probleem", "Alleen het kapotte onderdeel, kort: bijv. \u201cspindel defect\u201d", W, 560]]]),
+      kop("Wat moet er besteld worden?", "3"),
       p([t("Schrijf gewoon op wat je nodig hebt, bijv. \u201cspindel Vela\u201d of \u201cachterwiel 12 inch\u201d.", { size: 18, color: GRIJS })], { spacing: { after: 80 } }),
       regels,
-      p([...vinkje("Spoed"), ...vinkje("Valt onder garantie")], { spacing: { before: 160, after: 60 } }),
-      kop("Voor de werkvoorbereider", "3"),
-      blok([2616, 2617, 2617, 2616], [vak("Datum", "", 220, 2616), vak("Leverancier", "", 220, 2617), vak("Inkoopnummer", "", 220, 2617), vak("Besteld \u2713", "", 220, 2616)]),
+      kop("Voor de werkvoorbereider", "4"),
+      blok([2616, 2617, 2617, 2616], [vak("Datum", "", 220, 2616), vak("Leverancier", "", 220, 2617), vak("Inkoopnummer", "", 220, 2617), vak("Klaar \u2713", "", 220, 2616)]),
       p([t("Medipoint · Werkplaats Meppel", { size: 15, color: GRIJS })], { alignment: AlignmentType.CENTER, spacing: { before: 240 } }),
     ],
   }],
 });
-Packer.toBuffer(doc).then((b) => fs.writeFileSync("Bestelformulier-werkplaats.docx", b));
+Packer.toBuffer(doc).then((b) => fs.writeFileSync("Garantie-en-bestelformulier.docx", b));
