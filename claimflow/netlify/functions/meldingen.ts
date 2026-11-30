@@ -46,7 +46,7 @@ export const handler = async (e: unknown) => {
   }));
   if (stil.length) tel(await stuur(await ontvangers("leverancier"), {
     titel: stil.length === 1 ? `${stil[0].leverancier || "Leverancier"} laat niets horen` : `${stil.length} claims: leverancier laat niets horen`,
-    tekst: `${namen(stil)}. Al ${STIL_DAGEN}+ dagen geen nieuws — even nabellen.`,
+    tekst: `${namen(stil)}. Al ${STIL_DAGEN}+ dagen geen nieuws.`,
     url: stil.length === 1 ? `/claims/${stil[0].id}` : "/",
     tag: "leverancier",
   }));

@@ -9,7 +9,7 @@ import { claimMaand, geclaimdDezeMaand } from "../lib/team";
 import { Icon } from "./Icon";
 import { openPalet } from "./Palet";
 import { metRegel } from "../lib/claims";
-import { laterDatum, laterTekst, NAGEBELD, VAM_GEVRAAGD, werkbak, type Taak } from "../lib/werkbak";
+import { laterDatum, laterTekst, VAM_GEVRAAGD, werkbak, type Taak } from "../lib/werkbak";
 
 /** "Nu doen": one task at a time with the button that does it; after doing it the next task slides in. */
 export function NuDoen() {
@@ -34,14 +34,12 @@ export function NuDoen() {
   const titel = t.reden === "termijn" ? `${titelVan(c)} staat ${dagen - inst.dagen} ${dagen - inst.dagen === 1 ? "dag" : "dagen"} over de termijn`
     : t.reden === "indienen" ? `${titelVan(c)} is klaar om in te dienen`
     : t.reden === "inkoop" ? `${titelVan(c)}: inkoopnummer ontbreekt`
-    : t.reden === "stil" ? `${titelVan(c)}: leverancier nabellen`
     : `${titelVan(c)}: termijn bijna om`;
   const sub = `${c.leverancier || "Leverancier"}${c.bedrag ? ` · € ${heel(Number(c.bedrag))}` : ""} · ${t.tekst}`;
   const hoofd = !magBewerken ? <Link to={`/claims/${c.id}`} className="hd-nu-k">Open claim →</Link>
     : t.reden === "termijn" ? <button type="button" className="hd-nu-k" disabled={bezig} onClick={() => void notitie(VAM_GEVRAAGD, "VAM gevraagd: claim staat bij Wacht")}>✓ VAM gevraagd</button>
     : t.reden === "indienen" ? <button type="button" className="hd-nu-k" disabled={bezig} onClick={() => void doe(() => zetStatus([c.id], "ingediend"))}>→ Dien in</button>
     : t.reden === "inkoop" ? <Link to={`/claims/${c.id}/bewerken`} className="hd-nu-k">Aanvullen →</Link>
-    : t.reden === "stil" ? <button type="button" className="hd-nu-k" disabled={bezig} onClick={() => void notitie(NAGEBELD, `${c.leverancier || "Leverancier"} nagebeld over ${titelVan(c)}`)}>☎ Nagebeld</button>
     : <Link to={`/claims/${c.id}`} className="hd-nu-k">Open claim →</Link>;
   return (
     <div className={`hd-nu hd-nu-${kl} hd-in aan hd-nu-taak`} data-s="uit" key={`${c.id}-${anim}`}>

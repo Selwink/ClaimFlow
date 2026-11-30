@@ -48,9 +48,11 @@ export function stilteVan(c: Claim): number | null {
   return Math.floor((Date.parse(`${vandaag()}T12:00:00`) - Date.parse(`${laatste.slice(0, 10)}T12:00:00`)) / 864e5);
 }
 
-/** Submitted claims the supplier has been silent about for STIL_DAGEN days or more (outsourced ones included). */
-export function stilBijLeverancier(claims: Claim[]): Array<{ claim: Claim; dagen: number }> {
-  return claims.filter((c) => !c.verwijderd && isOpen(c) && statusVan(c) === "ingediend")
+/** Following up silent suppliers by phone is not part of the work, so nothing is reported any more. */
+export function stilBijLeverancier(_claims: Claim[]): Array<{ claim: Claim; dagen: number }> {
+  return [];
+  // eslint-disable-next-line no-unreachable
+  return _claims.filter((c) => !c.verwijderd && isOpen(c) && statusVan(c) === "ingediend")
     .map((c) => ({ claim: c, dagen: stilteVan(c) ?? 0 })).filter((x) => x.dagen >= STIL_DAGEN).sort((a, b) => b.dagen - a.dagen);
 }
 
@@ -64,7 +66,6 @@ export function werkbak(claims: Claim[], termijn: number): Taak[] {
     if (overTermijn(c, termijn)) uit.push({ claim: c, bak: "nu", reden: "termijn", dagen, tekst: `${dagen} dagen · ${dagen! - termijn} over termijn` });
     else if (!c.inkoopnummer) uit.push({ claim: c, bak: "nu", reden: "inkoop", dagen, tekst: "Inkoopnummer ontbreekt" });
     else if (statusVan(c) === "nieuw") uit.push({ claim: c, bak: "nu", reden: "indienen", dagen, tekst: "Nog niet ingediend" });
-    else if (statusVan(c) === "ingediend" && (stilteVan(c) ?? 0) >= STIL_DAGEN) uit.push({ claim: c, bak: "week", reden: "stil", dagen, tekst: `Leverancier al ${stilteVan(c)} dagen stil · even nabellen` });
     else if (dagen != null && dagen >= termijn - BIJNA) uit.push({ claim: c, bak: "week", reden: "bijna", dagen, tekst: `Nog ${termijn - dagen} ${termijn - dagen === 1 ? "dag" : "dagen"} tot de termijn` });
   }
   const volgorde: Record<Reden, number> = { termijn: 0, inkoop: 1, indienen: 2, bijna: 3, stil: 4, vam: 5, antwoord: 6, later: 7 };

@@ -1079,3 +1079,47 @@ html[data-huis] .hd .hd-stap b{color:#0E0F14 !important}
 html[data-huis] .hd .hd-kaart :is(p,small),html[data-huis] .hd .hd-lijst :is(small,.hd-sub){color:#3E4250 !important}
 html[data-huis] .hd .hd-groet .hd-ey{color:#3E4250 !important}
 html[data-huis] body .hd .hd-nu .hd-nu-t small{color:#3E4250 !important;-webkit-text-fill-color:#3E4250 !important;opacity:1 !important}html[data-huis] .hd .hd-stap small{font-size:12.5px !important}
+
+/* ===== Claimpagina: strak en professioneel, zelfde stijl als Home ===== */
+html[data-huis] .detail{font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+html[data-huis] .detail .detail-kop{margin-bottom:6px}
+html[data-huis] .detail .detail-kop-binnen{position:relative;padding:22px 24px !important;border-radius:22px;background:linear-gradient(160deg,#0F7E93,#0A5566) !important;color:#fff;border:1px solid rgba(14,15,20,.08);box-shadow:0 12px 28px -18px rgba(14,15,20,.4)}
+html[data-huis] .detail .detail-kop-binnen h1{color:#fff !important;-webkit-text-fill-color:#fff !important;font-size:clamp(28px,4vw,40px) !important;letter-spacing:-.03em !important;margin:4px 0 2px !important;padding-right:110px}
+html[data-huis] .detail .detail-kop-binnen p{color:rgba(255,255,255,.85) !important;margin:0 !important}
+html[data-huis] .detail .detail-kop-binnen .bovenschrift{font-family:'Plus Jakarta Sans',sans-serif !important;letter-spacing:.06em !important;font-size:12px !important;font-weight:700 !important;color:rgba(255,255,255,.8) !important}
+html[data-huis] .detail .detail-kop-binnen .terugknop{background:rgba(255,255,255,.16) !important;color:#fff !important;border:1px solid rgba(255,255,255,.3) !important;box-shadow:none !important;border-radius:12px !important;margin-bottom:14px}
+html[data-huis] .detail .detail-kop-binnen .terugknop svg{stroke:#fff}
+html[data-huis] .detail .detail-kop-binnen :is(.lev-logo,.lev-letters){position:absolute !important;right:20px;top:20px;width:92px !important;height:56px !important;border-radius:14px !important;background:#fff !important;padding:6px !important;box-shadow:none !important;border:0 !important;display:grid;place-items:center;color:#0E0F14;font-weight:800}
+html[data-huis] .detail .detail-kop-binnen .lev-logo img{max-width:100%;max-height:100%;object-fit:contain}
+/* één kaartstijl */
+html[data-huis] .detail :is(.kaart,.ringkaart){background:#fff !important;border:1px solid rgba(14,15,20,.08) !important;border-radius:20px !important;box-shadow:0 1px 2px rgba(14,15,20,.05),0 12px 28px -18px rgba(14,15,20,.28) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+html[data-huis] .detail :is(.kaart,.ringkaart)::after,html[data-huis] .detail :is(.kaart,.ringkaart)::before{display:none !important}
+html[data-huis] .detail .sectiekop{font:800 13px 'Plus Jakarta Sans',sans-serif !important;letter-spacing:.06em !important;text-transform:uppercase;color:#3E4250 !important}
+/* bedragkaart: ring en bedrag naast elkaar */
+html[data-huis] .detail .ringkaart{display:grid !important;grid-template-columns:auto minmax(0,1fr);gap:16px 20px;align-items:center}
+html[data-huis] .detail .ringkaart .cd-stappen{grid-column:1/-1}
+html[data-huis] .detail .ringkaart-bedrag{font-size:clamp(28px,4vw,38px) !important;font-weight:800 !important;font-style:normal !important;letter-spacing:-.03em !important;color:#0E0F14 !important}
+html[data-huis] .detail .ringkaart p{color:#3E4250 !important;margin:2px 0 8px !important}
+html[data-huis] .detail .ringkaart .termring{width:96px !important;height:96px !important}
+html[data-huis] .detail .ringkaart-laat{box-shadow:inset 3px 0 0 #D3261D,0 12px 28px -18px rgba(14,15,20,.28) !important}
+/* gegevens, tijdlijn en acties beter leesbaar */
+html[data-huis] .detail .feiten dt{color:#6b6e7a !important;font-size:12.5px !important}
+html[data-huis] .detail .feiten dd{color:#0E0F14 !important;font-weight:700 !important}
+html[data-huis] .detail .tijdlijn b{color:#0E0F14 !important}
+html[data-huis] .detail .tijdlijn span{color:#6b6e7a !important}
+html[data-huis] .detail .actie{border-radius:12px !important;padding:12px 12px !important}
+html[data-huis] .detail .actie:hover{background:#F4F4F7 !important}
+html[data-huis] .detail .vam-kaart .vam-besluit{border-radius:14px}
+@media(max-width:700px){
+  html[data-huis] .detail .detail-kop-binnen{padding:18px !important}
+  html[data-huis] .detail .detail-kop-binnen h1{padding-right:0;font-size:28px !important}
+  html[data-huis] .detail .detail-kop-binnen :is(.lev-logo,.lev-letters){width:72px !important;height:44px !important;top:18px;right:16px}
+  html[data-huis] .detail .ringkaart .termring{width:80px !important;height:80px !important}
+}
+/* lege schermen met de Vela-stoel */
+html[data-huis] .leeg{border:1px solid rgba(14,15,20,.08) !important;border-style:solid !important;background:#fff !important;border-radius:22px !important;box-shadow:0 12px 28px -18px rgba(14,15,20,.25) !important}
+.leeg-beeld{position:relative;display:grid;place-items:center}
+.leeg-stoel{width:150px;height:auto;opacity:.95}
+.leeg-ic{position:absolute;right:-6px;top:-4px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;background:#1E9A5A;box-shadow:0 8px 16px -8px #1E9A5A;z-index:2}
+.leeg-ic svg{fill:none;stroke:currentColor}
+html[data-huis] .leeg .leeg-titel{color:#0E0F14 !important}
