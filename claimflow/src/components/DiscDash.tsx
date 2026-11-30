@@ -29,7 +29,7 @@ export function DiscDash() {
     return { jaar, eigen, uit, laatste, open, top, n: actief.length, totaalAlles: som(actief) };
   }, [actief]);
   const binnen = som(d.eigen.filter((c) => c.locatie !== "buiten")), buiten = som(d.eigen.filter((c) => c.locatie === "buiten"));
-  const doel = inst.maanddoel || 0, geclaimd = geclaimdDezeMaand(actief).bedrag, pct = doel ? Math.round((geclaimd / doel) * 100) : 0;
+  const doel = inst.maanddoel || 0, geclaimd = geclaimdDezeMaand(actief).bedrag, pct = doel ? Math.min(100, Math.round((geclaimd / doel) * 100)) : 0;
   const woord = (c: Claim) => ((c.storing || c.onderdeel || titelVan(c)).split(/\s+/).slice(0, 2).join(" ") || "Claim").toUpperCase();
   const initialen = (t: string) => t.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
   const status = (c: Claim) => (overTermijn(c, inst.dagen) ? "VAM vragen" : STATUS_LABEL[statusVan(c)]);

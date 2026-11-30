@@ -71,7 +71,7 @@ export function RoodDash() {
         </div>
         <div className="rd-doel">
           <h3>Maanddoel</h3><small>{periodLabel(dezeMaand()).split(" ")[0]}</small>
-          <b>{Math.round((geclaimd / doel) * 100)}%</b>
+          <b>{Math.min(100, Math.round((geclaimd / doel) * 100))}%</b>
           <p>{euro(geclaimd)} van {euro(doel)}{geclaimd >= doel ? " — het team heeft het doel gehaald!" : ` — nog ${euro(doel - geclaimd)} te gaan.`}</p>
         </div>
       </div>

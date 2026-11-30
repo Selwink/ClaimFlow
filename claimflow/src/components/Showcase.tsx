@@ -41,7 +41,7 @@ export function ShowcaseKop() {
       <div className="sh-ringen">
         <Ring waarde={`${d.klaarVandaag}/${d.klaarVandaag + d.taken}`} label="Taken" deel={d.klaarVandaag / Math.max(1, d.klaarVandaag + d.taken)} />
         <Ring waarde={euroKort(d.ingediendVandaag)} label="Vandaag" deel={d.ingediendVandaag / Math.max(1, doel / 20)} />
-        <Ring waarde={`${Math.round((d.geclaimd / doel) * 100)}%`} label="Doel" deel={d.geclaimd / doel} />
+        <Ring waarde={`${Math.min(100, Math.round((d.geclaimd / doel) * 100))}%`} label="Doel" deel={Math.min(1, d.geclaimd / doel)} />
       </div>
       <Link to="/rapportage" className="sh-banner"><span>Wat kapot gaat,<br /><b>komt terug.</b></span><i aria-hidden="true">▶</i></Link>
     </section>

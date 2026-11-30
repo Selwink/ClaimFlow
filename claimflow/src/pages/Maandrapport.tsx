@@ -34,7 +34,7 @@ export function Maandrapport() {
     return { lijst, eigen, uit, binnen, buiten, terug, geh, afg, open, laat, levs, rijen };
   }, [actief, maand, inst.dagen]);
   const totaal = som(r.eigen) + som(r.uit);
-  const doel = inst.maanddoel || 0, pct = doel ? Math.round((totaal / doel) * 100) : 0;
+  const doel = inst.maanddoel || 0, pct = doel ? Math.min(100, Math.round((totaal / doel) * 100)) : 0;
   const titel = `Maandrapport ${periodLabel(maand).toLowerCase()}`;
 
   const mail = async () => {

@@ -123,7 +123,7 @@ export function GlasDash() {
         <div className="gl-kaart gl-speler">
           <span className="gl-hoes" aria-hidden="true"><Icon naam="grafiek" maat={26} /></span>
           <div className="gl-sp"><b>Maanddoel</b><small>{euro(geclaimd)} van {euro(doel)}</small>
-            <div className="gl-voortgang"><em>0</em><span><u style={{ width: `${Math.min(100, (geclaimd / doel) * 100)}%` }} /></span><em>{Math.round((geclaimd / doel) * 100)}%</em></div>
+            <div className="gl-voortgang"><em>0</em><span><u style={{ width: `${Math.min(100, (geclaimd / doel) * 100)}%` }} /></span><em>{Math.min(100, Math.round((geclaimd / doel) * 100))}%</em></div>
             <div className="gl-knoppen">
               <button type="button" aria-label="Vorige maand" onClick={() => setMaandIdx((i) => Math.max(0, i - 1))}>‹‹</button>
               {magBewerken ? <Link to="/nieuw" className="gl-play" aria-label="Nieuwe claim"><Icon naam="plus" maat={18} /></Link> : <span className="gl-play"><Icon naam="vink" maat={18} /></span>}
