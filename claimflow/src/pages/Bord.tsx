@@ -53,7 +53,7 @@ export function Bord() {
       <header className="bord-kop">
         <div>
           <small className="bord-ey">{open.length} open · {euroKort(som(open))}</small>
-          <h1>Flow-<em>bord.</em></h1>
+          <h1>Flow-bord.</h1>
           <p>{magBewerken ? "Sleep een claim naar een andere kolom om de status te veranderen, of gebruik de pijl op de kaart. Tik op een kaart voor alle details." : "Je ziet hier alle claims per status. Alleen beheerders kunnen kaarten verslepen."}</p>
         </div>
         {magBewerken && <Link to="/nieuw" className="knop knop-rood"><Icon naam="plus" maat={18} /> LGAR inlezen</Link>}

@@ -1267,3 +1267,41 @@ html[data-huis] .ck-termijn i{background:linear-gradient(90deg,#0F7E93,var(--gou
 html[data-huis] .ck-laat .ck-termijn i{background:#B5161B !important}
 /* zilveren bovenbalk met gouden haarlijn onderaan */
 html[data-huis] body .pf-band{box-shadow:inset 0 -1px 0 rgba(201,164,92,.35),0 18px 40px -28px rgba(14,15,20,.35) !important}
+
+/* ===== Premium touch op alle pagina's ===== */
+/* alle kaartsoorten: wit, haarlijn, champagne-lijn bovenaan, zachte diepe schaduw */
+html[data-huis] .inhoud :is(.kaart,.levkaart,.kpi:not(.kpi-donker),.tabelkader,.instelrij,.bord-kol,.teller,.optie,.uitb-p,.voortgangkaart,.melding:not(.melding-rood):not(.melding-oker),.sheet-paneel,.wb-kaart,.notitie-kaart,.datum-rij,.gebruiker,.cl-filters,.fhm-kaart){
+  background:#fff !important;border:1px solid rgba(14,15,20,.08) !important;border-top:1.5px solid rgba(201,164,92,.45) !important;border-radius:20px !important;
+  -webkit-backdrop-filter:none !important;backdrop-filter:none !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 1px 2px rgba(14,15,20,.04),0 24px 48px -30px rgba(14,15,20,.35) !important}
+html[data-huis] .inhoud :is(.kaart,.levkaart,.tabelkader,.instelrij,.bord-kol,.optie)::after{display:none !important}
+/* donkere vlakken: onyx met goud */
+html[data-huis] .inhoud :is(.kpi-donker,.mc,.uitb-kop,.wb-dringend:not(.wb-rustig)){background:radial-gradient(120% 140% at 100% 0%,rgba(201,164,92,.22),transparent 55%),linear-gradient(160deg,#25252B,#101014) !important;color:#fff !important;border:1px solid rgba(233,213,161,.45) !important}
+/* kopjes: rustig met gouden accentstreep */
+html[data-huis] .inhoud .sectiekop{font:800 13px 'Plus Jakarta Sans',sans-serif !important;letter-spacing:.06em !important;text-transform:uppercase;color:#3E4250 !important;display:flex;align-items:center;gap:8px}
+html[data-huis] .inhoud .sectiekop::before{content:"";width:14px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--goud1),var(--goud2))}
+html[data-huis] .paginakop .bovenschrift{color:var(--goud3) !important;font-weight:800 !important}
+/* actieve chips/tabs/segmenten: onyx met gouden randje */
+html[data-huis] .inhoud :is(.pil[aria-pressed="true"],.pil.aan,.cl-tab[aria-selected=true],.wb-chip.aan,.segment button[aria-checked="true"],[role="tab"][aria-selected="true"].pil){background:linear-gradient(180deg,#26272F,#0E0F14) !important;color:#fff !important;border-color:transparent !important;box-shadow:inset 0 0 0 1px rgba(233,213,161,.5) !important}
+/* primaire knoppen in de app */
+html[data-huis] .inhoud :is(.knop-rood,.cf2-opslaan,.lg3-knop){background:linear-gradient(180deg,#C21E1E,#8E1216) !important;box-shadow:inset 0 0 0 1px rgba(233,213,161,.35),0 12px 24px -14px rgba(142,18,22,.8) !important}
+html[data-huis] .inhoud .knop-zacht{background:#F4F4F7 !important;border:1px solid rgba(14,15,20,.06) !important}
+/* tabellen */
+html[data-huis] .inhoud .claimtabel th{color:#6b6e7a !important;letter-spacing:.05em}
+html[data-huis] .inhoud .claimtabel tr:hover td{background:rgba(201,164,92,.06) !important}
+/* uitklapmenu: wit met gouden haarlijn */
+html[data-huis] .pf-menu-lijst{border:1px solid rgba(14,15,20,.08) !important;border-top:1.5px solid rgba(201,164,92,.5) !important;border-radius:22px !important;box-shadow:0 30px 60px -24px rgba(14,15,20,.45) !important}
+html[data-huis] .pf-menu-groep small{color:var(--goud3) !important;letter-spacing:.1em !important}
+html[data-huis] .pf-menu-lijst a.active{background:rgba(201,164,92,.1) !important;box-shadow:inset 3px 0 0 var(--goud2)}
+/* formulieren */
+html[data-huis] form.cf2 :is(.cf2-blok,.cf2-stand){background:#fff !important;border:1px solid rgba(14,15,20,.08) !important;border-top:1.5px solid rgba(201,164,92,.45) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+html[data-huis] form.cf2 .cf2-held{border:1px solid rgba(233,213,161,.45) !important}
+html[data-huis] form.cf2 :is(input,textarea):focus{border-color:var(--goud2) !important;box-shadow:0 0 0 4px rgba(201,164,92,.18) !important}
+/* login en uitleg */
+html[data-huis] .lg3 .lg3-veld{border-top:1.5px solid rgba(201,164,92,.4) !important}
+html[data-huis] .uit-raster li,html[data-huis] .uit-reis{background:#fff !important;border-top:1.5px solid rgba(201,164,92,.45) !important}
+html[data-huis] body .bord-kop h1,html[data-huis] body .bord-kop h1 *{font-family:'Plus Jakarta Sans',system-ui,sans-serif !important;font-style:normal !important;font-weight:800 !important;letter-spacing:-.03em !important;background:none !important;-webkit-text-fill-color:#0E0F14 !important;color:#0E0F14 !important}
+html[data-huis] body :is(.bord-kop,.paginakop) :is(.bovenschrift,.mono){font-family:'Plus Jakarta Sans',sans-serif !important;letter-spacing:.06em !important;color:var(--goud3) !important;font-weight:800 !important}
+html[data-huis] .bord-kol h2,html[data-huis] .bord-kol :is(h3,b.bord-titel){font-style:normal !important}
+html[data-huis] body .bord-kop h1 em.em,html[data-huis] body header.bord-kop h1 em{font-family:'Plus Jakarta Sans',system-ui,sans-serif !important;font-style:normal !important;font-weight:800 !important;letter-spacing:-.03em !important}
+html[data-huis] body .bord-ey{font-family:'Plus Jakarta Sans',sans-serif !important;letter-spacing:.06em !important;color:var(--goud3) !important;font-weight:800 !important}
+html[data-huis] body .bord-som,html[data-huis] body .bord :is(h2,h3,b){font-style:normal !important}
