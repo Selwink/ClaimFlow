@@ -1154,3 +1154,154 @@ html[data-huis] .pf-band :is(input,.sz-veld input){background:transparent !impor
 html[data-huis] body .paginakop h1 :is(em,span,i,b),html[data-huis] body .paginakop h1 .sier{font-family:'Plus Jakarta Sans',system-ui,sans-serif !important;font-style:normal !important;font-weight:800 !important;letter-spacing:-.035em !important}
 html[data-huis] body .paginakop h1,html[data-huis] body .paginakop h1 .sier{letter-spacing:-.02em !important;font-size:clamp(30px,4vw,40px) !important;line-height:1.05 !important}html[data-huis] body .paginakop h1 .sier{font-size:1em !important}
 html[data-huis] body .paginakop h1 em.sier.sier,html[data-huis] body .paginakop h1 em.sier.sier-heel{font-family:"Plus Jakarta Sans",system-ui,sans-serif !important;font-style:normal !important;font-weight:800 !important;letter-spacing:-.03em !important}
+
+/* ===== Nieuwe claim: grote scankaart ===== */
+.nc-scan{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:24px;align-items:center;margin:8px 0 18px;padding:22px;border-radius:24px;color:#fff;
+  background:radial-gradient(120% 140% at 100% 0%,rgba(63,178,198,.35),transparent 55%),linear-gradient(160deg,#0D6F82,#08404D);border:1px solid rgba(14,15,20,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 24px 48px -30px rgba(14,15,20,.55)}
+.nc-beeld{position:relative;height:220px;display:grid;place-items:center}
+.nc-bon{width:150px;padding:16px 14px 18px;border-radius:10px 10px 4px 4px;background:#FBFAF6;color:#2A2E3A;transform:rotate(-4deg);box-shadow:0 20px 34px -14px rgba(0,0,0,.6);display:grid;gap:7px}
+.nc-bon b{font-size:11px;color:#D3261D;padding-bottom:8px;border-bottom:1.5px dashed #CFCBBF}
+.nc-bon i{display:block;height:7px;border-radius:4px;background:#E4E1D8}.nc-bon i.kort{width:60%}
+.nc-bon span{margin-top:6px;padding-top:8px;border-top:1.5px dashed #CFCBBF;font-weight:800;font-size:15px;text-align:right}
+.nc-straal{position:absolute;left:8%;right:8%;top:14%;height:3px;border-radius:3px;background:#7FE3F2;box-shadow:0 0 14px 4px rgba(127,227,242,.6);animation:nc-scan 2.6s ease-in-out infinite alternate}
+@keyframes nc-scan{to{top:84%}}
+.nc-hoek{position:absolute;width:26px;height:26px;border:3px solid rgba(255,255,255,.85)}
+.nc-hoek.h1{left:6%;top:6%;border-right:0;border-bottom:0;border-radius:10px 0 0 0}.nc-hoek.h2{right:6%;top:6%;border-left:0;border-bottom:0;border-radius:0 10px 0 0}
+.nc-hoek.h3{left:6%;bottom:6%;border-right:0;border-top:0;border-radius:0 0 0 10px}.nc-hoek.h4{right:6%;bottom:6%;border-left:0;border-top:0;border-radius:0 0 10px 0}
+@media(prefers-reduced-motion:reduce){.nc-straal{animation:none;top:50%}}
+.nc-tekst b{display:block;font:800 clamp(22px,2.6vw,28px) 'Plus Jakarta Sans',sans-serif;letter-spacing:-.025em}
+.nc-tekst p{margin:8px 0 18px;color:rgba(255,255,255,.88);font-size:15px;line-height:1.5}
+.nc-knoppen{display:flex;gap:10px;flex-wrap:wrap}
+.nc-btn{display:inline-flex;align-items:center;gap:9px;min-height:52px;padding:0 20px;border:0;border-radius:16px;cursor:pointer;font:800 15px 'Plus Jakarta Sans',sans-serif;color:#0E0F14;background:#fff;box-shadow:0 12px 24px -14px rgba(0,0,0,.6)}
+.nc-btn.lt{background:rgba(255,255,255,.14);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.nc-btn svg{fill:none;stroke:currentColor}
+.nc-btn:active{transform:scale(.97)}
+.nc-sleep{display:block;margin-top:12px;color:rgba(255,255,255,.7);font-size:12.5px}
+@media(max-width:640px){.nc-scan{grid-template-columns:minmax(0,1fr);padding:18px;gap:12px}.nc-beeld{height:180px}.nc-btn{flex:1;justify-content:center}.nc-sleep{display:none}}
+/* andere opties rustig eronder; de eerste (pdf) staat al in de scankaart */
+html[data-huis] .nieuw .opties .optie-hoofd{display:none !important}
+html[data-huis] .nieuw .opties .optie{background:#fff !important;border:1px solid rgba(14,15,20,.08) !important;border-radius:18px !important;box-shadow:0 12px 28px -20px rgba(14,15,20,.3) !important}
+html[data-huis] .nieuw .nieuw-titel{font-family:'Plus Jakarta Sans',sans-serif !important;letter-spacing:-.03em !important}
+/* inlezen: rustige witte kaart */
+html[data-huis] .nieuw .inlezen{background:#fff;border:1px solid rgba(14,15,20,.08);border-radius:24px;padding:28px;box-shadow:0 24px 48px -30px rgba(14,15,20,.35)}
+html[data-huis] .nieuw .inlezen-balk{background:#ECEDF1 !important;border-radius:8px;overflow:hidden}
+html[data-huis] .nieuw .inlezen-balk i{background:linear-gradient(90deg,#0F7E93,#3FB2C6) !important}
+
+/* ===== Rapportage premium ===== */
+.rp-kpi{display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.rp-k{display:grid;gap:4px;padding:18px 20px;border-radius:20px;background:#fff;border:1px solid rgba(14,15,20,.08);box-shadow:0 1px 2px rgba(14,15,20,.04),0 24px 48px -30px rgba(14,15,20,.35)}
+.rp-k small{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6b6e7a}
+.rp-k b{font-size:clamp(24px,2.6vw,32px);font-weight:800;letter-spacing:-.035em;color:#0E0F14;font-variant-numeric:tabular-nums}
+.rp-k span{font-size:13px;color:#3E4250}
+.rp-k.rp-hoofd{color:#fff;background:radial-gradient(120% 140% at 100% 0%,rgba(63,178,198,.35),transparent 55%),linear-gradient(160deg,#0D6F82,#08404D)}
+.rp-k.rp-hoofd :is(small,span){color:rgba(255,255,255,.85)}.rp-k.rp-hoofd b{color:#fff}
+.rp-rood{color:#C81E14 !important}.rp-groen{color:#12804A !important}
+.rp-kop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.rp-kop p{margin:4px 0 0;color:#6b6e7a;font-size:13px}
+.rp-staven{display:flex;align-items:flex-end;gap:clamp(6px,1.2vw,14px);height:240px;padding-top:24px;border-bottom:1px solid rgba(14,15,20,.08)}
+.rp-maand{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px}
+.rp-maand em{font-style:normal;font-size:11px;font-weight:700;color:#3E4250;white-space:nowrap}
+.rp-staaf{width:100%;max-width:46px;display:flex;flex-direction:column;border-radius:10px 10px 4px 4px;overflow:hidden;background:#ECEDF1}
+.rp-staaf i{display:block;min-height:0}
+.rp-staaf .s-terug{background:linear-gradient(180deg,#1BA0B6,#0D6F82)}.rp-staaf .s-open{background:#E8A91C}.rp-staaf .s-af{background:#E85A50}
+.rp-maand span{font-size:12px;color:#6b6e7a;padding-bottom:6px}
+html[data-huis] .rp-grafiek .legenda{display:flex;gap:14px;font-size:12.5px;color:#3E4250}
+html[data-huis] .rp-grafiek .legenda i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+html[data-huis] .rp-grafiek .legenda .s-terug{background:#0D6F82}html[data-huis] .rp-grafiek .legenda .s-open{background:#E8A91C}html[data-huis] .rp-grafiek .legenda .s-af{background:#E85A50}
+.rp-lev-lijst{display:grid}
+.rp-lev-r{display:grid;grid-template-columns:auto minmax(0,1.2fr) minmax(0,1fr) auto 52px;align-items:center;gap:12px;padding:10px 4px;border-top:1px solid rgba(14,15,20,.06);text-decoration:none;color:#0E0F14 !important}
+.rp-lev-r:first-child{border-top:0}
+.rp-lev-n{display:grid;min-width:0}.rp-lev-n b{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rp-lev-n small{font-size:12px;color:#6b6e7a}
+.rp-lev-balk{height:8px;border-radius:8px;background:#ECEDF1;overflow:hidden}.rp-lev-balk i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#3FB2C6,#0D6F82)}
+.rp-lev-b{font-size:14.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rp-hon{justify-self:end;font-size:12px;font-weight:800;padding:4px 8px;border-radius:999px;background:#ECEDF1;color:#6b6e7a}
+.rp-hon.goed{background:rgba(30,154,90,.12);color:#12804A}.rp-hon.mid{background:rgba(232,169,28,.15);color:#9A6A05}.rp-hon.laag{background:rgba(211,38,29,.1);color:#C81E14}
+@media(max-width:800px){.rp-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.rp-k.rp-hoofd{grid-column:1/-1}}
+@media(max-width:560px){.rp-lev-r{grid-template-columns:auto minmax(0,1fr) auto;row-gap:6px}.rp-lev-balk{grid-column:2/4;grid-row:2}.rp-hon{grid-column:3;grid-row:1}.rp-lev-b{grid-column:2;grid-row:3;display:none}.rp-staven{height:190px}.rp-maand em{display:none}}
+.rp-lev-r .levavatar-logo{background:#1E2030 !important}
+@media(max-width:560px){.rp-lev-b{display:block !important;grid-column:3;grid-row:1}.rp-hon{grid-column:3;grid-row:2}.rp-lev-balk{grid-column:2/3;grid-row:2}}
+
+/* ===== Achtergrond: zilver, doorzichtig, met zachte glow ===== */
+html[data-huis],html[data-huis] body{background-color:#E9EBEF !important}
+html[data-huis] body::before{opacity:1 !important;filter:none !important;
+  background:
+    radial-gradient(42% 34% at 12% 8%,rgba(255,255,255,.95),transparent 70%),
+    radial-gradient(38% 30% at 90% 14%,rgba(214,232,240,.85),transparent 70%),
+    radial-gradient(46% 40% at 80% 82%,rgba(255,255,255,.8),transparent 70%),
+    radial-gradient(40% 34% at 8% 78%,rgba(226,222,240,.7),transparent 70%),
+    radial-gradient(60% 50% at 50% 45%,rgba(255,255,255,.55),transparent 75%),
+    linear-gradient(135deg,#D9DDE3 0%,#F2F3F6 28%,#CDD2DA 52%,#EEF0F3 74%,#D3D8DF 100%) !important}
+html[data-huis] body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 45%,transparent 60%);mix-blend-mode:soft-light;opacity:.8}
+/* zwevende bollen zilverig */
+html[data-huis] .d3-v{--c:rgba(200,206,216,.35) !important;opacity:.55 !important}
+html[data-huis] body::before{background:
+    radial-gradient(34% 26% at 14% 10%,rgba(255,255,255,1),rgba(255,255,255,0) 70%),
+    radial-gradient(30% 24% at 86% 22%,rgba(196,226,238,.9),transparent 70%),
+    radial-gradient(36% 30% at 78% 86%,rgba(255,255,255,.95),transparent 70%),
+    radial-gradient(32% 28% at 10% 74%,rgba(214,206,238,.8),transparent 70%),
+    linear-gradient(125deg,#C3C9D2 0%,#F4F5F8 22%,#B8BFC9 44%,#ECEEF2 62%,#BEC4CD 82%,#E6E9EE 100%) !important}
+html[data-huis] body::after{background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.75) 42%,transparent 58%),radial-gradient(50% 40% at 50% 40%,rgba(255,255,255,.35),transparent 70%) !important;mix-blend-mode:screen !important;opacity:.7 !important}
+html[data-huis]{background-color:#DDE1E7 !important}html[data-huis] body{background:transparent !important;background-color:transparent !important}
+
+/* ===== Premium kleuraccent: champagne-goud op zilver, diep petrol en onyx ===== */
+:root{--goud1:#E9D5A1;--goud2:#C9A45C;--goud3:#9C7A35}
+/* donkere kaarten: dun goudrandje en gouden label */
+html[data-huis] :is(.hd .hd-tt,.detail .detail-kop-binnen,.rp-k.rp-hoofd,.nc-scan){border:1px solid rgba(233,213,161,.45) !important}
+html[data-huis] :is(.hd .hd-tt,.detail .detail-kop-binnen,.rp-k.rp-hoofd) :is(.hd-ey,.bovenschrift,small:first-child){color:var(--goud1) !important;-webkit-text-fill-color:var(--goud1) !important;opacity:1 !important}
+html[data-huis] .hd .hd-tt-uit{background:radial-gradient(120% 140% at 100% 0%,rgba(201,164,92,.22),transparent 55%),linear-gradient(160deg,#25252B,#101014) !important}
+html[data-huis] .hd .hd-split i:last-child{background:linear-gradient(90deg,var(--goud1),var(--goud2)) !important}
+html[data-huis] .hd .hd-tt .hd-uitpil{border-color:rgba(233,213,161,.6) !important;color:var(--goud1) !important}
+/* begroeting: naam in diep rood met gouden punt */
+html[data-huis] .hd .hd-groet h1 em{color:#B5161B !important;-webkit-text-fill-color:#B5161B !important}
+/* primaire knoppen: onyx met gouden randje */
+html[data-huis] :is(.pf-plus,.hd .hd-nu .hd-nu-k,.cl-flow-k,.nc-btn:not(.lt)){box-shadow:inset 0 0 0 1px rgba(233,213,161,.5),0 10px 22px -12px rgba(14,15,20,.65) !important}
+html[data-huis] .nc-btn:not(.lt){background:linear-gradient(180deg,#26272F,#0E0F14) !important;color:#fff !important}
+/* witte kaarten: dun champagne-randje bovenaan */
+html[data-huis] :is(.hd .hd-nu,.hd .hd-reis,.hd .hd-lijst,.detail .kaart,.detail .ringkaart,.rp-k:not(.rp-hoofd),.rp-grafiek,.rp-lev,.ck){border-top:1.5px solid rgba(201,164,92,.45) !important}
+/* stappen en accentlijnen goud i.p.v. oranje */
+html[data-huis] .hd .hd-reis-lijn,html[data-huis] .hd .hd-reis::before{background:linear-gradient(90deg,#0F7E93,var(--goud2),#B5161B) !important}
+html[data-huis] .rp-staaf .s-open{background:linear-gradient(180deg,var(--goud1),var(--goud2)) !important}
+html[data-huis] .rp-grafiek .legenda .s-open{background:var(--goud2) !important}
+html[data-huis] .ck-termijn i{background:linear-gradient(90deg,#0F7E93,var(--goud2)) !important}
+html[data-huis] .ck-laat .ck-termijn i{background:#B5161B !important}
+/* zilveren bovenbalk met gouden haarlijn onderaan */
+html[data-huis] body .pf-band{box-shadow:inset 0 -1px 0 rgba(201,164,92,.35),0 18px 40px -28px rgba(14,15,20,.35) !important}
+
+/* ===== Premium touch op alle pagina's ===== */
+/* alle kaartsoorten: wit, haarlijn, champagne-lijn bovenaan, zachte diepe schaduw */
+html[data-huis] .inhoud :is(.kaart,.levkaart,.kpi:not(.kpi-donker),.tabelkader,.instelrij,.bord-kol,.teller,.optie,.uitb-p,.voortgangkaart,.melding:not(.melding-rood):not(.melding-oker),.sheet-paneel,.wb-kaart,.notitie-kaart,.datum-rij,.gebruiker,.cl-filters,.fhm-kaart){
+  background:#fff !important;border:1px solid rgba(14,15,20,.08) !important;border-top:1.5px solid rgba(201,164,92,.45) !important;border-radius:20px !important;
+  -webkit-backdrop-filter:none !important;backdrop-filter:none !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 1px 2px rgba(14,15,20,.04),0 24px 48px -30px rgba(14,15,20,.35) !important}
+html[data-huis] .inhoud :is(.kaart,.levkaart,.tabelkader,.instelrij,.bord-kol,.optie)::after{display:none !important}
+/* donkere vlakken: onyx met goud */
+html[data-huis] .inhoud :is(.kpi-donker,.mc,.uitb-kop,.wb-dringend:not(.wb-rustig)){background:radial-gradient(120% 140% at 100% 0%,rgba(201,164,92,.22),transparent 55%),linear-gradient(160deg,#25252B,#101014) !important;color:#fff !important;border:1px solid rgba(233,213,161,.45) !important}
+/* kopjes: rustig met gouden accentstreep */
+html[data-huis] .inhoud .sectiekop{font:800 13px 'Plus Jakarta Sans',sans-serif !important;letter-spacing:.06em !important;text-transform:uppercase;color:#3E4250 !important;display:flex;align-items:center;gap:8px}
+html[data-huis] .inhoud .sectiekop::before{content:"";width:14px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--goud1),var(--goud2))}
+html[data-huis] .paginakop .bovenschrift{color:var(--goud3) !important;font-weight:800 !important}
+/* actieve chips/tabs/segmenten: onyx met gouden randje */
+html[data-huis] .inhoud :is(.pil[aria-pressed="true"],.pil.aan,.cl-tab[aria-selected=true],.wb-chip.aan,.segment button[aria-checked="true"],[role="tab"][aria-selected="true"].pil){background:linear-gradient(180deg,#26272F,#0E0F14) !important;color:#fff !important;border-color:transparent !important;box-shadow:inset 0 0 0 1px rgba(233,213,161,.5) !important}
+/* primaire knoppen in de app */
+html[data-huis] .inhoud :is(.knop-rood,.cf2-opslaan,.lg3-knop){background:linear-gradient(180deg,#C21E1E,#8E1216) !important;box-shadow:inset 0 0 0 1px rgba(233,213,161,.35),0 12px 24px -14px rgba(142,18,22,.8) !important}
+html[data-huis] .inhoud .knop-zacht{background:#F4F4F7 !important;border:1px solid rgba(14,15,20,.06) !important}
+/* tabellen */
+html[data-huis] .inhoud .claimtabel th{color:#6b6e7a !important;letter-spacing:.05em}
+html[data-huis] .inhoud .claimtabel tr:hover td{background:rgba(201,164,92,.06) !important}
+/* uitklapmenu: wit met gouden haarlijn */
+html[data-huis] .pf-menu-lijst{border:1px solid rgba(14,15,20,.08) !important;border-top:1.5px solid rgba(201,164,92,.5) !important;border-radius:22px !important;box-shadow:0 30px 60px -24px rgba(14,15,20,.45) !important}
+html[data-huis] .pf-menu-groep small{color:var(--goud3) !important;letter-spacing:.1em !important}
+html[data-huis] .pf-menu-lijst a.active{background:rgba(201,164,92,.1) !important;box-shadow:inset 3px 0 0 var(--goud2)}
+/* formulieren */
+html[data-huis] form.cf2 :is(.cf2-blok,.cf2-stand){background:#fff !important;border:1px solid rgba(14,15,20,.08) !important;border-top:1.5px solid rgba(201,164,92,.45) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+html[data-huis] form.cf2 .cf2-held{border:1px solid rgba(233,213,161,.45) !important}
+html[data-huis] form.cf2 :is(input,textarea):focus{border-color:var(--goud2) !important;box-shadow:0 0 0 4px rgba(201,164,92,.18) !important}
+/* login en uitleg */
+html[data-huis] .lg3 .lg3-veld{border-top:1.5px solid rgba(201,164,92,.4) !important}
+html[data-huis] .uit-raster li,html[data-huis] .uit-reis{background:#fff !important;border-top:1.5px solid rgba(201,164,92,.45) !important}
+html[data-huis] body .bord-kop h1,html[data-huis] body .bord-kop h1 *{font-family:'Plus Jakarta Sans',system-ui,sans-serif !important;font-style:normal !important;font-weight:800 !important;letter-spacing:-.03em !important;background:none !important;-webkit-text-fill-color:#0E0F14 !important;color:#0E0F14 !important}
+html[data-huis] body :is(.bord-kop,.paginakop) :is(.bovenschrift,.mono){font-family:'Plus Jakarta Sans',sans-serif !important;letter-spacing:.06em !important;color:var(--goud3) !important;font-weight:800 !important}
+html[data-huis] .bord-kol h2,html[data-huis] .bord-kol :is(h3,b.bord-titel){font-style:normal !important}
+html[data-huis] body .bord-kop h1 em.em,html[data-huis] body header.bord-kop h1 em{font-family:'Plus Jakarta Sans',system-ui,sans-serif !important;font-style:normal !important;font-weight:800 !important;letter-spacing:-.03em !important}
+html[data-huis] body .bord-ey{font-family:'Plus Jakarta Sans',sans-serif !important;letter-spacing:.06em !important;color:var(--goud3) !important;font-weight:800 !important}
+html[data-huis] body .bord-som,html[data-huis] body .bord :is(h2,h3,b){font-style:normal !important}

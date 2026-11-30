@@ -1,4 +1,3 @@
-import { CijfersKaart } from "../components/Showcase";
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useStore } from "../state/Store";
@@ -6,10 +5,9 @@ import { datumOntbreekt, doorlooptijd, isOpen, overTermijn, perLeverancier, som,
 import { dezeMaand, euroKort, isPeriode, meervoud, periodKort } from "../lib/format";
 import { download, naarCsv } from "../lib/export";
 import { Icon } from "../components/Icon";
-import { Kpi, Leeg, PaginaKop, Voortgang } from "../components/ui";
+import { Leeg, PaginaKop } from "../components/ui";
 import { LevAvatar } from "./Leveranciers";
-import { TeamKaart, TeamPerMaand } from "../components/Team";
-import { Optel } from "../components/Optel";
+import { TeamPerMaand } from "../components/Team";
 
 export function Rapportage() {
   const { actief, inst } = useStore();
@@ -52,7 +50,6 @@ export function Rapportage() {
   }, [lijst]);
   const levs = perLeverancier(lijst);
 
-  const [cperiode, setCperiode] = useState<"dag" | "week" | "maand" | "jaar">("week");
   return (
     <div className="pagina">
       <PaginaKop boven={jaar ? `Jaar ${jaar}` : "Alle jaren"} titel="Rapportage">
@@ -65,7 +62,6 @@ export function Rapportage() {
           <Icon naam="download" maat={18} /> <span className="alleen-desktop">CSV</span>
         </button>
       </PaginaKop>
-      <CijfersKaart periode={cperiode} zet={setCperiode} />
 
       {lijst.some(datumOntbreekt) && (
         <Link to="/datums" className="melding melding-oker melding-link">
@@ -76,39 +72,48 @@ export function Rapportage() {
 
       {lijst.length === 0 ? <Leeg titel="Nog geen cijfers" tekst="Zodra er claims zijn, verschijnt hier het overzicht." /> : (
         <>
-          <TeamKaart />
-
-          <section className="voortgangkaart">
-            <div className="voortgang-kop">
-              <div><small className="bovenschrift">Teruggehaald</small><b><Optel waarde={terug} opmaak={euroKort} ms={1100} /></b></div>
-              <div className="rechts"><small className="bovenschrift">Nog open</small><b className="t-rood"><Optel waarde={nog} opmaak={euroKort} ms={1100} /></b></div>
-            </div>
-            <Voortgang deel={terug + nog ? terug / (terug + nog) : 0} licht label="Teruggehaald van het totaal" />
-            <p className="t-zacht mono">{terug + nog ? Math.round((terug / (terug + nog)) * 100) : 0}% van {euroKort(terug + nog)} is binnen · {euroKort(som(afg))} afgewezen</p>
+          <section className="rp-kpi">
+            <div className="rp-k rp-hoofd"><small>Teruggehaald</small><b>{euroKort(terug)}</b><span>{terug + nog ? Math.round((terug / (terug + nog)) * 100) : 0}% van {euroKort(terug + nog)} is binnen</span></div>
+            <div className="rp-k"><small>Nog open</small><b className="rp-rood">{euroKort(nog)}</b><span>{meervoud(open.length, "claim", "claims")}</span></div>
+            <div className="rp-k"><small>Honorering</small><b className="rp-groen">{beoordeeld ? `${Math.round((geh.length / beoordeeld) * 100)}%` : "—"}</b><span>{geh.length} van {beoordeeld} beoordeeld</span></div>
+            <div className="rp-k"><small>Doorlooptijd</small><b>{gemDoorloop != null ? `${gemDoorloop} d` : "—"}</b><span>gemiddeld tot besluit</span></div>
           </section>
 
-          <section className="kpi-rij kpi-rij-4">
-            <Kpi label="Claims" waarde={<Optel waarde={lijst.length} />} sub={euroKort(totaal)} />
-            <Kpi label="Honorering" waarde={beoordeeld ? `${Math.round((geh.length / beoordeeld) * 100)}%` : "—"} toon="turk" sub={`${geh.length} van ${beoordeeld}`} />
-            <Kpi label="Over termijn" waarde={open.filter((c) => overTermijn(c, inst.dagen)).length} toon="rood" sub={`van ${meervoud(open.length, "open claim", "open claims")}`} />
-            <Kpi label="Doorlooptijd" waarde={gemDoorloop != null ? `${gemDoorloop} d` : "—"} sub="gemiddeld tot besluit" />
-          </section>
-
-          <section className="kaart">
-            <h2 className="sectiekop">Per maand</h2>
-            <div className="maandgrafiek" role="img" aria-label="Bedrag per maand: teruggehaald, open en afgewezen">
-              {maanden.map(([p, v]) => (
-                <div key={p} className="maand" title={`${periodKort(p)}: ${euroKort(v.terug)} terug, ${euroKort(v.open)} open`}>
-                  <div className="maand-staaf">
-                    <i className="s-af" style={{ height: `${(v.af / max) * 100}%` }} />
-                    <i className="s-open" style={{ height: `${(v.open / max) * 100}%` }} />
-                    <i className="s-terug" style={{ height: `${(v.terug / max) * 100}%` }} />
+          <section className="kaart rp-grafiek">
+            <div className="rp-kop"><div><h2 className="sectiekop">Geld per maand</h2><p>Laatste {maanden.length} {maanden.length === 1 ? "maand" : "maanden"} · {euroKort(totaal)} geclaimd · {meervoud(lijst.filter((c) => overTermijn(c, inst.dagen)).length, "claim", "claims")} over termijn</p></div>
+              <div className="legenda"><span><i className="s-terug" />Teruggehaald</span><span><i className="s-open" />Open</span><span><i className="s-af" />Afgewezen</span></div></div>
+            <div className="rp-staven" role="img" aria-label="Bedrag per maand: teruggehaald, open en afgewezen">
+              {maanden.map(([p, v]) => {
+                const t = v.terug + v.open + v.af;
+                return (
+                  <div key={p} className="rp-maand" title={`${periodKort(p)}: ${euroKort(v.terug)} terug, ${euroKort(v.open)} open, ${euroKort(v.af)} afgewezen`}>
+                    <em>{t ? euroKort(t) : ""}</em>
+                    <div className="rp-staaf" style={{ height: `${Math.max(2, (t / max) * 100)}%` }}>
+                      <i className="s-af" style={{ flex: v.af || 0 }} /><i className="s-open" style={{ flex: v.open || 0 }} /><i className="s-terug" style={{ flex: v.terug || 0 }} />
+                    </div>
+                    <span>{periodKort(p).split(" ")[0]}</span>
                   </div>
-                  <span>{periodKort(p).split(" ")[0]}</span>
-                </div>
-              ))}
+                );
+              })}
             </div>
-            <div className="legenda"><span><i className="s-terug" />Teruggehaald</span><span><i className="s-open" />Open</span><span><i className="s-af" />Afgewezen</span></div>
+          </section>
+
+          <section className="kaart rp-lev">
+            <h2 className="sectiekop">Per leverancier</h2>
+            <div className="rp-lev-lijst">
+              {levs.slice(0, 10).map((s) => {
+                const hon = s.gehN + s.afgN ? Math.round((s.gehN / (s.gehN + s.afgN)) * 100) : null;
+                return (
+                  <Link key={s.naam} to={`/leveranciers/${encodeURIComponent(s.naam)}`} className="rp-lev-r">
+                    <LevAvatar naam={s.naam} />
+                    <span className="rp-lev-n"><b>{s.naam}</b><small>{meervoud(s.n, "claim", "claims")}{s.openN ? ` · ${s.openN} open` : ""}{s.doorloop != null ? ` · ${s.doorloop} d` : ""}</small></span>
+                    <span className="rp-lev-balk"><i style={{ width: `${Math.max(4, (s.totaal / Math.max(1, ...levs.map((x) => x.totaal))) * 100)}%` }} /></span>
+                    <b className="rp-lev-b">{euroKort(s.totaal)}</b>
+                    <span className={`rp-hon${hon == null ? "" : hon >= 80 ? " goed" : hon >= 60 ? " mid" : " laag"}`}>{hon == null ? "—" : `${hon}%`}</span>
+                  </Link>
+                );
+              })}
+            </div>
           </section>
 
           <section className="kaart ranglijst-kaart">
@@ -117,22 +122,6 @@ export function Rapportage() {
           </section>
 
           <div className="rapport-raster">
-            <section className="kaart">
-              <h2 className="sectiekop">Leveranciers</h2>
-              <table className="mini-tabel">
-                <thead><tr><th>Leverancier</th><th className="rechts">Open</th><th className="rechts kol-tablet">Claims</th><th className="rechts">Doorloop</th></tr></thead>
-                <tbody>
-                  {levs.map((s) => (
-                    <tr key={s.naam}>
-                      <td><Link to={`/leveranciers/${encodeURIComponent(s.naam)}`} className="lev-cel"><LevAvatar naam={s.naam} />{s.naam}</Link></td>
-                      <td className={`rechts mono${s.open ? " t-rood" : ""}`}>{euroKort(s.open)}</td>
-                      <td className="rechts mono kol-tablet">{s.n}</td>
-                      <td className="rechts mono">{s.doorloop != null ? `${s.doorloop} d` : "—"}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </section>
             <section className="kaart">
               <h2 className="sectiekop">Terugkerende onderdelen</h2>
               {terugkerend.length === 0 ? <p className="t-zacht">Geen onderdeel komt vaker dan één keer voor.</p> : (
