@@ -1220,3 +1220,26 @@ html[data-huis] .rp-grafiek .legenda .s-terug{background:#0D6F82}html[data-huis]
 @media(max-width:560px){.rp-lev-r{grid-template-columns:auto minmax(0,1fr) auto;row-gap:6px}.rp-lev-balk{grid-column:2/4;grid-row:2}.rp-hon{grid-column:3;grid-row:1}.rp-lev-b{grid-column:2;grid-row:3;display:none}.rp-staven{height:190px}.rp-maand em{display:none}}
 .rp-lev-r .levavatar-logo{background:#1E2030 !important}
 @media(max-width:560px){.rp-lev-b{display:block !important;grid-column:3;grid-row:1}.rp-hon{grid-column:3;grid-row:2}.rp-lev-balk{grid-column:2/3;grid-row:2}}
+
+/* ===== Achtergrond: zilver, doorzichtig, met zachte glow ===== */
+html[data-huis],html[data-huis] body{background-color:#E9EBEF !important}
+html[data-huis] body::before{opacity:1 !important;filter:none !important;
+  background:
+    radial-gradient(42% 34% at 12% 8%,rgba(255,255,255,.95),transparent 70%),
+    radial-gradient(38% 30% at 90% 14%,rgba(214,232,240,.85),transparent 70%),
+    radial-gradient(46% 40% at 80% 82%,rgba(255,255,255,.8),transparent 70%),
+    radial-gradient(40% 34% at 8% 78%,rgba(226,222,240,.7),transparent 70%),
+    radial-gradient(60% 50% at 50% 45%,rgba(255,255,255,.55),transparent 75%),
+    linear-gradient(135deg,#D9DDE3 0%,#F2F3F6 28%,#CDD2DA 52%,#EEF0F3 74%,#D3D8DF 100%) !important}
+html[data-huis] body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 45%,transparent 60%);mix-blend-mode:soft-light;opacity:.8}
+/* zwevende bollen zilverig */
+html[data-huis] .d3-v{--c:rgba(200,206,216,.35) !important;opacity:.55 !important}
+html[data-huis] body::before{background:
+    radial-gradient(34% 26% at 14% 10%,rgba(255,255,255,1),rgba(255,255,255,0) 70%),
+    radial-gradient(30% 24% at 86% 22%,rgba(196,226,238,.9),transparent 70%),
+    radial-gradient(36% 30% at 78% 86%,rgba(255,255,255,.95),transparent 70%),
+    radial-gradient(32% 28% at 10% 74%,rgba(214,206,238,.8),transparent 70%),
+    linear-gradient(125deg,#C3C9D2 0%,#F4F5F8 22%,#B8BFC9 44%,#ECEEF2 62%,#BEC4CD 82%,#E6E9EE 100%) !important}
+html[data-huis] body::after{background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.75) 42%,transparent 58%),radial-gradient(50% 40% at 50% 40%,rgba(255,255,255,.35),transparent 70%) !important;mix-blend-mode:screen !important;opacity:.7 !important}
+html[data-huis]{background-color:#DDE1E7 !important}html[data-huis] body{background:transparent !important;background-color:transparent !important}
