@@ -25,12 +25,12 @@ const header = new Table({ width: { size: W, type: WidthType.DXA }, columnWidths
 
 // ---------- details: boxed fields, label inside ----------
 const VB = 2616.5;
-const vakVeld = (label, groep) => cel(2616, [p([t(groep ? `${groep} \u00B7 ` : "", { size: 13, bold: true, color: ROOD, characterSpacing: 10 }), t(label.toUpperCase(), { size: 13, bold: true, color: GRIJS, characterSpacing: 10 })]), new Paragraph({ children: [], spacing: { before: 170 } })],
-  { borders: { top: dun, bottom: dun, left: dun, right: dun }, va: VerticalAlign.TOP, mt: 50, ml: 110 });
+const vakVeld = (label, groep, span = 1) => cel(2616 * span, [p([t(groep ? `${groep} \u00B7 ` : "", { size: 13, bold: true, color: ROOD, characterSpacing: 10 }), t(label.toUpperCase(), { size: 13, bold: true, color: GRIJS, characterSpacing: 10 })]), new Paragraph({ children: [], spacing: { before: 170 } })],
+  { borders: { top: dun, bottom: dun, left: dun, right: dun }, va: VerticalAlign.TOP, mt: 50, ml: 110, span: span > 1 ? span : undefined });
 const gegevens = new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: [2616, 2617, 2617, 2616], rows: [
   rij(["Opdrachtgever", "Locatie", "Afdeling", "Kamer / gebruiker"].map((x) => vakVeld(x))),
   rij(["Merk / type", "Serienummer", "Bouwjaar", "Identificatienummer"].map((x) => vakVeld(x))),
-  rij([vakVeld("Naam bedrijf"), vakVeld("Keurmeester"), vakVeld("Wentelingen", "Controller"), vakVeld("Belasting", "Controller")]),
+  rij([vakVeld("Keurmeester", "", 2), vakVeld("Wentelingen", "Controller"), vakVeld("Belasting", "Controller")]),
 ] });
 const sectieKop = (nr, tekst) => p([t(` ${nr} `, { size: 17, bold: true, color: "FFFFFF", shading: { type: ShadingType.CLEAR, fill: ROOD, color: "auto" } }), t(`  ${tekst}`, { size: 19, bold: true })], { spacing: { before: 60, after: 70 } });
 
