@@ -30,11 +30,12 @@ const SORT_CHIPS: Array<{ veld: SorteerVeld; label: string }> = [
 ];
 
 export function Claims() {
-  const { actief, prullenbak, inst, magBewerken, zetStatus, naarPrullenbak } = useStore();
+  const { actief, prullenbak, inst, magBewerken, zetStatus, naarPrullenbak, naam } = useStore();
   const [params, setParams] = useSearchParams();
   const tab = (TABS.some((t) => t.id === params.get("tab")) ? params.get("tab") : "alle") as Tab;
   const periode = params.get("periode") || "";
   const lev = params.get("lev") || "";
+  const doorMij = params.get("door") === "mij";
   const [zoek, setZoek] = useState(() => params.get("zoek") || "");
   const [sortering, setSortering] = useState<Sortering>({ veld: "dagen", omhoog: false });
   const [groep, setGroep] = useState<Groep>("geen");
@@ -76,11 +77,12 @@ export function Claims() {
     return actief.filter((c) => {
       if (periode && c.periode !== periode) return false;
       if (lev && (c.leverancier || "") !== lev) return false;
+      if (doorMij && !(c.notities || []).some((n) => (n.w || "").trim().toLowerCase() === (naam || "").trim().toLowerCase() && /^Claim (aangemaakt|vastgelegd)/.test(n.t))) return false;
       if (!q) return true;
       return [c.type, c.onderdeel, c.leverancier, c.inkoopnummer, c.voorziening, c.frame, c.nummer, c.storing, c.bijzonderheden]
         .some((v) => String(v || "").toLowerCase().includes(q));
     });
-  }, [actief, zoek, periode, lev]);
+  }, [actief, zoek, periode, lev, doorMij, naam]);
 
   const inTab = (c: Claim, t: Tab) => t === "alle" ? true : t === "aandacht" ? overTermijn(c, inst.dagen) || (isOpen(c) && !c.inkoopnummer && !c.uitbesteed)
     : t === "open" ? isOpen(c) : t === "vam" ? wachtOpVam(c) : statusVan(c) === t;
@@ -179,6 +181,7 @@ export function Claims() {
       <div className="cl-uitkomst">
         <span><b>{meervoud(lijst.length, "claim", "claims")}</b> · {euroKort(som(lijst))}</span>
         {!filtersOpen && <span className="cl-actief">
+          {doorMij && <button type="button" onClick={() => zetParam("door", "")}>Door mij ✕</button>}
           {periode && <button type="button" onClick={() => zetParam("periode", "")}>{periodKort(periode)} ✕</button>}
           {lev && <button type="button" onClick={() => zetParam("lev", "")}>{lev} ✕</button>}
           {groep !== "geen" && <button type="button" onClick={() => setGroep("geen")}>{groep === "maand" ? "Per maand" : "Per leverancier"} ✕</button>}
