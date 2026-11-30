@@ -160,6 +160,13 @@ export function HuisDash() {
         </div>
       </div>
 
+      <Link to="/rapportage" className="hd-maand hd-in" data-s="uit">
+        <span className="hd-maand-t"><small>Deze maand geclaimd · {new Date().toLocaleDateString("nl-NL", { month: "long" })}</small>
+          <b>{euroKort(gm.bedrag)}</b><em>{gm.aantal} {gm.aantal === 1 ? "claim" : "claims"}{gm.uitbesteed ? ` · waarvan ${euroKort(gm.uitbesteed)} uitbesteed` : ""}</em></span>
+        {inst.maanddoel > 0 && <span className="hd-maand-doel"><span className="hd-maand-balk"><i style={{ width: `${Math.min(100, (gm.bedrag / inst.maanddoel) * 100)}%` }} /></span>
+          <small>{Math.round((gm.bedrag / inst.maanddoel) * 100)}% van het maanddoel {euroKort(inst.maanddoel)}</small></span>}
+      </Link>
+
       <div className="hd-tot hd-in" data-s="uit">
         <Link to="/rapportage" className="hd-tt hd-tt-tot hd-tt-ill"><span className="hd-tt-tek"><IllMunten /></span>
           <span className="hd-ey">Totaal geclaimd · {d.jaar}</span>
