@@ -48,7 +48,15 @@ const groot = (label, hint, breedte, hoog = 380, span = 1) => new TableCell({ co
   children: [p([t(label, { size: 21, bold: true, color: INK })]), p([t(hint, { size: 15, color: GRIJS })]), new Paragraph({ children: [], spacing: { before: hoog } })],
 });
 const grootBlok = (rijen) => new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: rijen[0].map((c) => c[2]),
-  rows: rijen.map((r) => rij(r.map(([l, h, b, hoog, span]) => groot(l, h, b, hoog, span)))) });
+  rows: rijen.map((r) => rij(r.map(([l, h, b, hoog, span]) => (l === "NAMEN" ? namenVak(b) : groot(l, h, b, hoog, span))))) });
+// monteur: each name in its own little box to circle
+const naamKaart = (naam) => new TableCell({ width: { size: 1250, type: WidthType.DXA }, borders: rand({ style: BorderStyle.SINGLE, size: 10, color: ROOD }), verticalAlign: VerticalAlign.CENTER,
+  shading: { type: ShadingType.CLEAR, fill: "F7F1F1", color: "auto" }, margins: { top: 50, bottom: 50, left: 40, right: 40 },
+  children: [p([t(naam, { size: 21, bold: true, color: ROOD })], { alignment: AlignmentType.CENTER })] });
+const tussen = () => new TableCell({ width: { size: 110, type: WidthType.DXA }, borders: rand(geen), children: [p([])] });
+const namenVak = (b) => new TableCell({ width: { size: b, type: WidthType.DXA }, borders: rand(ROODRAND), margins: { top: 100, bottom: 100, left: 180, right: 180 },
+  children: [p([t("Monteur", { size: 21, bold: true, color: INK })]), p([t("Omcirkel je naam", { size: 15, color: GRIJS })], { spacing: { after: 80 } }),
+    new Table({ width: { size: 3970, type: WidthType.DXA }, columnWidths: [1250, 110, 1250, 110, 1250], rows: [new TableRow({ height: { value: 380, rule: HeightRule.ATLEAST }, children: [naamKaart("Mick"), tussen(), naamKaart("Peter"), tussen(), naamKaart("Victor")] })] })] });
 
 const doc = new Document({
   styles: { default: { document: { run: { font: "Arial", size: 20 } } } },
@@ -60,7 +68,7 @@ const doc = new Document({
       p([t("Waarvoor?   ", { size: 21, bold: true, color: INK }), ...vinkje("Garantie (iets is kapot)"), ...vinkje("Bestellen")], { spacing: { before: 120, after: 40 } }),
       kop("De voorziening", "1"),
       grootBlok([
-        [["Voorzieningnummer", "Staat op de sticker of werkbon", 6066], ["Jouw naam", "Voornaam is genoeg", 4400]],
+        [["Voorzieningnummer", "Staat op de sticker of werkbon", 6066], ["NAMEN", "", 4400]],
         [["Framenummer", "Op het frame of de sticker", 6066], ["Bouwjaar", "Maand-jaar, bijv. 08-25", 4400]],
       ]),
       kop("Wat is er kapot?", "2"),

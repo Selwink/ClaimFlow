@@ -1623,3 +1623,7 @@ html[data-huis] .wp-balk .wp-print{background:#9E1B1F !important;color:#fff !imp
 img.wp-beeld{padding:14px !important;height:auto;aspect-ratio:auto;object-fit:contain;display:block}
 @media print{html.wp-printen img.wp-beeld{width:100% !important;height:auto !important;max-height:271mm;padding:0 !important;object-fit:contain;display:block}}
 
+.wp-groot.wp-vier div:nth-child(2){padding-bottom:12px}
+.wp-namen{display:flex;gap:8px;margin-top:8px}
+.wp-namen i{flex:1;font-style:normal;text-align:center;border:1.5px solid #AE2535;background:#F7F1F1;color:#AE2535;font-weight:800;font-size:.95rem;padding:7px 4px}
+@media print{html.wp-printen .wp-groot.wp-vier div:nth-child(2){padding-bottom:14px}}
