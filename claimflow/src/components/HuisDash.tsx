@@ -6,7 +6,7 @@ import { useStore } from "../state/Store";
 import { afgehandeldOp, dagenOpen, doorlooptijd, isOpen, levKleur, levLetters, overTermijn, som, statusVan, titelVan } from "../lib/claims";
 import { dezeMaand, euroKort } from "../lib/format";
 import { claimMaand, geclaimdDezeMaand } from "../lib/team";
-import { IllBon, IllBord, IllDoos, IllFabriek, IllGrafiek, IllKlok, IllMunten, IllZoek } from "./HomeIll";
+import { IllBon, IllBord, IllDoos, IllFabriek, IllKlok, IllMunten, IllZoek } from "./HomeIll";
 import { openPalet } from "./Palet";
 import { metRegel } from "../lib/claims";
 import { laterDatum, laterTekst, VAM_GEVRAAGD, werkbak, type Taak } from "../lib/werkbak";
@@ -268,7 +268,6 @@ export function HuisDash() {
           {magBewerken && <Link to="/nieuw" className="hd-in" data-s="" style={{ "--a": "linear-gradient(160deg,#E2453A,#B4241B)" } as CSSProperties}><IllBon /><span className="hd-dt">Nieuwe claim</span><span className="hd-pijl">→</span></Link>}
           <Link to="/bord" className="hd-in" data-s="" style={{ "--a": "linear-gradient(160deg,#5DBFD2,#3A97AD)" } as CSSProperties}><IllBord /><span className="hd-dt">Flow-bord</span><span className="hd-pijl">→</span></Link>
           <Link to="/leveranciers" className="hd-in" data-s="" style={{ "--a": "linear-gradient(160deg,#4D5874,#2C3449)" } as CSSProperties}><IllFabriek /><span className="hd-dt">Leveranciers</span><span className="hd-pijl">→</span></Link>
-          <Link to="/rapportage" className="hd-in" data-s="" style={{ "--a": "linear-gradient(160deg,#F3BE52,#D99A1E)" } as CSSProperties}><IllGrafiek /><span className="hd-dt">Rapportage</span><span className="hd-pijl">→</span></Link>
           {!magBewerken && <button type="button" onClick={openPalet} className="hd-in" data-s="" style={{ "--a": "linear-gradient(160deg,#E2453A,#B4241B)" } as CSSProperties}><IllZoek /><span className="hd-dt">Zoeken</span><span className="hd-pijl">→</span></button>}
         </nav>
 
