@@ -1622,3 +1622,42 @@ html[data-huis] .wp-balk .wp-print{background:#9E1B1F !important;color:#fff !imp
 .wp-tabs a.aan{background:#1A1A20;color:#fff;border-color:#1A1A20}
 img.wp-beeld{padding:14px !important;height:auto;aspect-ratio:auto;object-fit:contain;display:block}
 @media print{html.wp-printen img.wp-beeld{width:100% !important;height:auto !important;max-height:271mm;padding:0 !important;object-fit:contain;display:block}}
+
+/* ---------- Flow-maatje ---------- */
+.fm{position:fixed;z-index:60;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 16px);display:flex;flex-direction:column;align-items:flex-end;gap:10px;pointer-events:none;font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+.fm>*{pointer-events:auto}
+.fm-robot{width:64px;height:72px;border:0;padding:0;background:none;cursor:pointer;filter:drop-shadow(0 10px 18px rgba(13,111,130,.35));transition:transform .2s}
+.fm-robot:hover{transform:translateY(-3px) rotate(-3deg)}
+.fm-robot:focus-visible{outline:3px solid #C9A45C;outline-offset:4px;border-radius:18px}
+.fm-svg{width:100%;height:100%;display:block}.fm-svg.klein{width:34px;height:40px;flex:none}
+.fm-oog{transform-origin:center;transform-box:fill-box;animation:fm-knip 4.5s infinite}
+.fm-robot.praat .fm-antenne{animation:fm-lamp 1.2s ease-in-out infinite}
+.fm-robot.praat{animation:fm-wiebel 2.6s ease-in-out infinite}
+@keyframes fm-knip{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.12)}}
+@keyframes fm-lamp{50%{fill:#F4D58D;filter:drop-shadow(0 0 4px #F4D58D)}}
+@keyframes fm-wiebel{0%,100%{transform:rotate(0)}50%{transform:rotate(-4deg) translateY(-2px)}}
+html[data-rustig] .fm *,html[data-rustig] .fm-robot{animation:none !important;transition:none !important}
+@media (prefers-reduced-motion:reduce){.fm *,.fm-robot{animation:none !important}}
+.fm-wolk{position:relative;width:min(300px,calc(100vw - 32px));background:#fff;color:#1A1A20;border:1px solid rgba(20,22,40,.08);border-radius:18px 18px 6px 18px;padding:14px 34px 14px 14px;box-shadow:0 16px 36px rgba(20,22,40,.16);font-size:.92rem;line-height:1.45;animation:fm-in .35s cubic-bezier(.2,.8,.25,1)}
+.fm-wolk p{margin:0}.fm-wolk b{color:#9E1B1F}
+.fm-x{position:absolute;top:8px;right:8px;width:26px;height:26px;border:0;border-radius:50%;background:transparent;color:#8E9099;display:grid;place-items:center;cursor:pointer}
+.fm-x:hover{background:rgba(20,22,40,.06)}
+.fm-actie{margin-top:10px;border:0;border-radius:999px;padding:8px 14px;background:#0D6F82;color:#fff;font:700 .85rem "Plus Jakarta Sans",sans-serif;cursor:pointer;min-height:36px}
+@keyframes fm-in{from{opacity:0;transform:translateY(8px) scale(.97)}}
+.fm-chat{width:min(380px,calc(100vw - 32px));height:min(560px,calc(100dvh - 190px));display:flex;flex-direction:column;background:rgba(255,255,255,.96);backdrop-filter:blur(16px);border:1px solid rgba(20,22,40,.08);border-radius:24px;box-shadow:0 24px 60px rgba(20,22,40,.22);overflow:hidden;animation:fm-in .3s cubic-bezier(.2,.8,.25,1);color:#1A1A20}
+.fm-chat header{display:flex;align-items:center;gap:10px;padding:12px 12px 12px 16px;background:linear-gradient(135deg,#0D6F82,#08404D);color:#fff}
+.fm-chat header span{flex:1;display:flex;flex-direction:column}.fm-chat header small{opacity:.8;font-size:.78rem}
+.fm-chat header button{width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center;cursor:pointer}
+.fm-gesprek{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.fm-ik{align-self:flex-end;max-width:85%;margin:0;background:#1A1A20;color:#fff;padding:9px 13px;border-radius:16px 16px 5px 16px;font-size:.9rem}
+.fm-flow{align-self:flex-start;max-width:92%;margin:0;background:#F3F4F7;padding:10px 13px;border-radius:16px 16px 16px 5px;font-size:.9rem;line-height:1.45}
+.fm-flow p{margin:0}.fm-flow ul{margin:6px 0 0;padding-left:18px}.fm-flow li{margin:2px 0}.fm-flow a{color:#0D6F82;font-weight:600}
+.fm-knoppen{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.fm-knoppen a{background:#0D6F82;color:#fff !important;text-decoration:none;border-radius:999px;padding:7px 12px;font-size:.82rem;font-weight:700}
+.fm-snel{display:flex;gap:6px;overflow-x:auto;padding:0 14px 8px;scrollbar-width:none}
+.fm-snel button{flex:none;border:1px solid rgba(20,22,40,.1);background:#fff;border-radius:999px;padding:7px 12px;font:600 .8rem "Plus Jakarta Sans",sans-serif;color:#1A1A20;cursor:pointer;white-space:nowrap}
+.fm-invoer{display:flex;gap:8px;padding:10px 12px 12px;border-top:1px solid rgba(20,22,40,.06)}
+.fm-invoer input{flex:1;font:16px "Plus Jakarta Sans",sans-serif;border:1px solid rgba(20,22,40,.14);border-radius:999px;padding:10px 14px;background:#fff;color:#1A1A20}
+.fm-invoer button{width:44px;height:44px;border:0;border-radius:50%;background:#9E1B1F;color:#fff;display:grid;place-items:center;cursor:pointer}
+.fm-invoer button:disabled{opacity:.4}
+@media print{.fm{display:none !important}}
