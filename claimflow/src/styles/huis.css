@@ -1565,3 +1565,38 @@ html[data-huis] .hd .hd-groet{margin-bottom:6px !important;position:relative;z-i
 .ic-hoofd svg{fill:none;stroke:currentColor}
 .ic-zacht{color:#0E0F14;background:#F4F4F7;border:1px solid rgba(14,15,20,.08)}
 .ic-link{justify-self:center;border:0;background:none;color:#6b6e7a;font:600 14px 'Plus Jakarta Sans',sans-serif;cursor:pointer;padding:6px}
+
+/* ---------- Werkplaats: printable order form ---------- */
+.wp-balk{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 18px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.72);border:1px solid rgba(26,26,32,.08);box-shadow:0 8px 24px rgba(26,26,32,.06)}
+.wp-balk-tekst{flex:1;min-width:200px;display:flex;flex-direction:column;gap:2px}.wp-balk-tekst b{color:#1A1A20}.wp-balk-tekst span{font-size:.85rem;color:#5c5c66}
+.wp-aantal{display:flex;align-items:center;gap:8px;font-size:.85rem;font-weight:600;color:#1A1A20}.wp-aantal select{padding:7px 10px;border-radius:10px;border:1px solid #d6d6dc;font:inherit;background:#fff}
+.wp-balk .knop{display:inline-flex;align-items:center;gap:7px;text-decoration:none}
+.wp-vellen{display:flex;flex-direction:column;align-items:center;gap:22px}
+.wp-vel{width:100%;max-width:794px;aspect-ratio:210/297;background:#fff;color:#1A1A20;padding:42px 48px;box-sizing:border-box;box-shadow:0 18px 50px rgba(26,26,32,.14);border-radius:6px;font-family:"Plus Jakarta Sans",Arial,sans-serif;display:flex;flex-direction:column}
+.wp-kop{display:grid;grid-template-columns:1.6fr 1fr;border:2px solid #C8102E;min-height:84px}
+.wp-kop-l{background:#C8102E;color:#fff;padding:14px 20px;display:flex;flex-direction:column;justify-content:center}.wp-kop-l b{font-size:1.7rem;line-height:1.1}.wp-kop-l span{font-size:1.05rem}
+.wp-kop-r{display:flex;align-items:center;justify-content:center;color:#C8102E;font-weight:800;font-size:1.6rem}
+.wp-uitleg{color:#C8102E;font-weight:700;font-size:.9rem;margin:12px 0 4px}
+.wp-vel h3{display:flex;gap:8px;align-items:baseline;font-size:1rem;margin:14px 0 8px}.wp-vel h3 i{font-style:normal;color:#C8102E;font-weight:800}
+.wp-groot{display:grid;grid-template-columns:1.6fr 1fr;border:2px solid #C8102E}
+.wp-groot div{padding:10px 14px 54px;display:flex;flex-direction:column}.wp-groot div+div{border-left:2px solid #C8102E}.wp-groot b{font-size:1.05rem}.wp-groot small{font-size:.74rem;color:#777}
+.wp-hint{font-size:.8rem;color:#777;margin:0 0 6px}
+.wp-regels{width:100%;border-collapse:collapse}.wp-regels th{background:#1A1A20 !important;color:#fff !important;font-weight:700;text-align:left;padding:7px 12px;font-size:.85rem}.wp-regels th:last-child,.wp-regels td:last-child{width:19%}
+.wp-regels td{border:1px solid #cfcfd4;height:44px;padding:0}.wp-regels tr:nth-child(even) td{background:#F4F3F0}
+.wp-vink{display:flex;gap:26px;margin:10px 0 0;font-size:.9rem}
+.wp-wvb{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #cfcfd4}.wp-wvb div{padding:8px 10px 34px;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#C8102E}.wp-wvb div+div{border-left:1px solid #cfcfd4}
+.wp-vel footer{margin-top:auto !important;padding-top:14px;text-align:center;font-size:.68rem;color:#888;margin-top:14px}
+@media (max-width:700px){.wp-vel{padding:20px 16px;aspect-ratio:auto}.wp-kop-l b{font-size:1.25rem}.wp-kop-r{font-size:1.1rem}.wp-groot,.wp-kop{grid-template-columns:1fr}.wp-groot div+div{border-left:0;border-top:2px solid #C8102E}.wp-wvb{grid-template-columns:1fr 1fr}.wp-wvb div:nth-child(3){border-left:0}.wp-wvb div:nth-child(n+3){border-top:1px solid #cfcfd4}}
+@media print{
+  html.wp-printen,html.wp-printen body,html.wp-printen .frame,html.wp-printen .inhoud,html.wp-printen .pagina{background:#fff !important}
+  html.wp-printen body::before,html.wp-printen body::after{display:none !important}
+  html.wp-printen .pagina{max-width:none !important;padding:0 !important;margin:0 !important}
+  html.wp-printen .inhoud{padding:0 !important;margin:0 !important}
+  html.wp-printen .wp-vellen{display:block;gap:0}
+  html.wp-printen .wp-vel{max-width:none;width:100%;height:270mm;aspect-ratio:auto;box-shadow:none;border-radius:0;padding:0;margin:0;overflow:hidden;break-after:page;page-break-after:always}
+  html.wp-printen .wp-vel:last-child{break-after:auto;page-break-after:auto}
+  html.wp-printen .wp-groot,html.wp-printen .wp-kop{grid-template-columns:1.6fr 1fr !important}
+  html.wp-printen .wp-wvb{grid-template-columns:repeat(4,1fr) !important}
+  html.wp-printen .wp-regels td{height:64px}
+}
+html[data-huis] .wp-balk .wp-print{background:#9E1B1F !important;color:#fff !important;border-color:#9E1B1F !important}

@@ -52,9 +52,10 @@ function CameraZoek({ rij }: { rij?: boolean }) {
 }
 
 /** Every page gets its own Medipoint colour. */
-const KLEUR: Record<string, string> = { "/": "#D3261D", "/claims": "#3FB2C6", "/bord": "#7C5AD6", "/notities": "#E8A91C", "/frame": "#0D6F82", "/leveranciers": "#3E4A66", "/uitbesteed": "#C9478E", "/rapportage": "#1E9A5A", "/datums": "#F08A3C", "/assistent": "#5A8DEE", "/prullenbak": "#8E9099", "/beheer": "#0E6B80" };
+const KLEUR: Record<string, string> = { "/": "#D3261D", "/claims": "#3FB2C6", "/bord": "#7C5AD6", "/notities": "#E8A91C", "/frame": "#0D6F82", "/werkplaats": "#9E1B1F", "/leveranciers": "#3E4A66", "/uitbesteed": "#C9478E", "/rapportage": "#1E9A5A", "/datums": "#F08A3C", "/assistent": "#5A8DEE", "/prullenbak": "#8E9099", "/beheer": "#0E6B80" };
 const MENU: Array<{ groep: string; items: Array<[string, string, IconNaam, string]> }> = [
   { groep: "Werk", items: [["/", "Home", "huis", "Wat er vandaag moet gebeuren"], ["/claims", "Claims", "lijst", "Alle claims met filters"], ["/bord", "Flow-bord", "bord", "Claims per status slepen"], ["/notities", "Notities", "notitie", "Alle notities"], ["/frame", "Framenummer", "zoek", "Alles wat er op één frame gebeurde"]] },
+  { groep: "Werkplaats", items: [["/werkplaats", "Bestelformulier", "printer", "Formulier voor de monteur uitprinten"]] },
   { groep: "Overzicht", items: [["/leveranciers", "Leveranciers", "fabriek", "Scores en totalen"], ["/uitbesteed", "Uitbesteed", "extern", "Wat de leverancier oppakt"], ["/rapportage", "Rapportage", "grafiek", "Cijfers en grafieken"], ["/datums", "Datums", "agenda", "Ontbrekende datums aanvullen"]] },
   { groep: "Meer", items: [["/assistent", "Assistent Flow", "robot", "Vraag het Flow"], ["/prullenbak", "Prullenbak", "prullenbak", "Verwijderde claims"], ["/beheer", "Profiel", "persoon", "Account en instellingen"]] },
 ];
