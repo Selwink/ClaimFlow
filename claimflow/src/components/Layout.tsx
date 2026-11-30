@@ -10,7 +10,6 @@ import { BonKijker } from "./Bonnen";
 import { ClaimPop } from "./ClaimPop";
 import { Diepte } from "./Diepte";
 import { IndienCheck } from "./IndienCheck";
-import { FlowMaatje } from "./FlowMaatje";
 import { leesProfiel, pasProfielToe } from "../lib/profiel";
 import { DoelGehaald } from "./Team";
 import { PfBand } from "./Portfolio";
@@ -151,7 +150,6 @@ export function Layout() {
       <ClaimPop />
       <Diepte />
       <IndienCheck />
-      <FlowMaatje />
       <Palet />
       <DoelGehaald />
       <main className="inhoud" id="inhoud">

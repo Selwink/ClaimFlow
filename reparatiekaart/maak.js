@@ -1,6 +1,6 @@
 // Reparatiekaart t.b.v. technische dienst: same categories and check points as the old card, with tick boxes for the usual faults.
 const fs = require("fs");
-const { ImageRun, Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthType, AlignmentType, BorderStyle, ShadingType, VerticalAlign, HeightRule } = require("docx");
+const { ImageRun, Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthType, AlignmentType, BorderStyle, ShadingType, VerticalAlign, HeightRule, VerticalMergeType } = require("docx");
 const ROOD = "AE2535", INK = "1A1A1A", GRIJS = "6B6E7A", LIJN = "D3D5DB", LICHT = "F7F1F1";
 const W = 10906; // A4 minus 0.5in margins
 const NIETS = { style: BorderStyle.NONE, size: 0, color: "FFFFFF" };
@@ -9,7 +9,7 @@ const rood = { style: BorderStyle.SINGLE, size: 10, color: ROOD };
 const B = (o = {}) => ({ top: NIETS, bottom: NIETS, left: NIETS, right: NIETS, ...o });
 const t = (text, o = {}) => new TextRun({ text, font: "Arial", size: 15, color: INK, ...o });
 const p = (runs, o = {}) => new Paragraph({ children: Array.isArray(runs) ? runs : [runs], ...o });
-const cel = (b, kids, o = {}) => new TableCell({ width: { size: b, type: WidthType.DXA }, borders: B(o.borders), columnSpan: o.span,
+const cel = (b, kids, o = {}) => new TableCell({ width: { size: b, type: WidthType.DXA }, borders: B(o.borders), columnSpan: o.span, verticalMerge: o.vm,
   shading: o.fill ? { type: ShadingType.CLEAR, fill: o.fill, color: "auto" } : undefined, verticalAlign: VerticalAlign.CENTER,
   margins: { top: o.mt ?? 10, bottom: o.mb ?? 10, left: o.ml ?? 90, right: 60 }, children: kids });
 const rij = (cellen, h) => new TableRow({ children: cellen, cantSplit: true, height: h ? { value: h, rule: HeightRule.ATLEAST } : undefined });
@@ -26,22 +26,28 @@ const kopVeld = (label, b) => cel(b, [p([t(label.toUpperCase(), { size: 12, bold
 const velden = new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: [3000, 2636, 2635, 2635], rows: [rij([kopVeld("Voorzieningnummer", 3000), kopVeld("Datum", 2636), kopVeld("Monteur", 2635), kopVeld("Klaar ✓", 2635)])] });
 
 // ---------- product blocks ----------
-const KOL = [560, 3100, 3646, 3600];
+const KOL = [1250, 520, 2800, 3236, 3100];
+const PLAATJE = { Rolstoel: "rolstoel", Rollator: "rollator", Bed: "bed", "Douche(toilet)stoel": "douchestoel", Bedleestafel: "bedleestafel", Lift: "lift", Tilband: "tilband", Trippelstoel: "trippelstoel", "Overige artikelen": "overig" };
 const opties = (lijst) => lijst.flatMap((x, i) => [t(`${VAK} `, { size: 17 }), t(x + (i < lijst.length - 1 ? "      " : ""))]);
 function blok(naam, punten) {
+  const beeld = fs.readFileSync(`${__dirname}/plaatjes/${PLAATJE[naam]}.png`);
+  const maat = punten.length >= 4 ? 58 : punten.length >= 3 ? 40 : 18;
   const rows = [rij([
-    cel(KOL[0], [p([t("Rep", { size: 13, bold: true, color: "FFFFFF" })], { alignment: AlignmentType.CENTER })], { fill: ROOD, ml: 0 }),
-    cel(KOL[1], [p([t(naam, { size: 18, bold: true, color: "FFFFFF" })])], { fill: ROOD, mt: 30, mb: 30 }),
-    cel(KOL[2], [p([t("Opmerking / aanvulling", { size: 13, bold: true, color: "FFFFFF" })])], { fill: ROOD }),
-    cel(KOL[3], [p([t("Algemene staat:  ", { size: 13, bold: true, color: "FFFFFF" }), ...["Goed", "Matig", "Slecht"].flatMap((x) => [t(`${VAK} `, { size: 16, color: "FFFFFF" }), t(`${x}   `, { size: 14, color: "FFFFFF" })])], { alignment: AlignmentType.RIGHT })], { fill: ROOD }),
+    cel(KOL[0] + KOL[1] + KOL[2], [p([t(naam, { size: 18, bold: true, color: "FFFFFF" })])], { span: 3, fill: ROOD, mt: 30, mb: 30, ml: 120 }),
+    cel(KOL[3], [p([t("Opmerking / aanvulling", { size: 13, bold: true, color: "FFFFFF" })])], { fill: ROOD }),
+    cel(KOL[4], [p([t("Algemene staat:  ", { size: 13, bold: true, color: "FFFFFF" }), ...["Goed", "Matig", "Slecht"].flatMap((x) => [t(`${VAK} `, { size: 16, color: "FFFFFF" }), t(`${x}   `, { size: 14, color: "FFFFFF" })])], { alignment: AlignmentType.RIGHT })], { fill: ROOD }),
   ])];
   punten.forEach(([punt, opts], i) => {
     const f = i % 2 ? "FAFAFB" : undefined, onder = { bottom: dun };
     const vrij = !opts || !opts.length;
+    const icoon = i === 0
+      ? cel(KOL[0], [p([new ImageRun({ type: "png", data: beeld, transformation: { width: maat, height: maat } })], { alignment: AlignmentType.CENTER })], { vm: VerticalMergeType.RESTART, borders: { right: dun } })
+      : cel(KOL[0], [p([])], { vm: VerticalMergeType.CONTINUE, borders: { right: dun } });
     rows.push(rij([
-      cel(KOL[0], [p([t(VAK, { size: 18 })], { alignment: AlignmentType.CENTER })], { borders: onder, fill: f, ml: 0 }),
-      cel(KOL[1], [p([t(punt)])], { borders: onder, fill: f }),
-      cel(KOL[2] + KOL[3], [p(vrij ? [t("")] : opties(opts))], { borders: onder, fill: f, span: 2 }),
+      icoon,
+      cel(KOL[1], [p([t(VAK, { size: 18 })], { alignment: AlignmentType.CENTER })], { borders: onder, fill: f, ml: 0 }),
+      cel(KOL[2], [p([t(punt)])], { borders: onder, fill: f }),
+      cel(KOL[3] + KOL[4], [p(vrij ? [t("")] : opties(opts))], { borders: onder, fill: f, span: 2 }),
     ], 240));
   });
   return new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: KOL, rows });
@@ -60,7 +66,7 @@ const BLOKKEN = [
 ];
 const ruimte = (n) => new Paragraph({ children: [], spacing: { before: n } });
 const inhoud = [header, p([t("Vink bij Rep aan wat gerepareerd is en kruis de opmerking aan die past. Schrijf de rest bij Overige.", { size: 15, bold: true, color: ROOD })], { spacing: { before: 90, after: 60 } }), velden];
-BLOKKEN.forEach(([n, pt]) => { inhoud.push(ruimte(80), blok(n, pt)); });
+BLOKKEN.forEach(([n, pt]) => { inhoud.push(ruimte(60), blok(n, pt)); });
 
 const doc = new Document({
   styles: { default: { document: { run: { font: "Arial", size: 15 } } } },
