@@ -33,21 +33,22 @@ const header = new Table({
 
 // order lines: only what and how many
 const kols = [8466, 2000];
-const kopCel = (tekst, b) => new TableCell({ width: { size: b, type: WidthType.DXA }, borders: rand(dun), shading: { type: ShadingType.CLEAR, fill: INK, color: "auto" }, margins: { top: 90, bottom: 90, left: 160, right: 160 },
+const ROODDUN = { style: BorderStyle.SINGLE, size: 10, color: ROOD };
+const kopCel = (tekst, b) => new TableCell({ width: { size: b, type: WidthType.DXA }, borders: rand(ROODDUN), shading: { type: ShadingType.CLEAR, fill: ROOD, color: "auto" }, margins: { top: 90, bottom: 90, left: 160, right: 160 },
   children: [p([t(tekst, { size: 20, bold: true, color: "FFFFFF" })])] });
-const leegCel = (b, i) => new TableCell({ width: { size: b, type: WidthType.DXA }, borders: rand(dun), shading: { type: ShadingType.CLEAR, fill: i % 2 ? LICHT : "FFFFFF", color: "auto" }, children: [p([t("")])] });
+const leegCel = (b, i) => new TableCell({ width: { size: b, type: WidthType.DXA }, borders: rand(ROODDUN), shading: { type: ShadingType.CLEAR, fill: i % 2 ? LICHT : "FFFFFF", color: "auto" }, children: [p([t("")])] });
 const regels = new Table({
   width: { size: W, type: WidthType.DXA }, columnWidths: kols,
   rows: [rij(["Welk onderdeel?", "Aantal"].map((x, i) => kopCel(x, kols[i]))),
     ...Array.from({ length: 5 }, (_, r) => new TableRow({ height: { value: 560, rule: HeightRule.ATLEAST }, children: kols.map((b) => leegCel(b, r)) }))],
 });
 const ROODRAND = { style: BorderStyle.SINGLE, size: 12, color: ROOD };
-const groot = (label, hint, breedte, hoog = 380) => new TableCell({
+const groot = (label, hint, breedte, hoog = 380, span = 1) => new TableCell({ columnSpan: span,
   width: { size: breedte, type: WidthType.DXA }, borders: rand(ROODRAND), margins: { top: 100, bottom: 100, left: 180, right: 180 },
   children: [p([t(label, { size: 21, bold: true, color: INK })]), p([t(hint, { size: 15, color: GRIJS })]), new Paragraph({ children: [], spacing: { before: hoog } })],
 });
 const grootBlok = (rijen) => new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: rijen[0].map((c) => c[2]),
-  rows: rijen.map((r) => rij(r.map(([l, h, b, hoog]) => groot(l, h, b, hoog)))) });
+  rows: rijen.map((r) => rij(r.map(([l, h, b, hoog, span]) => groot(l, h, b, hoog, span)))) });
 
 const doc = new Document({
   styles: { default: { document: { run: { font: "Arial", size: 20 } } } },
@@ -55,17 +56,17 @@ const doc = new Document({
     properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 720, bottom: 720, left: 720, right: 720 } } },
     children: [
       header,
-      p([t("Monteur: vul alleen het rode deel in. De werkvoorbereider doet de rest.", { size: 20, bold: true, color: ROOD })], { spacing: { before: 140, after: 40 } }),
+      p([t("Monteur: vul stap 1 t/m 3 in (het rode deel). De werkvoorbereider doet stap 4.", { size: 20, bold: true, color: ROOD })], { spacing: { before: 140, after: 40 } }),
       p([t("Waarvoor?   ", { size: 21, bold: true, color: INK }), ...vinkje("Garantie (iets is kapot)"), ...vinkje("Bestellen"), ...vinkje("Spoed")], { spacing: { before: 120, after: 40 } }),
       kop("De voorziening", "1"),
       grootBlok([
         [["Voorzieningnummer", "Staat op de sticker of werkbon", 4066], ["Type voorziening", "Bijv. rolstoel, matras, bed", 3400], ["Jouw naam", "Voornaam is genoeg", 3000]],
-        [["Framenummer", "Op het frame of de sticker", 4066], ["Bouwjaar", "Maand-jaar, bijv. 08-25", 3400], ["Oude zuilnummer", "Bijv. DC Zwijndrecht, 4566", 3000]],
+        [["Framenummer", "Op het frame of de sticker", 4066], ["Bouwjaar", "Maand-jaar, bijv. 08-25", 6400, 380, 2]],
       ]),
       kop("Wat is er kapot?", "2"),
       grootBlok([[["Probleem", "Alleen het kapotte onderdeel, kort: bijv. \u201cspindel defect\u201d", W, 560]]]),
-      kop("Wat moet er besteld worden?", "3"),
-      p([t("Schrijf gewoon op wat je nodig hebt, bijv. \u201cspindel Vela\u201d of \u201cachterwiel 12 inch\u201d.", { size: 18, color: GRIJS })], { spacing: { after: 80 } }),
+      kop("Wat moet er besteld worden? (monteur)", "3"),
+      p([t("Schrijf op welk onderdeel je nodig hebt en hoeveel, bijv. \u201cspindel Vela\u201d of \u201cachterwiel 12 inch\u201d.", { size: 18, color: GRIJS })], { spacing: { after: 80 } }),
       regels,
       kop("Voor de werkvoorbereider", "4"),
       blok([2616, 2617, 2617, 2616], [vak("Datum", "", 220, 2616), vak("Leverancier", "", 220, 2617), vak("Inkoopnummer", "", 220, 2617), vak("Klaar \u2713", "", 220, 2616)]),

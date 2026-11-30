@@ -1609,3 +1609,7 @@ html[data-huis] .wp-balk .wp-print{background:#9E1B1F !important;color:#fff !imp
 .wp-vel h3{margin:11px 0 6px}
 @media (max-width:700px){.wp-groot.wp-zes{grid-template-columns:1fr 1fr}.wp-groot.wp-zes div{border-left:0 !important;border-top:0 !important}.wp-groot.wp-zes div:nth-child(even){border-left:2px solid #AE2535 !important}.wp-groot.wp-zes div:nth-child(n+3){border-top:2px solid #AE2535 !important}.wp-waarvoor{flex-wrap:wrap;gap:8px 18px !important}}
 @media print{html.wp-printen .wp-groot.wp-zes{grid-template-columns:1.2fr 1fr .9fr !important}html.wp-printen .wp-groot.wp-zes div{padding-bottom:46px}html.wp-printen .wp-regels td{height:50px !important}}
+.wp-groot.wp-zes div:nth-child(5){grid-column:span 2}
+.wp-wie{font-style:normal;font-weight:600;color:#AE2535;font-size:.85em}
+.wp-regels th{background:#AE2535 !important}.wp-regels td{border-color:#AE2535 !important}.wp-regels{border:2px solid #AE2535}
+@media (max-width:700px){.wp-groot.wp-zes div:nth-child(5){grid-column:span 1}}
