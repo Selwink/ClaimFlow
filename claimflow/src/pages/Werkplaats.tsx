@@ -45,7 +45,7 @@ export function Werkplaats() {
   return (
     <div className="pagina wp">
       <div className="geen-print">
-        <PaginaKop boven="Werkplaats" titel="Garantie- & bestelformulier" />
+        <PaginaKop boven="Formulieren" titel="Garantie- & bestelformulier" />
         <section className="wp-balk">
           <div className="wp-balk-tekst">
             <b>Uitprinten voor de werkplaats</b>
