@@ -31,15 +31,19 @@ const header = new Table({
   ])],
 });
 
-// order lines table
-const kols = [1900, 4466, 1000, 3100];
-const kopCel = (tekst, b) => new TableCell({ width: { size: b, type: WidthType.DXA }, borders: rand(dun), shading: { type: ShadingType.CLEAR, fill: INK, color: "auto" }, margins: { top: 80, bottom: 80, left: 120, right: 120 },
-  children: [p([t(tekst, { size: 17, bold: true, color: "FFFFFF" })])] });
+// order lines: only what and how many
+const kols = [8466, 2000];
+const kopCel = (tekst, b) => new TableCell({ width: { size: b, type: WidthType.DXA }, borders: rand(dun), shading: { type: ShadingType.CLEAR, fill: INK, color: "auto" }, margins: { top: 90, bottom: 90, left: 160, right: 160 },
+  children: [p([t(tekst, { size: 20, bold: true, color: "FFFFFF" })])] });
 const leegCel = (b, i) => new TableCell({ width: { size: b, type: WidthType.DXA }, borders: rand(dun), shading: { type: ShadingType.CLEAR, fill: i % 2 ? LICHT : "FFFFFF", color: "auto" }, children: [p([t("")])] });
 const regels = new Table({
   width: { size: W, type: WidthType.DXA }, columnWidths: kols,
-  rows: [rij(["Artikelnummer", "Omschrijving onderdeel", "Aantal", "Leverancier"].map((x, i) => kopCel(x, kols[i]))),
-    ...Array.from({ length: 9 }, (_, r) => new TableRow({ height: { value: 540, rule: HeightRule.ATLEAST }, children: kols.map((b) => leegCel(b, r)) }))],
+  rows: [rij(["Welk onderdeel?", "Aantal"].map((x, i) => kopCel(x, kols[i]))),
+    ...Array.from({ length: 6 }, (_, r) => new TableRow({ height: { value: 640, rule: HeightRule.ATLEAST }, children: kols.map((b) => leegCel(b, r)) }))],
+});
+const groot = (label, hint, breedte) => new TableCell({
+  width: { size: breedte, type: WidthType.DXA }, borders: rand({ style: BorderStyle.SINGLE, size: 12, color: ROOD }), margins: { top: 120, bottom: 120, left: 200, right: 200 },
+  children: [p([t(label, { size: 24, bold: true, color: INK })]), p([t(hint, { size: 17, color: GRIJS })]), new Paragraph({ children: [], spacing: { before: 520 } })],
 });
 
 const doc = new Document({
@@ -48,18 +52,15 @@ const doc = new Document({
     properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 720, bottom: 720, left: 720, right: 720 } } },
     children: [
       header,
-      p([t("Vul dit formulier in en lever het in bij de werkvoorbereider. Velden met * zijn verplicht.", { size: 17, color: GRIJS })], { spacing: { before: 120 } }),
-      kop("Gegevens", "1"),
-      blok([3489, 3489, 3488], [vak("Datum *", "", 380, 3489), vak("Medewerker *", "", 380, 3489), vak("Voorzieningnummer *", "", 380, 3488)]),
-      ruimte(80),
-      blok([5233, 5233], [vak("Hulpmiddel / type", "bijv. Vela Tango 700E", 200, 5233), vak("Framenummer", "", 200, 5233)]),
-      kop("Wat moet er besteld worden", "2"),
+      p([t("Monteur: vul alleen het rode deel in. De werkvoorbereider doet de rest.", { size: 20, bold: true, color: ROOD })], { spacing: { before: 160, after: 60 } }),
+      kop("Voor de monteur", "1"),
+      blok([6466, 4000], [groot("Voorzieningnummer", "Staat op de sticker of werkbon", 6466), groot("Jouw naam", "Voornaam is genoeg", 4000)]),
+      kop("Wat moet er besteld worden?", "2"),
+      p([t("Schrijf gewoon op wat je nodig hebt, bijv. \u201cspindel Vela\u201d of \u201cachterwiel 12 inch\u201d.", { size: 18, color: GRIJS })], { spacing: { after: 80 } }),
       regels,
-      kop("Extra", "3"),
-      p([...vinkje("Spoed"), ...vinkje("Garantie (LGAR)"), ...vinkje("Op voorraad zetten")], { spacing: { after: 100 } }),
-      blok([W], [vak("Opmerkingen", "Bijv. reden van bestellen of waar het onderdeel naartoe moet", 900, W)]),
-      kop("Voor de werkvoorbereider", "4"),
-      blok([2616, 2617, 2617, 2616], [vak("Besteld op", "", 220, 2616), vak("Inkoopnummer", "", 220, 2617), vak("Verwacht binnen", "", 220, 2617), vak("Paraaf", "", 220, 2616)]),
+      p([...vinkje("Spoed"), ...vinkje("Valt onder garantie")], { spacing: { before: 160, after: 60 } }),
+      kop("Voor de werkvoorbereider", "3"),
+      blok([2616, 2617, 2617, 2616], [vak("Datum", "", 220, 2616), vak("Leverancier", "", 220, 2617), vak("Inkoopnummer", "", 220, 2617), vak("Besteld \u2713", "", 220, 2616)]),
       p([t("Medipoint · Werkplaats Meppel", { size: 15, color: GRIJS })], { alignment: AlignmentType.CENTER, spacing: { before: 240 } }),
     ],
   }],
