@@ -6,7 +6,7 @@ import { useStore } from "../state/Store";
 import { afgehandeldOp, dagenOpen, doorlooptijd, isOpen, levKleur, levLetters, overTermijn, som, statusVan, titelVan } from "../lib/claims";
 import { dezeMaand, euroKort } from "../lib/format";
 import { claimMaand, geclaimdDezeMaand } from "../lib/team";
-import { Icon } from "./Icon";
+import { IllBon, IllBord, IllDoos, IllFabriek, IllGrafiek, IllKlok, IllMunten, IllZoek } from "./HomeIll";
 import { openPalet } from "./Palet";
 import { metRegel } from "../lib/claims";
 import { laterDatum, laterTekst, VAM_GEVRAAGD, werkbak, type Taak } from "../lib/werkbak";
@@ -43,6 +43,7 @@ export function NuDoen() {
     : <Link to={`/claims/${c.id}`} className="hd-nu-k">Open claim →</Link>;
   return (
     <div className={`hd-nu hd-nu-${kl} hd-in aan hd-nu-taak`} data-s="uit" key={`${c.id}-${anim}`}>
+      <span className="hd-nu-tek"><IllKlok /></span>
       <span className="hd-nu-lab"><i />Nu doen · {lijst.length === 1 ? "laatste taak" : `1 van ${lijst.length}`}</span>
       <span className="hd-nu-t"><b>{titel}</b><small>{sub}</small></span>
       <span className="hd-nu-acties">
@@ -160,13 +161,13 @@ export function HuisDash() {
       </div>
 
       <div className="hd-tot hd-in" data-s="uit">
-        <Link to="/rapportage" className="hd-tt hd-tt-tot">
+        <Link to="/rapportage" className="hd-tt hd-tt-tot hd-tt-ill"><span className="hd-tt-tek"><IllMunten /></span>
           <span className="hd-ey">Totaal geclaimd · {d.jaar}</span>
           <b className="hd-groot" data-tel={d.eigenSom + d.uitSom} data-voor="€ ">€ {heel(d.eigenSom + d.uitSom)}</b>
           <span className="hd-split" aria-hidden="true"><i style={{ flex: d.eigenSom || 0.001 }} /><i style={{ flex: d.uitSom || 0.001 }} /></span>
           <small><b>{d.nJaar}</b> {d.nJaar === 1 ? "claim" : "claims"} · eigen € {heel(d.eigenSom)} · uitbesteed € {heel(d.uitSom)}</small>
         </Link>
-        <Link to="/uitbesteed" className="hd-tt hd-tt-uit">
+        <Link to="/uitbesteed" className="hd-tt hd-tt-uit hd-tt-ill"><span className="hd-tt-tek"><IllDoos /></span>
           <span className="hd-ey">Uitbesteed aan leveranciers · {d.jaar}</span>
           <b className="hd-groot" data-tel={d.uitSom} data-voor="€ ">€ {heel(d.uitSom)}</b>
           <small><b>{d.uitN}</b> {d.uitN === 1 ? "claim" : "claims"}{d.partners.length ? <span className="hd-partners"> · {d.partners.join(" & ")}</span> : ""} · {d.eigenSom + d.uitSom ? Math.round((d.uitSom / (d.eigenSom + d.uitSom)) * 100) : 0}% van het totaal</small>
@@ -247,12 +248,12 @@ export function HuisDash() {
         )}
 
         <h4 className="hd-sk hd-in"><span className="hd-ey">Snel</span>Direct naar</h4>
-        <nav className="hd-direct" aria-label="Direct naar">
-          {magBewerken && <Link to="/nieuw" className="hd-in" data-s="" style={{ "--a": "linear-gradient(160deg,#E2453A,#B4241B)" } as CSSProperties}><Icon naam="plus" maat={26} />Nieuwe claim<span className="hd-pijl">→</span></Link>}
-          <Link to="/bord" className="hd-in" data-s="" style={{ "--a": "linear-gradient(160deg,#5DBFD2,#3A97AD)" } as CSSProperties}><Icon naam="bord" maat={26} />Flow-bord<span className="hd-pijl">→</span></Link>
-          <Link to="/leveranciers" className="hd-in" data-s="" style={{ "--a": "linear-gradient(160deg,#4D5874,#2C3449)" } as CSSProperties}><Icon naam="fabriek" maat={26} />Leveranciers<span className="hd-pijl">→</span></Link>
-          <Link to="/rapportage" className="hd-in" data-s="" style={{ "--a": "linear-gradient(160deg,#F3BE52,#D99A1E)" } as CSSProperties}><Icon naam="grafiek" maat={26} />Rapportage<span className="hd-pijl">→</span></Link>
-          {!magBewerken && <button type="button" onClick={openPalet} className="hd-in" data-s="" style={{ "--a": "linear-gradient(160deg,#E2453A,#B4241B)" } as CSSProperties}><Icon naam="zoek" maat={26} />Zoeken<span className="hd-pijl">→</span></button>}
+        <nav className="hd-direct hd-direct-ill" aria-label="Direct naar">
+          {magBewerken && <Link to="/nieuw" className="hd-in" data-s="" style={{ "--a": "linear-gradient(160deg,#E2453A,#B4241B)" } as CSSProperties}><IllBon /><span className="hd-dt">Nieuwe claim</span><span className="hd-pijl">→</span></Link>}
+          <Link to="/bord" className="hd-in" data-s="" style={{ "--a": "linear-gradient(160deg,#5DBFD2,#3A97AD)" } as CSSProperties}><IllBord /><span className="hd-dt">Flow-bord</span><span className="hd-pijl">→</span></Link>
+          <Link to="/leveranciers" className="hd-in" data-s="" style={{ "--a": "linear-gradient(160deg,#4D5874,#2C3449)" } as CSSProperties}><IllFabriek /><span className="hd-dt">Leveranciers</span><span className="hd-pijl">→</span></Link>
+          <Link to="/rapportage" className="hd-in" data-s="" style={{ "--a": "linear-gradient(160deg,#F3BE52,#D99A1E)" } as CSSProperties}><IllGrafiek /><span className="hd-dt">Rapportage</span><span className="hd-pijl">→</span></Link>
+          {!magBewerken && <button type="button" onClick={openPalet} className="hd-in" data-s="" style={{ "--a": "linear-gradient(160deg,#E2453A,#B4241B)" } as CSSProperties}><IllZoek /><span className="hd-dt">Zoeken</span><span className="hd-pijl">→</span></button>}
         </nav>
 
         <section className="hd-lijst hd-in" data-s="">

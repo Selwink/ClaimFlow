@@ -1415,3 +1415,56 @@ html[data-rustig] .d3-lucht{display:none !important}
 .mp-act span{display:grid}.mp-act b{font-size:13.5px}.mp-act small{font-size:12px;color:#6b6e7a}
 .mp-leeg{margin:4px 0;color:#6b6e7a;font-size:14px}
 @media(max-width:560px){.mp-kop{grid-template-columns:auto minmax(0,1fr);padding:16px}.mp-knoppen{grid-column:1/-1;grid-auto-flow:column;justify-content:start}.mp-av{width:72px;height:72px}.mp-cijfers b{font-size:20px}.mp-cijfers{gap:8px}.mp-cijfers a{padding:12px}}
+
+/* ===== Home: bewegende tekeningen (zelfde stijl als Nieuwe claim) ===== */
+.hi{display:block;width:100%;height:100%;overflow:visible}
+/* totaalkaarten */
+html[data-huis] .hd .hd-tt-ill{padding-right:150px !important}
+.hd-tt-tek{position:absolute;right:16px;top:50%;width:120px;height:110px;transform:translateY(-50%);pointer-events:none}
+.hi-valt{animation:hi-valt 3.2s cubic-bezier(.5,0,.6,1) infinite}
+@keyframes hi-valt{0%{transform:translateY(-30px);opacity:0}25%{opacity:1}55%,80%{transform:translateY(16px);opacity:1}100%{transform:translateY(16px);opacity:0}}
+.hi-zweef{animation:hi-zweef 3.6s ease-in-out infinite}.hi-schaduw{animation:hi-schaduw 3.6s ease-in-out infinite;transform-origin:60px 102px}
+@keyframes hi-zweef{50%{transform:translateY(-7px) rotate(-2deg)}}@keyframes hi-schaduw{50%{transform:scaleX(.8);opacity:.6}}
+/* Nu doen met klok */
+html[data-huis] .hd .hd-nu-taak{position:relative;padding-right:120px !important}
+.hd-nu-tek{position:absolute;right:16px;top:16px;width:88px;height:88px;pointer-events:none}
+.hi-wijzer{transform-origin:55px 55px;animation:hi-tik 6s steps(12) infinite}
+@keyframes hi-tik{to{transform:rotate(360deg)}}
+.hi-ring{animation:hi-ring 4s ease-in-out infinite}@keyframes hi-ring{50%{stroke-dasharray:200 276}}
+html[data-huis] .hd .hd-nu-taak .hd-nu-tek circle[fill="none"]:first-child{stroke:rgba(181,22,27,.12)}
+/* Direct naar met tekening */
+html[data-huis] .hd .hd-direct-ill>*{display:grid !important;grid-template-rows:96px auto;gap:10px !important;align-items:end;padding:16px 18px !important}
+html[data-huis] .hd .hd-direct-ill .hi{width:auto;height:96px;justify-self:start;filter:drop-shadow(0 10px 14px rgba(0,0,0,.25))}
+.hd-dt{font-weight:800;font-size:16px}
+.hi-scan{animation:hi-scan 2.4s ease-in-out infinite alternate;filter:drop-shadow(0 0 4px #7FE3F2)}
+@keyframes hi-scan{to{transform:translateY(96px)}}
+.hi-kaartje{animation:hi-kaartje 4s ease-in-out infinite}
+@keyframes hi-kaartje{0%,15%{transform:translate(0,0)}45%,60%{transform:translate(33px,-18px)}90%,100%{transform:translate(66px,-18px);opacity:0}}
+.hi-rook{animation:hi-rook 3s ease-out infinite}.hi-rook.r2{animation-delay:1.5s}
+@keyframes hi-rook{0%{transform:translate(0,0) scale(.6);opacity:.9}100%{transform:translate(-8px,-22px) scale(1.8);opacity:0}}
+.hi-staaf{transform-box:fill-box;transform-origin:bottom;animation:hi-groei 3.2s ease-in-out infinite}
+@keyframes hi-groei{0%{transform:scaleY(.2)}40%,100%{transform:scaleY(1)}}
+.hi-lijn{stroke-dasharray:90;animation:hi-teken 3.2s ease-in-out infinite}@keyframes hi-teken{0%{stroke-dashoffset:90}50%,100%{stroke-dashoffset:0}}
+.hi-loep{animation:hi-loep 3s ease-in-out infinite}@keyframes hi-loep{50%{transform:translate(-26px,-12px)}}
+@media(prefers-reduced-motion:reduce){.hi *{animation:none !important}}
+@media(max-width:600px){
+  html[data-huis] .hd .hd-tt-ill{padding-right:16px !important;padding-top:84px !important}
+  .hd-tt-tek{top:10px;right:10px;transform:none;width:80px;height:72px}
+  html[data-huis] .hd .hd-nu-taak{padding-right:96px !important}.hd-nu-tek{width:64px;height:64px}
+  html[data-huis] .hd .hd-direct-ill>*{grid-template-rows:72px auto}html[data-huis] .hd .hd-direct-ill .hi{height:72px}
+}
+html[data-huis] body .hd .hd-direct-ill>* svg.hi{width:auto !important;height:96px !important;padding:0 !important;background:none !important;box-shadow:none !important;border-radius:0 !important;transform:none !important}
+/* tegels in de kleuren van Nieuwe claim */
+html[data-huis] .hd .hd-direct-ill>*{border:1px solid rgba(233,213,161,.45) !important}
+html[data-huis] .hd .hd-direct-ill>:nth-child(1){background:radial-gradient(120% 140% at 100% 0%,rgba(255,140,120,.3),transparent 55%),linear-gradient(160deg,#9E1B1F,#5E0E12) !important}
+html[data-huis] .hd .hd-direct-ill>:nth-child(2){background:radial-gradient(120% 140% at 100% 0%,rgba(63,178,198,.35),transparent 55%),linear-gradient(160deg,#0D6F82,#08404D) !important}
+html[data-huis] .hd .hd-direct-ill>:nth-child(3){background:radial-gradient(120% 140% at 100% 0%,rgba(201,164,92,.3),transparent 55%),linear-gradient(160deg,#2A2A31,#111116) !important}
+html[data-huis] .hd .hd-direct-ill>:nth-child(4){background:radial-gradient(120% 140% at 100% 0%,rgba(255,255,255,.35),transparent 55%),linear-gradient(160deg,#D6B26A,#9C7A35) !important}
+/* Nu doen als bordeaux kaart */
+html[data-huis] body .hd .hd-nu.hd-nu-taak{background:radial-gradient(120% 140% at 100% 0%,rgba(255,140,120,.3),transparent 55%),linear-gradient(160deg,#9E1B1F,#5E0E12) !important;border:1px solid rgba(233,213,161,.45) !important;box-shadow:0 24px 48px -30px rgba(94,14,18,.7) !important}
+html[data-huis] body .hd .hd-nu.hd-nu-taak :is(.hd-nu-lab,.hd-nu-lab *){color:#E9D5A1 !important}
+html[data-huis] body .hd .hd-nu.hd-nu-taak .hd-nu-lab i{background:#E9D5A1 !important;box-shadow:0 0 0 4px rgba(233,213,161,.2) !important}
+html[data-huis] body .hd .hd-nu.hd-nu-taak .hd-nu-t b{color:#fff !important;-webkit-text-fill-color:#fff !important}
+html[data-huis] body .hd .hd-nu.hd-nu-taak .hd-nu-t small{color:rgba(255,255,255,.85) !important;-webkit-text-fill-color:rgba(255,255,255,.85) !important}
+html[data-huis] body .hd .hd-nu.hd-nu-taak .hd-nu-acties :is(a,button):not(.hd-nu-k){background:rgba(255,255,255,.14) !important;color:#fff !important;border:1px solid rgba(255,255,255,.3) !important}
+html[data-huis] body .hd .hd-nu.hd-nu-taak .hd-nu-tek circle[fill="none"]:first-child{stroke:rgba(255,255,255,.18) !important}
