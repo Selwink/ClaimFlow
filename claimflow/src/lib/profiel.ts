@@ -1,5 +1,5 @@
 /** Personal profile settings, kept per person on this device. */
-export interface Profiel { foto?: string; kleur: string; functie: string; start: string; rustig: boolean; maatjeUit?: boolean }
+export interface Profiel { foto?: string; kleur: string; functie: string; start: string; rustig: boolean }
 const STANDAARD: Profiel = { kleur: "#0D6F82", functie: "Werkvoorbereider", start: "/", rustig: false };
 const sleutel = (naam: string) => `claimflow-profiel-${(naam || "").trim().toLowerCase()}`;
 export function leesProfiel(naam: string): Profiel {
