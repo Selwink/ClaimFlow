@@ -1123,3 +1123,34 @@ html[data-huis] .leeg{border:1px solid rgba(14,15,20,.08) !important;border-styl
 .leeg-ic{position:absolute;right:-6px;top:-4px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;background:#1E9A5A;box-shadow:0 8px 16px -8px #1E9A5A;z-index:2}
 .leeg-ic svg{fill:none;stroke:currentColor}
 html[data-huis] .leeg .leeg-titel{color:#0E0F14 !important}
+
+/* ===== Premium: rustiger achtergrond, verfijnde bovenbalk, diepere kaarten, strakke typografie ===== */
+html[data-huis] body::before{opacity:.55 !important;filter:saturate(.85) blur(0) !important}
+html[data-huis],html[data-huis] body{background-color:#F3F2F6 !important}
+/* bovenbalk: geen regenboogstreep, wit glas met haarlijn */
+html[data-huis] .pf-band .pf-streep{display:none !important}
+html[data-huis] body .pf-band{background:rgba(255,255,255,.82) !important;border:1px solid rgba(14,15,20,.07) !important;box-shadow:0 1px 2px rgba(14,15,20,.04),0 18px 40px -28px rgba(14,15,20,.35) !important;-webkit-backdrop-filter:blur(18px) saturate(1.4) !important;backdrop-filter:blur(18px) saturate(1.4) !important}
+html[data-huis] body .pf-band::before,html[data-huis] body .pf-band::after{display:none !important}
+html[data-huis] .pf-band .pf-woord{letter-spacing:-.02em}
+html[data-huis] .pf-band :is(.snelzoek,.sz-veld,.sz input){background:#F4F4F7 !important;border:1px solid transparent !important;box-shadow:none !important}
+html[data-huis] .pf-menu-k{background:#F4F4F7 !important;border:0 !important;box-shadow:none !important}
+html[data-huis] .pf-plus{background:#0E0F14 !important;box-shadow:0 10px 20px -12px rgba(14,15,20,.6) !important}
+/* kaarten: haarlijn + licht randje bovenaan + zachte diepe schaduw */
+html[data-huis] :is(.hd .hd-tt,.hd .hd-nu,.hd .hd-reis,.hd .hd-kaart,.hd .hd-ban,.hd .hd-direct>*,.hd .hd-lijst,.detail .kaart,.detail .ringkaart,.ck,.kaart,.leeg){box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 1px 2px rgba(14,15,20,.04),0 24px 48px -30px rgba(14,15,20,.35) !important}
+html[data-huis] .hd .hd-tt-tot{background:radial-gradient(120% 140% at 100% 0%,rgba(63,178,198,.35),transparent 55%),linear-gradient(160deg,#0D6F82,#08404D) !important}
+html[data-huis] .hd .hd-tt-uit{background:radial-gradient(120% 140% at 100% 0%,rgba(124,90,214,.28),transparent 55%),linear-gradient(160deg,#23242E,#111218) !important}
+html[data-huis] .detail .detail-kop-binnen{background:radial-gradient(120% 140% at 100% 0%,rgba(63,178,198,.35),transparent 55%),linear-gradient(160deg,#0D6F82,#08404D) !important}
+/* typografie: grote cijfers strak, labels rustig */
+html[data-huis] :is(.hd .hd-groot,.ringkaart-bedrag,.ck-bedrag){font-variant-numeric:tabular-nums;letter-spacing:-.04em !important}
+html[data-huis] .hd .hd-groet h1{font-size:clamp(30px,4.2vw,46px) !important}
+html[data-huis] :is(.paginakop h1,.pagina-kop h1){font-family:'Plus Jakarta Sans',sans-serif !important;font-weight:800 !important;letter-spacing:-.035em !important}
+html[data-huis] :is(.paginakop,.pagina-kop) :is(.bovenschrift,small){font-family:'Plus Jakarta Sans',sans-serif !important;letter-spacing:.06em !important}
+html[data-huis] .paginakop-streep,html[data-huis] .kop-streep{display:none !important}
+/* knoppen: zwart primair met zachte gloed */
+html[data-huis] .hd .hd-nu .hd-nu-k,html[data-huis] .hd .hd-nu a.hd-nu-k{background:linear-gradient(180deg,#26272F,#0E0F14) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 10px 20px -12px rgba(14,15,20,.7) !important}
+html[data-huis] .paginakop h1::after{display:none !important}
+html[data-huis] body .paginakop h1,html[data-huis] body .paginakop h1 *{font-family:'Plus Jakarta Sans',system-ui,sans-serif !important;font-style:normal !important}
+html[data-huis] .pf-band :is(input,.sz-veld input){background:transparent !important;border:0 !important;box-shadow:none !important}
+html[data-huis] body .paginakop h1 :is(em,span,i,b),html[data-huis] body .paginakop h1 .sier{font-family:'Plus Jakarta Sans',system-ui,sans-serif !important;font-style:normal !important;font-weight:800 !important;letter-spacing:-.035em !important}
+html[data-huis] body .paginakop h1,html[data-huis] body .paginakop h1 .sier{letter-spacing:-.02em !important;font-size:clamp(30px,4vw,40px) !important;line-height:1.05 !important}html[data-huis] body .paginakop h1 .sier{font-size:1em !important}
+html[data-huis] body .paginakop h1 em.sier.sier,html[data-huis] body .paginakop h1 em.sier.sier-heel{font-family:"Plus Jakarta Sans",system-ui,sans-serif !important;font-style:normal !important;font-weight:800 !important;letter-spacing:-.03em !important}
