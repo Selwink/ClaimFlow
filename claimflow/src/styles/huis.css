@@ -1596,7 +1596,7 @@ html[data-huis] .hd .hd-groet{margin-bottom:6px !important;position:relative;z-i
   html.wp-printen .wp-vel{max-width:none;width:100%;height:270mm;aspect-ratio:auto;box-shadow:none;border-radius:0;padding:0;margin:0;overflow:hidden;break-after:page;page-break-after:always}
   html.wp-printen .wp-vel:last-child{break-after:auto;page-break-after:auto}
   html.wp-printen .wp-kop{grid-template-columns:1.6fr 1fr !important}
-  html.wp-printen .wp-wvb{grid-template-columns:repeat(4,1fr) !important}
+  html.wp-printen .wp-wvb{grid-template-columns:repeat(3,1fr) !important}
   html.wp-printen .wp-regels td{height:64px}
 }
 html[data-huis] .wp-balk .wp-print{background:#9E1B1F !important;color:#fff !important;border-color:#9E1B1F !important}
@@ -1616,3 +1616,4 @@ html[data-huis] .wp-balk .wp-print{background:#9E1B1F !important;color:#fff !imp
 .wp-groot.wp-vier{grid-template-columns:1.4fr 1fr}.wp-groot.wp-vier div{padding-bottom:44px;border-left:0 !important;border-top:0 !important}
 .wp-groot.wp-vier div:nth-child(even){border-left:2px solid #AE2535 !important}.wp-groot.wp-vier div:nth-child(n+3){border-top:2px solid #AE2535 !important}
 @media print{html.wp-printen .wp-groot.wp-vier{grid-template-columns:1.4fr 1fr !important}html.wp-printen .wp-groot.wp-vier div{padding-bottom:50px}}
+.wp-wvb{grid-template-columns:repeat(3,1fr) !important}.wp-wvb div:nth-child(n){border-top:0 !important}.wp-wvb div+div{border-left:1px solid #cfcfd4 !important}
