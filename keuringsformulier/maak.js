@@ -27,10 +27,20 @@ const header = new Table({ width: { size: W, type: WidthType.DXA }, columnWidths
 const VB = 2616.5;
 const vakVeld = (label, groep, span = 1, waarde, hoog = 170) => cel(2616 * span, [p([t(groep ? `${groep} \u00B7 ` : "", { size: 13, bold: true, color: ROOD, characterSpacing: 10 }), t(label.toUpperCase(), { size: 13, bold: true, color: GRIJS, characterSpacing: 10 })]), waarde ? p([t(waarde, { size: 20, bold: true })], { spacing: { before: 30 } }) : new Paragraph({ children: [], spacing: { before: hoog } })],
   { borders: { top: dun, bottom: dun, left: dun, right: dun }, va: VerticalAlign.TOP, mt: 50, ml: 110, span: span > 1 ? span : undefined });
+// keurmeester: each name in its own little box, so circling or ticking one is easy
+const naamKaart = (naam) => new TableCell({ width: { size: 1500, type: WidthType.DXA }, borders: { top: rood, bottom: rood, left: rood, right: rood }, verticalAlign: VerticalAlign.CENTER,
+  shading: { type: ShadingType.CLEAR, fill: LICHT, color: "auto" }, margins: { top: 50, bottom: 50, left: 60, right: 60 },
+  children: [p([t(naam, { size: 21, bold: true, color: ROOD })], { alignment: AlignmentType.CENTER })] });
+const tussen = () => new TableCell({ width: { size: 170, type: WidthType.DXA }, borders: B(), children: [p([])] });
+const keurmeesterVak = () => cel(5232, [
+  p([t("KEURMEESTER", { size: 13, bold: true, color: GRIJS, characterSpacing: 10 }), t("  \u00B7  omcirkel je naam", { size: 13, color: GRIJS, italics: true })], { spacing: { after: 70 } }),
+  new Table({ width: { size: 4840, type: WidthType.DXA }, columnWidths: [1500, 170, 1500, 170, 1500], rows: [rij([naamKaart("Mick"), tussen(), naamKaart("Peter"), tussen(), naamKaart("Victor")], 380)] }),
+  p([], { spacing: { after: 40 } }),
+], { span: 2, borders: { top: dun, bottom: dun, left: dun, right: dun }, va: VerticalAlign.TOP, mt: 50, ml: 110 });
 const gegevens = new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: [2616, 2617, 2617, 2616], rows: [
   rij([vakVeld("Opdrachtgever", "", 1, "Medipoint"), vakVeld("Locatie", "", 1, "Meppel"), vakVeld("Afdeling", "", 1, "Werkplaats"), vakVeld("Voorzieningnummer")]),
   rij([vakVeld("Merk bed", "", 2, undefined, 300), vakVeld("Serienummer", "", 1, undefined, 300), vakVeld("Bouwjaar", "", 1, undefined, 300)]),
-  rij([vakVeld("Keurmeester (omcirkel)", "", 2, "Mick      /      Peter      /      Victor"), vakVeld("Wentelingen", "Controller"), vakVeld("Belasting", "Controller")]),
+  rij([keurmeesterVak(), vakVeld("Wentelingen", "Controller"), vakVeld("Belasting", "Controller")]),
 ] });
 const sectieKop = (nr, tekst) => p([t(` ${nr} `, { size: 17, bold: true, color: "FFFFFF", shading: { type: ShadingType.CLEAR, fill: ROOD, color: "auto" } }), t(`  ${tekst}`, { size: 19, bold: true })], { spacing: { before: 60, after: 70 } });
 
