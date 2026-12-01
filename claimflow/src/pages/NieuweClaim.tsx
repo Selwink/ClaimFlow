@@ -84,7 +84,17 @@ export function NieuweClaim() {
       if (mel.order || mel.categorie || mel.product) {
         melding.current = mel;
         const bekend = lev.find((l) => new RegExp(`(?:^|[^a-z])${l.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?:[^a-z]|$)`, "i").test(`${mel.type || ""} ${(mel.artikelen || []).map((a) => a.omschrijving).join(" ")}`));
-        if (bekend) velden.leverancier = bekend; else delete velden.leverancier;
+        // a value with digits is the invoice/packing slip number from "Factuurnr/Pakbonnr leverancier", never a supplier
+        if (velden.leverancier && /\d/.test(velden.leverancier)) delete velden.leverancier;
+        if (!velden.leverancier && bekend) velden.leverancier = bekend;
+        // still unknown: the supplier most used for this brand in earlier claims (e.g. "Vela ..." → the usual Vela supplier)
+        const merk = (mel.type || "").split(" ")[0]?.toLowerCase();
+        if (!velden.leverancier && merk && merk.length > 2) {
+          const tel = new Map<string, number>();
+          claims.forEach((c) => { if (c.leverancier && (c.type || "").toLowerCase().startsWith(merk)) tel.set(c.leverancier, (tel.get(c.leverancier) || 0) + 1); });
+          const top = [...tel.entries()].sort((a, b) => b[1] - a[1])[0];
+          if (top) velden.leverancier = top[0];
+        }
         if (mel.type) velden.type = mel.type;
         if (mel.frame) velden.frame = mel.frame;
         if (mel.voorziening) velden.voorziening = mel.voorziening;
