@@ -32,15 +32,15 @@ const naamKaart = (naam) => new TableCell({ width: { size: 1500, type: WidthType
   shading: { type: ShadingType.CLEAR, fill: LICHT, color: "auto" }, margins: { top: 50, bottom: 50, left: 60, right: 60 },
   children: [p([t(naam, { size: 21, bold: true, color: ROOD })], { alignment: AlignmentType.CENTER })] });
 const tussen = () => new TableCell({ width: { size: 170, type: WidthType.DXA }, borders: B(), children: [p([])] });
-const keurmeesterVak = () => cel(5232, [
+const keurmeesterVak = () => cel(10466, [
   p([t("KEURMEESTER", { size: 13, bold: true, color: GRIJS, characterSpacing: 10 }), t("  \u00B7  omcirkel je naam", { size: 13, color: GRIJS, italics: true })], { spacing: { after: 70 } }),
   new Table({ width: { size: 4840, type: WidthType.DXA }, columnWidths: [1500, 170, 1500, 170, 1500], rows: [rij([naamKaart("Mick"), tussen(), naamKaart("Peter"), tussen(), naamKaart("Victor")], 380)] }),
   p([], { spacing: { after: 40 } }),
-], { span: 2, borders: { top: dun, bottom: dun, left: dun, right: dun }, va: VerticalAlign.TOP, mt: 50, ml: 110 });
+], { span: 4, borders: { top: dun, bottom: dun, left: dun, right: dun }, va: VerticalAlign.TOP, mt: 50, ml: 110 });
 const gegevens = new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: [2616, 2617, 2617, 2616], rows: [
   rij([vakVeld("Opdrachtgever", "", 1, "Medipoint"), vakVeld("Locatie", "", 1, "Meppel"), vakVeld("Afdeling", "", 1, "Werkplaats"), vakVeld("Voorzieningnummer")]),
   rij([vakVeld("Merk bed", "", 2, undefined, 300), vakVeld("Serienummer", "", 1, undefined, 300), vakVeld("Bouwjaar", "", 1, undefined, 300)]),
-  rij([keurmeesterVak(), vakVeld("Wentelingen", "Controller"), vakVeld("Belasting", "Controller")]),
+  rij([keurmeesterVak()]),
 ] });
 const sectieKop = (nr, tekst) => p([t(` ${nr} `, { size: 17, bold: true, color: "FFFFFF", shading: { type: ShadingType.CLEAR, fill: ROOD, color: "auto" } }), t(`  ${tekst}`, { size: 19, bold: true })], { spacing: { before: 60, after: 70 } });
 
@@ -69,10 +69,10 @@ function paar(kopL, rijenL, kopR, rijenR) {
 const J = (l) => [l, "jnn"];
 const ruimte = (n = 160) => new Paragraph({ children: [], spacing: { before: n } });
 
-const blok1 = paar("2  Visuele inspectie", [...["Houtwerk", "Framewerk", "Borging", "Stootranden / wielen", "Trapdoppen", "Lattenbodem", "Bevestiging matras", "Borging draaipunt"].map(J), ["", "opm"]],
+const blok1 = paar("2  Visuele inspectie", [...["Houtwerk", "Framewerk", "Borging", "Stootranden / wielen", "Trapdoppen", "Lattenbodem", "Bevestiging matras"].map(J), ["", "opm"]],
   "3  Functionele controle", [...["Verrijdbaarheid", "Remmen", "Richting houders", "Functies bed", "Papegaai"].map(J), ["Lengte bed", "cm"], ["Breedte bed", "cm"], ["Hoogte laagste stand bed", "cm"], ["", "opm"]]);
-const blok2 = paar("4  Bedhekken", [...["Functietest", "Vergrendeling", "Scherpe delen of beschadigingen", "Uitstapbeugels"].map(J), ["", "opm"]],
-  "5  Technische controle", [...["Visuele inspectie bekabeling (defecten)", "Bevestigingspunten aan bed", "Stekkerverbindingen", "Hydraulisch"].map(J), ["", "opm"]]);
+const blok2 = paar("4  Bedhekken", [...["Functietest", "Vergrendeling", "Scherpe delen of beschadigingen"].map(J), ["", "opm"]],
+  "5  Technische controle", [...["Visuele inspectie bekabeling (defecten)", "Bevestigingspunten aan bed", "Stekkerverbindingen"].map(J), ["", "opm"]]);
 
 // ---------- NEN 3140, full width ----------
 const NL = W - 3 * C;
