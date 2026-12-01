@@ -1662,3 +1662,11 @@ html[data-huis] .kaart.lg-kaart .lg-rma input{background:#fff !important;box-sha
 html[data-huis] .lg-art td:first-child{white-space:nowrap}
 .lg-rma.lg-een{grid-template-columns:1fr !important}
 .lg-ic{font-size:.62rem !important}
+
+/* Auto-save banners on Nieuwe claim: dark, readable text on the light banner */
+html[data-huis] .auto-opslaan{color:#1A1A20 !important}
+html[data-huis] .auto-opslaan .auto-t b,html[data-huis] .auto-opslaan .auto-t strong{color:#1A1A20 !important;text-shadow:none !important}
+html[data-huis] .auto-opslaan .auto-t small{color:#3A3C44 !important;text-shadow:none !important;opacity:1 !important;font-size:.92rem}
+html[data-huis] .auto-opslaan.auto-niet{background:#FFF4DC !important;border-color:#E8B54A !important}
+html[data-huis] .auto-opslaan.auto-niet .auto-t small{color:#5A3E08 !important;font-weight:600}
+html[data-huis] .auto-opslaan.auto-niet svg{color:#B4790E !important}
