@@ -123,7 +123,7 @@ export function Claims() {
 
       <div className="cl-zoek">
         <label className="cl-zoekveld"><Icon naam="zoek" maat={18} />
-          <input type="search" value={zoek} onChange={(e) => setZoek(e.target.value)} placeholder="Zoek op naam, leverancier of nummer" aria-label="Zoeken" />
+          <input type="search" value={zoek} onChange={(e) => setZoek(e.target.value)} placeholder="Zoek claim of nummer" aria-label="Zoeken" />
         </label>
         <button type="button" className={`cl-filterknop${filtersOpen ? " open" : ""}`} aria-expanded={filtersOpen} aria-controls="cl-filters" onClick={() => setFiltersOpen((o) => !o)}>
           <Icon naam="filter" maat={18} /><span>Filters</span>{actieveFilters > 0 && <em>{actieveFilters}</em>}

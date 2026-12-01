@@ -12,7 +12,7 @@ import { claimMaand } from "../lib/team";
 import { som } from "../lib/claims";
 
 export const LevAvatar = ({ naam, groot }: { naam: string; groot?: boolean }) => (
-  logoVan(naam) ? <span className={`levavatar levavatar-logo${groot ? " levavatar-groot" : ""}`} aria-hidden="true"><img src={logoVan(naam)!} alt="" /></span>
+  groot && logoVan(naam) ? <span className={`levavatar levavatar-logo${groot ? " levavatar-groot" : ""}`} aria-hidden="true"><img src={logoVan(naam)!} alt="" /></span>
     : <span className={`levavatar${groot ? " levavatar-groot" : ""}`} style={{ background: levKleur(naam) }} aria-hidden="true">{levLetters(naam)}</span>
 );
 

@@ -40,7 +40,7 @@ export function Frame() {
       <PaginaKop boven="Alles op één hulpmiddel" titel="Framenummer" />
       <form className="fr-zoek" onSubmit={zoekNu}>
         <label className="cl-zoekveld"><Icon naam="zoek" maat={18} />
-          <input value={invoer} onChange={(e) => setInvoer(e.target.value)} placeholder="Typ een framenummer, bijv. 554990" inputMode="text" autoFocus aria-label="Framenummer" />
+          <input value={invoer} onChange={(e) => setInvoer(e.target.value)} placeholder="Framenummer, bijv. 554990" inputMode="text" autoFocus aria-label="Framenummer" />
         </label>
         <button type="submit" className="fr-knop">Zoeken</button>
       </form>
