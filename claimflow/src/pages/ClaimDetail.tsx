@@ -15,6 +15,7 @@ import { TermRing } from "../components/TermRing";
 import { logoVan } from "../lib/levlogo";
 import { Bonnen } from "../components/Bonnen";
 import { VamKaart } from "../components/VamKaart";
+import { LgarKaart } from "../components/LgarKaart";
 import { slaBonOp } from "../components/Bonnen";
 import type { Notitie } from "../lib/types";
 import type { IconNaam } from "../components/Icon";
@@ -119,6 +120,7 @@ export function ClaimDetail() {
             </div>
             {c.bijzonderheden && <p className="doorlopend t-zacht">{c.bijzonderheden}</p>}
           </section>
+          <LgarKaart claim={c} />
         </div>
 
         <div className="detail-zij">

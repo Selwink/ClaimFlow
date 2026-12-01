@@ -6,8 +6,24 @@ export interface Notitie {
   d: string;
   t: string;
   w?: string;
-  soort?: "status";
+  soort?: "status" | "lgar";
   naar?: Status;
+  /** Only on soort "lgar": the details of the LGAR confirmation mail. */
+  lgar?: LgarMelding;
+}
+
+/** The confirmation mail the supplier sends after an LGAR is submitted. */
+export interface LgarMelding {
+  categorie?: string;
+  factuur?: string;
+  aankoop?: string;
+  order?: string;
+  voorziening?: string;
+  product?: string;
+  type?: string;
+  frame?: string;
+  storing?: string;
+  artikelen?: Array<{ nr: string; aantal: string; omschrijving: string }>;
 }
 
 /** A warranty claim, as stored in the Supabase `claims` table. */

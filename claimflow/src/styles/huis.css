@@ -1627,3 +1627,38 @@ img.wp-beeld{padding:14px !important;height:auto;aspect-ratio:auto;object-fit:co
 .wp-namen{display:flex;gap:8px;margin-top:8px}
 .wp-namen i{flex:1;font-style:normal;text-align:center;border:1.5px solid #AE2535;background:#F7F1F1;color:#AE2535;font-weight:800;font-size:.95rem;padding:7px 4px}
 @media print{html.wp-printen .wp-groot.wp-vier div:nth-child(2){padding-bottom:14px}}
+
+/* ---------- LGAR-melding (confirmation mail) on the claim ---------- */
+.lg-kop{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.lg-kop>span:nth-child(2){flex:1;display:flex;flex-direction:column}.lg-kop b{font-size:1.02rem}.lg-kop small{color:var(--hd-z,#5B5D66);font-size:.8rem}
+.lg-ic{width:40px;height:40px;border-radius:12px;background:linear-gradient(150deg,#C83238,#7A1418);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.72rem;letter-spacing:.04em;flex:none;box-shadow:0 8px 16px -8px rgba(158,27,31,.7)}
+.lg-ok{display:inline-flex;align-items:center;gap:4px;background:#E8F5EE;color:#1E7A46;font-weight:700;font-size:.75rem;border-radius:999px;padding:5px 10px;white-space:nowrap}
+.lg-rma{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.lg-rma>div{background:#F7F1F1;border-radius:14px;padding:10px 12px}
+.lg-rma small{display:block;font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#9E1B1F;margin-bottom:2px}
+.lg-rma b{font-size:.98rem}.lg-rma .leeg b{color:#9a9ca4;font-weight:600;font-style:italic}
+.lg-rma form{display:flex;gap:6px}.lg-rma input{flex:1;min-width:0;font:600 16px inherit;border:1px dashed #C9A3A5;background:#fff;border-radius:10px;padding:5px 8px}
+.lg-rma form button{border:0;background:#1A1A20;color:#fff;border-radius:10px;padding:0 10px;font-weight:700;cursor:pointer}
+.lg-feiten{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;margin:0}
+.lg-feiten dt{font-size:.74rem;color:var(--hd-z,#5B5D66)}.lg-feiten dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.lg-storing{margin:14px 0 0;background:#FFF6E5;border-left:4px solid #E8A91C;border-radius:12px;padding:10px 12px}
+.lg-storing small{display:block;font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#A9761A}
+.lg-art{width:100%;border-collapse:collapse;margin-top:12px;font-size:.88rem}
+.lg-art th{text-align:left;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--hd-z,#5B5D66);border-bottom:1px solid rgba(20,22,40,.1);padding:6px 4px}
+.lg-art td{padding:8px 4px;border-bottom:1px solid rgba(20,22,40,.06);overflow-wrap:anywhere}.lg-art .n{text-align:center;width:48px}
+.lg-opnieuw{margin-top:12px;border:0;background:none;color:#0D6F82;font-weight:700;cursor:pointer;padding:6px 0}
+.lg-toevoegen{width:100%;display:flex;align-items:center;gap:12px;text-align:left;border:1.5px dashed #D9C3C4;background:#FCF8F8;border-radius:16px;padding:12px 14px;cursor:pointer;font:inherit;color:inherit}
+.lg-toevoegen span:nth-child(2){flex:1;display:flex;flex-direction:column}.lg-toevoegen small{color:var(--hd-z,#5B5D66)}
+.lg-keus{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+.lg-keus label{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(20,22,40,.12);border-radius:999px;padding:9px 14px;font-weight:700;cursor:pointer;background:#fff}
+.lg-plak{width:100%;font:13px/1.5 ui-monospace,Menlo,monospace;border:1.5px dashed #B8C4CC;border-radius:14px;padding:10px 12px;background:#F7F9FA;resize:vertical}
+.lg-gelezen{margin-top:10px;background:#E8F5EE;color:#1A1A20;border-radius:12px;padding:10px 12px;font-size:.9rem}.lg-gelezen b{color:#1E7A46}
+.lg-gelezen.fout{background:#FFF1E8}.lg-gelezen.fout b{color:#B4521B}
+@media (max-width:600px){.lg-feiten{grid-template-columns:1fr}.lg-rma{grid-template-columns:1fr}}
+html[data-huis] .kaart.lg-kaart .lg-kop{display:flex !important;flex-direction:row !important;align-items:center !important}
+html[data-huis] .kaart.lg-kaart .lg-kop>span:nth-child(2){display:flex !important;flex-direction:column}
+html[data-huis] .kaart.lg-kaart .lg-rma>div{background:#F7F1F1 !important;border:0 !important;box-shadow:none !important;text-align:left !important}
+html[data-huis] .kaart.lg-kaart .lg-rma input{background:#fff !important;box-shadow:none !important;height:auto !important;padding:5px 8px !important;font-size:15px !important}
+html[data-huis] .lg-art td:first-child{white-space:nowrap}
+.lg-rma.lg-een{grid-template-columns:1fr !important}
+.lg-ic{font-size:.62rem !important}
