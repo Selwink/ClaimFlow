@@ -6,7 +6,9 @@ import { useStore } from "../state/Store";
 import { metRegel } from "../lib/claims";
 import { datum, dezeMaand, nieuwId, vandaag } from "../lib/format";
 import { zoekDubbel } from "../lib/claims";
-import { leesBestand, leesVelden } from "../lib/lgar";
+import { kortStoring, leesBestand, leesVelden, onderdeelUitStoring } from "../lib/lgar";
+import { leesMelding } from "../lib/lgarMelding";
+import type { LgarMelding } from "../lib/types";
 import { mailNieuweClaim } from "../lib/mail";
 import { neemBestand } from "../lib/overdracht";
 import { ClaimForm } from "../components/ClaimForm";
@@ -45,6 +47,8 @@ export function NieuweClaim() {
   const [geenAuto, setGeenAuto] = useState("");
   const formRef = useRef<HTMLDivElement>(null);
   const vanzelf = useRef(false);
+  // the supplier's LGAR confirmation mail, when that is what was scanned: stored with the claim on save
+  const melding = useRef<LgarMelding | null>(null);
   useEffect(() => {
     if (auto == null) return;
     if (auto <= 0) { setAuto(null); vanzelf.current = true; formRef.current?.querySelector("form")?.requestSubmit(); return; }
@@ -74,6 +78,34 @@ export function NieuweClaim() {
       const lev = [...new Set([...inst.leveranciers, ...claims.map((c) => c.leverancier || "").filter(Boolean)])];
       const velden = leesVelden(tekst, [...lev, "Wellco"]);
       if (velden.leverancier) velden.leverancier = levNaam(velden.leverancier);
+      // The supplier's LGAR confirmation mail has its own layout: read it with its own rules and fill the claim from it.
+      const mel = leesMelding(tekst);
+      melding.current = null;
+      if (mel.order || mel.categorie || mel.product) {
+        melding.current = mel;
+        const bekend = lev.find((l) => new RegExp(`(?:^|[^a-z])${l.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?:[^a-z]|$)`, "i").test(`${mel.type || ""} ${(mel.artikelen || []).map((a) => a.omschrijving).join(" ")}`));
+        // a value with digits is the invoice/packing slip number from "Factuurnr/Pakbonnr leverancier", never a supplier
+        if (velden.leverancier && /\d/.test(velden.leverancier)) delete velden.leverancier;
+        if (!velden.leverancier && bekend) velden.leverancier = bekend;
+        // still unknown: the supplier most used for this brand in earlier claims (e.g. "Vela ..." → the usual Vela supplier)
+        const merk = (mel.type || "").split(" ")[0]?.toLowerCase();
+        if (!velden.leverancier && merk && merk.length > 2) {
+          const tel = new Map<string, number>();
+          claims.forEach((c) => { if (c.leverancier && (c.type || "").toLowerCase().startsWith(merk)) tel.set(c.leverancier, (tel.get(c.leverancier) || 0) + 1); });
+          const top = [...tel.entries()].sort((a, b) => b[1] - a[1])[0];
+          if (top) velden.leverancier = top[0];
+        }
+        if (mel.type) velden.type = mel.type;
+        if (mel.frame) velden.frame = mel.frame;
+        if (mel.voorziening) velden.voorziening = mel.voorziening;
+        if (mel.aankoop) velden.aankoop = mel.aankoop;
+        if (mel.storing) {
+          const ond = onderdeelUitStoring(mel.storing);
+          if (ond) velden.onderdeel = ond;
+          velden.storing = kortStoring(mel.storing, velden.onderdeel) || mel.storing;
+          velden.bijzonderheden = mel.storing;
+        }
+      }
       const herkend = new Set(Object.keys(velden).filter((k) => velden[k as keyof Claim]) as Array<keyof Claim>);
       if (!herkend.size) throw new Error("leeg");
       const c = { ...leegClaim(), ...velden };
@@ -98,7 +130,8 @@ export function NieuweClaim() {
     setAuto(null);
     setBezig(true);
     const bronTekst = bron ? (bron.ocr ? "LGAR gescand" : "LGAR-pdf") : "zelf ingevuld";
-    const nieuw = metRegel(c, bron ? `Claim vastgelegd uit ${bron.ocr ? "scan van " : ""}${bron.naam}` : "Claim aangemaakt", naam);
+    let nieuw = metRegel(c, bron ? `Claim vastgelegd uit ${bron.ocr ? "scan van " : ""}${bron.naam}` : "Claim aangemaakt", naam);
+    if (bron && melding.current) nieuw = metRegel(nieuw, `LGAR-melding vastgelegd${melding.current.order ? ` · order ${melding.current.order}` : ""}`, naam, { soort: "lgar", lgar: melding.current });
     const ok = await bewaar([nieuw], "Claim vastgelegd", { verwijder: c.id });
     if (!ok) { setBezig(false); return; }
     // the receipt is stored with the claim before the claim opens, so it is there straight away
