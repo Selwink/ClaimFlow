@@ -66,7 +66,7 @@ export function MijnProfiel() {
       <div className="mp-cijfers">
         <Link to="/claims?door=mij"><small>Door jou</small><b>{d.mijn.length}</b><span>claims aangemaakt</span></Link>
         <Link to="/claims?door=mij"><small>Deze maand</small><b>{d.dezeM.length}</b><span>nieuw van jou</span></Link>
-        <Link to="/rapportage"><small>Teruggehaald</small><b>{euroKort(d.terug)}</b><span>op jouw claims</span></Link>
+        <Link to="/rapportage"><small>Terug</small><b>{euroKort(d.terug)}</b><span>op jouw claims</span></Link>
       </div>
 
       <div className="mp-blok">
