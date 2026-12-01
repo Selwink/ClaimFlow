@@ -28,7 +28,9 @@ function Vel() {
       <p className="wp-uitleg">Monteur: vul stap 1 t/m 3 in (het rode deel). De werkvoorbereider doet stap 4.</p>
       <p className="wp-vink wp-waarvoor"><b>Waarvoor?</b><span>☐ Garantie (iets is kapot)</span><span>☐ Bestellen</span></p>
       <h3><i>1</i> De voorziening</h3>
-      <div className="wp-groot wp-vier">{VOORZIENING.map(([l, h]) => <div key={l}><b>{l}</b><small>{h}</small></div>)}</div>
+      <div className="wp-groot wp-vier">{VOORZIENING.map(([l, h]) => l === "Jouw naam"
+        ? <div key={l}><b>Monteur</b><small>Omcirkel je naam</small><span className="wp-namen">{["Mick", "Peter", "Victor"].map((n) => <i key={n}>{n}</i>)}</span></div>
+        : <div key={l}><b>{l}</b><small>{h}</small></div>)}</div>
       <h3><i>2</i> Wat is er kapot?</h3>
       <div className="wp-groot wp-een"><div><b>Probleem</b><small>Alleen het kapotte onderdeel, kort: bijv. “spindel defect”</small></div></div>
       <h3><i>3</i> Wat moet er besteld worden? <em className="wp-wie">(monteur)</em></h3>
@@ -38,7 +40,7 @@ function Vel() {
         <tbody>{Array.from({ length: 5 }, (_, i) => <tr key={i}><td /><td /></tr>)}</tbody>
       </table>
       <h3><i>4</i> Voor de werkvoorbereider</h3>
-      <div className="wp-wvb">{["Datum", "Inkoopnummer", "Klaar ✓"].map((x) => <div key={x}>{x}</div>)}</div>
+      <div className="wp-wvb">{["Datum", "Ordernummer", "Klaar ✓"].map((x) => <div key={x}>{x}</div>)}</div>
       <footer>Medipoint · Werkplaats Meppel</footer>
     </article>
   );

@@ -25,12 +25,22 @@ const header = new Table({ width: { size: W, type: WidthType.DXA }, columnWidths
 
 // ---------- details: boxed fields, label inside ----------
 const VB = 2616.5;
-const vakVeld = (label, groep, span = 1) => cel(2616 * span, [p([t(groep ? `${groep} \u00B7 ` : "", { size: 13, bold: true, color: ROOD, characterSpacing: 10 }), t(label.toUpperCase(), { size: 13, bold: true, color: GRIJS, characterSpacing: 10 })]), new Paragraph({ children: [], spacing: { before: 170 } })],
+const vakVeld = (label, groep, span = 1, waarde, hoog = 170) => cel(2616 * span, [p([t(groep ? `${groep} \u00B7 ` : "", { size: 13, bold: true, color: ROOD, characterSpacing: 10 }), t(label.toUpperCase(), { size: 13, bold: true, color: GRIJS, characterSpacing: 10 })]), waarde ? p([t(waarde, { size: 20, bold: true })], { spacing: { before: 30 } }) : new Paragraph({ children: [], spacing: { before: hoog } })],
   { borders: { top: dun, bottom: dun, left: dun, right: dun }, va: VerticalAlign.TOP, mt: 50, ml: 110, span: span > 1 ? span : undefined });
+// keurmeester: each name in its own little box, so circling or ticking one is easy
+const naamKaart = (naam) => new TableCell({ width: { size: 1500, type: WidthType.DXA }, borders: { top: rood, bottom: rood, left: rood, right: rood }, verticalAlign: VerticalAlign.CENTER,
+  shading: { type: ShadingType.CLEAR, fill: LICHT, color: "auto" }, margins: { top: 50, bottom: 50, left: 60, right: 60 },
+  children: [p([t(naam, { size: 21, bold: true, color: ROOD })], { alignment: AlignmentType.CENTER })] });
+const tussen = () => new TableCell({ width: { size: 170, type: WidthType.DXA }, borders: B(), children: [p([])] });
+const keurmeesterVak = () => cel(5232, [
+  p([t("KEURMEESTER", { size: 13, bold: true, color: GRIJS, characterSpacing: 10 }), t("  \u00B7  omcirkel je naam", { size: 13, color: GRIJS, italics: true })], { spacing: { after: 70 } }),
+  new Table({ width: { size: 4840, type: WidthType.DXA }, columnWidths: [1500, 170, 1500, 170, 1500], rows: [rij([naamKaart("Mick"), tussen(), naamKaart("Peter"), tussen(), naamKaart("Victor")], 380)] }),
+  p([], { spacing: { after: 40 } }),
+], { span: 2, borders: { top: dun, bottom: dun, left: dun, right: dun }, va: VerticalAlign.TOP, mt: 50, ml: 110 });
 const gegevens = new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: [2616, 2617, 2617, 2616], rows: [
-  rij(["Opdrachtgever", "Locatie", "Afdeling", "Kamer / gebruiker"].map((x) => vakVeld(x))),
-  rij(["Merk / type", "Serienummer", "Bouwjaar", "Identificatienummer"].map((x) => vakVeld(x))),
-  rij([vakVeld("Keurmeester", "", 2), vakVeld("Wentelingen", "Controller"), vakVeld("Belasting", "Controller")]),
+  rij([vakVeld("Opdrachtgever", "", 1, "Medipoint"), vakVeld("Locatie", "", 1, "Meppel"), vakVeld("Afdeling", "", 1, "Werkplaats"), vakVeld("Voorzieningnummer")]),
+  rij([vakVeld("Merk bed", "", 2, undefined, 300), vakVeld("Serienummer", "", 1, undefined, 300), vakVeld("Bouwjaar", "", 1, undefined, 300)]),
+  rij([keurmeesterVak(), vakVeld("Wentelingen", "Controller"), vakVeld("Belasting", "Controller")]),
 ] });
 const sectieKop = (nr, tekst) => p([t(` ${nr} `, { size: 17, bold: true, color: "FFFFFF", shading: { type: ShadingType.CLEAR, fill: ROOD, color: "auto" } }), t(`  ${tekst}`, { size: 19, bold: true })], { spacing: { before: 60, after: 70 } });
 
@@ -84,12 +94,10 @@ const eLabel = (x, bold, b = 2300) => cel(b, [p([t(x, { bold, size: bold ? 18 : 
 const lijn = (b) => cel(b, [p([])], { borders: { bottom: stip } });
 const kaderL = (kids) => kids, rijE = (l, r, h) => rij([...l, cel(200, [p([])]), ...r], h);
 const eind = new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: EK, rows: [
-  rij([cel(EK[0] + EK[1], [p([t("7  Eindoordeel keurmeester", { bold: true, color: "FFFFFF", size: 19 })])], { span: 2, fill: ROOD, mt: 70, mb: 70, ml: 120 }), cel(200, [p([])]),
-    cel(EK[3] + EK[4], [p([t("Klant / gebruiker", { bold: true, color: "FFFFFF", size: 19 })])], { span: 2, fill: INK, mt: 70, mb: 70, ml: 120 })]),
-  rijE([cel(EK[0] + EK[1], [p([t(`${vak}  Ja, goedgekeurd`, { size: 22, bold: true, color: "1E7A46" }), t("        "), t(`${vak}  Nee, afgekeurd`, { size: 22, bold: true, color: ROOD })])], { span: 2, ml: 120, mt: 90, mb: 90, borders: { bottom: dun } })], [eLabel("Naam klant / gebruiker"), lijn(EK[4])], 380),
-  rijE([eLabel("Goedgekeurd tot", false, 2700), lijn(EK[1])], [eLabel("Datum"), lijn(EK[4])], 380),
-  rijE([eLabel("Keuringssticker aangebracht", false, 2700), cel(EK[1], [p([t(`${vak} Ja     ${vak} Nee`, { size: 18 })])])], [eLabel("Tijd"), lijn(EK[4])], 380),
-  rijE([eLabel("Handtekening keurmeester", false, 2700), lijn(EK[1])], [eLabel("Handtekening"), lijn(EK[4])], 680),
+  rij([cel(W, [p([t("7  Eindoordeel keurmeester", { bold: true, color: "FFFFFF", size: 19 })])], { span: 5, fill: ROOD, mt: 70, mb: 70, ml: 120 })]),
+  rijE([cel(EK[0] + EK[1], [p([t(`${vak}  Ja, goedgekeurd`, { size: 22, bold: true, color: "1E7A46" }), t("        "), t(`${vak}  Nee, afgekeurd`, { size: 22, bold: true, color: ROOD })])], { span: 2, ml: 120, mt: 90, mb: 90, borders: { bottom: dun } })], [eLabel("Datum keuring"), lijn(EK[4])], 420),
+  rijE([eLabel("Goedgekeurd tot", false, 2700), lijn(EK[1])], [eLabel("Handtekening keurmeester"), cel(EK[4], [p([])])], 420),
+  rijE([eLabel("Keuringssticker aangebracht", false, 2700), cel(EK[1], [p([t(`${vak} Ja     ${vak} Nee`, { size: 18 })])])], [cel(EK[3], [p([])]), lijn(EK[4])], 520),
 ] });
 
 const doc = new Document({
