@@ -17,7 +17,6 @@ const VELDEN: Array<[keyof LgarMelding, string]> = [
 export function LgarKaart({ claim }: { claim: Claim }) {
   const { magBewerken, bewaar, naam } = useStore();
   const [open, setOpen] = useState(false);
-  const [rma, setRma] = useState("");
   const huidig = meldingVan(claim);
 
   const sla = async (m: LgarMelding) => {
@@ -31,7 +30,7 @@ export function LgarKaart({ claim }: { claim: Claim }) {
       <section className="kaart lg-kaart lg-leeg">
         <h2 className="sectiekop">LGAR-melding</h2>
         <button type="button" className="lg-toevoegen" onClick={() => setOpen(true)}>
-          <span className="lg-ic" aria-hidden="true">RMA</span>
+          <span className="lg-ic" aria-hidden="true">LGAR</span>
           <span><b>LGAR-melding toevoegen</b><small>Zet de bevestigingsmail van de leverancier bij deze claim</small></span>
           <Icon naam="plus" maat={18} />
         </button>
@@ -44,21 +43,11 @@ export function LgarKaart({ claim }: { claim: Claim }) {
   return (
     <section className="kaart lg-kaart">
       <div className="lg-kop">
-        <span className="lg-ic" aria-hidden="true">RMA</span>
+        <span className="lg-ic" aria-hidden="true">LGAR</span>
         <span><b>LGAR-melding</b><small>Bevestiging van de leverancier · {datum(huidig.n.d.slice(0, 10))}</small></span>
         <span className="lg-ok"><Icon naam="vink" maat={13} /> Ingediend</span>
       </div>
-      <div className="lg-rma">
-        <div className={m.rma ? "" : "leeg"}><small>RMA-nummer</small>
-          {m.rma ? <b>{m.rma}</b> : magBewerken ? (
-            <form onSubmit={(e) => { e.preventDefault(); if (rma.trim()) void sla({ ...m, rma: rma.trim() }); }}>
-              <input value={rma} onChange={(e) => setRma(e.target.value)} placeholder="volgt nog" aria-label="RMA-nummer" />
-              {rma.trim() && <button type="submit">Opslaan</button>}
-            </form>
-          ) : <b>volgt nog</b>}
-        </div>
-        <div><small>Storingscategorie</small><b>{m.categorie || "—"}</b></div>
-      </div>
+      {m.categorie && <div className="lg-rma lg-een"><div><small>Storingscategorie</small><b>{m.categorie}</b></div></div>}
       <dl className="lg-feiten">{VELDEN.filter(([k]) => m[k]).map(([k, l]) => <div key={k}><dt>{l}</dt><dd>{m[k] as string}</dd></div>)}</dl>
       {m.storing && <p className="lg-storing"><small>Omschrijving storing</small>{m.storing}</p>}
       {m.artikelen && m.artikelen.length > 0 && (

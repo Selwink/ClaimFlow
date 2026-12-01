@@ -1660,3 +1660,5 @@ html[data-huis] .kaart.lg-kaart .lg-kop>span:nth-child(2){display:flex !importan
 html[data-huis] .kaart.lg-kaart .lg-rma>div{background:#F7F1F1 !important;border:0 !important;box-shadow:none !important;text-align:left !important}
 html[data-huis] .kaart.lg-kaart .lg-rma input{background:#fff !important;box-shadow:none !important;height:auto !important;padding:5px 8px !important;font-size:15px !important}
 html[data-huis] .lg-art td:first-child{white-space:nowrap}
+.lg-rma.lg-een{grid-template-columns:1fr !important}
+.lg-ic{font-size:.62rem !important}

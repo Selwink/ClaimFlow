@@ -14,7 +14,6 @@ export interface Notitie {
 
 /** The confirmation mail the supplier sends after an LGAR is submitted. */
 export interface LgarMelding {
-  rma?: string;
   categorie?: string;
   factuur?: string;
   aankoop?: string;

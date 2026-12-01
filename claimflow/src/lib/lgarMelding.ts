@@ -11,7 +11,6 @@ export function leesMelding(tekst: string): LgarMelding {
     return undefined;
   };
   const m: LgarMelding = {
-    rma: waarde(/^rma\s*-?\s*nummer\s*[:=]?\s*(.*)$/i),
     categorie: waarde(/^rma\s*-?\s*storings?\s*cat\w*\s*[:=]?\s*(.*)$/i),
     factuur: waarde(/^fact\w*\.?\s*\/?\s*pakb\w*\.?(?:\s*leveran\w*)?\s*[:=]?\s*(.*)$/i) || waarde(/^(?:factuur|pakbon)\s*(?:nr\.?|nummer)?(?:\s*leverancier)?\s*[:=]?\s*(.*)$/i),
     aankoop: waarde(/^aan\w*koop\s*datum\s*[:=]?\s*(.*)$/i),
@@ -36,7 +35,7 @@ export function leesMelding(tekst: string): LgarMelding {
       .map((x) => ({ nr: x![1], aantal: x![2], omschrijving: x![3] }));
     if (!m.artikelen.length) delete m.artikelen;
   }
-  for (const k of ["rma", "aankoop", "order", "voorziening", "frame", "factuur"] as const) if (m[k]) m[k] = m[k]!.split(" ")[0].toUpperCase();
+  for (const k of ["aankoop", "order", "voorziening", "frame", "factuur"] as const) if (m[k]) m[k] = m[k]!.split(" ")[0].toUpperCase();
   // OCR reads a zero next to digits as the letter O ("7OOEB" is "700EB")
   if (m.type) { let t = m.type, oud = ""; while (t !== oud) { oud = t; t = t.replace(/(\d)O/g, "$10").replace(/O(\d)/g, "0$1"); } m.type = t; }
   (Object.keys(m) as Array<keyof LgarMelding>).forEach((k) => { if (m[k] === undefined || m[k] === "") delete m[k]; });
