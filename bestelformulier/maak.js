@@ -69,7 +69,7 @@ const doc = new Document({
       kop("De voorziening", "1"),
       grootBlok([
         [["Voorzieningnummer", "Staat op de sticker of werkbon", 6066], ["NAMEN", "", 4400]],
-        [["Framenummer", "Op het frame of de sticker", 6066], ["Bouwjaar", "Maand-jaar, bijv. 08-25", 4400]],
+        [["Framenummer", "Op het frame of de sticker \u00B7 alleen invullen bij garantie", 6066], ["Bouwjaar", "Maand-jaar, bijv. 08-25", 4400]],
       ]),
       kop("Wat is er kapot?", "2"),
       grootBlok([[["Probleem", "Alleen het kapotte onderdeel, kort: bijv. \u201cspindel defect\u201d", W, 560]]]),

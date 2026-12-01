@@ -14,7 +14,7 @@ type Soort = keyof typeof FORMULIEREN;
 
 const VOORZIENING: Array<[string, string]> = [
   ["Voorzieningnummer", "Staat op de sticker of werkbon"], ["Jouw naam", "Voornaam is genoeg"],
-  ["Framenummer", "Op het frame of de sticker"], ["Bouwjaar", "Maand-jaar, bijv. 08-25"],
+  ["Framenummer", "Op het frame of de sticker · alleen invullen bij garantie"], ["Bouwjaar", "Maand-jaar, bijv. 08-25"],
 ];
 
 /** One A4 warranty + order sheet, the same as the Word form: the mechanic fills in only the red part. */
