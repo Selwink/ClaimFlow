@@ -40,7 +40,7 @@ function Vel() {
         <tbody>{Array.from({ length: 5 }, (_, i) => <tr key={i}><td /><td /></tr>)}</tbody>
       </table>
       <h3><i>4</i> Voor de werkvoorbereider</h3>
-      <div className="wp-wvb">{["Datum", "Inkoopnummer", "Klaar ✓"].map((x) => <div key={x}>{x}</div>)}</div>
+      <div className="wp-wvb">{["Datum", "Ordernummer", "Klaar ✓"].map((x) => <div key={x}>{x}</div>)}</div>
       <footer>Medipoint · Werkplaats Meppel</footer>
     </article>
   );

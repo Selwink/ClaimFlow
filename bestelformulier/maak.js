@@ -77,7 +77,7 @@ const doc = new Document({
       p([t("Schrijf op welk onderdeel je nodig hebt en hoeveel, bijv. \u201cspindel Vela\u201d of \u201cachterwiel 12 inch\u201d.", { size: 18, color: GRIJS })], { spacing: { after: 80 } }),
       regels,
       kop("Voor de werkvoorbereider", "4"),
-      blok([3489, 3489, 3488], [vak("Datum", "", 220, 3489), vak("Inkoopnummer", "", 220, 3489), vak("Klaar \u2713", "", 220, 3488)]),
+      blok([3489, 3489, 3488], [vak("Datum", "", 220, 3489), vak("Ordernummer", "", 220, 3489), vak("Klaar \u2713", "", 220, 3488)]),
       p([t("Medipoint · Werkplaats Meppel", { size: 15, color: GRIJS })], { alignment: AlignmentType.CENTER, spacing: { before: 240 } }),
     ],
   }],
