@@ -1670,3 +1670,15 @@ html[data-huis] .auto-opslaan .auto-t small{color:#3A3C44 !important;text-shadow
 html[data-huis] .auto-opslaan.auto-niet{background:#FFF4DC !important;border-color:#E8B54A !important}
 html[data-huis] .auto-opslaan.auto-niet .auto-t small{color:#5A3E08 !important;font-weight:600}
 html[data-huis] .auto-opslaan.auto-niet svg{color:#B4790E !important}
+
+/* ---------- Big ClaimFlow name at the top ---------- */
+html[data-huis] body .pf-band .pf-logo{display:flex !important;align-items:center;gap:10px}
+html[data-huis] body .pf-band .pf-woord{display:inline !important;font-size:1.85rem !important;font-weight:900 !important;letter-spacing:-.04em !important;line-height:1;
+  background:linear-gradient(90deg,#DA2F24,#9E1B1F);-webkit-background-clip:text;background-clip:text;color:transparent !important}
+@media (max-width:700px){
+  html[data-huis] body .pf-band{flex-wrap:wrap !important;row-gap:10px !important}
+  html[data-huis] body .pf-band .pf-logo{order:1;flex:1;min-width:0}
+  html[data-huis] body .pf-band .pf-woord{display:inline !important;font-size:2rem !important}
+  html[data-huis] body .pf-band .pf-acties{order:2}
+  html[data-huis] body .pf-band .sz{order:3;flex:0 0 100% !important;max-width:none !important}
+}
