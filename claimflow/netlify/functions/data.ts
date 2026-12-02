@@ -217,6 +217,19 @@ export const handler = async (e: Verzoek) => {
         const lees = (t?: string) => { try { return t ? JSON.parse(t) : null; } catch { return null; } };
         return json(200, { inst: lees(r.inst), mut: lees(r.mut) });
       }
+      case "handleidingen": case "handleiding": case "handleidingopslaan": case "handleidingweg": {
+        // only the owner (Selwin) can see or change the manuals
+        if (ik.naam.trim().toLowerCase() !== "selwin") return fout(403, "Geen toegang");
+        if (actie === "handleidingen") return json(200, { lijst: await db.handleidingen() });
+        const id = String((body as Record<string, unknown>).id || e.queryStringParameters?.id || "");
+        if (!/^[a-z0-9-]{1,60}$/.test(id)) return fout(400, "Ongeldige handleiding");
+        if (actie === "handleiding") { const d = await db.handleiding(id); return d ? json(200, { data: d }) : fout(404, "Niet gevonden"); }
+        if (actie === "handleidingweg") { await db.verwijderHandleiding(id); return json(200, { ok: true }); }
+        const titel = tekst("titel", 120), data = String((body as Record<string, unknown>).data || "");
+        if (!titel || !/^data:application\/pdf;base64,[A-Za-z0-9+/=]+$/.test(data) || data.length > 4_000_000) return fout(400, "Kies een pdf tot ongeveer 3 MB");
+        await db.bewaarHandleiding(id, titel, data);
+        return json(200, { ok: true });
+      }
       case "voorraadopslaan": {
         if (!beheer()) return alleenBeheer();
         const { soort, data } = body as { soort?: string; data?: { artikelen?: unknown[] } };

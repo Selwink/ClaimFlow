@@ -52,7 +52,7 @@ function CameraZoek({ rij }: { rij?: boolean }) {
 }
 
 /** Every page gets its own Medipoint colour. */
-const KLEUR: Record<string, string> = { "/": "#D3261D", "/claims": "#3FB2C6", "/bord": "#7C5AD6", "/notities": "#E8A91C", "/frame": "#0D6F82", "/onderdelen": "#B8924A", "/voorraad": "#B8924A", "/formulieren": "#9E1B1F", "/formulieren/keuring": "#0D6F82", "/leveranciers": "#3E4A66", "/uitbesteed": "#C9478E", "/rapportage": "#1E9A5A", "/datums": "#F08A3C", "/assistent": "#5A8DEE", "/prullenbak": "#8E9099", "/beheer": "#0E6B80" };
+const KLEUR: Record<string, string> = { "/": "#D3261D", "/claims": "#3FB2C6", "/bord": "#7C5AD6", "/notities": "#E8A91C", "/frame": "#0D6F82", "/onderdelen": "#B8924A", "/voorraad": "#B8924A", "/formulieren": "#9E1B1F", "/handleidingen": "#7A5E2A", "/formulieren/keuring": "#0D6F82", "/leveranciers": "#3E4A66", "/uitbesteed": "#C9478E", "/rapportage": "#1E9A5A", "/datums": "#F08A3C", "/assistent": "#5A8DEE", "/prullenbak": "#8E9099", "/beheer": "#0E6B80" };
 const MENU: Array<{ groep: string; items: Array<[string, string, IconNaam, string]> }> = [
   { groep: "Werk", items: [["/", "Home", "huis", "Wat er vandaag moet gebeuren"], ["/claims", "Claims", "lijst", "Alle claims met filters"], ["/bord", "Flow-bord", "bord", "Claims per status slepen"], ["/notities", "Notities", "notitie", "Alle notities"], ["/frame", "Framenummer", "zoek", "Alles wat er op één frame gebeurde"]] },
   { groep: "Formulieren", items: [["/formulieren", "Garantie- & bestelformulier", "printer", "Formulier voor de monteur uitprinten"], ["/formulieren/keuring", "Keuring bedden", "vink", "Keuringsformulier uitprinten"]] },
@@ -87,7 +87,7 @@ function MenuDropdown() {
             <button type="button" className="pf-cam-rij" onClick={() => { setOpen(false); openPalet(); }}><i style={{ color: "#5A8DEE", background: "color-mix(in srgb,#5A8DEE 13%,#fff)" }}><Icon naam="zoek" maat={18} /></i><span><b>Zoeken</b><em>Claim, leverancier of actie · Ctrl K</em></span></button>
             <span className="pf-menu-cam"><CameraZoek rij /></span>
           </div>
-          {MENU.map((g) => (
+          {[...MENU, ...(naam.trim().toLowerCase() === "selwin" ? [{ groep: "Alleen voor jou", items: [["/handleidingen", "Handleidingen", "document", "Klanthandleidingen (pdf)"]] as Array<[string, string, IconNaam, string]> }] : [])].map((g) => (
             <div key={g.groep} className="pf-menu-groep">
               <small>{g.groep}</small>
               {g.items.map(([naar, label, ic, sub]) => (
