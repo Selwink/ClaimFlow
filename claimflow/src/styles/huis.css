@@ -1838,3 +1838,4 @@ html[data-huis] body .nc-kaart a,html[data-huis] body .nc-kaart .nc-kt > :last-c
 .mt-balk{display:block;height:4px;border-radius:2px;background:rgba(20,22,40,.06);margin-top:6px;overflow:hidden}.mt-balk i{display:block;height:100%;background:linear-gradient(90deg,#C9A45C,#0D6F82)}
 .mt-pm{text-align:right;white-space:nowrap;flex:none}.mt-pm b{display:block;font-size:1.05rem;letter-spacing:-.02em}.mt-pm small{display:block;font-size:.66rem;color:#A9853F;font-weight:800;text-transform:uppercase;letter-spacing:.04em}.mt-pm em{font-style:normal;font-size:.7rem;color:#6B6E7A}
 .mt-meer{margin:12px auto 0;display:flex}
+.vr-pil.vr-krap{background:#FFF1DE;color:#9A5B0B}

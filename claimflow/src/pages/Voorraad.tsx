@@ -6,7 +6,7 @@ import { Icon } from "../components/Icon";
 import { Leeg, PaginaKop } from "../components/ui";
 import { useToast } from "../state/Toast";
 import { Mutaties } from "./Mutaties";
-import { laadMutaties, bewaarVoorraad, laadVoorraad, leesVoorraad, type Voorraad as VoorraadT, type VoorraadArtikel } from "../lib/voorraad";
+import { perMaand, laadMutaties, bewaarVoorraad, laadVoorraad, leesVoorraad, type Voorraad as VoorraadT, type VoorraadArtikel } from "../lib/voorraad";
 
 type Filter = "alle" | "niet" | "herg";
 export const letters = (s: string) => { const w = s.replace(/\b(b\.?v|n\.?v|bv|nv)\b\.?/gi, "").replace(/\b(nederland|medical|group)\b/gi, "").replace(/[^A-Za-z0-9 &-]/g, " ").trim().split(/[\s-]+/).filter(Boolean); return (w.length > 1 ? w[0][0] + w[1][0] : (w[0] || "?").slice(0, 2)).toUpperCase(); };
@@ -35,6 +35,8 @@ export function Voorraad() {
   const [open, setOpen] = useState<string | null>(null);
   const [tab, setTab] = useState<"inst" | "mut">("inst");
   const kies = useRef<HTMLInputElement>(null);
+  // usage from the Mutaties tab, to show next to min/max
+  const verbruik = useMemo(() => new Map((laadMutaties()?.artikelen || []).map((x) => [x.nr, perMaand(x)])), [mutVersie, tab]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const leesIn = async (f?: File) => {
     if (!f) return;
@@ -117,7 +119,8 @@ export function Voorraad() {
                     {items.map((x, i) => (
                       <li key={`${x.nr}-${i}`} className={x.leverbaar ? "" : "niet"}>
                         <span className="vr-t"><b>{x.omschrijving}</b><small>{x.nr}{x.status !== "Nieuw" ? ` · ${x.status}` : ""}</small></span>
-                        <span className="vr-mm" title="Minimale en maximale voorraad"><i>min</i>{x.min}<i>max</i>{x.max}</span>
+                        <span className="vr-mm" title="Minimale en maximale voorraad"><i>min</i>{x.min}<i>max</i>{x.max}{verbruik.has(x.nr) && <><i>/mnd</i>±{(verbruik.get(x.nr)! >= 10 ? Math.round(verbruik.get(x.nr)!) : Math.round(verbruik.get(x.nr)! * 10) / 10).toLocaleString("nl-NL")}</>}</span>
+                        {x.max > 0 && (verbruik.get(x.nr) || 0) > x.min && <em className="vr-pil vr-krap">Min krap</em>}
                         {!x.leverbaar && <em className="vr-pil">Niet leverbaar</em>}
                       </li>
                     ))}
