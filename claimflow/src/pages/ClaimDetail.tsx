@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate, useParams, useSearchParams } from "reac
 import type { Status } from "../lib/types";
 import { STATUS_LABEL } from "../lib/types";
 import { useStore } from "../state/Store";
-import { aankoopVan, dagenOpen, doorlooptijd, geenBedrag, isOpen, overTermijn, statusVan, titelVan, afgehandeldOp } from "../lib/claims";
+import { dagenOpen, doorlooptijd, geenBedrag, isOpen, overTermijn, statusVan, titelVan } from "../lib/claims";
 import { datum, euro, periodLabel } from "../lib/format";
 import { AgendaKnop } from "../components/AgendaKnop";
 import { startDatum } from "../lib/claims";
@@ -13,7 +13,6 @@ import { Icon } from "../components/Icon";
 import { Bovenschrift, Leeg, Sheet, StatusPil } from "../components/ui";
 import { TermRing } from "../components/TermRing";
 import { logoVan } from "../lib/levlogo";
-import { Bonnen } from "../components/Bonnen";
 import { VamKaart } from "../components/VamKaart";
 import { LgarKaart } from "../components/LgarKaart";
 import { slaBonOp } from "../components/Bonnen";
@@ -67,12 +66,6 @@ export function ClaimDetail() {
     : laat ? `${d.dagen - inst.dagen} dagen over de termijn van ${inst.dagen} dagen. Tijd om informatie bij de VAM op te vragen.`
     : `Nog ${inst.dagen - d.dagen} dagen binnen de termijn van ${inst.dagen} dagen.`;
 
-  const feiten: Array<[string, string | undefined, boolean?]> = [
-    ["Leverancier", c.leverancier], ["Inkoopnummer", c.inkoopnummer, true], ["Voorzieningnummer", c.voorziening, true], ["Framenummer", c.frame, true],
-    ["Onderdeel", c.type && c.onderdeel !== c.type ? c.onderdeel : ""], ["Aankoop / bouwjaar", aankoopVan(c)], ["Ingediend op", c.datum ? datum(c.datum) : ""],
-    ["Afgehandeld op", afgehandeldOp(c) ? datum(afgehandeldOp(c)) : ""], ["Claimnummer", c.nummer, true],
-  ];
-
   const bewaarNotitie = async () => {
     await notitie(c.id, tekst.trim(), naarStatus || undefined);
     setTekst(""); setNaarStatus(""); setNotitieOpen(false);
@@ -110,16 +103,6 @@ export function ClaimDetail() {
           </section>
 
 
-          <section className="kaart gegevens-kaart">
-            <h2 className="sectiekop">Gegevens</h2>
-            <div className="gegevens-met-bon">
-              <Bonnen claim={c} ingebed />
-              <dl className="feiten">
-                {feiten.filter(([, v]) => v).map(([k, v, mono]) => (<div key={k}><dt>{k}</dt><dd className={mono ? "mono" : undefined}>{v}</dd></div>))}
-              </dl>
-            </div>
-            {c.bijzonderheden && <p className="doorlopend t-zacht">{c.bijzonderheden}</p>}
-          </section>
           <LgarKaart claim={c} />
         </div>
 
