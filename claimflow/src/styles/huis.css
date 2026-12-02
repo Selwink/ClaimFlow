@@ -1786,3 +1786,39 @@ html[data-rustig] body .nc-scan::after,html[data-rustig] body .nc-kaart::after{d
 html[data-huis] body .nc-scan .nc-btn{white-space:nowrap}
 /* gold accent links on the form cards */
 html[data-huis] body .nc-kaart a,html[data-huis] body .nc-kaart .nc-kt > :last-child{color:#F3DFA8 !important}
+
+/* ---------- Voorraad (Medux stock settings) ---------- */
+.vr-leeg{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:34px 22px;border-radius:24px;background:rgba(255,255,255,.88);border:1px solid #fff;box-shadow:0 0 0 1px rgba(201,164,92,.16),0 22px 40px -26px rgba(30,34,60,.45)}
+.vr-leeg-ic{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;color:#fff;background:linear-gradient(155deg,#2A2721,#121318);border:1.5px solid rgba(233,205,140,.7)}
+.vr-leeg h2{margin:4px 0 0;font-size:1.4rem;letter-spacing:-.02em}.vr-leeg p{margin:0;color:#5B5D66;max-width:46ch}.vr-leeg small{color:#8A8C94}
+.vr-kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.vr-kpi button{text-align:left;border-radius:20px;padding:14px;color:#fff;cursor:pointer;font:inherit;display:flex;flex-direction:column;gap:1px;
+  background:radial-gradient(120% 140% at 100% 0%,rgba(201,164,92,.42),transparent 55%),linear-gradient(155deg,#2A2721,#121318);border:1.5px solid rgba(233,205,140,.55);box-shadow:inset 0 60px 50px -50px rgba(255,255,255,.2),0 18px 30px -18px rgba(10,12,20,.6);transition:transform .15s}
+.vr-kpi button.vr-rood{background:radial-gradient(120% 140% at 100% 0%,rgba(255,170,150,.35),transparent 55%),linear-gradient(150deg,#B3242A,#6E1015);border-color:rgba(255,200,180,.55)}
+.vr-kpi button.vr-pet{background:radial-gradient(120% 140% at 100% 0%,rgba(120,220,236,.3),transparent 55%),linear-gradient(155deg,#16879D,#0A4F5E);border-color:rgba(190,240,248,.55)}
+.vr-kpi button.aan{transform:translateY(-2px);outline:3px solid rgba(201,164,92,.55);outline-offset:2px}
+.vr-kpi small{font-size:.66rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#F0D9A6}
+.vr-kpi b{font-size:1.9rem;letter-spacing:-.03em;line-height:1.1}.vr-kpi span{font-size:.75rem;opacity:.8}
+.vr-zoek{display:flex;gap:8px;margin-bottom:6px}
+.vr-zoek label{flex:1;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid rgba(20,22,40,.08);border-radius:14px;padding:2px 12px;color:#6B6E7A}
+.vr-zoek input{flex:1;border:0;outline:0;font:16px "Plus Jakarta Sans",sans-serif;padding:9px 0;background:transparent}
+.vr-zoek select{max-width:42%;font:600 15px "Plus Jakarta Sans",sans-serif;border:1px solid rgba(20,22,40,.08);border-radius:14px;padding:0 10px;background:#fff;color:#16171D}
+.vr-telling{margin:4px 4px 10px;font-size:.8rem;color:#6B6E7A;font-weight:600}
+.vr-groepen{display:flex;flex-direction:column;gap:10px}
+.vr-groep{background:rgba(255,255,255,.9);border:1px solid #fff;border-radius:20px;overflow:hidden;box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(201,164,92,.14),0 16px 30px -22px rgba(30,34,60,.45)}
+.vr-gkop{width:100%;display:flex;align-items:center;gap:12px;padding:12px 14px;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.vr-av{width:38px;height:38px;border-radius:12px;color:#fff;display:grid;place-items:center;font-weight:800;font-size:.8rem;flex:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.vr-gnaam{flex:1;min-width:0}.vr-gnaam b{display:block;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vr-gnaam small{font-size:.75rem;color:#6B6E7A}
+.vr-gsom{text-align:right;white-space:nowrap}.vr-gsom small{display:block;font-size:.62rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#A9853F}.vr-gsom b{font-size:.9rem}
+.vr-gkop[aria-expanded=true] svg{transform:rotate(90deg)}
+.vr-groep ul{list-style:none;margin:0;padding:0 14px 8px}
+.vr-groep li{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid rgba(20,22,40,.06)}
+.vr-groep li.niet{background:linear-gradient(90deg,rgba(253,236,234,.9),transparent);margin:0 -14px;padding-left:14px;padding-right:14px}
+.vr-t{flex:1;min-width:0}.vr-t b{display:block;font-size:.86rem;font-weight:600;line-height:1.3}.vr-t small{font-size:.72rem;color:#6B6E7A;overflow-wrap:anywhere}
+.vr-mm{display:inline-flex;align-items:baseline;gap:4px;font-weight:800;font-size:.95rem;white-space:nowrap;background:#F6F4F0;border-radius:10px;padding:5px 9px;font-variant-numeric:tabular-nums}
+.vr-mm i{font-style:normal;font-size:.6rem;font-weight:800;text-transform:uppercase;color:#A9853F;letter-spacing:.04em}.vr-mm i+i{margin-left:4px}
+.vr-pil{font-style:normal;font-size:.66rem;font-weight:800;border-radius:999px;padding:3px 8px;background:#FDECEA;color:#9E1B1F;white-space:nowrap}
+@media (max-width:600px){.vr-kpi b{font-size:1.5rem}.vr-kpi{gap:8px}.vr-kpi button{padding:12px}.vr-pil{display:none}.vr-gsom small{display:none}}
+@media (max-width:600px){.vr-zoek select{max-width:38%;font-size:14px}}
+@media (max-width:600px){html body .vr-zoek{flex-wrap:wrap}html body .vr-zoek label{flex:1 1 100%}html body .vr-zoek select{flex:1 1 100%;max-width:none;height:44px}}
+@media (max-width:600px){html body .vr-zoek select{width:100%;box-sizing:border-box}html body .vr-zoek{width:100%}}
