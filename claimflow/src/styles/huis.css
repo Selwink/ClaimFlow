@@ -1733,3 +1733,56 @@ html[data-huis] body .pagina .paginakop h1 em.sier.sier,html[data-huis] body .pa
   html[data-huis] body .pagina.pagina-smal{max-width:min(1350px,calc(100vw - 80px)) !important}
   html[data-huis] body .bord-kolommen,html[data-huis] body .bord{grid-auto-columns:minmax(0,1fr)}
 }
+
+/* ===================== Premium touch: same layout, finer finish ===================== */
+/* dark/coloured cards: gold hairline, light catching the top edge, deeper soft shadow */
+html[data-huis] body .hd .hd-maand,
+html[data-huis] body .hd .hd-tt-tot,html[data-huis] body .hd .hd-tt-uit,
+html[data-huis] body .nc-scan,html[data-huis] body .nc-kaart{
+  border:1px solid rgba(233,213,161,.42) !important;
+  box-shadow:inset 0 1px 0 rgba(255,240,205,.32),inset 0 0 0 1px rgba(255,255,255,.04),0 2px 4px -2px rgba(10,12,20,.25),0 26px 44px -22px rgba(10,12,20,.6) !important}
+html[data-huis] body .hd .hd-tt-tot{border-color:rgba(160,230,240,.45) !important}
+html[data-huis] body .nc-scan{border-color:rgba(160,230,240,.4) !important}
+html[data-huis] body .nc-kaart.nc-form{border-color:rgba(255,190,170,.4) !important}
+/* champagne gradient on the small caps labels */
+html[data-huis] body .hd .hd-maand-t small,html[data-huis] body .hd .hd-tt .hd-ey{background:linear-gradient(90deg,#F3DFA8,#C9A45C);-webkit-background-clip:text;background-clip:text;color:transparent !important;-webkit-text-fill-color:transparent}
+/* big figures: crisp with a faint glow */
+html[data-huis] body .hd .hd-maand-t b,html[data-huis] body .hd .hd-tt b{text-shadow:0 2px 18px rgba(255,236,190,.18)}
+/* goal bar: gold with a soft light */
+html[data-huis] body .hd .hd-maand-balk{background:rgba(255,255,255,.1) !important;box-shadow:inset 0 1px 2px rgba(0,0,0,.4)}
+/* illustrations sit on the card with a real shadow */
+html[data-huis] body .hd .hd-tt svg.hi,html[data-huis] body .nc-kaart .nc-ill,html[data-huis] body .nc-scan .nc-bon{filter:drop-shadow(0 10px 12px rgba(0,0,0,.35))}
+/* slow light sweep over the month card */
+html[data-huis] body .hd .hd-maand{position:relative;overflow:hidden}
+html[data-huis] body .hd .hd-maand::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgba(255,240,205,.14) 50%,transparent 65%);transform:translateX(-120%);animation:pt-glans 7s ease-in-out infinite}
+@keyframes pt-glans{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+html[data-rustig] body .hd .hd-maand::after{animation:none;display:none}
+@media (prefers-reduced-motion:reduce){html[data-huis] body .hd .hd-maand::after{animation:none;display:none}}
+/* white cards: frosted, a hairline and a champagne top edge */
+html[data-huis] body .hd .hd-nu:not(.hd-nu-rood),html[data-huis] body .hd .hd-reis,html[data-huis] body .hd .hd-kaart{
+  background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(255,255,255,.82)) !important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border:1px solid rgba(255,255,255,.95) !important;box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(201,164,92,.16),0 22px 40px -26px rgba(30,34,60,.45) !important}
+/* the Rapportage / action button: refined dark glass with gold edge instead of a flat black bar */
+html[data-huis] body .hd .hd-nu-k{background:linear-gradient(160deg,#2A2721,#121318) !important;color:#F3DFA8 !important;border:1px solid rgba(233,213,161,.45) !important;box-shadow:inset 0 1px 0 rgba(255,240,205,.25),0 10px 20px -12px rgba(0,0,0,.7) !important;letter-spacing:.01em}
+html[data-huis] body .hd .hd-nu-rood .hd-nu-k{background:#fff !important;color:#8E1B1F !important;border-color:#fff !important}
+/* journey steps: done circles glow softly */
+html[data-huis] body .hd .hd-reis .hd-stap i,html[data-huis] body .hd .hd-reis i{box-shadow:0 0 0 4px #fff,0 6px 14px -4px rgba(13,111,130,.55)}
+/* Nieuwe claim buttons */
+html[data-huis] body .nc-scan .nc-btn{border:1px solid rgba(233,213,161,.5) !important;box-shadow:inset 0 1px 0 rgba(255,240,205,.25),0 12px 22px -12px rgba(0,0,0,.7) !important}
+html[data-huis] body .nc-scan .nc-btn.lt{background:rgba(255,255,255,.12) !important;border-color:rgba(255,255,255,.35) !important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+html[data-huis] body .nc-kaart .nc-kt b,html[data-huis] body .nc-kaart a,html[data-huis] body .nc-kaart .nc-kt span:last-child{letter-spacing:.005em}
+html[data-huis] body h1.nieuw-titel{text-shadow:0 1px 0 #fff}
+/* premium touch, stronger: visible gold edge, glossy top light, sheen on scan and form cards */
+html[data-huis] body .hd .hd-maand,html[data-huis] body .hd .hd-tt-uit,html[data-huis] body .nc-kaart.nc-zelf{border:1.5px solid rgba(233,205,140,.7) !important}
+html[data-huis] body .hd .hd-tt-tot,html[data-huis] body .nc-scan{border:1.5px solid rgba(190,240,248,.6) !important}
+html[data-huis] body .nc-kaart.nc-form,html[data-huis] body .hd .hd-nu-rood{border:1.5px solid rgba(255,200,180,.6) !important}
+html[data-huis] body .hd .hd-maand,html[data-huis] body .hd .hd-tt-tot,html[data-huis] body .hd .hd-tt-uit,html[data-huis] body .hd .hd-nu-rood,html[data-huis] body .nc-scan,html[data-huis] body .nc-kaart{
+  box-shadow:inset 0 70px 60px -60px rgba(255,255,255,.22),inset 0 1px 0 rgba(255,240,205,.45),0 2px 4px -2px rgba(10,12,20,.25),0 30px 50px -24px rgba(10,12,20,.65) !important}
+html[data-huis] body .nc-scan,html[data-huis] body .nc-kaart{position:relative;overflow:hidden}
+html[data-huis] body .nc-scan::after,html[data-huis] body .nc-kaart::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 38%,rgba(255,255,255,.12) 50%,transparent 62%);transform:translateX(-120%);animation:pt-glans 8s ease-in-out infinite}
+html[data-huis] body .nc-kaart.nc-zelf::after{animation-delay:1.2s}html[data-huis] body .nc-kaart.nc-form::after{animation-delay:.6s}
+html[data-rustig] body .nc-scan::after,html[data-rustig] body .nc-kaart::after{display:none}
+@media (prefers-reduced-motion:reduce){html[data-huis] body .nc-scan::after,html[data-huis] body .nc-kaart::after{display:none}}
+html[data-huis] body .nc-scan .nc-btn{white-space:nowrap}
+/* gold accent links on the form cards */
+html[data-huis] body .nc-kaart a,html[data-huis] body .nc-kaart .nc-kt > :last-child{color:#F3DFA8 !important}
