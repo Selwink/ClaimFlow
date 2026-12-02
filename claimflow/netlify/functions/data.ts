@@ -212,6 +212,20 @@ export const handler = async (e: Verzoek) => {
         await db.bewaarInstellingen(body.inst as Instellingen);
         return json(200, { ok: true });
       }
+      case "voorraad": {
+        const r = await db.voorraadRijen();
+        const lees = (t?: string) => { try { return t ? JSON.parse(t) : null; } catch { return null; } };
+        return json(200, { inst: lees(r.inst), mut: lees(r.mut) });
+      }
+      case "voorraadopslaan": {
+        if (!beheer()) return alleenBeheer();
+        const { soort, data } = body as { soort?: string; data?: { artikelen?: unknown[] } };
+        if ((soort !== "inst" && soort !== "mut") || !data || !Array.isArray(data.artikelen) || data.artikelen.length > 5000) return fout(400, "Ongeldige voorraad");
+        const inhoud = JSON.stringify(data);
+        if (inhoud.length > 2_000_000) return fout(400, "Bestand te groot");
+        await db.bewaarVoorraadRij(soort, inhoud, new Date().toISOString());
+        return json(200, { ok: true });
+      }
       case "bonlijst": return json(200, { claims: await db.bonClaims() });
       case "agendalink": return json(200, { sleutel: await agendaSleutel() });
       case "fotos": {
