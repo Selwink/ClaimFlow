@@ -44,7 +44,7 @@ export function Voorraad() {
 
   if (!v) return (
     <div className="pagina vr">
-      <PaginaKop boven="Onderdelen" titel="Voorraad" />
+      <PaginaKop boven="Onderdelen" titel="Voorraden" />
       <section className="vr-leeg">
         <span className="vr-leeg-ic"><Icon naam="upload" maat={28} /></span>
         <h2>Lees je voorraad in</h2>
@@ -58,7 +58,7 @@ export function Voorraad() {
 
   return (
     <div className="pagina vr">
-      <PaginaKop boven={`Onderdelen · ${new Date(v.ingelezen).toLocaleDateString("nl-NL", { day: "numeric", month: "long" })} ingelezen`} titel="Voorraad">
+      <PaginaKop boven={`Onderdelen · ${new Date(v.ingelezen).toLocaleDateString("nl-NL", { day: "numeric", month: "long" })} ingelezen`} titel="Voorraden">
         <button type="button" className="knop knop-zacht" onClick={() => kies.current?.click()}><Icon naam="vernieuw" maat={16} /> Nieuwe export</button>
       </PaginaKop>
       {invoer}
