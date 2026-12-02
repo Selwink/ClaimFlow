@@ -2,6 +2,8 @@ import { useMemo, useRef, useState } from "react";
 import { Icon } from "../components/Icon";
 import { Leeg } from "../components/ui";
 import { useToast } from "../state/Toast";
+import { useStore } from "../state/Store";
+import { bewaarMutatiesTeam } from "../lib/api";
 import { euroKort } from "../lib/format";
 import { bewaarMutaties, laadMutaties, laadVoorraad, leesMutaties, perMaand, type Mutaties as MutT } from "../lib/voorraad";
 
@@ -11,6 +13,7 @@ const datumKort = (d: string) => (d ? new Date(`${d}T12:00:00`).toLocaleDateStri
 /** Mutations: how much of each part goes out, roughly per month, from the Medux export "Bekijk voorraadmutaties". */
 export function Mutaties() {
   const toast = useToast();
+  const { magBewerken } = useStore();
   const [m, setM] = useState<MutT | null>(() => laadMutaties());
   const [zoek, setZoek] = useState("");
   const [alleen, setAlleen] = useState(false);
@@ -24,7 +27,9 @@ export function Mutaties() {
       const r = leesMutaties(await f.text());
       if (!r.artikelen.length) throw new Error("leeg");
       const nieuw = { ...r, bestand: f.name, ingelezen: new Date().toISOString() };
-      bewaarMutaties(nieuw); setM(nieuw); toast(`${r.regels.toLocaleString("nl-NL")} mutaties gelezen · ${r.artikelen.length} onderdelen`);
+      bewaarMutaties(nieuw); setM(nieuw);
+      const tekst = `${r.regels.toLocaleString("nl-NL")} mutaties gelezen · ${r.artikelen.length} onderdelen`;
+      if (magBewerken) { try { await bewaarMutatiesTeam(nieuw); toast(`${tekst} · opgeslagen voor het team`); } catch { toast(`${tekst} (alleen op dit apparaat)`); } } else toast(tekst);
     } catch { toast("Dit bestand kon niet gelezen worden. Kies de CSV-export 'Bekijk voorraadmutaties' uit Medux."); }
   };
   const invoer = <input ref={kies} type="file" accept=".csv,text/csv" hidden onChange={(e) => { void leesIn(e.target.files?.[0]); e.target.value = ""; }} />;
@@ -34,8 +39,8 @@ export function Mutaties() {
       <span className="vr-leeg-ic"><Icon naam="grafiek" maat={28} /></span>
       <h2>Lees je mutaties in</h2>
       <p>Download in Medux <b>Bekijk voorraadmutaties</b> als CSV en kies het bestand hier. Je ziet dan per onderdeel hoeveel er ongeveer per maand uitgaat.</p>
-      <button type="button" className="knop knop-rood" onClick={() => kies.current?.click()}><Icon naam="upload" maat={18} /> CSV kiezen</button>
-      <small>Alleen het overzicht wordt op dit apparaat bewaard.</small>{invoer}
+      {magBewerken && <button type="button" className="knop knop-rood" onClick={() => kies.current?.click()}><Icon naam="upload" maat={18} /> CSV kiezen</button>}
+      <small>{magBewerken ? "Daarna ziet het hele team het meteen." : "Een beheerder kan de mutaties voor het hele team inlezen."}</small>{invoer}
     </section>
   );
 
@@ -57,7 +62,7 @@ export function Mutaties() {
         <button type="button" className={`vr-rood${alleen ? " aan" : ""}`} onClick={() => setAlleen(!alleen)} disabled={!minMax.size}><small>Min krap</small><b>{minMax.size ? krap : "–"}</b><span>{minMax.size ? "min < verbruik 1 maand" : "lees instellingen in"}</span></button>
       </section>
       <div className="vr-zoek"><label><Icon naam="zoek" maat={18} /><input value={zoek} onChange={(e) => setZoek(e.target.value)} placeholder="Onderdeel of nummer" aria-label="Zoek onderdeel" /></label>
-        <button type="button" className="knop knop-zacht" onClick={() => kies.current?.click()}><Icon naam="vernieuw" maat={16} /> Nieuwe export</button></div>
+        {magBewerken && <button type="button" className="knop knop-zacht" onClick={() => kies.current?.click()}><Icon naam="vernieuw" maat={16} /> Nieuwe export</button>}</div>
       <p className="vr-telling">{datumKort(m.van)} t/m {datumKort(m.tot)} · {m.regels.toLocaleString("nl-NL")} mutaties · waarde uit ± {euroKort(waarde12)} per jaar (brutoprijs)</p>
       {lijst.length === 0 ? <Leeg titel="Niets gevonden" tekst="Probeer een andere zoekterm." /> : (
         <ol className="mt-lijst">

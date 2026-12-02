@@ -83,6 +83,10 @@ export const bewaarFoto = (claim: string, data: string, wie: string, datum: stri
 export const haalBonnen = (claim: string) => vraag<{ fotos: Foto[] }>("fotos", { query: { claim, soort: "bon" } }).then((r) => r.fotos);
 export const bewaarBon = (claim: string, data: string, wie: string, datum: string) => bewaarBijlage(claim, data, wie, datum, "bon");
 export const haalAgendaSleutel = () => vraag<{ sleutel: string }>("agendalink").then((r) => r.sleutel);
+/** Stock data the team shares (Medux exports, stored behind the login). */
+export const haalVoorraadTeam = () => vraag<{ inst: unknown; mut: unknown }>("voorraad");
+export const bewaarVoorraadTeam = (soort: "inst" | "mut", data: unknown) => vraag<{ ok: true }>("voorraadopslaan", { body: { soort, data } });
+export const bewaarMutatiesTeam = (data: unknown) => bewaarVoorraadTeam("mut", data);
 export const haalBonLijst = () => vraag<{ claims: string[] }>("bonlijst").then((r) => r.claims);
 export const verwijderFoto = (id: string) => vraag("fotoweg", { body: { id } }).then(() => undefined);
 

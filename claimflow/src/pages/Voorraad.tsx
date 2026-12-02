@@ -1,9 +1,12 @@
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useStore } from "../state/Store";
+import { bewaarVoorraadTeam, haalVoorraadTeam } from "../lib/api";
+import { bewaarMutaties, type Mutaties as MutT } from "../lib/voorraad";
 import { Icon } from "../components/Icon";
 import { Leeg, PaginaKop } from "../components/ui";
 import { useToast } from "../state/Toast";
 import { Mutaties } from "./Mutaties";
-import { bewaarVoorraad, laadVoorraad, leesVoorraad, type Voorraad as VoorraadT, type VoorraadArtikel } from "../lib/voorraad";
+import { laadMutaties, bewaarVoorraad, laadVoorraad, leesVoorraad, type Voorraad as VoorraadT, type VoorraadArtikel } from "../lib/voorraad";
 
 type Filter = "alle" | "niet" | "herg";
 const letters = (s: string) => { const w = s.replace(/\b(b\.?v|n\.?v|bv|nv)\b\.?/gi, "").replace(/\b(nederland|medical|group)\b/gi, "").replace(/[^A-Za-z0-9 &-]/g, " ").trim().split(/[\s-]+/).filter(Boolean); return (w.length > 1 ? w[0][0] + w[1][0] : (w[0] || "?").slice(0, 2)).toUpperCase(); };
@@ -12,7 +15,20 @@ const kleur = (s: string) => ["#0D6F82", "#9E1B1F", "#3E4A66", "#2E7D57", "#7A5E
 /** Stock: the Medux "Mijn voorraadinstellingen" export, read in on this device. */
 export function Voorraad() {
   const toast = useToast();
+  const { magBewerken } = useStore();
   const [v, setV] = useState<VoorraadT | null>(() => laadVoorraad());
+  const [mutVersie, setMutVersie] = useState(0);
+  // the team copy (stored behind the login) wins when it is newer than what this device has
+  useEffect(() => {
+    let weg = false;
+    haalVoorraadTeam().then((r) => {
+      if (weg) return;
+      const inst = r.inst as VoorraadT | null, mut = r.mut as MutT | null;
+      if (inst?.artikelen?.length && (!v || inst.ingelezen > v.ingelezen)) { bewaarVoorraad(inst); setV(inst); }
+      if (mut?.artikelen?.length) { const lok = laadMutaties(); if (!lok || mut.ingelezen > lok.ingelezen) { bewaarMutaties(mut); setMutVersie((n) => n + 1); } }
+    }).catch(() => undefined);
+    return () => { weg = true; };
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const [zoek, setZoek] = useState("");
   const [filter, setFilter] = useState<Filter>("alle");
   const [lev, setLev] = useState("");
@@ -26,7 +42,9 @@ export function Voorraad() {
       const artikelen = leesVoorraad(await f.text());
       if (!artikelen.length) throw new Error("leeg");
       const nieuw = { artikelen, bestand: f.name, ingelezen: new Date().toISOString() };
-      bewaarVoorraad(nieuw); setV(nieuw); toast(`${artikelen.length} artikelen ingelezen`);
+      bewaarVoorraad(nieuw); setV(nieuw);
+      if (magBewerken) { try { await bewaarVoorraadTeam("inst", nieuw); toast(`${artikelen.length} artikelen ingelezen en opgeslagen voor het team`); } catch { toast(`${artikelen.length} artikelen ingelezen (alleen op dit apparaat: opslaan voor het team lukte niet)`); } }
+      else toast(`${artikelen.length} artikelen ingelezen`);
     } catch { toast("Dit bestand kon niet gelezen worden. Kies de CSV-export uit Medux."); }
   };
 
@@ -50,7 +68,7 @@ export function Voorraad() {
       <button type="button" className={tab === "mut" ? "aan" : ""} onClick={() => setTab("mut")}>Mutaties</button>
     </nav>
   );
-  if (tab === "mut") return (<div className="pagina vr"><PaginaKop boven="Onderdelen" titel="Voorraden" />{tabs}<Mutaties /></div>);
+  if (tab === "mut") return (<div className="pagina vr"><PaginaKop boven="Onderdelen" titel="Voorraden" />{tabs}<Mutaties key={mutVersie} /></div>);
   if (!v) return (
     <div className="pagina vr">
       <PaginaKop boven="Onderdelen" titel="Voorraden" />{tabs}
@@ -58,8 +76,8 @@ export function Voorraad() {
         <span className="vr-leeg-ic"><Icon naam="upload" maat={28} /></span>
         <h2>Lees je voorraad in</h2>
         <p>Download in Medux <b>Mijn voorraadinstellingen</b> als CSV en kies het bestand hier. Je ziet dan per leverancier wat er op voorraad hoort te liggen, wat niet leverbaar is en wat hergebruikt is.</p>
-        <button type="button" className="knop knop-rood" onClick={() => kies.current?.click()}><Icon naam="upload" maat={18} /> CSV kiezen</button>
-        <small>Het bestand blijft op dit apparaat en gaat nergens naartoe.</small>
+        {magBewerken && <button type="button" className="knop knop-rood" onClick={() => kies.current?.click()}><Icon naam="upload" maat={18} /> CSV kiezen</button>}
+        <small>{magBewerken ? "Daarna ziet het hele team het meteen, zonder zelf iets te kiezen." : "Een beheerder kan de voorraad voor het hele team inlezen."}</small>
         {invoer}
       </section>
     </div>
@@ -68,7 +86,7 @@ export function Voorraad() {
   return (
     <div className="pagina vr">
       <PaginaKop boven={`Onderdelen · ${new Date(v.ingelezen).toLocaleDateString("nl-NL", { day: "numeric", month: "long" })} ingelezen`} titel="Voorraden">
-        <button type="button" className="knop knop-zacht" onClick={() => kies.current?.click()}><Icon naam="vernieuw" maat={16} /> Nieuwe export</button>
+        {magBewerken && <button type="button" className="knop knop-zacht" onClick={() => kies.current?.click()}><Icon naam="vernieuw" maat={16} /> Nieuwe export</button>}
       </PaginaKop>
       {invoer}
       {tabs}
@@ -110,7 +128,7 @@ export function Voorraad() {
           })}
         </div>
       )}
-      <p className="hint">Bron: {v.bestand}. Alleen op dit apparaat opgeslagen.</p>
+      <p className="hint">Bron: {v.bestand}. Gedeeld met het team, alleen zichtbaar na inloggen.</p>
     </div>
   );
 }

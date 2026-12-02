@@ -40,7 +40,9 @@ export const BACKUP = "_backup:";
 export const GEBRUIKER = "_gebruiker:";
 export const PUSH = "_push:";
 export const BON = "_bon:";
-const GEEN_BIJLAGEN = `id=not.like.${q(`${FOTO}*`)}&id=not.like.${q(`${BON}*`)}&id=not.like.${q(`${BACKUP}*`)}&id=not.like.${q(`${GEBRUIKER}*`)}&id=not.like.${q(`${PUSH}*`)}`;
+/** Stock data from Medux, shared with the team: "_voorraad:inst" (min/max settings) and "_voorraad:mut" (usage summary). */
+export const VOORRAAD = "_voorraad:";
+const GEEN_BIJLAGEN = `id=not.like.${q(`${FOTO}*`)}&id=not.like.${q(`${BON}*`)}&id=not.like.${q(`${BACKUP}*`)}&id=not.like.${q(`${GEBRUIKER}*`)}&id=not.like.${q(`${PUSH}*`)}&id=not.like.${q(`${VOORRAAD}*`)}`;
 
 const KOLOMMEN = ["id", "nummer", "onderdeel", "voorziening", "type", "frame", "storing", "inkoopnummer", "leverancier", "aankoop",
   "bouwjaar", "bedrag", "datum", "periode", "status", "locatie", "uitbesteed", "bijzonderheden", "notities", "bijgewerkt", "verwijderd"] as const;
@@ -182,6 +184,14 @@ export async function backupRij(id: string): Promise<string | null> {
 }
 export async function bewaarBackupRij(id: string, inhoud: string, datum: string, aantal: number): Promise<void> {
   await bewaar([{ id, onderdeel: "backup", nummer: String(aantal), leverancier: "", status: "nieuw", locatie: "binnen", periode: "", bijgewerkt: datum, bijzonderheden: inhoud } as Claim]);
+}
+
+export async function voorraadRijen(): Promise<Record<string, string>> {
+  const rows = await haal(`select=id,bijzonderheden&id=like.${q(`${VOORRAAD}*`)}`);
+  return Object.fromEntries(rows.map((x) => [String(x.id).slice(VOORRAAD.length), String(x.bijzonderheden || "")]));
+}
+export async function bewaarVoorraadRij(soort: "inst" | "mut", inhoud: string, datum: string): Promise<void> {
+  await bewaar([{ id: `${VOORRAAD}${soort}`, onderdeel: "voorraad", leverancier: "", status: "nieuw", locatie: "binnen", periode: "", bijgewerkt: datum, bijzonderheden: inhoud } as Claim]);
 }
 
 /** True when the old public key can still read the table, i.e. row level security is not switched on yet. */
