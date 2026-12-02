@@ -1,19 +1,31 @@
+import type React from "react";
 /** Small moving drawings for Home, in the same style as the Nieuwe claim screen. */
-export const IllMunten = () => (
-  <svg className="hi hi-munten" viewBox="0 0 110 100" aria-hidden="true">
-    {[0, 1, 2, 3].map((i) => <ellipse key={i} className={`hi-munt m${i}`} cx="44" cy={80 - i * 11} rx="28" ry="9" fill={i % 2 ? "#C9A45C" : "#E9D5A1"} stroke="#9C7A35" strokeWidth="1.5" />)}
-    {[0, 1, 2].map((i) => <ellipse key={i} cx="80" cy={84 - i * 11} rx="22" ry="7" fill={i % 2 ? "#C9A45C" : "#E9D5A1"} stroke="#9C7A35" strokeWidth="1.5" />)}
-    <g className="hi-valt"><ellipse cx="44" cy="20" rx="28" ry="9" fill="#E9D5A1" stroke="#9C7A35" strokeWidth="1.5" /><text x="44" y="24" textAnchor="middle" fontSize="11" fontWeight="800" fill="#9C7A35">€</text></g>
+const Tegel = ({ id, children }: { id: string; children: React.ReactNode }) => (
+  <svg className="hi hi-tegel" viewBox="0 0 72 72" aria-hidden="true">
+    <defs>
+      <linearGradient id={`${id}-g`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#F3E3B6" /><stop offset=".55" stopColor="#D4B06A" /><stop offset="1" stopColor="#A9823D" /></linearGradient>
+      <linearGradient id={`${id}-l`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity=".55" /><stop offset=".5" stopColor="#fff" stopOpacity="0" /></linearGradient>
+      <clipPath id={`${id}-c`}><rect x="4" y="4" width="64" height="64" rx="18" /></clipPath>
+    </defs>
+    <rect x="4" y="4" width="64" height="64" rx="18" fill={`url(#${id}-g)`} />
+    <g clipPath={`url(#${id}-c)`}><rect x="4" y="4" width="64" height="34" fill={`url(#${id}-l)`} /><rect className="hi-glans" x="-40" y="-10" width="18" height="100" fill="#fff" opacity=".35" transform="rotate(20)" /></g>
+    <rect x="4.5" y="4.5" width="63" height="63" rx="17.5" fill="none" stroke="#FFF6DD" strokeOpacity=".7" />
+    <g fill="none" stroke="#3A2A0E" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">{children}</g>
   </svg>
 );
+/** Totaal geclaimd: euro with a rising line. */
+export const IllMunten = () => (
+  <Tegel id="tg-tot">
+    <path d="M18 54l10-10 7 6 17-17" /><path d="M45 33h7v7" />
+    <path d="M32 18.8a7.5 7.5 0 1 0 0 10.4" strokeWidth="2.6" /><path d="M18.5 22.5h9M18.5 26h9" strokeWidth="2.2" />
+  </Tegel>
+);
+/** Uitbesteed aan leveranciers: delivery van. */
 export const IllDoos = () => (
-  <svg className="hi hi-doos" viewBox="0 0 120 110" aria-hidden="true">
-    <ellipse className="hi-schaduw" cx="60" cy="102" rx="34" ry="5" fill="rgba(0,0,0,.3)" />
-    <g className="hi-zweef">
-      <path d="M20 40l40-18 40 18v44l-40 18-40-18z" fill="#C9A45C" /><path d="M20 40l40 18 40-18" fill="none" stroke="#9C7A35" strokeWidth="2" /><path d="M60 58v44" stroke="#9C7A35" strokeWidth="2" />
-      <path d="M20 40l40-18 40 18-40 18z" fill="#E9D5A1" /><path d="M40 31l40 18" stroke="#FBFAF6" strokeWidth="6" opacity=".7" />
-    </g>
-  </svg>
+  <Tegel id="tg-uit">
+    <path d="M16 26h24v20H16z" /><path d="M40 32h8l7 7v7H40" /><circle cx="24" cy="48" r="4" fill="#D4B06A" /><circle cx="48" cy="48" r="4" fill="#D4B06A" />
+    <path d="M22 33h10M22 38h6" strokeWidth="2.4" />
+  </Tegel>
 );
 export const IllKlok = () => (
   <svg className="hi hi-klok" viewBox="0 0 110 110" aria-hidden="true">

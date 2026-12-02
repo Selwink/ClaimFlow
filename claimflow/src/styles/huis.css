@@ -1890,3 +1890,12 @@ html[data-huis] .levkaart .levkaart-geld{margin-top:10px}
 .hl-kijk-kop{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px;border-bottom:1px solid rgba(20,22,40,.07)}.hl-kijk-kop b{flex:1;min-width:140px}
 .hl-kijk-kop .knop{text-decoration:none;display:inline-flex;align-items:center;gap:6px}
 .hl-kijk iframe{display:block;width:100%;height:min(80vh,1100px);border:0;background:#f4f4f6}
+
+/* ===== Home: strakke icoontegels in de totaalkaarten ===== */
+html[data-huis] .hd .hd-tt-ill .hd-tt-tek{width:72px;height:72px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))}
+.hi-glans{animation:hi-glans 5s ease-in-out infinite}
+@keyframes hi-glans{0%,60%{transform:rotate(20deg) translateX(0)}100%{transform:rotate(20deg) translateX(150px)}}
+@media(max-width:600px){html[data-huis] .hd .hd-tt-ill .hd-tt-tek{width:56px;height:56px;top:16px;left:16px}html[data-huis] .hd .hd-tt-ill{padding-top:84px !important}}
+
+/* ===== Home: Uitbesteed-kaart in diep wijnrood in plaats van zwart ===== */
+html[data-huis] body .hd .hd-tt.hd-tt-uit{background:radial-gradient(120% 140% at 100% 0%,rgba(255,140,120,.3),transparent 55%),linear-gradient(160deg,#9E1B1F,#5E0E12) !important;border:1.5px solid rgba(255,200,180,.6) !important}
