@@ -1726,3 +1726,10 @@ html[data-huis] body .pagina .paginakop h1 em.sier.sier,html[data-huis] body .pa
 .od-st{font-style:normal;font-size:.7rem;font-weight:800;border-radius:999px;padding:3px 8px;align-self:center;text-transform:capitalize;background:#F0F0F2}
 .od-ingediend{background:#E6F2F5;color:#0D6F82}.od-gehonoreerd{background:#EEF7F1;color:#1E7A46}.od-afgewezen{background:#FDECEA;color:#B8231B}
 @media (max-width:700px){.od-top{grid-template-columns:1fr 1fr}.od-top-k:first-child{grid-column:1/-1}.od-rij{grid-template-columns:minmax(0,1fr) auto auto}.od-balk{grid-column:1/-1;grid-row:2}}
+
+/* ---------- Desktop: page content as wide as the top bar ---------- */
+@media (min-width:1024px){
+  html[data-huis] body .pagina,html[data-huis] body .detail-raster,html[data-huis] body .detail-kop-binnen{max-width:min(1350px,calc(100vw - 80px)) !important;padding-left:0 !important;padding-right:0 !important}
+  html[data-huis] body .pagina.pagina-smal{max-width:min(1350px,calc(100vw - 80px)) !important}
+  html[data-huis] body .bord-kolommen,html[data-huis] body .bord{grid-auto-columns:minmax(0,1fr)}
+}
