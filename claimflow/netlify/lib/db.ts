@@ -42,7 +42,9 @@ export const PUSH = "_push:";
 export const BON = "_bon:";
 /** Stock data from Medux, shared with the team: "_voorraad:inst" (min/max settings) and "_voorraad:mut" (usage summary). */
 export const VOORRAAD = "_voorraad:";
-const GEEN_BIJLAGEN = `id=not.like.${q(`${FOTO}*`)}&id=not.like.${q(`${BON}*`)}&id=not.like.${q(`${BACKUP}*`)}&id=not.like.${q(`${GEBRUIKER}*`)}&id=not.like.${q(`${PUSH}*`)}&id=not.like.${q(`${VOORRAAD}*`)}`;
+/** Manuals (pdf), only for the owner of the app. */
+export const HANDLEIDING = "_handleiding:";
+const GEEN_BIJLAGEN = `id=not.like.${q(`${FOTO}*`)}&id=not.like.${q(`${BON}*`)}&id=not.like.${q(`${BACKUP}*`)}&id=not.like.${q(`${GEBRUIKER}*`)}&id=not.like.${q(`${PUSH}*`)}&id=not.like.${q(`${VOORRAAD}*`)}&id=not.like.${q(`${HANDLEIDING}*`)}`;
 
 const KOLOMMEN = ["id", "nummer", "onderdeel", "voorziening", "type", "frame", "storing", "inkoopnummer", "leverancier", "aankoop",
   "bouwjaar", "bedrag", "datum", "periode", "status", "locatie", "uitbesteed", "bijzonderheden", "notities", "bijgewerkt", "verwijderd"] as const;
@@ -193,6 +195,19 @@ export async function voorraadRijen(): Promise<Record<string, string>> {
 export async function bewaarVoorraadRij(soort: "inst" | "mut", inhoud: string, datum: string): Promise<void> {
   await bewaar([{ id: `${VOORRAAD}${soort}`, onderdeel: "voorraad", leverancier: "", status: "nieuw", locatie: "binnen", periode: "", bijgewerkt: datum, bijzonderheden: inhoud } as Claim]);
 }
+
+export async function handleidingen(): Promise<Array<{ id: string; titel: string; datum: string; grootte: number }>> {
+  const rows = await haal(`select=id,onderdeel,bijgewerkt,nummer&id=like.${q(`${HANDLEIDING}*`)}`);
+  return rows.map((x) => ({ id: String(x.id).slice(HANDLEIDING.length), titel: String(x.onderdeel || ""), datum: String(x.bijgewerkt || ""), grootte: Number(x.nummer) || 0 }));
+}
+export async function handleiding(id: string): Promise<string | null> {
+  const rows = await haal(`select=bijzonderheden&id=eq.${q(HANDLEIDING + id)}`);
+  return rows[0] ? String(rows[0].bijzonderheden || "") : null;
+}
+export async function bewaarHandleiding(id: string, titel: string, data: string): Promise<void> {
+  await bewaar([{ id: HANDLEIDING + id, onderdeel: titel, nummer: String(data.length), leverancier: "", status: "nieuw", locatie: "binnen", periode: "", bijgewerkt: new Date().toISOString(), bijzonderheden: data } as Claim]);
+}
+export const verwijderHandleiding = (id: string) => verwijder(HANDLEIDING + id);
 
 /** True when the old public key can still read the table, i.e. row level security is not switched on yet. */
 export async function tabelOpen(): Promise<boolean> {
