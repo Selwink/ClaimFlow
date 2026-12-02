@@ -1839,3 +1839,41 @@ html[data-huis] body .nc-kaart a,html[data-huis] body .nc-kaart .nc-kt > :last-c
 .mt-pm{text-align:right;white-space:nowrap;flex:none}.mt-pm b{display:block;font-size:1.05rem;letter-spacing:-.02em}.mt-pm small{display:block;font-size:.66rem;color:#A9853F;font-weight:800;text-transform:uppercase;letter-spacing:.04em}.mt-pm em{font-style:normal;font-size:.7rem;color:#6B6E7A}
 .mt-meer{margin:12px auto 0;display:flex}
 .vr-pil.vr-krap{background:#FFF1DE;color:#9A5B0B}
+
+/* ===== Better layouts: Rapportage, Leveranciers, Flow-bord ===== */
+.rp-held{border-radius:24px;padding:18px;color:#fff;margin-bottom:12px;background:radial-gradient(120% 140% at 100% 0%,rgba(201,164,92,.42),transparent 55%),linear-gradient(155deg,#2A2721,#121318 60%);border:1.5px solid rgba(233,205,140,.55);box-shadow:inset 0 70px 60px -60px rgba(255,255,255,.18),0 24px 40px -22px rgba(10,12,20,.6)}
+.rp-held-kop small{font-size:.68rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#E9D5A1}
+.rp-held-kop b{display:block;font-size:2.4rem;font-weight:800;letter-spacing:-.04em;line-height:1.1}
+.rp-held-kop span{font-size:.82rem;color:rgba(255,255,255,.72)}
+.rp-held-staven{display:flex;align-items:flex-end;gap:6px;height:140px;margin-top:16px;border-bottom:1px solid rgba(255,255,255,.14)}
+.rp-hs{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;position:relative}
+.rp-hs-staaf{display:flex;flex-direction:column;border-radius:5px 5px 0 0;overflow:hidden;min-height:0}
+.rp-hs-staaf i{display:block;min-height:0}
+.rp-hs span{position:absolute;bottom:-18px;left:0;right:0;text-align:center;font-size:.62rem;color:rgba(255,255,255,.55)}
+.rp-held .s-terug{background:#3FB2C6}.rp-held .s-open{background:#E9D5A1}.rp-held .s-af{background:#E0443F}
+.rp-held-leg{display:flex;gap:14px;font-size:.72rem;color:rgba(255,255,255,.75);margin-top:26px}.rp-held-leg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
+.rp-drie,.lv-top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.rp-m,.lv-k{border-radius:18px;padding:12px 14px;color:#fff;display:flex;flex-direction:column;box-shadow:inset 0 50px 40px -40px rgba(255,255,255,.2),0 14px 24px -16px rgba(0,0,0,.5)}
+.rp-m small,.lv-k small{font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.rp-m b,.lv-k b{font-size:1.35rem;letter-spacing:-.03em;line-height:1.15}.rp-m span{font-size:.72rem;opacity:.8}
+.rp-m.pet,.lv-k.pet{background:linear-gradient(155deg,#16879D,#0A4F5E);border:1.5px solid rgba(190,240,248,.5)}
+.rp-m.bor,.lv-k.bor{background:linear-gradient(150deg,#B3242A,#6E1015);border:1.5px solid rgba(255,200,180,.5)}
+.rp-m.gr,.lv-k.gr{background:linear-gradient(150deg,#2E9A5E,#17603A);border:1.5px solid rgba(180,240,200,.5)}
+/* Leveranciers cards */
+.lv-balk{display:flex;height:9px;border-radius:6px;background:#F1EEE6;overflow:hidden;margin:12px 0 7px}
+.lv-balk i{display:block;height:100%}.lv-balk .g{background:#1E9A5A}.lv-balk .o{background:#E9D5A1}.lv-balk .a{background:#E0443F}
+.lv-onder{display:flex;justify-content:space-between;gap:8px;font-size:.74rem;color:#6B6E7A;flex-wrap:wrap}
+html[data-huis] .levkaart .levkaart-geld{margin-top:10px}
+/* Flow-bord: status tabs on phone */
+.bord-tabs{display:none}
+@media (max-width:700px){
+  .bord-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 12px;padding-bottom:2px}
+  .bord-tabs button{flex:none;display:flex;align-items:center;gap:6px;border-radius:999px;padding:8px 12px;font:800 .82rem "Plus Jakarta Sans",sans-serif;background:rgba(255,255,255,.8);border:1px solid #fff;color:#16171D;cursor:pointer}
+  .bord-tabs button i{font-style:normal;font-size:.68rem;background:rgba(20,22,40,.08);border-radius:999px;padding:1px 7px}
+  .bord-tabs button.aan{background:#121318;color:#fff}.bord-tabs button.aan i{background:rgba(233,213,161,.25);color:#F3DFA8}
+  html body .bord{display:block !important;overflow:visible !important}
+  html body .bord .bord-kol{display:none !important;width:auto !important;min-width:0 !important}
+  html body .bord .bord-kol.mob-aan{display:block !important}
+  html body .bord-kop p{display:none}
+}
+@media (max-width:600px){.rp-held-kop b{font-size:2rem}.rp-held-staven{height:110px;gap:4px}.rp-m b,.lv-k b{font-size:1.1rem}}
