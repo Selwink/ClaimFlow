@@ -9,8 +9,8 @@ import { Mutaties } from "./Mutaties";
 import { laadMutaties, bewaarVoorraad, laadVoorraad, leesVoorraad, type Voorraad as VoorraadT, type VoorraadArtikel } from "../lib/voorraad";
 
 type Filter = "alle" | "niet" | "herg";
-const letters = (s: string) => { const w = s.replace(/\b(b\.?v|n\.?v|bv|nv)\b\.?/gi, "").replace(/\b(nederland|medical|group)\b/gi, "").replace(/[^A-Za-z0-9 &-]/g, " ").trim().split(/[\s-]+/).filter(Boolean); return (w.length > 1 ? w[0][0] + w[1][0] : (w[0] || "?").slice(0, 2)).toUpperCase(); };
-const kleur = (s: string) => ["#0D6F82", "#9E1B1F", "#3E4A66", "#2E7D57", "#7A5E2A", "#5A3E8E"][[...s].reduce((a, c) => a + c.charCodeAt(0), 0) % 6];
+export const letters = (s: string) => { const w = s.replace(/\b(b\.?v|n\.?v|bv|nv)\b\.?/gi, "").replace(/\b(nederland|medical|group)\b/gi, "").replace(/[^A-Za-z0-9 &-]/g, " ").trim().split(/[\s-]+/).filter(Boolean); return (w.length > 1 ? w[0][0] + w[1][0] : (w[0] || "?").slice(0, 2)).toUpperCase(); };
+export const kleur = (s: string) => ["#0D6F82", "#9E1B1F", "#3E4A66", "#2E7D57", "#7A5E2A", "#5A3E8E"][[...s].reduce((a, c) => a + c.charCodeAt(0), 0) % 6];
 
 /** Stock: the Medux "Mijn voorraadinstellingen" export, read in on this device. */
 export function Voorraad() {
