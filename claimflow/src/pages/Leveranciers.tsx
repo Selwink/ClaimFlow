@@ -1,30 +1,18 @@
 import { Link, useParams } from "react-router-dom";
 import { useMemo } from "react";
 import { useStore } from "../state/Store";
-import { levKleur, levLetters, overTermijn, perLeverancier } from "../lib/claims";
+import { levKleur, levLetters, overTermijn, perLeverancier, statusVan } from "../lib/claims";
 import { euroKort, meervoud } from "../lib/format";
 import { ClaimKaarten, ClaimTabel, sorteer } from "../components/ClaimLijst";
 import { Icon } from "../components/Icon";
-import { Kpi, Leeg, PaginaKop, Voortgang } from "../components/ui";
+import { Kpi, Leeg, PaginaKop } from "../components/ui";
 import { useBreed } from "../lib/useBreed";
 import { logoVan } from "../lib/levlogo";
-import { claimMaand } from "../lib/team";
-import { som } from "../lib/claims";
 
 export const LevAvatar = ({ naam, groot }: { naam: string; groot?: boolean }) => (
   groot && logoVan(naam) ? <span className={`levavatar levavatar-logo${groot ? " levavatar-groot" : ""}`} aria-hidden="true"><img src={logoVan(naam)!} alt="" /></span>
     : <span className={`levavatar${groot ? " levavatar-groot" : ""}`} style={{ background: levKleur(naam) }} aria-hidden="true">{levLetters(naam)}</span>
 );
-
-/** Six small bars: what was claimed at this supplier per month. */
-function LevGrafiek({ waarden, kleur }: { waarden: number[]; kleur: string }) {
-  const max = Math.max(1, ...waarden);
-  return (
-    <svg className="levgrafiek" viewBox="0 0 120 36" preserveAspectRatio="none" aria-hidden="true">
-      {waarden.map((v, i) => <rect key={i} x={i * 20 + 3} y={34 - (v / max) * 30} width="14" height={Math.max(2, (v / max) * 30)} rx="3" fill={kleur} opacity={i === waarden.length - 1 ? 1 : .55} style={{ animationDelay: `${i * 70}ms` }} />)}
-    </svg>
-  );
-}
 
 export function Leveranciers() {
   const { actief, inst } = useStore();
@@ -39,31 +27,32 @@ export function Leveranciers() {
     }
     return m;
   }, [stats, actief, inst.dagen]);
-  const maanden = useMemo(() => {
-    const nu = new Date(); const ks = Array.from({ length: 6 }, (_, i) => { const x = new Date(nu.getFullYear(), nu.getMonth() - 5 + i, 1); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}`; });
-    const m = new Map<string, number[]>();
-    for (const c of actief) { const n = (c.leverancier || "").trim() || "Zonder leverancier"; const k = ks.indexOf(claimMaand(c)); if (k < 0) continue; const r = m.get(n) || [0, 0, 0, 0, 0, 0]; r[k] += som([c]); m.set(n, r); }
-    return m;
-  }, [actief]);
+  const bedragNaar = (st: string) => { const m = new Map<string, number>(); for (const c of actief) if (statusVan(c) === st) { const n = (c.leverancier || "").trim() || "Zonder leverancier"; m.set(n, (m.get(n) || 0) + (Number(c.bedrag) || 0)); } return m; };
+  const betaald = useMemo(() => bedragNaar("gehonoreerd"), [actief]); // eslint-disable-line react-hooks/exhaustive-deps
+  const afgewezen = useMemo(() => bedragNaar("afgewezen"), [actief]); // eslint-disable-line react-hooks/exhaustive-deps
+  const pct = (a: number, t: number) => (t ? Math.round((a / t) * 100) : 0);
+  const gesorteerd = [...stats].sort((a, b) => b.totaal - a.totaal);
+  const doorl = stats.map((x) => x.doorloop).filter((d): d is number => d != null);
+  const gehT = stats.reduce((t, x) => t + x.gehN, 0), beoT = stats.reduce((t, x) => t + x.gehN + x.afgN, 0), openT = stats.reduce((t, x) => t + x.open, 0);
   return (
     <div className="pagina">
       <PaginaKop boven={meervoud(stats.length, "leverancier", "leveranciers")} titel="Leveranciers" />
+      {stats.length > 0 && <section className="lv-top">
+        <div className="lv-k pet"><small>Gem. besluit</small><b>{doorl.length ? `${Math.round(doorl.reduce((x, y) => x + y, 0) / doorl.length)} dagen` : "—"}</b></div>
+        <div className="lv-k gr"><small>Honorering</small><b>{beoT ? `${Math.round((gehT / beoT) * 100)}%` : "—"}</b></div>
+        <div className="lv-k bor"><small>Open</small><b>{euroKort(openT)}</b></div>
+      </section>}
       {stats.length === 0 ? <Leeg titel="Nog geen leveranciers" /> : (
         <div className="levraster">
-          {stats.map((s) => {
-            const beoordeeld = s.gehN + s.afgN;
+          {gesorteerd.map((s) => {
             return (
               <Link key={s.naam} to={`/leveranciers/${encodeURIComponent(s.naam)}`} className="levkaart">
                 <div className="levkaart-kop"><LevAvatar naam={s.naam} /><span className="levkaart-naam"><b>{s.naam}</b>{scores.get(s.naam) != null && <span className={`lev-score ${scores.get(s.naam)! >= 80 ? "goed" : scores.get(s.naam)! >= 60 ? "mid" : "laag"}`} title="Score: honorering en claims op tijd">● score {scores.get(s.naam)}</span>}</span><Icon naam="verder" maat={18} /></div>
                 <div className="levkaart-geld"><span>Totaal</span><b>{euroKort(s.totaal)}</b><small className={s.open ? "t-rood" : undefined}>{euroKort(s.open)} open</small></div>
-                <LevGrafiek waarden={maanden.get(s.naam) || [0, 0, 0, 0, 0, 0]} kleur={levKleur(s.naam)} />
-                <Voortgang deel={s.totaal ? (s.totaal - s.open) / s.totaal : 0} licht label={`${s.naam}: afgehandeld deel`} />
-                <dl className="levkaart-cijfers">
-                  <div><dt>Claims</dt><dd>{s.n}</dd></div>
-                  <div><dt>Open</dt><dd>{s.openN}</dd></div>
-                  <div><dt>Honorering</dt><dd>{beoordeeld ? `${Math.round((s.gehN / beoordeeld) * 100)}%` : "—"}</dd></div>
-                  <div><dt>Doorloop</dt><dd>{s.doorloop != null ? `${s.doorloop} d` : "—"}</dd></div>
-                </dl>
+                <div className="lv-balk" aria-label={`Betaald ${pct(betaald.get(s.naam) || 0, s.totaal)}%, open ${pct(s.open, s.totaal)}%`}>
+                  <i className="g" style={{ width: `${pct(betaald.get(s.naam) || 0, s.totaal)}%` }} /><i className="o" style={{ width: `${pct(s.open, s.totaal)}%` }} /><i className="a" style={{ width: `${pct(afgewezen.get(s.naam) || 0, s.totaal)}%` }} />
+                </div>
+                <div className="lv-onder"><span>{meervoud(s.n, "claim", "claims")}{s.doorloop != null ? ` · gem. ${s.doorloop} d` : ""}</span><span>{pct(betaald.get(s.naam) || 0, s.totaal)}% betaald · {pct(s.open, s.totaal)}% open</span></div>
               </Link>
             );
           })}

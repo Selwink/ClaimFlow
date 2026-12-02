@@ -24,6 +24,7 @@ export function Bord() {
   const [sleepId, setSleepId] = useState<string | null>(null);
   const [over, setOver] = useState<Status | null>(null);
   const [feest, setFeest] = useState(0);
+  const [tab, setTab] = useState<Status>("ingediend");
 
   const per = useMemo(() => {
     const m = new Map<Status, Claim[]>(KOLOMMEN.map((k) => [k.id, []]));
@@ -58,12 +59,15 @@ export function Bord() {
         </div>
         {magBewerken && <Link to="/nieuw" className="knop knop-rood"><Icon naam="plus" maat={18} /> LGAR inlezen</Link>}
       </header>
+      <nav className="bord-tabs" aria-label="Status kiezen">
+        {KOLOMMEN.map((k) => <button key={k.id} type="button" className={tab === k.id ? "aan" : ""} aria-pressed={tab === k.id} onClick={() => setTab(k.id)}>{k.naam}<i>{(per.get(k.id) || []).length}</i></button>)}
+      </nav>
       <div className="bord">
         {KOLOMMEN.map((k) => {
           const alle = per.get(k.id) || [];
           const lijst = k.id === "gehonoreerd" || k.id === "afgewezen" ? alle.slice(0, MAX_KLAAR) : alle;
           return (
-            <section key={k.id} className={`bord-kol${over === k.id ? " over" : ""}${k.id === "afgewezen" ? " bord-kol-stil" : ""}`} style={{ ["--kk" as string]: k.kleur }}
+            <section key={k.id} className={`bord-kol${tab === k.id ? " mob-aan" : ""}${over === k.id ? " over" : ""}${k.id === "afgewezen" ? " bord-kol-stil" : ""}`} style={{ ["--kk" as string]: k.kleur }}
               aria-label={`${k.naam}: ${alle.length} claims`}
               onDragOver={magBewerken ? (e) => { e.preventDefault(); e.dataTransfer.dropEffect = "move"; setOver(k.id); } : undefined}
               onDragLeave={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setOver(null); }}
