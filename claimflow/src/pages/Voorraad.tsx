@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from "react";
 import { Icon } from "../components/Icon";
 import { Leeg, PaginaKop } from "../components/ui";
 import { useToast } from "../state/Toast";
+import { Mutaties } from "./Mutaties";
 import { bewaarVoorraad, laadVoorraad, leesVoorraad, type Voorraad as VoorraadT, type VoorraadArtikel } from "../lib/voorraad";
 
 type Filter = "alle" | "niet" | "herg";
@@ -16,6 +17,7 @@ export function Voorraad() {
   const [filter, setFilter] = useState<Filter>("alle");
   const [lev, setLev] = useState("");
   const [open, setOpen] = useState<string | null>(null);
+  const [tab, setTab] = useState<"inst" | "mut">("inst");
   const kies = useRef<HTMLInputElement>(null);
 
   const leesIn = async (f?: File) => {
@@ -42,9 +44,16 @@ export function Voorraad() {
 
   const invoer = <input ref={kies} type="file" accept=".csv,text/csv" hidden onChange={(e) => { void leesIn(e.target.files?.[0]); e.target.value = ""; }} />;
 
+  const tabs = (
+    <nav className="wp-tabs vr-tabs" aria-label="Voorraden">
+      <button type="button" className={tab === "inst" ? "aan" : ""} onClick={() => setTab("inst")}>Min / max</button>
+      <button type="button" className={tab === "mut" ? "aan" : ""} onClick={() => setTab("mut")}>Mutaties</button>
+    </nav>
+  );
+  if (tab === "mut") return (<div className="pagina vr"><PaginaKop boven="Onderdelen" titel="Voorraden" />{tabs}<Mutaties /></div>);
   if (!v) return (
     <div className="pagina vr">
-      <PaginaKop boven="Onderdelen" titel="Voorraden" />
+      <PaginaKop boven="Onderdelen" titel="Voorraden" />{tabs}
       <section className="vr-leeg">
         <span className="vr-leeg-ic"><Icon naam="upload" maat={28} /></span>
         <h2>Lees je voorraad in</h2>
@@ -62,6 +71,7 @@ export function Voorraad() {
         <button type="button" className="knop knop-zacht" onClick={() => kies.current?.click()}><Icon naam="vernieuw" maat={16} /> Nieuwe export</button>
       </PaginaKop>
       {invoer}
+      {tabs}
       <section className="vr-kpi">
         <button type="button" className={filter === "alle" ? "aan" : ""} onClick={() => setFilter("alle")}><small>Artikelen</small><b>{a.length}</b><span>{leveranciers.length} leveranciers</span></button>
         <button type="button" className={`vr-rood${filter === "niet" ? " aan" : ""}`} onClick={() => setFilter(filter === "niet" ? "alle" : "niet")}><small>Niet leverbaar</small><b>{niet}</b><span>tik om te tonen</span></button>
