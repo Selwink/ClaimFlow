@@ -2008,3 +2008,8 @@ html[data-huis] .actiebalk{border-radius:18px !important;border:1px solid rgba(2
 /* leverancier: logo was piepklein in het vierkantje */
 html[data-huis] .levavatar-logo.levavatar-groot{width:auto !important;min-width:56px;max-width:150px;padding:8px 12px !important;background:#1E2030 !important}
 html[data-huis] .levavatar-logo.levavatar-groot img{width:auto !important;height:32px !important;max-width:126px;object-fit:contain}
+
+/* Technical report: landscape sheet on screen and in print */
+img.wp-beeld.wp-liggend{max-width:1123px;aspect-ratio:auto}
+@page liggend{size:A4 landscape;margin:8mm}
+@media print{html.wp-printen img.wp-beeld.wp-liggend{page:liggend;max-height:192mm;width:100% !important}}
