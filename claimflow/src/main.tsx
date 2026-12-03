@@ -14,7 +14,9 @@ import "./styles/thema-eco.css";
 import "./styles/thema-medi.css";
 import "./styles/thema-prime.css";
 import "./styles/huis.css";
+import "./styles/premium.css";
 
+document.documentElement.dataset.premium = "1";
 zetKleur(leesKleur());
 startWeergave();
 
