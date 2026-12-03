@@ -173,3 +173,11 @@ html[data-premium][data-huis] body .mp .mp-kop .mp-wie :is(b,h2,strong){color:va
 html[data-premium][data-huis] body .mp .mp-kop select{background-color:#fff !important;border:1px solid rgba(20,24,39,.14) !important;color:var(--pm-ink) !important;-webkit-text-fill-color:var(--pm-ink) !important}
 html[data-premium][data-huis] body .mp .mp-knoppen :is(button,a){background:#fff !important;border:1px solid rgba(20,24,39,.14) !important;color:var(--pm-ink) !important;-webkit-text-fill-color:var(--pm-ink) !important}
 html[data-premium][data-huis] body .mp .mp-av{border-color:#fff !important;box-shadow:0 10px 24px -14px rgba(20,24,39,.4) !important}
+
+/* ===== Medipoint-stijl over alle pagina's: Fira Sans, rood cursief accent, ronde rode knoppen ===== */
+html[data-premium][data-huis] body,html[data-premium][data-huis] body :is(h1,h2,h3,h4,h5,p,a,b,strong,i,span,small,em,li,td,th,label,button,input,select,textarea,dd,dt,div,nav,section,article,header,footer){font-family:'Fira Sans',system-ui,sans-serif !important}
+html[data-premium][data-huis] body :is(.paginakop h1,.bord-kop h1){font-weight:800 !important;letter-spacing:-.02em !important}
+html[data-premium][data-huis] body :is(.paginakop h1 em.sier,.bord-kop h1 em){font-style:italic !important;background:linear-gradient(100deg,#D8342A,#9E1E17) !important;-webkit-background-clip:text !important;background-clip:text !important;color:transparent !important;-webkit-text-fill-color:transparent !important;padding-right:.08em !important}
+html[data-premium][data-huis] body :is(.knop-rood,.knop.knop-rood){border-radius:999px !important;background:linear-gradient(180deg,#E0392D,#B8231B) !important;box-shadow:0 10px 22px -12px rgba(184,35,27,.9),inset 0 1px 0 rgba(255,255,255,.25) !important;font-weight:700 !important}
+html[data-premium][data-huis] body :is(.knop,.knop-zacht,.knop-turk){border-radius:999px !important;font-weight:700 !important}
+html[data-premium][data-huis] body :is(.kaart,.tabelkader,.lv-kaart,.rp-kaart,.wp-balk){border-radius:18px !important}

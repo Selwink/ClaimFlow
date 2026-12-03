@@ -1,12 +1,12 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import type { Claim } from "../lib/types";
-import { STATUS_LABEL } from "../lib/types";
 import { useStore } from "../state/Store";
-import { afgehandeldOp, dagenOpen, doorlooptijd, isOpen, levKleur, levLetters, overTermijn, som, statusVan, titelVan } from "../lib/claims";
+import { afgehandeldOp, dagenOpen, doorlooptijd, isOpen, levLetters, overTermijn, som, statusVan, titelVan } from "../lib/claims";
 import { dezeMaand, euroKort } from "../lib/format";
+import "../styles/mphome.css";
 import { claimMaand, geclaimdDezeMaand } from "../lib/team";
-import { IllBon, IllBord, IllFabriek, IllKlok, IllZoek, PictoMaand, PictoTotaal, PictoUit } from "./HomeIll";
+import { IllKlok } from "./HomeIll";
 import { openPalet } from "./Palet";
 import { metRegel } from "../lib/claims";
 import { laterDatum, laterTekst, VAM_GEVRAAGD, werkbak, type Taak } from "../lib/werkbak";
@@ -64,8 +64,8 @@ export function NuDoen() {
 
 const DAGEN = ["zondag", "maandag", "dinsdag", "woensdag", "donderdag", "vrijdag", "zaterdag"];
 const heel = (n: number) => new Intl.NumberFormat("nl-NL", { maximumFractionDigits: 0 }).format(Math.round(n));
+
 const BLOEM = Array.from({ length: 12 }, (_, i) => [50 + 33 * Math.cos((i * Math.PI) / 6), 50 + 33 * Math.sin((i * Math.PI) / 6)]);
-const ST_KLEUR: Record<string, [string, string]> = { nieuw: ["#F7D4DB", "#7A1E2C"], ingediend: ["#F2B33D", "#3A2A04"], gehonoreerd: ["#55B8CC", "#062F38"], afgewezen: ["#D9DAE0", "#3A3C44"] };
 
 function Bloem({ children }: { children: React.ReactNode }) {
   return (
@@ -76,144 +76,76 @@ function Bloem({ children }: { children: React.ReactNode }) {
   );
 }
 
-/** Home in the Medipoint house style ("Huisstijl" appearance): white cards, colour stripe, flower badge, with 3D and scroll motion. */
+/* white line icons for the "Direct naar" tiles (drawn on the red tile) */
+const R = "#C8281F";
+const TEGEL_ICOON: Record<string, JSX.Element> = {
+  scan: <svg viewBox="0 0 90 62" fill="none" stroke="#fff" strokeWidth="3.4" strokeLinejoin="round" strokeLinecap="round"><rect x="20" y="6" width="40" height="50" rx="3" fill="#fff" stroke="none" /><path d="M28 18h24M28 26h24M28 34h14" stroke={R} /><path d="M4 14V6h10M86 14V6H76M4 48v8h10M86 48v8H76" /><path d="M10 31h70" /></svg>,
+  claims: <svg viewBox="0 0 90 62" fill="#fff"><rect x="8" y="8" width="10" height="10" rx="2" /><rect x="26" y="9" width="56" height="8" rx="4" /><rect x="8" y="26" width="10" height="10" rx="2" /><rect x="26" y="27" width="56" height="8" rx="4" /><rect x="8" y="44" width="10" height="10" rx="2" /><rect x="26" y="45" width="40" height="8" rx="4" /></svg>,
+  bord: <svg viewBox="0 0 90 62" fill="none" stroke="#fff" strokeWidth="3.4" strokeLinejoin="round"><rect x="6" y="6" width="22" height="50" rx="3" /><rect x="34" y="6" width="22" height="34" rx="3" /><rect x="62" y="6" width="22" height="42" rx="3" /><path d="M11 16h12M11 24h12M39 16h12M67 16h12M67 24h12" strokeLinecap="round" /></svg>,
+  uit: <svg viewBox="0 0 90 62" fill="#fff"><path d="M30 8h54v38H30z" /><path d="M28 18H14l-10 12v16h24z" /><path d="M8 30l8-9h8v9z" fill={R} /><path d="M40 46l10-38h8L48 46z" fill={R} /><circle cx="20" cy="50" r="8" stroke={R} strokeWidth="3" /><circle cx="70" cy="50" r="8" stroke={R} strokeWidth="3" /></svg>,
+  lev: <svg viewBox="0 0 90 62" fill="none" stroke="#fff" strokeWidth="3.4" strokeLinejoin="round" strokeLinecap="round"><path d="M10 56V22l16-10v44M26 56V14l18 10v32M44 56V30l18-10v36M62 56V24l18 8v24" /><path d="M4 56h82" /></svg>,
+  form: <svg viewBox="0 0 90 62" fill="none" stroke="#fff" strokeWidth="3.4" strokeLinejoin="round"><rect x="26" y="4" width="38" height="16" rx="2" /><rect x="12" y="20" width="66" height="26" rx="4" fill="#fff" /><rect x="26" y="36" width="38" height="22" rx="2" fill={R} /><path d="M33 44h24M33 51h16" strokeLinecap="round" /></svg>,
+  rap: <svg viewBox="0 0 90 62" fill="#fff"><rect x="10" y="34" width="12" height="22" rx="2" /><rect x="30" y="22" width="12" height="34" rx="2" /><rect x="50" y="28" width="12" height="28" rx="2" /><rect x="70" y="8" width="12" height="48" rx="2" /></svg>,
+  zoek: <svg viewBox="0 0 90 62" fill="none" stroke="#fff" strokeWidth="3.6" strokeLinecap="round"><circle cx="40" cy="28" r="18" /><path d="M54 42l14 14" /></svg>,
+  plus: <svg viewBox="0 0 90 62" fill="none" stroke="#fff" strokeWidth="3.6" strokeLinecap="round"><rect x="22" y="4" width="46" height="54" rx="6" /><path d="M45 19v24M33 31h24" /></svg>,
+  klok: <svg viewBox="0 0 90 62" fill="none" stroke="#fff" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round"><circle cx="45" cy="31" r="25" /><path d="M45 16v15l10 7" /></svg>,
+};
+
+/** Home in the Medipoint style with a premium finish: last claim, greeting, two banners, red "Direct naar" tiles, totals. */
 export function HuisDash() {
   const { actief, inst, naam, magBewerken } = useStore();
-  const wortel = useRef<HTMLElement>(null);
   const d = useMemo(() => {
     const jaar = dezeMaand().slice(0, 4);
-    const nu = Date.now(), week = 7 * 86400000;
     const open = actief.filter((c) => isOpen(c) && !c.uitbesteed);
-    const scans = actief.filter((c) => (c.notities || []).some((n) => n.t.startsWith("Claim vastgelegd uit") && nu - Date.parse(n.d) < week)).length;
     const ingediend = actief.filter((c) => statusVan(c) === "ingediend" && !c.uitbesteed);
-    const terug = som(actief.filter((c) => statusVan(c) === "gehonoreerd" && !c.uitbesteed && (afgehandeldOp(c) || claimMaand(c)).slice(0, 4) === jaar));
-    const geh = actief.filter((c) => statusVan(c) === "gehonoreerd").length, afg = actief.filter((c) => statusVan(c) === "afgewezen").length;
-    const doorl = actief.filter((c) => !c.uitbesteed).map(doorlooptijd).filter((x): x is number => x != null);
     const laat = actief.filter((c) => overTermijn(c, inst.dagen)).sort((a, b) => (dagenOpen(b)?.dagen ?? 0) - (dagenOpen(a)?.dagen ?? 0));
     const jaarVan = (c: Claim) => (claimMaand(c) || afgehandeldOp(c) || "").slice(0, 4);
     const ditJaar = actief.filter((c) => jaarVan(c) === jaar);
     const uitL = ditJaar.filter((c) => c.uitbesteed);
     const eigenSom = som(ditJaar.filter((c) => !c.uitbesteed)), uitSom = som(uitL);
+    const terug = som(actief.filter((c) => statusVan(c) === "gehonoreerd" && !c.uitbesteed && (afgehandeldOp(c) || claimMaand(c)).slice(0, 4) === jaar));
+    const doorl = actief.filter((c) => !c.uitbesteed).map(doorlooptijd).filter((x): x is number => x != null);
+    const doorloop = doorl.length ? Math.round(doorl.reduce((a, b) => a + b, 0) / doorl.length) : null;
+    const uitOpen = actief.filter((c) => c.uitbesteed && isOpen(c)).length;
     const partners = [...new Set(uitL.map((c) => (c.leverancier || "").trim()).filter(Boolean))].slice(0, 2);
-    // newest claims first: the day the claim was made (timeline), then its date, then the last change
     const gemaakt = (c: Claim) => (c.notities || []).find((n) => /^Claim (aangemaakt|vastgelegd)/.test(n.t))?.d?.slice(0, 10) || c.datum?.slice(0, 10) || (c.periode ? `${c.periode}-01` : "");
-    const laatste = [...actief].sort((a, b) => gemaakt(b).localeCompare(gemaakt(a)) || (b.bijgewerkt || "").localeCompare(a.bijgewerkt || "")).slice(0, 6)
-      .map((c) => ({ ...c, _gemaakt: gemaakt(c) }));
-    return {
-      open, scans, ingediend, terug, laat, laatste, n: actief.length, jaar, nJaar: ditJaar.length, eigenSom, uitSom, uitN: uitL.length, partners,
-      graad: geh + afg ? Math.round((geh / (geh + afg)) * 100) : null,
-      doorloop: doorl.length ? Math.round(doorl.reduce((a, b) => a + b, 0) / doorl.length) : null,
-    };
+    const laatste = [...actief].sort((a, b) => gemaakt(b).localeCompare(gemaakt(a)) || (b.bijgewerkt || "").localeCompare(a.bijgewerkt || ""))[0];
+    return { jaar, terug, doorloop, open, ingediend, laat, eigenSom, uitSom, uitN: uitL.length, uitOpen, partners, n: actief.length, laatste, laatsteOp: laatste ? gemaakt(laatste) : "" };
   }, [actief, inst.dagen]);
   const gm = geclaimdDezeMaand(actief);
   const uur = new Date().getHours(), groet = uur < 6 ? "Goedenacht" : uur < 12 ? "Goedemorgen" : uur < 18 ? "Goedemiddag" : "Goedenavond";
   const vandaag = new Date(), voornaam = (naam || "").split(" ")[0];
   const eerst: Claim | undefined = d.laat[0];
-  const dg = (c: Claim) => dagenOpen(c)?.dagen ?? null;
-
-  // motion: entrance, count-up, scroll-linked 3D, mouse tilt and depth
-  useEffect(() => {
-    const el = wortel.current; if (!el) return;
-    const stil = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const tm: number[] = [];
-    el.querySelectorAll<HTMLElement>(".hd-in").forEach((x, i) => tm.push(window.setTimeout(() => x.classList.add("aan"), stil ? 0 : 80 + i * 90)));
-    el.querySelectorAll<HTMLElement>("[data-tel]").forEach((b) => {
-      const n = Number(b.dataset.tel), voor = b.dataset.voor || "", na = b.dataset.na || "";
-      if (stil || !n) { b.textContent = voor + heel(n) + na; return; }
-      const t0 = performance.now();
-      const stap = (nu: number) => { const p = Math.min(1, (nu - t0) / 1400), e = 1 - Math.pow(1 - p, 4); b.textContent = voor + heel(n * e) + na; if (p < 1) requestAnimationFrame(stap); };
-      requestAnimationFrame(stap);
-    });
-    const ringen = [...el.querySelectorAll<HTMLElement>(".hd-ring")];
-    const io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; const t = e.target as HTMLElement;
-      t.classList.add("aan"); t.querySelectorAll<HTMLElement>(".hd-ring").forEach((r) => r.style.setProperty("--p", r.dataset.p || "0%")); io.unobserve(t); }), { threshold: .2 });
-    el.querySelectorAll(".hd-reis,.hd-ban,.hd-lijst").forEach((x) => io.observe(x));
-    ringen.forEach((r) => r.style.setProperty("--p", "0%"));
-    const scrollEls = [...el.querySelectorAll<HTMLElement>("[data-s]")];
-    let raf = 0;
-    const tik = () => {
-      raf = 0; const H = innerHeight;
-      scrollEls.forEach((x) => { const r = x.getBoundingClientRect();
-        const p = x.dataset.s === "uit" ? Math.min(0, Math.max(-1, (r.top - 120) / H * 1.6)) : Math.max(-1, Math.min(1, (r.top + Math.min(r.height * .15, 120) - H * .9) / (H * .35)));
-        x.style.setProperty("--sp", (stil ? 0 : p).toFixed(3)); });
-    };
-    const opScroll = () => { if (!raf) raf = requestAnimationFrame(tik); };
-    addEventListener("scroll", opScroll, { passive: true }); addEventListener("resize", opScroll); tik();
-    // tilt and depth (mouse only)
-    const kantel = [...el.querySelectorAll<HTMLElement>(".hd-kaart,.hd-ban")];
-    const af: Array<() => void> = [];
-    kantel.forEach((k) => {
-      const lagen = [...k.querySelectorAll<SVGGElement>(".hd-px")];
-      const mv = (e: PointerEvent) => { if (e.pointerType !== "mouse" || stil) return; const r = k.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-        k.classList.add("kant"); k.style.setProperty("--rx", `${-y * 5}deg`); k.style.setProperty("--ry", `${x * 6}deg`);
-        k.style.setProperty("--mx", `${(x + .5) * 100}%`); k.style.setProperty("--my", `${(y + .5) * 100}%`);
-        lagen.forEach((l, i) => { l.style.setProperty("--lx", `${-x * (i + 1) * 7}px`); l.style.setProperty("--ly", `${-y * (i + 1) * 4}px`); }); };
-      const lv = () => { k.classList.remove("kant"); k.style.setProperty("--rx", "0deg"); k.style.setProperty("--ry", "0deg"); lagen.forEach((l) => { l.style.setProperty("--lx", "0px"); l.style.setProperty("--ly", "0px"); }); };
-      k.addEventListener("pointermove", mv); k.addEventListener("pointerleave", lv);
-      af.push(() => { k.removeEventListener("pointermove", mv); k.removeEventListener("pointerleave", lv); });
-    });
-    return () => { tm.forEach(clearTimeout); io.disconnect(); removeEventListener("scroll", opScroll); removeEventListener("resize", opScroll); if (raf) cancelAnimationFrame(raf); af.forEach((f) => f()); };
-  }, [d]);
+  const dg = eerst ? dagenOpen(eerst)?.dagen ?? 0 : 0;
+  const tegels: Array<{ to?: string; klik?: () => void; ic: string; t: string; n?: number }> = [
+    magBewerken ? { to: "/nieuw?bron=camera", ic: "scan", t: "LGAR scannen" } : { klik: openPalet, ic: "zoek", t: "Zoeken" },
+    { to: "/claims", ic: "claims", t: "Claims", n: d.open.length },
+    { to: "/bord", ic: "bord", t: "Flow-bord" },
+    { to: "/uitbesteed", ic: "uit", t: "Uitbesteed", n: d.uitOpen },
+    { to: "/leveranciers", ic: "lev", t: "Leveranciers" },
+    { to: "/formulieren", ic: "form", t: "Formulieren" },
+    { to: "/rapportage", ic: "rap", t: "Rapportage" },
+    magBewerken ? { to: "/nieuw", ic: "plus", t: "Nieuwe claim" } : { to: "/rapport", ic: "klok", t: "Maandrapport" },
+  ];
 
   return (
-    <section className="hd" ref={wortel} aria-label="Overzicht">
-      {d.laatste[0] && (() => {
-        const c = d.laatste[0] as Claim & { _gemaakt?: string };
-        return (
-          <Link to={`/claims/${c.id}`} className="hd-laatst" aria-label={`Laatst geclaimd: ${titelVan(c)}`}>
-            <span className="hd-laatst-lab"><i aria-hidden="true" />Laatst geclaimd</span>
-            <span className="hd-lv" style={{ background: levKleur(c.leverancier) }} aria-hidden="true">{levLetters(c.leverancier)}</span>
-            <span className="hd-laatst-t"><b>{titelVan(c)}</b><small>{[c.leverancier, c._gemaakt ? wanneerGeclaimd(c._gemaakt) : ""].filter(Boolean).join(" · ")}</small></span>
-            <b className="hd-laatst-bd">{c.bedrag ? `€ ${heel(Number(c.bedrag))}` : "—"}</b>
-            <span className="hd-laatst-pijl" aria-hidden="true" />
-          </Link>
-        );
-      })()}
-      <div className="hd-groet hd-in" data-s="uit">
-        <div>
-          <span className="hd-ey">{DAGEN[vandaag.getDay()]} {vandaag.toLocaleDateString("nl-NL", { day: "numeric", month: "long" })} · {inst.vestiging || "Vestiging Meppel"}</span>
-          <h1>{groet}{voornaam ? <>, <em>{voornaam}.</em></> : "."}</h1>
-        </div>
-        <div className="hd-snel">
-          <Link to="/claims"><small>Open</small><b data-tel={d.open.length}>{d.open.length}</b></Link>
-          <Link to="/claims"><small>Onderweg</small><b className="hd-goud" data-tel={som(d.ingediend)} data-voor="€ ">€ {heel(som(d.ingediend))}</b></Link>
-          <Link to="/leveranciers"><small>Honorering</small><b className="hd-goud" data-tel={d.graad ?? 0} data-na="%">{d.graad ?? 0}%</b></Link>
-        </div>
-      </div>
-
-      <Link to="/rapportage" className="hd-maand hd-in" data-s="uit">
-        <span className="mp3-plek mp3-maand"><PictoMaand /></span>
-        <span className="hd-maand-t"><small>Deze maand geclaimd · {new Date().toLocaleDateString("nl-NL", { month: "long" })}</small>
-          <b>{euroKort(gm.bedrag)}</b><em>{gm.aantal} {gm.aantal === 1 ? "claim" : "claims"}{gm.uitbesteed ? ` · waarvan ${euroKort(gm.uitbesteed)} uitbesteed` : ""}</em></span>
-        {inst.maanddoel > 0 && <span className="hd-maand-doel"><span className="hd-maand-balk"><i style={{ width: `${Math.min(100, (gm.bedrag / inst.maanddoel) * 100)}%` }} /></span>
-          <small>{Math.min(100, Math.round((gm.bedrag / inst.maanddoel) * 100))}% van het maanddoel {euroKort(inst.maanddoel)}</small></span>}
-      </Link>
-
-      <div className="hd-tot hd-in" data-s="uit">
-        <Link to="/rapportage" className="hd-tt hd-tt-tot hd-tt-ill"><span className="hd-tt-tek mp3-plek"><PictoTotaal /></span>
-          <span className="hd-ey">Totaal geclaimd · {d.jaar}</span>
-          <b className="hd-groot" data-tel={d.eigenSom + d.uitSom} data-voor="€ ">€ {heel(d.eigenSom + d.uitSom)}</b>
-          <span className="hd-split" aria-hidden="true"><i style={{ flex: d.eigenSom || 0.001 }} /><i style={{ flex: d.uitSom || 0.001 }} /></span>
-          <small><b>{d.nJaar}</b> {d.nJaar === 1 ? "claim" : "claims"} · eigen € {heel(d.eigenSom)} · uitbesteed € {heel(d.uitSom)}</small>
+    <section className="hd mh" aria-label="Overzicht">
+      {d.laatste && (
+        <Link to={`/claims/${d.laatste.id}`} className="mh-laatst" aria-label={`Laatst geclaimd: ${titelVan(d.laatste)}`}>
+          <small>Laatst geclaimd</small>
+          <span className="mh-lv" aria-hidden="true">{levLetters(d.laatste.leverancier)}</span>
+          <span className="mh-lt"><b>{titelVan(d.laatste)}</b><span>{[d.laatste.leverancier, d.laatsteOp ? wanneerGeclaimd(d.laatsteOp) : ""].filter(Boolean).join(" · ")}</span></span>
+          <span className="mh-bd">{d.laatste.bedrag ? `€ ${heel(Number(d.laatste.bedrag))}` : "—"}</span>
         </Link>
-        <Link to="/uitbesteed" className="hd-tt hd-tt-uit hd-tt-ill"><span className="hd-tt-tek mp3-plek"><PictoUit /></span>
-          <span className="hd-ey">Uitbesteed aan leveranciers · {d.jaar}</span>
-          <b className="hd-groot" data-tel={d.uitSom} data-voor="€ ">€ {heel(d.uitSom)}</b>
-          <small><b>{d.uitN}</b> {d.uitN === 1 ? "claim" : "claims"}{d.partners.length ? <span className="hd-partners"> · {d.partners.join(" & ")}</span> : ""} · {d.eigenSom + d.uitSom ? Math.round((d.uitSom / (d.eigenSom + d.uitSom)) * 100) : 0}% van het totaal</small>
-          <span className="hd-uitpil">Leverancier pakt dit zelf op</span>
-        </Link>
+      )}
+
+      <div className="mh-groet">
+        <p>{DAGEN[vandaag.getDay()]} {vandaag.toLocaleDateString("nl-NL", { day: "numeric", month: "long" })} · {inst.vestiging || "Vestiging Meppel"}</p>
+        <h1>{groet}{voornaam ? <>, <em>{voornaam}.</em></> : "."}</h1>
       </div>
 
-      <NuDoen />
-
-      <div className="hd-reis hd-in" data-s="uit" aria-label="De reis van je claims">
-        <div className="hd-stap ok"><i>✓</i><span><b>Scan</b><small>{d.scans} {d.scans === 1 ? "bon" : "bonnen"} deze week</small></span></div>
-        <div className="hd-stap ok"><i>✓</i><span><b>Ingediend</b><small>{d.ingediend.length} bij leveranciers</small></span></div>
-        <div className="hd-stap nu"><i>3</i><span><b>Geld terug</b><small>{euroKort(som(d.ingediend))} onderweg</small></span></div>
-      </div>
-
-      <div className="hd-raster">
-        <article className="hd-kaart hd-in" data-s="">
+      <div className="mh-grootvak">
+        <article className="hd-kaart hd-in aan mh-groot">
           <div className="hd-beeld" aria-hidden="true">
             <svg viewBox="0 0 600 300" preserveAspectRatio="xMidYMid slice">
               <rect width="600" height="300" fill="#EFE7DC" />
@@ -251,58 +183,56 @@ export function HuisDash() {
             </div>
           </div>
         </article>
+      </div>
 
-        <Link to={magBewerken ? "/nieuw?bron=camera" : "/claims"} className="hd-ban teal hd-in" data-s="">
-          <div className="hd-tx"><h3>Een LGAR-bon?<b>Scan hem.</b></h3><small>De velden vullen zichzelf in.</small><span className="hd-k">LGAR inlezen</span></div>
-          <div className="hd-pl" aria-hidden="true"><svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice"><rect width="300" height="220" fill="#EDE6DD" />
-            <g className="hd-bon"><rect x="95" y="24" width="130" height="170" rx="8" fill="#FBFAF6" stroke="#E2DED4" strokeWidth="2" /><text x="109" y="52" fontFamily="Fira Sans" fontWeight="800" fontSize="13" fill="#DA2F24">LGAR-bon</text>
-              <g fill="#DCD9CF"><rect x="109" y="68" width="100" height="7" rx="3" /><rect x="109" y="86" width="80" height="7" rx="3" /><rect x="109" y="104" width="95" height="7" rx="3" /><rect x="109" y="122" width="70" height="7" rx="3" /></g>
-              <text x="109" y="164" fontFamily="Fira Sans" fontWeight="800" fontSize="16" fill="#1B1B1F">€ 780,00</text><rect className="hd-scan" x="101" y="66" width="118" height="3" fill="#55B8CC" /></g></svg></div>
+      <div className="mh-banners">
+        <Link to={magBewerken ? "/nieuw?bron=camera" : "/claims"} className="mh-ban mh-teal">
+          <div className="mh-paneel">
+            <h2>Een LGAR-bon?<big>Scan hem.</big></h2>
+            <p>De velden vullen zichzelf in.</p>
+            <span className="mh-pil mh-pil-wit">LGAR inlezen</span>
+          </div>
+          <div className="mh-beeld mh-bonbeeld" aria-hidden="true"><svg viewBox="0 0 160 200"><g className="hd-bon"><rect x="15" y="10" width="130" height="176" rx="10" fill="#FBFAF6" stroke="#E2DED4" strokeWidth="2" /><text x="30" y="40" fontWeight="800" fontSize="14" fill="#C8281F">LGAR-bon</text>
+            <g fill="#DCD9CF"><rect x="30" y="56" width="100" height="7" rx="3" /><rect x="30" y="74" width="80" height="7" rx="3" /><rect x="30" y="92" width="95" height="7" rx="3" /><rect x="30" y="110" width="70" height="7" rx="3" /></g>
+            <text x="30" y="158" fontWeight="800" fontSize="18" fill="#151827">€ 780,00</text><rect className="hd-scan" x="22" y="54" width="116" height="3" fill="#55B8CC" /></g></svg></div>
         </Link>
-
         {eerst ? (
-          <Link to={`/claims/${eerst.id}`} className="hd-ban rood hd-in" data-s="">
-            <div className="hd-tx"><h3>Over termijn?</h3><small>{titelVan(eerst)} · {eerst.leverancier || "—"}<br />{(dg(eerst) ?? 0) - inst.dagen} dagen over de {inst.dagen}</small><span className="hd-k hd-k-link">Bekijk claim →</span></div>
-            <div className="hd-pl donker" aria-hidden="true"><svg viewBox="0 0 300 220"><rect width="300" height="220" fill="#2E2A2B" /><circle cx="150" cy="110" r="70" fill="none" stroke="rgba(255,255,255,.15)" strokeWidth="16" />
-              <circle className="hd-tring" cx="150" cy="110" r="70" fill="none" stroke="#F2B33D" strokeWidth="16" strokeDasharray="440" transform="rotate(-90 150 110)" />
-              <text x="150" y="122" textAnchor="middle" fontFamily="Fira Sans" fontWeight="900" fontSize="38" fill="#fff">{dg(eerst) ?? 0} d</text></svg></div>
+          <Link to={`/claims/${eerst.id}`} className="mh-ban mh-rood">
+            <div className="mh-paneel">
+              <h2>Nu doen?</h2>
+              <p>{titelVan(eerst)} staat {dg - inst.dagen} {dg - inst.dagen === 1 ? "dag" : "dagen"} over de termijn. Vraag het na bij VAM.</p>
+              <span className="mh-meld">Open de claim <span aria-hidden="true">→</span></span>
+            </div>
+            <div className="mh-beeld" aria-hidden="true"><div className="mh-kaartje"><small>{eerst.leverancier || "Leverancier"}{eerst.bedrag ? ` · € ${heel(Number(eerst.bedrag))}` : ""}</small><b>{titelVan(eerst)}</b><div className="mh-balk"><i /></div><em>{dg} van {inst.dagen} dagen</em></div></div>
           </Link>
         ) : (
-          <Link to="/rapportage" className="hd-ban navy hd-in" data-s="">
-            <div className="hd-tx"><h3>Alles op tijd.</h3><small>Geen claims over de termijn.<br />Deze maand {euroKort(gm.bedrag)} geclaimd.</small><span className="hd-k hd-k-link">Rapportage →</span></div>
-            <div className="hd-pl donker" aria-hidden="true"><svg viewBox="0 0 300 220"><rect width="300" height="220" fill="#2E2A2B" /><circle cx="150" cy="110" r="70" fill="none" stroke="rgba(255,255,255,.15)" strokeWidth="16" />
-              <circle className="hd-tring" cx="150" cy="110" r="70" fill="none" stroke="#55B8CC" strokeWidth="16" strokeDasharray="440" transform="rotate(-90 150 110)" />
-              <text x="150" y="124" textAnchor="middle" fontFamily="Fira Sans" fontWeight="900" fontSize="40" fill="#fff">✓</text></svg></div>
+          <Link to="/claims" className="mh-ban mh-rood">
+            <div className="mh-paneel">
+              <h2>Alles op tijd.</h2>
+              <p>Geen claims over de termijn van {inst.dagen} dagen.</p>
+              <span className="mh-meld">Bekijk de claims <span aria-hidden="true">→</span></span>
+            </div>
+            <div className="mh-beeld" aria-hidden="true"><div className="mh-kaartje"><small>Termijnen</small><b>Alles op schema</b><div className="mh-balk mh-balk-ok"><i /></div><em>{d.open.length} open {d.open.length === 1 ? "claim" : "claims"}</em></div></div>
           </Link>
         )}
-
-        <h4 className="hd-sk hd-in"><span className="hd-ey">Snel</span>Direct naar</h4>
-        <nav className="hd-direct hd-direct-ill" aria-label="Direct naar">
-          {magBewerken && <Link to="/nieuw" className="hd-in" data-s="" style={{ "--a": "linear-gradient(160deg,#E2453A,#B4241B)" } as CSSProperties}><IllBon /><span className="hd-dt">Nieuwe claim</span><span className="hd-pijl">→</span></Link>}
-          <Link to="/bord" className="hd-in" data-s="" style={{ "--a": "linear-gradient(160deg,#5DBFD2,#3A97AD)" } as CSSProperties}><IllBord /><span className="hd-dt">Flow-bord</span><span className="hd-pijl">→</span></Link>
-          <Link to="/leveranciers" className="hd-in" data-s="" style={{ "--a": "linear-gradient(160deg,#4D5874,#2C3449)" } as CSSProperties}><IllFabriek /><span className="hd-dt">Leveranciers</span><span className="hd-pijl">→</span></Link>
-          {!magBewerken && <button type="button" onClick={openPalet} className="hd-in" data-s="" style={{ "--a": "linear-gradient(160deg,#E2453A,#B4241B)" } as CSSProperties}><IllZoek /><span className="hd-dt">Zoeken</span><span className="hd-pijl">→</span></button>}
-        </nav>
-
-        <section className="hd-lijst hd-in" data-s="">
-          <div className="hd-lk"><b>Laatst geclaimd</b><Link to="/claims">Alle {d.n} →</Link></div>
-          <div className="hd-kol" aria-hidden="true"><span /><span>Claim</span><span>Termijn · status · bedrag</span></div>
-          {d.laatste.map((c) => {
-            const st = statusVan(c), te = overTermijn(c, inst.dagen), dagen = dg(c), open = isOpen(c);
-            const [bg, fg] = te ? ["#DA2F24", "#fff"] : ST_KLEUR[st] || ST_KLEUR.afgewezen;
-            const p = open && dagen != null ? Math.min(100, (dagen / inst.dagen) * 100) : 100;
-            const rk = te ? "#DA2F24" : !open ? "#55B8CC" : p > 80 ? "#F2B33D" : "#55B8CC";
-            return (
-              <Link key={c.id} to={`/claims/${c.id}`} className="hd-rij" data-s="">
-                <span className="hd-lv" style={{ background: levKleur(c.leverancier) }}>{levLetters(c.leverancier)}</span>
-                <span className="hd-rt"><b>{titelVan(c)}</b><small>{[(c as Claim & { _gemaakt?: string })._gemaakt ? wanneerGeclaimd((c as Claim & { _gemaakt?: string })._gemaakt!) : "", c.leverancier, open && dagen != null ? `${dagen} / ${inst.dagen} dagen` : c.uitbesteed ? "uitbesteed" : ""].filter(Boolean).join(" · ")}</small></span>
-                <span className="hd-rr"><span className="hd-ring" data-p={`${p}%`} style={{ ["--k" as string]: rk }} /><span className="hd-st" style={{ background: bg, color: fg }}>{te ? "Over termijn" : STATUS_LABEL[st]}</span><b className="hd-bd">{c.bedrag ? `€ ${heel(Number(c.bedrag))}` : "—"}</b></span>
-              </Link>
-            );
-          })}
-        </section>
       </div>
-      <footer className="hd-sign"><span /><b>ClaimFlow</b><small>Garantieclaims · Medipoint {inst.vestiging?.replace(/^Vestiging\s*/i, "") || "Meppel"}</small><span /></footer>
+
+      <h2 className="mh-kop2">Direct naar</h2>
+      <nav className="mh-direct" aria-label="Direct naar">
+        {tegels.map((g) => {
+          const inh = <>{TEGEL_ICOON[g.ic]}<span className="mh-tt">{g.t}</span>{g.n ? <span className="mh-n">{g.n}</span> : null}<span className="mh-pijl" aria-hidden="true" /></>;
+          return g.to ? <Link key={g.t} to={g.to} className="mh-tegel">{inh}</Link> : <button key={g.t} type="button" onClick={g.klik} className="mh-tegel">{inh}</button>;
+        })}
+      </nav>
+
+      <section className="mh-cijfers">
+        <Link to="/rapportage" className="mh-cijfer"><small>Totaal geclaimd {d.jaar}</small><b>€ {heel(d.eigenSom + d.uitSom)}</b><span>eigen € {heel(d.eigenSom)}</span></Link>
+        <Link to="/uitbesteed" className="mh-cijfer mh-r"><small>Uitbesteed {d.jaar}</small><b>€ {heel(d.uitSom)}</b><span>{d.uitN} {d.uitN === 1 ? "claim" : "claims"}{d.partners.length ? ` · ${d.partners.join(" & ")}` : ""}</span></Link>
+        <Link to="/claims" className="mh-cijfer"><small>Geld terug onderweg</small><b>€ {heel(som(d.ingediend))}</b><span>{d.ingediend.length} bij leveranciers</span></Link>
+      </section>
+
+      <p className="mh-slogan">Met de juiste claims haal je <em>elk onderdeel</em> terug.</p>
+      <div className="mh-onder"><Link to="/claims" className="mh-pil mh-pil-donker">Bekijk alle {d.n} claims <span aria-hidden="true">→</span></Link></div>
     </section>
   );
 }
