@@ -6,7 +6,7 @@ import { useStore } from "../state/Store";
 import { afgehandeldOp, dagenOpen, doorlooptijd, isOpen, levKleur, levLetters, overTermijn, som, statusVan, titelVan } from "../lib/claims";
 import { dezeMaand, euroKort } from "../lib/format";
 import { claimMaand, geclaimdDezeMaand } from "../lib/team";
-import { IllBon, IllBord, IllDoos, IllFabriek, IllKlok, IllMunten, IllZoek } from "./HomeIll";
+import { IllBon, IllBord, IllFabriek, IllKlok, IllZoek, PictoMaand, PictoTotaal, PictoUit } from "./HomeIll";
 import { openPalet } from "./Palet";
 import { metRegel } from "../lib/claims";
 import { laterDatum, laterTekst, VAM_GEVRAAGD, werkbak, type Taak } from "../lib/werkbak";
@@ -157,6 +157,18 @@ export function HuisDash() {
 
   return (
     <section className="hd" ref={wortel} aria-label="Overzicht">
+      {d.laatste[0] && (() => {
+        const c = d.laatste[0] as Claim & { _gemaakt?: string };
+        return (
+          <Link to={`/claims/${c.id}`} className="hd-laatst" aria-label={`Laatst geclaimd: ${titelVan(c)}`}>
+            <span className="hd-laatst-lab"><i aria-hidden="true" />Laatst geclaimd</span>
+            <span className="hd-lv" style={{ background: levKleur(c.leverancier) }} aria-hidden="true">{levLetters(c.leverancier)}</span>
+            <span className="hd-laatst-t"><b>{titelVan(c)}</b><small>{[c.leverancier, c._gemaakt ? wanneerGeclaimd(c._gemaakt) : ""].filter(Boolean).join(" · ")}</small></span>
+            <b className="hd-laatst-bd">{c.bedrag ? `€ ${heel(Number(c.bedrag))}` : "—"}</b>
+            <span className="hd-laatst-pijl" aria-hidden="true" />
+          </Link>
+        );
+      })()}
       <div className="hd-groet hd-in" data-s="uit">
         <div>
           <span className="hd-ey">{DAGEN[vandaag.getDay()]} {vandaag.toLocaleDateString("nl-NL", { day: "numeric", month: "long" })} · {inst.vestiging || "Vestiging Meppel"}</span>
@@ -170,6 +182,7 @@ export function HuisDash() {
       </div>
 
       <Link to="/rapportage" className="hd-maand hd-in" data-s="uit">
+        <span className="mp3-plek mp3-maand"><PictoMaand /></span>
         <span className="hd-maand-t"><small>Deze maand geclaimd · {new Date().toLocaleDateString("nl-NL", { month: "long" })}</small>
           <b>{euroKort(gm.bedrag)}</b><em>{gm.aantal} {gm.aantal === 1 ? "claim" : "claims"}{gm.uitbesteed ? ` · waarvan ${euroKort(gm.uitbesteed)} uitbesteed` : ""}</em></span>
         {inst.maanddoel > 0 && <span className="hd-maand-doel"><span className="hd-maand-balk"><i style={{ width: `${Math.min(100, (gm.bedrag / inst.maanddoel) * 100)}%` }} /></span>
@@ -177,13 +190,13 @@ export function HuisDash() {
       </Link>
 
       <div className="hd-tot hd-in" data-s="uit">
-        <Link to="/rapportage" className="hd-tt hd-tt-tot hd-tt-ill"><span className="hd-tt-tek"><IllMunten /></span>
+        <Link to="/rapportage" className="hd-tt hd-tt-tot hd-tt-ill"><span className="hd-tt-tek mp3-plek"><PictoTotaal /></span>
           <span className="hd-ey">Totaal geclaimd · {d.jaar}</span>
           <b className="hd-groot" data-tel={d.eigenSom + d.uitSom} data-voor="€ ">€ {heel(d.eigenSom + d.uitSom)}</b>
           <span className="hd-split" aria-hidden="true"><i style={{ flex: d.eigenSom || 0.001 }} /><i style={{ flex: d.uitSom || 0.001 }} /></span>
           <small><b>{d.nJaar}</b> {d.nJaar === 1 ? "claim" : "claims"} · eigen € {heel(d.eigenSom)} · uitbesteed € {heel(d.uitSom)}</small>
         </Link>
-        <Link to="/uitbesteed" className="hd-tt hd-tt-uit hd-tt-ill"><span className="hd-tt-tek"><IllDoos /></span>
+        <Link to="/uitbesteed" className="hd-tt hd-tt-uit hd-tt-ill"><span className="hd-tt-tek mp3-plek"><PictoUit /></span>
           <span className="hd-ey">Uitbesteed aan leveranciers · {d.jaar}</span>
           <b className="hd-groot" data-tel={d.uitSom} data-voor="€ ">€ {heel(d.uitSom)}</b>
           <small><b>{d.uitN}</b> {d.uitN === 1 ? "claim" : "claims"}{d.partners.length ? <span className="hd-partners"> · {d.partners.join(" & ")}</span> : ""} · {d.eigenSom + d.uitSom ? Math.round((d.uitSom / (d.eigenSom + d.uitSom)) * 100) : 0}% van het totaal</small>
