@@ -1,0 +1,175 @@
+/* =====================================================================
+   Premium layer, light: white and ivory surfaces, ink text, fine gold
+   accents, Medipoint red only for the main actions and key amounts.
+   Only active with html[data-premium]; sits on top of huis.css.
+   ===================================================================== */
+html[data-premium]{
+  --pm-ink:#141827;--pm-ivoor:#F8F6F1;--pm-kaart:#FFFFFF;--pm-goud:#C9A45C;--pm-goud2:#E8CF96;--pm-goud-d:#9A7A3A;--pm-champ:#FBF5E8;
+  --pm-rood:#B3262B;--pm-rood2:#C7343A;--pm-roze:#FDF3F2;--pm-tekst:#1B1E2B;--pm-zacht:#626778;--pm-lijn:rgba(20,24,39,.08);
+  --pm-schaduw:0 1px 2px rgba(20,24,39,.04),0 10px 30px -18px rgba(20,24,39,.18);
+  --pm-schaduw2:0 1px 2px rgba(20,24,39,.04),0 22px 44px -26px rgba(20,24,39,.26);
+}
+/* shared gold accent text */
+html[data-premium][data-huis] body :is(.paginakop .bovenschrift,.bord-ey,.hd-laatst-lab,.pf-menu-groep small,.lv-top .lv-k small){color:var(--pm-goud-d) !important;-webkit-text-fill-color:var(--pm-goud-d) !important;letter-spacing:.16em !important;font-weight:700 !important}
+
+/* ---------- background ---------- */
+html[data-premium] body{background:var(--pm-ivoor) !important;color:var(--pm-tekst)}
+html[data-premium] body::before,html[data-premium] body::after{display:none !important}
+html[data-premium][data-huis] .d3-lucht{display:none !important}
+html[data-premium] body .inhoud{background:radial-gradient(1000px 420px at 100% -120px,rgba(201,164,92,.10),transparent 70%) !important}
+
+/* ---------- top bar: white glass with a hairline ---------- */
+html[data-premium][data-huis] body .pf-band.pf-band{background:rgba(255,255,255,.88) !important;backdrop-filter:blur(14px) saturate(140%) !important;-webkit-backdrop-filter:blur(14px) saturate(140%) !important;border:1px solid var(--pm-lijn) !important;box-shadow:var(--pm-schaduw) !important;border-radius:18px !important}
+html[data-premium][data-huis] body .pf-band .pf-streep{display:none !important}
+html[data-premium][data-huis] body .pf-band .pf-woord{color:var(--pm-ink) !important;-webkit-text-fill-color:var(--pm-ink) !important;background:none !important;font-weight:800 !important;letter-spacing:-.02em !important}
+html[data-premium][data-huis] body .pf-band .pf-menu-k{background:#F4F2EC !important;color:var(--pm-ink) !important;border:1px solid var(--pm-lijn) !important;box-shadow:none !important}
+html[data-premium][data-huis] body .pf-band .sz{background:#F4F2EC !important;border:1px solid transparent !important;box-shadow:none !important}
+html[data-premium][data-huis] body .pf-band .sz:focus-within{background:#fff !important;border-color:rgba(201,164,92,.6) !important}
+html[data-premium][data-huis] body .pf-band :is(.pf-plus,.pf-nieuw){background:linear-gradient(180deg,var(--pm-rood2),var(--pm-rood)) !important;color:#fff !important;-webkit-text-fill-color:#fff !important;border:0 !important;box-shadow:0 1px 0 rgba(255,255,255,.22) inset,0 10px 22px -12px rgba(179,38,43,.65) !important}
+
+/* ---------- page titles ---------- */
+html[data-premium][data-huis] body .paginakop .bovenschrift{display:inline-flex !important;align-items:center;gap:10px}
+html[data-premium][data-huis] body .paginakop .bovenschrift::before{content:"";width:22px;height:1px;background:currentColor;flex:none}
+html[data-premium][data-huis] body :is(.paginakop h1,.bord-kop h1,.hd .hd-groet h1){color:var(--pm-ink) !important;-webkit-text-fill-color:var(--pm-ink) !important;letter-spacing:-.035em !important;font-weight:800 !important}
+html[data-premium][data-huis] body :is(.paginakop h1 em.sier,.bord-kop h1 em,.hd .hd-groet h1 em){font-family:inherit !important;font-style:normal !important;background:linear-gradient(100deg,#D4AE62,var(--pm-goud-d)) !important;-webkit-background-clip:text !important;background-clip:text !important;color:transparent !important;-webkit-text-fill-color:transparent !important;filter:none !important}
+html[data-premium][data-huis] body .hd .hd-groet :is(p,small){color:var(--pm-zacht) !important;-webkit-text-fill-color:var(--pm-zacht) !important;letter-spacing:.12em}
+
+/* ---------- cards ---------- */
+html[data-premium][data-huis] body :is(.kaart,.tabelkader,.d3,.cl-zoekveld,.cl-filterknop,.lv-kaart,.rp-kaart,.wp-balk,.hd-kaart,.hd-lijst,.hd-reis,.lv-top .lv-k){background:var(--pm-kaart) !important;border:1px solid var(--pm-lijn) !important;box-shadow:var(--pm-schaduw) !important;backdrop-filter:none !important}
+html[data-premium][data-huis] body .d3.d3-aan{transform:none !important}
+html[data-premium][data-huis] body :is(.kaart,.tabelkader,.lv-top .lv-k){border-radius:18px !important}
+html[data-premium][data-huis] body :is(.lv-top .lv-k,.cl-flow,.detail .detail-kop-binnen)::before,html[data-premium][data-huis] body :is(.lv-top .lv-k,.cl-flow,.detail .detail-kop-binnen)::after{display:none !important}
+
+/* ---------- buttons ---------- */
+html[data-premium][data-huis] body :is(.knop.knop-rood,.knop.primair){background:linear-gradient(180deg,var(--pm-rood2),var(--pm-rood)) !important;color:#fff !important;-webkit-text-fill-color:#fff !important;border:0 !important;border-radius:14px !important;box-shadow:0 1px 0 rgba(255,255,255,.22) inset,0 12px 24px -14px rgba(179,38,43,.6) !important;font-weight:800 !important}
+html[data-premium][data-huis] body .knop.knop-turk{background:linear-gradient(180deg,#22A867,#178A52) !important;color:#fff !important;-webkit-text-fill-color:#fff !important;border:0 !important;border-radius:14px !important;box-shadow:0 1px 0 rgba(255,255,255,.22) inset,0 12px 24px -14px rgba(23,138,82,.6) !important}
+html[data-premium][data-huis] body .knop:not(.knop-rood):not(.primair):not(.knop-groen):not(.knop-turk){background:#fff !important;color:var(--pm-ink) !important;-webkit-text-fill-color:var(--pm-ink) !important;border:1px solid rgba(20,24,39,.12) !important;border-radius:14px !important;box-shadow:0 1px 2px rgba(20,24,39,.05) !important}
+html[data-premium][data-huis] body .knop:not(.knop-rood):not(.primair):not(.knop-groen):not(.knop-turk):hover{border-color:rgba(201,164,92,.7) !important}
+
+/* ---------- claims list ---------- */
+html[data-premium][data-huis] body .cl-flow{background:linear-gradient(135deg,#FFFFFF,var(--pm-champ)) !important;border:1px solid rgba(201,164,92,.35) !important;box-shadow:var(--pm-schaduw) !important}
+html[data-premium][data-huis] body .cl-flow .cl-flow-t small{color:var(--pm-goud-d) !important;-webkit-text-fill-color:var(--pm-goud-d) !important}
+html[data-premium][data-huis] body .cl-flow .cl-flow-t b{color:var(--pm-ink) !important;-webkit-text-fill-color:var(--pm-ink) !important}
+html[data-premium][data-huis] body .cl-flow-k{background:var(--pm-ink) !important;color:#fff !important;-webkit-text-fill-color:#fff !important;border:0 !important}
+html[data-premium][data-huis] body .cl-tab{background:#fff !important;border:1px solid var(--pm-lijn) !important;box-shadow:none !important;color:var(--pm-tekst) !important;-webkit-text-fill-color:var(--pm-tekst) !important}
+html[data-premium][data-huis] body .cl-tab b{background:#F4F2EC !important;color:var(--pm-ink) !important;-webkit-text-fill-color:var(--pm-ink) !important}
+html[data-premium][data-huis] body :is(.cl-tab[aria-pressed="true"],.cl-tab.aan,.cl-tab[aria-selected="true"]){background:var(--pm-champ) !important;border-color:rgba(201,164,92,.6) !important;color:var(--pm-ink) !important;-webkit-text-fill-color:var(--pm-ink) !important}
+html[data-premium][data-huis] body :is(.cl-tab[aria-pressed="true"],.cl-tab.aan,.cl-tab[aria-selected="true"]) b{background:var(--pm-goud) !important;color:#fff !important;-webkit-text-fill-color:#fff !important}
+html[data-premium][data-huis] body .tabelkader thead th{color:var(--pm-goud-d) !important;-webkit-text-fill-color:var(--pm-goud-d) !important;letter-spacing:.12em !important;background:#FCFBF8 !important;border-bottom:1px solid var(--pm-lijn) !important}
+html[data-premium][data-huis] body .tabelkader tbody tr:hover td{background:#FCF9F2 !important}
+
+/* ---------- home ---------- */
+html[data-premium][data-huis] body .hd .hd-laatst.hd-laatst{background:#fff !important;border:1px solid var(--pm-lijn) !important;box-shadow:var(--pm-schaduw) !important;transform:none !important}
+html[data-premium][data-huis] body .hd .hd-laatst .hd-lv{background:var(--pm-champ) !important;color:var(--pm-goud-d) !important;-webkit-text-fill-color:var(--pm-goud-d) !important;border:1px solid rgba(201,164,92,.4) !important}
+/* tiles: light panels with a hairline, no thick 3D slabs */
+html[data-premium][data-huis] body .hd :is(.hd-maand.hd-maand,.hd-tt.hd-tt){border-radius:22px !important;border:1px solid var(--pm-lijn) !important;box-shadow:var(--pm-schaduw2) !important;transform:none !important}
+html[data-premium][data-huis] body .hd :is(.hd-maand,.hd-tt)::after{display:none !important}
+html[data-premium][data-huis] body .hd :is(.hd-maand.hd-maand,.hd-tt.hd-tt) *{color:var(--pm-zacht) !important;-webkit-text-fill-color:var(--pm-zacht) !important}
+html[data-premium][data-huis] body .hd :is(.hd-maand.hd-maand,.hd-tt.hd-tt) :is(b,strong){color:var(--pm-ink) !important;-webkit-text-fill-color:var(--pm-ink) !important}
+html[data-premium][data-huis] body .hd :is(.hd-maand.hd-maand,.hd-tt.hd-tt) small:first-of-type{color:var(--pm-goud-d) !important;-webkit-text-fill-color:var(--pm-goud-d) !important}
+html[data-premium][data-huis] body .hd :is(.hd-maand,.hd-tt)::before{border-color:var(--pm-goud-d) !important;color:var(--pm-goud-d) !important}
+html[data-premium][data-huis] body .hd .hd-maand.hd-maand{background:radial-gradient(600px 240px at 100% 0%,rgba(201,164,92,.20),transparent 65%),linear-gradient(135deg,#FFFFFF,var(--pm-champ)) !important;border-color:rgba(201,164,92,.35) !important}
+html[data-premium][data-huis] body .hd .hd-maand.hd-maand .hd-maand-balk{background:rgba(20,24,39,.07) !important;box-shadow:none !important}
+html[data-premium][data-huis] body .hd .hd-maand.hd-maand .hd-maand-balk i{background:linear-gradient(90deg,var(--pm-goud),#DDBB74) !important;box-shadow:none !important}
+html[data-premium][data-huis] body .hd .hd-tt.hd-tt-tot{background:#fff !important}
+html[data-premium][data-huis] body .hd .hd-tt.hd-tt-uit{background:radial-gradient(500px 220px at 100% 0%,rgba(179,38,43,.10),transparent 65%),linear-gradient(135deg,#FFFFFF,var(--pm-roze)) !important;border-color:rgba(179,38,43,.18) !important}
+/* pictograms on light tiles */
+html[data-premium][data-huis] body .hd .hd-maand.hd-maand .mp3-diep *{fill:#B8924A}
+html[data-premium][data-huis] body .hd .hd-maand.hd-maand .mp3-diep2 *{fill:#DCC28C}
+html[data-premium][data-huis] body .hd .hd-maand.hd-maand .mp3-voor *{fill:#fff}
+html[data-premium][data-huis] body .hd .hd-maand.hd-maand .mp3-voor .mp3-vlak{fill:var(--pm-goud)}
+html[data-premium][data-huis] body .hd .hd-maand.hd-maand .mp3-voor .mp3-tekst{fill:var(--pm-goud-d)}
+html[data-premium][data-huis] body .hd .hd-tt-tot .mp3-diep *{fill:#DCC28C}
+html[data-premium][data-huis] body .hd .hd-tt-tot .mp3-diep2 *{fill:#EEDFBF}
+html[data-premium][data-huis] body .hd .hd-tt-tot .mp3-voor *{fill:var(--pm-goud)}
+html[data-premium][data-huis] body .hd .hd-tt-tot .mp3-lijn{stroke:var(--pm-goud-d) !important}
+html[data-premium][data-huis] body .hd .hd-tt-tot :is(.mp3-diep,.mp3-diep2) .mp3-lijn{stroke:#EEDFBF !important}
+html[data-premium][data-huis] body .hd .hd-tt-uit .mp3-diep *{fill:#E9B4B0}
+html[data-premium][data-huis] body .hd .hd-tt-uit .mp3-diep2 *{fill:#F3D3D0}
+html[data-premium][data-huis] body .hd .hd-tt-uit .mp3-voor *{fill:var(--pm-rood)}
+html[data-premium][data-huis] body .hd .hd-tt-uit .mp3-voor .mp3-gat{fill:#fff}
+html[data-premium][data-huis] body .hd .hd-tt-uit .mp3-voor .mp3-wiel{fill:#fff;stroke:var(--pm-rood)}
+html[data-premium][data-huis] body .hd .hd-tt-ill .hd-tt-tek{filter:none !important}
+/* "now do": white card with a red accent line */
+html[data-premium][data-huis] body .hd .hd-nu.hd-nu-rood{background:#fff !important;border:1px solid var(--pm-lijn) !important;border-left:4px solid var(--pm-rood) !important;box-shadow:var(--pm-schaduw) !important}
+html[data-premium][data-huis] body .hd .hd-nu-rood *{color:var(--pm-zacht) !important;-webkit-text-fill-color:var(--pm-zacht) !important}
+html[data-premium][data-huis] body .hd .hd-nu-rood .hd-nu-t b{color:var(--pm-ink) !important;-webkit-text-fill-color:var(--pm-ink) !important}
+html[data-premium][data-huis] body .hd .hd-nu-rood .hd-nu-lab{color:var(--pm-rood) !important;-webkit-text-fill-color:var(--pm-rood) !important;background:var(--pm-roze) !important}
+html[data-premium][data-huis] body .hd .hd-nu-rood .hd-nu-acties :is(button,a){background:#fff !important;border:1px solid rgba(20,24,39,.12) !important;color:var(--pm-ink) !important;-webkit-text-fill-color:var(--pm-ink) !important;box-shadow:none !important}
+html[data-premium][data-huis] body .hd .hd-nu-rood .hd-nu-acties .hd-nu-k{background:linear-gradient(180deg,var(--pm-rood2),var(--pm-rood)) !important;border:0 !important;color:#fff !important;-webkit-text-fill-color:#fff !important}
+
+/* ---------- claim page header: white card ---------- */
+html[data-premium][data-huis] body .detail-kop.detail-kop{background:transparent !important;border:0 !important;box-shadow:none !important}
+html[data-premium][data-huis] body .detail .detail-kop-binnen{background:radial-gradient(600px 240px at 100% 0%,rgba(201,164,92,.16),transparent 65%),#fff !important;border:1px solid var(--pm-lijn) !important;box-shadow:var(--pm-schaduw2) !important}
+html[data-premium][data-huis] body .detail .detail-kop-binnen *{color:var(--pm-zacht) !important;-webkit-text-fill-color:var(--pm-zacht) !important}
+html[data-premium][data-huis] body .detail .detail-kop-binnen h1{color:var(--pm-ink) !important;-webkit-text-fill-color:var(--pm-ink) !important}
+html[data-premium][data-huis] body .detail .detail-kop-binnen :is(.bovenschrift,small:first-of-type,.detail-boven){color:var(--pm-goud-d) !important;-webkit-text-fill-color:var(--pm-goud-d) !important}
+html[data-premium][data-huis] body .detail .detail-kop-binnen :is(a,button){background:#F4F2EC !important;border:1px solid var(--pm-lijn) !important;color:var(--pm-ink) !important;-webkit-text-fill-color:var(--pm-ink) !important}
+html[data-premium][data-huis] body .detail .detail-kop-binnen .lev-letters{background:var(--pm-champ) !important;color:var(--pm-goud-d) !important;-webkit-text-fill-color:var(--pm-goud-d) !important;border:1px solid rgba(201,164,92,.45) !important;box-shadow:none !important}
+
+/* ---------- suppliers KPI strip ---------- */
+html[data-premium][data-huis] body .lv-top .lv-k b{color:var(--pm-ink) !important;-webkit-text-fill-color:var(--pm-ink) !important}
+html[data-premium][data-huis] body .lv-top .lv-k.gr b{color:#178A52 !important;-webkit-text-fill-color:#178A52 !important}
+html[data-premium][data-huis] body .lv-top .lv-k.bor b{color:var(--pm-rood) !important;-webkit-text-fill-color:var(--pm-rood) !important}
+
+/* ---------- menu and action bar ---------- */
+html[data-premium][data-huis] body .pf-menu-lijst{border:1px solid var(--pm-lijn) !important;box-shadow:0 30px 60px -30px rgba(20,24,39,.35) !important;border-radius:20px !important}
+html[data-premium][data-huis] body .actiebalk{border:1px solid var(--pm-lijn) !important;box-shadow:0 20px 40px -24px rgba(20,24,39,.3) !important}
+
+/* fixes: active tab and the second line of "now do" */
+html[data-premium][data-huis] body .cl-status .cl-tab.cl-tab[aria-selected="true"]{background:var(--pm-champ) !important;background-image:none !important;border-color:rgba(201,164,92,.6) !important;color:var(--pm-ink) !important;-webkit-text-fill-color:var(--pm-ink) !important;box-shadow:none !important}
+html[data-premium][data-huis] body .cl-status .cl-tab.cl-tab[aria-selected="true"] *{color:var(--pm-ink) !important;-webkit-text-fill-color:var(--pm-ink) !important}
+html[data-premium][data-huis] body .cl-status .cl-tab.cl-tab[aria-selected="true"] b{background:var(--pm-goud) !important;color:#fff !important;-webkit-text-fill-color:#fff !important}
+html[data-premium][data-huis] body .hd .hd-nu.hd-nu-taak.hd-nu-rood .hd-nu-t small{color:var(--pm-zacht) !important;-webkit-text-fill-color:var(--pm-zacht) !important}
+html[data-premium][data-huis] body .hd .hd-nu.hd-nu-taak.hd-nu-rood .hd-nu-t b{color:var(--pm-ink) !important;-webkit-text-fill-color:var(--pm-ink) !important}
+html[data-premium][data-huis] body .hd .hd-tt.hd-tt-tot,html[data-premium][data-huis] body .hd .hd-maand.hd-maand,html[data-premium][data-huis] body .hd .hd-tt.hd-tt-uit{color:var(--pm-ink) !important;-webkit-text-fill-color:var(--pm-ink) !important}
+
+/* ---------- reports: light chart card and KPI cards ---------- */
+html[data-premium][data-huis] body .rp-held.rp-held{background:radial-gradient(700px 260px at 100% 0%,rgba(201,164,92,.18),transparent 65%),linear-gradient(135deg,#FFFFFF,var(--pm-champ)) !important;border:1px solid rgba(201,164,92,.35) !important;box-shadow:var(--pm-schaduw2) !important}
+html[data-premium][data-huis] body .rp-held.rp-held::before,html[data-premium][data-huis] body .rp-held.rp-held::after{display:none !important}
+html[data-premium][data-huis] body .rp-held.rp-held *{color:var(--pm-zacht) !important;-webkit-text-fill-color:var(--pm-zacht) !important}
+html[data-premium][data-huis] body .rp-held.rp-held :is(b,strong){color:var(--pm-ink) !important;-webkit-text-fill-color:var(--pm-ink) !important}
+html[data-premium][data-huis] body .rp-held.rp-held small:first-of-type{color:var(--pm-goud-d) !important;-webkit-text-fill-color:var(--pm-goud-d) !important}
+html[data-premium][data-huis] body .rp-held .rp-held-staven{border-color:var(--pm-lijn) !important}
+html[data-premium][data-huis] body .rp-m.rp-m{background:#fff !important;border:1px solid var(--pm-lijn) !important;box-shadow:var(--pm-schaduw) !important;border-radius:18px !important}
+html[data-premium][data-huis] body .rp-m.rp-m::before,html[data-premium][data-huis] body .rp-m.rp-m::after{display:none !important}
+html[data-premium][data-huis] body .rp-m.rp-m *{color:var(--pm-zacht) !important;-webkit-text-fill-color:var(--pm-zacht) !important}
+html[data-premium][data-huis] body .rp-m.rp-m small{color:var(--pm-goud-d) !important;-webkit-text-fill-color:var(--pm-goud-d) !important;letter-spacing:.14em !important}
+html[data-premium][data-huis] body .rp-m.rp-m b{color:var(--pm-ink) !important;-webkit-text-fill-color:var(--pm-ink) !important}
+html[data-premium][data-huis] body .rp-m.bor b{color:var(--pm-rood) !important;-webkit-text-fill-color:var(--pm-rood) !important}
+html[data-premium][data-huis] body .rp-m.gr b{color:#178A52 !important;-webkit-text-fill-color:#178A52 !important}
+
+/* ---------- KPI cards (the "dark" one becomes champagne) ---------- */
+html[data-premium][data-huis] body .kpi.kpi-donker{background:linear-gradient(135deg,#FFFFFF,var(--pm-champ)) !important;border:1px solid rgba(201,164,92,.35) !important}
+html[data-premium][data-huis] body .kpi.kpi-donker *{color:var(--pm-ink) !important;-webkit-text-fill-color:var(--pm-ink) !important}
+html[data-premium][data-huis] body .kpi .bovenschrift{color:var(--pm-goud-d) !important;-webkit-text-fill-color:var(--pm-goud-d) !important;font-family:inherit !important;letter-spacing:.14em !important}
+
+/* ---------- new claim: light cards ---------- */
+html[data-premium][data-huis] body .nc-scan.nc-scan{background:radial-gradient(700px 280px at 100% 0%,rgba(201,164,92,.18),transparent 65%),linear-gradient(135deg,#FFFFFF,var(--pm-champ)) !important;border:1px solid rgba(201,164,92,.35) !important;box-shadow:var(--pm-schaduw2) !important}
+html[data-premium][data-huis] body .nc-scan.nc-scan::before,html[data-premium][data-huis] body .nc-scan.nc-scan::after{display:none !important}
+html[data-premium][data-huis] body .nc-scan .nc-tekst *{color:var(--pm-zacht) !important;-webkit-text-fill-color:var(--pm-zacht) !important}
+html[data-premium][data-huis] body .nc-scan .nc-tekst b{color:var(--pm-ink) !important;-webkit-text-fill-color:var(--pm-ink) !important}
+html[data-premium][data-huis] body .nc-scan .nc-hoek{border-color:var(--pm-goud) !important}
+html[data-premium][data-huis] body .nc-scan .nc-btn{background:linear-gradient(180deg,var(--pm-rood2),var(--pm-rood)) !important;border:0 !important;color:#fff !important;-webkit-text-fill-color:#fff !important;box-shadow:0 12px 24px -14px rgba(179,38,43,.6) !important}
+html[data-premium][data-huis] body .nc-scan .nc-btn *{color:#fff !important;-webkit-text-fill-color:#fff !important}
+html[data-premium][data-huis] body .nc-scan .nc-btn.lt{background:#fff !important;border:1px solid rgba(20,24,39,.14) !important;box-shadow:none !important}
+html[data-premium][data-huis] body .nc-scan .nc-btn.lt,html[data-premium][data-huis] body .nc-scan .nc-btn.lt *{color:var(--pm-ink) !important;-webkit-text-fill-color:var(--pm-ink) !important}
+html[data-premium][data-huis] body .nc-scan .nc-sleep{color:var(--pm-zacht) !important;-webkit-text-fill-color:var(--pm-zacht) !important}
+html[data-premium][data-huis] body .nc-kaart.nc-kaart{background:#fff !important;border:1px solid var(--pm-lijn) !important;box-shadow:var(--pm-schaduw) !important}
+html[data-premium][data-huis] body .nc-kaart.nc-form{background:radial-gradient(500px 220px at 100% 0%,rgba(179,38,43,.08),transparent 65%),linear-gradient(135deg,#FFFFFF,var(--pm-roze)) !important;border-color:rgba(179,38,43,.16) !important}
+html[data-premium][data-huis] body .nc-kaart.nc-zelf{background:radial-gradient(500px 220px at 100% 0%,rgba(201,164,92,.16),transparent 65%),linear-gradient(135deg,#FFFFFF,var(--pm-champ)) !important;border-color:rgba(201,164,92,.35) !important}
+html[data-premium][data-huis] body .nc-kaart.nc-kaart::before,html[data-premium][data-huis] body .nc-kaart.nc-kaart::after{display:none !important}
+html[data-premium][data-huis] body .nc-kaart .nc-kt *{color:var(--pm-zacht) !important;-webkit-text-fill-color:var(--pm-zacht) !important}
+html[data-premium][data-huis] body .nc-kaart .nc-kt b{color:var(--pm-ink) !important;-webkit-text-fill-color:var(--pm-ink) !important}
+html[data-premium][data-huis] body .nc-kaart.nc-form .nc-kt :is(em,strong,a,i,span:last-child){color:var(--pm-rood) !important;-webkit-text-fill-color:var(--pm-rood) !important}
+html[data-premium][data-huis] body .nc-kaart.nc-zelf .nc-kt :is(em,strong,a,i,span:last-child){color:var(--pm-goud-d) !important;-webkit-text-fill-color:var(--pm-goud-d) !important}
+html[data-premium][data-huis] body .nieuw .bovenschrift{color:var(--pm-goud-d) !important;-webkit-text-fill-color:var(--pm-goud-d) !important;font-family:inherit !important;letter-spacing:.16em !important}
+
+/* ---------- profile header: light ---------- */
+html[data-premium][data-huis] body .mp .mp-kop{background:radial-gradient(600px 240px at 100% 0%,rgba(201,164,92,.18),transparent 65%),linear-gradient(135deg,#FFFFFF,var(--pm-champ)) !important;border:1px solid rgba(201,164,92,.35) !important;box-shadow:var(--pm-schaduw2) !important}
+html[data-premium][data-huis] body .mp .mp-kop::before,html[data-premium][data-huis] body .mp .mp-kop::after{display:none !important}
+html[data-premium][data-huis] body .mp .mp-kop :is(.mp-wie,.mp-wie *){color:var(--pm-zacht) !important;-webkit-text-fill-color:var(--pm-zacht) !important}
+html[data-premium][data-huis] body .mp .mp-kop .mp-wie :is(b,h2,strong){color:var(--pm-ink) !important;-webkit-text-fill-color:var(--pm-ink) !important}
+html[data-premium][data-huis] body .mp .mp-kop select{background-color:#fff !important;border:1px solid rgba(20,24,39,.14) !important;color:var(--pm-ink) !important;-webkit-text-fill-color:var(--pm-ink) !important}
+html[data-premium][data-huis] body .mp .mp-knoppen :is(button,a){background:#fff !important;border:1px solid rgba(20,24,39,.14) !important;color:var(--pm-ink) !important;-webkit-text-fill-color:var(--pm-ink) !important}
+html[data-premium][data-huis] body .mp .mp-av{border-color:#fff !important;box-shadow:0 10px 24px -14px rgba(20,24,39,.4) !important}

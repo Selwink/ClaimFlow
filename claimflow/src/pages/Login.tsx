@@ -5,7 +5,8 @@ import { Icon } from "../components/Icon";
 import { LogoMerk } from "../components/LogoMerk";
 import { BASIS } from "../lib/config";
 import { type IconNaam } from "../components/Icon";
-import { IllBon, IllGrafiek, IllKlok, IllStoel, IllVink, IllZoek } from "../components/HomeIll";
+import { IllBon } from "../components/HomeIll";
+import "../styles/voorpagina.css";
 
 type Stand = "inloggen" | "aanmelden" | "herstel";
 const MIN = 8;
@@ -131,51 +132,80 @@ function LoginFormulier({ uitleg }: { uitleg: () => void }) {
   );
 }
 
-const KAN: Array<{ ic: IconNaam; k: string; t: string; s: string }> = [
-  { ic: "camera", k: "#D3261D", t: "Scan de LGAR-bon", s: "Maak een foto of kies de pdf. Leverancier, nummers, storing en bedrag vullen zichzelf in." },
-  { ic: "tandwiel", k: "#3E4A66", t: "Alleen het kapotte onderdeel", s: "Je claimt het onderdeel dat stuk is, zoals een kolom, wiel of motor. Niet het hele hulpmiddel." },
-  { ic: "vink", k: "#7C5AD6", t: "VAM controleert", s: "VAM beoordeelt de claim en laat weten wat je met het onderdeel mag doen. Die terugkoppeling zie je bij de claim." },
-  { ic: "klok", k: "#E8A91C", t: "Termijn bewaakt", s: "Elke claim heeft 42 dagen. Je ziet hoeveel dagen er nog zijn en krijgt een seintje om bij VAM na te vragen." },
-  { ic: "zoek", k: "#3FB2C6", t: "Alles snel terugvinden", s: "Zoek op frame-, inkoop- of voorzieningnummer, of richt je camera op de sticker van het hulpmiddel." },
-  { ic: "grafiek", k: "#1E9A5A", t: "Zie wat het oplevert", s: "Hoeveel je per maand en per leverancier terugkrijgt, en wat de leverancier zelf oppakt (uitbesteed)." },
+const KAN: Array<{ ic: IconNaam; t: string; s: string }> = [
+  { ic: "camera", t: "LGAR-bon scannen", s: "Foto of pdf. Leverancier, nummers, storing en bedrag vullen zichzelf in." },
+  { ic: "tandwiel", t: "Alleen het kapotte onderdeel", s: "Claim de kolom, het wiel of de motor die stuk is, niet het hele hulpmiddel." },
+  { ic: "vink", t: "VAM-terugkoppeling", s: "Het oordeel van VAM en wat je met het onderdeel mag doen, direct bij de claim." },
+  { ic: "klok", t: "Termijn van 42 dagen", s: "Je ziet per claim hoeveel dagen er nog zijn en krijgt op tijd een seintje." },
+  { ic: "zoek", t: "Alles terugvinden", s: "Zoek op frame-, inkoop- of voorzieningnummer, of scan de sticker." },
+  { ic: "grafiek", t: "Inzicht in de opbrengst", s: "Per maand en per leverancier, inclusief wat leveranciers zelf oppakken." },
 ];
 
-const TEK = [IllBon, IllStoel, IllVink, IllKlok, IllZoek, IllGrafiek];
-const KLR = ["bor", "pet", "onx", "bor", "pet", "gld"];
-
-/** What you can do with ClaimFlow — shown before the login form, once per browser session. */
+/** What you can do with ClaimFlow, shown before the login form once per browser session. */
 function Uitleg({ verder }: { verder: () => void }) {
   return (
-    <main className="lg3 uit">
-      <i className="lg3-bol b1" aria-hidden="true" /><i className="lg3-bol b2" aria-hidden="true" /><i className="lg3-bol b3" aria-hidden="true" /><i className="lg3-bol b4" aria-hidden="true" />
-      <a className="lg3-terug" href={`${BASIS}site/`} aria-label="Naar de website"><Icon naam="terug" maat={22} /></a>
-      <button type="button" className="uit-snel" onClick={verder}>Inloggen <Icon naam="pijl" maat={16} /></button>
-      <div className="uit-kolom">
-        <header className="uit-kop">
-          <div className="uit-logo" aria-hidden="true"><LogoMerk maat={54} /></div>
-          <p className="uit-ey">ClaimFlow · Medipoint Meppel</p>
-          <h1>Garantieclaims zonder papierwerk</h1>
-          <p className="uit-lead">Van kapot onderdeel tot geld terug van de leverancier. Dit kun je met de app:</p>
-        </header>
-        <ol className="uit-reis" aria-label="Zo werkt het">
-          {[["Scan", "de bon"], ["Claim", "het kapotte onderdeel"], ["VAM", "controleert en koppelt terug"], ["Geld terug", "binnen de termijn"]].map(([a, b], i) => (
-            <li key={a}><i>{i + 1}</i><b>{a}</b><small>{b}</small></li>
+    <main className="pv">
+      <header className="pv-bar">
+        <a className="pv-terug" href={`${BASIS}site/`} aria-label="Naar de website"><Icon naam="terug" maat={18} /></a>
+        <span className="pv-merk"><LogoMerk maat={28} /><b>ClaimFlow</b><small>Medipoint Meppel</small></span>
+        <button type="button" className="pv-bar-kn" onClick={verder}>Inloggen <Icon naam="pijl" maat={16} /></button>
+      </header>
+
+      <section className="pv-held">
+        <div className="pv-held-tekst">
+          <p className="pv-ey"><i aria-hidden="true" />Garantieclaims · Werkplaats</p>
+          <h1>Garantieclaims zonder <em>papierwerk.</em></h1>
+          <p className="pv-lead">Van kapot onderdeel tot geld terug van de leverancier. Scannen, claimen, termijn bewaken en rapporteren in één rustige app.</p>
+          <div className="pv-kn-rij">
+            <button type="button" className="pv-kn" onClick={verder}>Inloggen <Icon naam="pijl" maat={18} /></button>
+            <a className="pv-kn2" href="#pv-werk">Zo werkt het</a>
+          </div>
+          <ul className="pv-feit">
+            <li><b>42</b><span>dagen termijn<br />bewaakt</span></li>
+            <li><b>1</b><span>register voor alle<br />claims</span></li>
+            <li><b>24/7</b><span>back-up, elke<br />nacht</span></li>
+          </ul>
+        </div>
+
+        <div className="pv-demo" aria-hidden="true">
+          <div className="pv-kaart">
+            <div className="pv-kaart-kop"><span className="pv-lev">EU</span><div><b>Kolom hoog-laag</b><small>Eureva · Sta-opstoel</small></div><span className="pv-chip">Ingediend</span></div>
+            <div className="pv-bedrag"><small>Claimbedrag</small><b>€ 299,00</b></div>
+            <div className="pv-termijn"><div className="pv-ring"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" /><circle cx="22" cy="22" r="19" className="v" /></svg><b>30</b></div><div><b>30 dagen</b><small>nog binnen de termijn</small></div></div>
+            <ol className="pv-lijn"><li className="k">Scan</li><li className="k">Claim</li><li className="n">VAM</li><li>Geld terug</li></ol>
+          </div>
+          <div className="pv-zwevend"><Icon naam="vink" maat={16} /><span><b>VAM akkoord</b><small>Onderdeel retour sturen</small></span></div>
+        </div>
+      </section>
+
+      <section className="pv-werk" id="pv-werk">
+        <p className="pv-ey pv-ey-d"><i aria-hidden="true" />Zo werkt het</p>
+        <h2>Vier stappen, van bon tot betaling</h2>
+        <ol className="pv-stap">
+          {[["Scan", "Foto of pdf van de LGAR-bon."], ["Claim", "Alleen het kapotte onderdeel."], ["VAM", "Controleert en koppelt terug."], ["Geld terug", "Binnen de termijn van 42 dagen."]].map(([a, b], i) => (
+            <li key={a}><span>{String(i + 1).padStart(2, "0")}</span><b>{a}</b><small>{b}</small></li>
           ))}
         </ol>
-        <ul className="uit-raster">
-          {KAN.map((x, i) => (
-            <li key={x.t} className={`uk-${KLR[i]}`} style={{ ["--k" as string]: x.k, ["--i" as string]: i }}>
-              <span className="uit-tek">{TEK[i] ? (() => { const T = TEK[i]; return <T />; })() : <Icon naam={x.ic} maat={22} />}</span>
-              <b>{x.t}</b>
-              <p>{x.s}</p>
-            </li>
+      </section>
+
+      <section className="pv-func">
+        <p className="pv-ey pv-ey-d"><i aria-hidden="true" />Functies</p>
+        <h2>Alles wat de werkplaats nodig heeft</h2>
+        <ul className="pv-raster">
+          {KAN.map((x) => (
+            <li key={x.t}><span className="pv-ic"><Icon naam={x.ic} maat={20} /></span><b>{x.t}</b><p>{x.s}</p></li>
           ))}
         </ul>
-        <div className="uit-voet">
-          <button type="button" className="lg3-knop" onClick={verder}><span>Inloggen</span><i aria-hidden="true"><Icon naam="pijl" maat={18} /></i></button>
+      </section>
+
+      <section className="pv-slot">
+        <div>
+          <h2>Klaar om te claimen?</h2>
           <p>Nog geen account? Op de volgende pagina maak je er een met je naam en de vestigingscode.</p>
         </div>
-      </div>
+        <button type="button" className="pv-kn" onClick={verder}>Inloggen <Icon naam="pijl" maat={18} /></button>
+      </section>
+      <footer className="pv-voet"><span>ClaimFlow · Medipoint Meppel</span><span>Garantieclaims voor de werkplaats</span></footer>
     </main>
   );
 }
