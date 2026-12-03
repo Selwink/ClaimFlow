@@ -19,7 +19,6 @@ import { Beheer } from "./pages/Beheer";
 import { Prullenbak } from "./pages/Prullenbak";
 import { Datums } from "./pages/Datums";
 import { Frame } from "./pages/Frame";
-import { Handleidingen } from "./pages/Handleidingen";
 import { Werkplaats } from "./pages/Werkplaats";
 import { NietGevonden } from "./pages/NietGevonden";
 import { Notities } from "./pages/Notities";
@@ -54,7 +53,7 @@ function AppRoutes() {
             <Route path="werkplaats" element={<Navigate to="/formulieren" replace />} />
             <Route path="onderdelen" element={<Navigate to="/" replace />} />
             <Route path="voorraad" element={<Navigate to="/" replace />} />
-            <Route path="handleidingen" element={<Handleidingen />} />
+            <Route path="handleidingen" element={<Navigate to="/" replace />} />
             <Route path="frame" element={<Frame />} />
             <Route path="frame/:nr" element={<Frame />} />
             <Route path="notities" element={<Notities />} />
