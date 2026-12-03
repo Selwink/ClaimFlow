@@ -5,10 +5,11 @@ import { Link, useParams } from "react-router-dom";
 
 const LOGO = `${import.meta.env.BASE_URL}werkplaats/medipoint-logo.png`;
 const MAP = `${import.meta.env.BASE_URL}werkplaats/`;
-/** The printable forms. The bed inspection sheet is printed from a rendered image of the Word form. */
+/** The printable forms. The bed inspection sheet and the technical report are printed from rendered images; the report is landscape. */
 const FORMULIEREN = {
   garantie: { titel: "Garantie- & bestelformulier", tekst: "Eén formulier voor garantie én bestellen. De monteur vult stap 1 t/m 3 in.", pdf: `${MAP}Garantie-en-bestelformulier.pdf` },
   keuring: { titel: "Keuring bedden", tekst: "Keuringsformulier voor bedden: visueel, functioneel, technisch en NEN 3140.", pdf: `${MAP}Keuringsformulier-bedden.pdf` },
+  rapportage: { titel: "Technische rapportage", tekst: "Reparatievoorstel aan de zorgverzekeraar. De monteur vult stap 1 t/m 3 in. Print liggend (A4).", pdf: `${MAP}Technische-rapportage.pdf` },
 } as const;
 type Soort = keyof typeof FORMULIEREN;
 
@@ -49,7 +50,7 @@ function Vel() {
 /** Forms: printable sheets for the workshop. */
 export function Werkplaats() {
   const { soort: param } = useParams();
-  const soort: Soort = param === "keuring" ? "keuring" : "garantie";
+  const soort: Soort = param === "keuring" || param === "rapportage" ? param : "garantie";
   const f = FORMULIEREN[soort];
   const [aantal, setAantal] = useState(1);
   // print only the sheets: the class switches off the app background while printing from this page
@@ -79,7 +80,9 @@ export function Werkplaats() {
       </div>
       <div className="wp-vellen">{Array.from({ length: aantal }, (_, i) => soort === "keuring"
         ? <img key={i} className="wp-vel wp-beeld" src={`${MAP}keuring-bedden.png`} alt="Keuringsformulier bedden" />
-        : <Vel key={i} />)}</div>
+        : soort === "rapportage"
+          ? <img key={i} className="wp-vel wp-beeld wp-liggend" src={`${MAP}technische-rapportage.png`} alt="Technische rapportage" />
+          : <Vel key={i} />)}</div>
     </div>
   );
 }

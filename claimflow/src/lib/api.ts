@@ -88,7 +88,7 @@ export const haalVoorraadTeam = () => vraag<{ inst: unknown; mut: unknown }>("vo
 export const bewaarVoorraadTeam = (soort: "inst" | "mut", data: unknown) => vraag<{ ok: true }>("voorraadopslaan", { body: { soort, data } });
 export const bewaarMutatiesTeam = (data: unknown) => bewaarVoorraadTeam("mut", data);
 export interface HandleidingInfo { id: string; titel: string; datum: string; grootte: number }
-export const haalHandleidingen = () => vraag<{ lijst: HandleidingInfo[] }>("handleidingen").then((r) => r.lijst);
+export const haalHandleidingen = () => vraag<{ lijst?: HandleidingInfo[] }>("handleidingen").then((r) => r.lijst || []);
 export const haalHandleiding = (id: string) => vraag<{ data: string }>("handleiding", { query: { id } }).then((r) => r.data);
 export const bewaarHandleiding = (id: string, titel: string, data: string) => vraag<{ ok: true }>("handleidingopslaan", { body: { id, titel, data } });
 export const verwijderHandleiding = (id: string) => vraag<{ ok: true }>("handleidingweg", { body: { id } });

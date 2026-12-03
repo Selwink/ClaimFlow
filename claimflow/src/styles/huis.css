@@ -1999,3 +1999,17 @@ html[data-huis] body .hd .hd-laatst .hd-lv{width:40px;height:40px;border-radius:
   .hd-laatst-bd{font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){html[data-huis] body .hd .hd-laatst,.hd-laatst-lab i{animation:none}}
+/* ===== Nakijk-ronde: kleine opmaakfouten ===== */
+/* Uitbesteed: koppen "Per partij / Per maand" waren zwarte balken */
+html[data-huis] body .inhoud .uitb-kop.uitb-kop{background:none !important;color:#14151A !important;border:0 !important;box-shadow:none !important;padding:0 !important;font-size:17px !important;font-weight:800 !important}
+html[data-huis] .inhoud .uitb-zoek input{border:0 !important;box-shadow:none !important;background:transparent !important}
+/* claimpagina: knoppenbalk onderaan als nette kaart in plaats van losse witte strook */
+html[data-huis] .actiebalk{border-radius:18px !important;border:1px solid rgba(201,164,92,.25) !important;border-top:1px solid rgba(201,164,92,.25) !important;box-shadow:0 18px 34px -20px rgba(30,34,60,.45) !important;background:rgba(255,255,255,.92) !important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+/* leverancier: logo was piepklein in het vierkantje */
+html[data-huis] .levavatar-logo.levavatar-groot{width:auto !important;min-width:56px;max-width:150px;padding:8px 12px !important;background:#1E2030 !important}
+html[data-huis] .levavatar-logo.levavatar-groot img{width:auto !important;height:32px !important;max-width:126px;object-fit:contain}
+
+/* Technical report: landscape sheet on screen and in print */
+img.wp-beeld.wp-liggend{max-width:1123px;aspect-ratio:auto}
+@page liggend{size:A4 landscape;margin:8mm}
+@media print{html.wp-printen img.wp-beeld.wp-liggend{page:liggend;max-height:192mm;width:100% !important}}
