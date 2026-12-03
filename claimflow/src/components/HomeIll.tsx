@@ -90,3 +90,37 @@ export const IllStoel = () => (
     </g>
   </svg>
 );
+
+/** White Medipoint-style pictograms with a 3D extrusion, for the red Home blocks. */
+const Picto = ({ children }: { children: React.ReactNode }) => (
+  <span className="mp3-ic" aria-hidden="true">
+    <svg viewBox="0 0 72 56">
+      <g className="mp3-diep" transform="translate(3 4)">{children}</g>
+      <g className="mp3-diep2" transform="translate(1.5 2)">{children}</g>
+      <g className="mp3-voor">{children}</g>
+    </svg>
+  </span>
+);
+export const PictoMaand = () => (
+  <Picto>
+    <rect x="14" y="10" width="44" height="40" rx="5" /><rect x="14" y="10" width="44" height="11" rx="5" className="mp3-vlak" />
+    <rect x="23" y="4" width="5" height="12" rx="2.5" /><rect x="44" y="4" width="5" height="12" rx="2.5" />
+    <text x="36" y="44" textAnchor="middle" className="mp3-tekst">€</text>
+  </Picto>
+);
+export const PictoTotaal = () => (
+  <Picto>
+    <ellipse cx="24" cy="46" rx="15" ry="5" /><rect x="9" y="38" width="30" height="8" /><ellipse cx="24" cy="38" rx="15" ry="5" className="mp3-rand" />
+    <rect x="9" y="30" width="30" height="8" /><ellipse cx="24" cy="30" rx="15" ry="5" className="mp3-rand" />
+    <rect x="9" y="22" width="30" height="8" /><ellipse cx="24" cy="22" rx="15" ry="5" className="mp3-rand" />
+    <path d="M40 34l9-10 6 5 11-14" className="mp3-lijn" /><path d="M58 15h8v8" className="mp3-lijn" />
+  </Picto>
+);
+export const PictoUit = () => (
+  <Picto>
+    <path d="M26 8h40a3 3 0 0 1 3 3v29H26z" /><path d="M44 8h10L42 40H32z" className="mp3-gat" />
+    <path d="M4 40V27l8-11h14v24z" /><path d="M9 27l5-7h7v7z" className="mp3-gat" />
+    <rect x="3" y="39" width="66" height="5" rx="2" />
+    <circle cx="16" cy="45" r="7" className="mp3-wiel" /><circle cx="56" cy="45" r="7" className="mp3-wiel" />
+  </Picto>
+);
