@@ -123,43 +123,6 @@ const Orb = ({ banen }: { banen?: boolean }) => (
 const TEGEL_KLEUR: Record<string, string> = { scan: "#D3261D", zoek: "#3FB2C6", claims: "#7C5AD6", bord: "#3FB2C6", uit: "#E8A91C", lev: "#1E9A5A", form: "#3E4A66", rap: "#1E9A5A", plus: "#D3261D", klok: "#E8A91C" };
 const TEGEL_SUB: Record<string, string> = { scan: "Foto of pdf, velden vullen zichzelf", zoek: "Naam, nummer of leverancier", claims: "Alle claims met hun termijn", bord: "Waar elke claim nu staat", uit: "Wat partners voor ons claimen", lev: "Contact en doorlooptijd", form: "Formulieren per leverancier", rap: "Wat er per maand terugkomt", plus: "Zelf een claim invullen", klok: "Het rapport van deze maand" };
 
-/* Monthly goal, small, under the hero heading: a mini 3D ring, the amount and a thin bar; managers can change it in place */
-function DoelMini() {
-  const { actief, inst, rol, bewaarInst } = useStore();
-  const doel = inst.maanddoel || 3000;
-  const gm = geclaimdDezeMaand(actief);
-  const nu = new Date(), dag = nu.getDate(), dim = new Date(nu.getFullYear(), nu.getMonth() + 1, 0).getDate(), rest = dim - dag;
-  const vol = Math.min(1, gm.bedrag / doel), pct = Math.min(100, Math.round((gm.bedrag / doel) * 100)), gehaald = gm.bedrag >= doel;
-  const nog = Math.max(0, doel - gm.bedrag);
-  const [aan, setAan] = useState(false);
-  useEffect(() => { const t = setTimeout(() => setAan(true), 300); return () => clearTimeout(t); }, []);
-  const [bewerk, setBewerk] = useState(false), [nieuw, setNieuw] = useState(doel), [bezig, setBezig] = useState(false);
-  const bewaar = async () => { setBezig(true); try { await bewaarInst({ ...inst, maanddoel: Math.max(100, Math.round(nieuw)) }); setBewerk(false); } finally { setBezig(false); } };
-  const O = 2 * Math.PI * 15;
-  return (
-    <div className={`sh-dmini${gehaald ? " ok" : ""}`}>
-      <span className="sh-dmring" aria-hidden="true">
-        <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="none" stroke="rgba(124,90,214,.16)" strokeWidth="5" /><circle cx="20" cy="20" r="15" fill="none" stroke={gehaald ? "#1E9A5A" : "#7C5AD6"} strokeWidth="5" strokeLinecap="round" strokeDasharray={O} strokeDashoffset={aan ? O * (1 - vol) : O} transform="rotate(-90 20 20)" /></svg>
-      </span>
-      <span className="sh-dmt">
-        <small>Doel {nu.toLocaleDateString("nl-NL", { month: "long" })} · <b>{pct}%</b></small>
-        <span>€ {heel(gm.bedrag)} <em>van € {heel(doel)}</em>{gehaald ? <i className="sh-dmok"> gehaald</i> : <i> · nog € {heel(nog)} in {rest} {rest === 1 ? "dag" : "dagen"}</i>}</span>
-        <span className="sh-dmbalk" role="progressbar" aria-label="Maanddoel" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}><i style={{ width: `${(aan ? vol : 0) * 100}%` }} /></span>
-      </span>
-      {rol === "beheer" && !bewerk && <button type="button" className="sh-dmpen" onClick={() => { setNieuw(doel); setBewerk(true); }} aria-label="Doel aanpassen">✎</button>}
-      {bewerk && (
-        <span className="sh-doelbewerk">
-          <button type="button" onClick={() => setNieuw((n) => Math.max(500, n - 500))} aria-label="€ 500 lager">−</button>
-          <label><span>€</span><input type="number" min={100} step={100} inputMode="numeric" value={nieuw} onChange={(e) => setNieuw(Number(e.target.value))} aria-label="Nieuw maanddoel" /></label>
-          <button type="button" onClick={() => setNieuw((n) => n + 500)} aria-label="€ 500 hoger">+</button>
-          <button type="button" className="sh-btn" disabled={bezig} onClick={() => void bewaar()}>{bezig ? "Bewaren…" : "Bewaar"}</button>
-          <button type="button" className="sh-doellink" onClick={() => setBewerk(false)}>Annuleer</button>
-        </span>
-      )}
-    </div>
-  );
-}
-
 /** Home in the Medipoint style with a premium finish: last claim, greeting, two banners, red "Direct naar" tiles, totals. */
 export function HuisDash() {
   const { actief, inst, naam, magBewerken } = useStore();
@@ -243,7 +206,6 @@ export function HuisDash() {
 
   return (
     <section className="hd mh sh" ref={wortel} aria-label="Overzicht">
-      <DoelMini />
       {d.laatste && (
         <Link to={`/claims/${d.laatste.id}`} className="mh-laatst" aria-label={`Laatst geclaimd: ${titelVan(d.laatste)}`}>
           <small>Laatst geclaimd</small>
