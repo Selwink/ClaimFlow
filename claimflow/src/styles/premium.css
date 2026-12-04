@@ -186,3 +186,15 @@ html[data-premium][data-huis] body :is(.kaart,.tabelkader,.lv-kaart,.rp-kaart,.w
 html[data-premium][data-huis] body :is(.knop-rood,.knop.knop-rood){box-shadow:0 4px 0 #8E1912,0 12px 22px -10px rgba(184,35,27,.8),inset 0 1px 0 rgba(255,255,255,.3) !important;transition:transform .12s,box-shadow .12s !important}
 html[data-premium][data-huis] body :is(.knop-rood,.knop.knop-rood):active{transform:translateY(3px) !important;box-shadow:0 1px 0 #8E1912,0 4px 10px -6px rgba(184,35,27,.6) !important}
 html[data-premium][data-huis] body :is(.kaart,.tabelkader,.lv-kaart,.rp-kaart,.wp-balk,.hd-lijst){box-shadow:0 5px 0 #ECE5D6,0 7px 2px rgba(21,24,39,.04),0 24px 40px -26px rgba(21,24,39,.4) !important}
+
+/* ===== 3D op elke pagina ===== */
+html[data-premium][data-huis] body :is(.bord-kol,.levkaart,.rp-kaart,.cl-flow,.kpi-donker,.rp-held,.lv-top .lv-k,.nc-kaart,.detail-kop-binnen,.mp-kop){box-shadow:0 6px 0 #E9E2D2,0 8px 2px rgba(21,24,39,.05),0 30px 46px -28px rgba(21,24,39,.45),inset 0 1px 0 #fff !important}
+html[data-premium][data-huis] body :is(.bord-kaart,.cl-zoekveld,.cl-filterknop,.wp-balk){box-shadow:0 4px 0 #ECE5D6,0 14px 24px -16px rgba(21,24,39,.4),inset 0 1px 0 #fff !important}
+html[data-premium][data-huis] body :is(.bord-kaart,.levkaart,.kaart,.rp-kaart,.bord-kol,.cl-flow){transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px)) !important;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s !important;will-change:transform}
+html[data-premium][data-huis] body :is(.bord-kaart,.levkaart,.kaart,.rp-kaart,.bord-kol,.cl-flow).kantel3d{transition:transform .08s linear,box-shadow .2s !important}
+html[data-premium][data-huis] body :is(.bord-kaart,.levkaart):hover{--ty:-3px;box-shadow:0 7px 0 #E6DECC,0 26px 36px -18px rgba(21,24,39,.45),inset 0 1px 0 #fff !important}
+html[data-premium][data-huis] body :is(.knop:not(.knop-rood),.knop-zacht,.knop-turk,.icoonknop,.cl-tab,.bord-chip,.chiprij > *){box-shadow:0 3px 0 #E4DCCB,0 8px 14px -10px rgba(21,24,39,.35),inset 0 1px 0 #fff !important;transition:transform .12s,box-shadow .12s !important}
+html[data-premium][data-huis] body :is(.knop,.knop-zacht,.knop-turk,.icoonknop,.cl-tab,.bord-chip,.chiprij > *):active{transform:translateY(2px) !important;box-shadow:0 1px 0 #E4DCCB !important}
+html[data-premium][data-huis] body :is(.topbalk,.pf-band){box-shadow:0 5px 0 #ECE5D6,0 20px 34px -24px rgba(21,24,39,.4) !important}
+html[data-premium][data-huis] body :is(.paginakop h1,.bord-kop h1){text-shadow:0 3px 0 rgba(21,24,39,.07),0 10px 24px rgba(21,24,39,.08) !important}
+@media (prefers-reduced-motion:reduce){html[data-premium][data-huis] body :is(.bord-kaart,.levkaart,.kaart,.rp-kaart,.bord-kol,.cl-flow){transform:none !important}}
