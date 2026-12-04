@@ -17,6 +17,21 @@ import "./styles/huis.css";
 import "./styles/premium.css";
 
 document.documentElement.dataset.premium = "1";
+// 3D: cards on every page tilt slightly toward the mouse
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  let actief: HTMLElement | null = null;
+  const los = () => { if (!actief) return; actief.classList.remove("kantel3d"); actief.style.removeProperty("--rx"); actief.style.removeProperty("--ry"); actief = null; };
+  document.addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse") return;
+    const k = (e.target as Element | null)?.closest?.<HTMLElement>(".kaart,.levkaart,.rp-kaart,.cl-flow,.bord-kaart");
+    if (k !== actief) los();
+    if (!k || k.closest(".mh")) return;
+    const r = k.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    const sterk = Math.max(1.5, Math.min(6, 1400 / Math.max(r.width, 1)));
+    actief = k; k.classList.add("kantel3d"); k.style.setProperty("--rx", `${(-y * sterk).toFixed(2)}deg`); k.style.setProperty("--ry", `${(x * sterk).toFixed(2)}deg`);
+  }, { passive: true });
+  document.addEventListener("pointerleave", los);
+}
 zetKleur(leesKleur());
 startWeergave();
 
