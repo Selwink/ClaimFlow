@@ -99,6 +99,11 @@ export function HuisDash() {
   useEffect(() => {
     const el = wortel.current; if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const af: Array<() => void> = [];
+    el.querySelectorAll<HTMLElement>("[data-tel]").forEach((b) => {
+      const n = Number(b.dataset.tel); if (!n) return; const t0 = performance.now();
+      const stap = (nu: number) => { const p = Math.min(1, (nu - t0) / 1400), e = 1 - Math.pow(1 - p, 4); b.textContent = `€ ${heel(n * e)}`; if (p < 1) requestAnimationFrame(stap); };
+      requestAnimationFrame(stap);
+    });
     el.querySelectorAll<HTMLElement>(".mh-tegel,.mh-ban,.mh-cijfer,.mh-laatst").forEach((k) => {
       const sterk = k.classList.contains("mh-ban") ? 5 : 8;
       const mv = (e: PointerEvent) => { if (e.pointerType !== "mouse") return; const r = k.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
@@ -154,6 +159,22 @@ export function HuisDash() {
           <span className="mh-bd">{d.laatste.bedrag ? `€ ${heel(Number(d.laatste.bedrag))}` : "—"}</span>
         </Link>
       )}
+
+      <section className="mh-cijfers mh-top" aria-label="Totalen">
+        <Link to="/rapportage" className="mh-cijfer">
+          <span className="mh-ct"><small>Totaal geclaimd {d.jaar}</small><b data-tel={d.eigenSom + d.uitSom}>€ {heel(d.eigenSom + d.uitSom)}</b><span>eigen € {heel(d.eigenSom)}</span></span>
+          <span className="mh-art mh-munten" aria-hidden="true"><i className="mh-st s1" /><i className="mh-st s2" /><i className="mh-st s3" /><i className="mh-munt"><em>€</em></i></span>
+        </Link>
+        <Link to="/uitbesteed" className="mh-cijfer mh-r">
+          <span className="mh-ct"><small>Uitbesteed {d.jaar}</small><b data-tel={d.uitSom}>€ {heel(d.uitSom)}</b><span>{d.uitN} {d.uitN === 1 ? "claim" : "claims"}{d.partners.length ? ` · ${d.partners.join(" & ")}` : ""}</span></span>
+          <span className="mh-art mh-wagen" aria-hidden="true"><span className="mh-weg" /><svg className="mh-truck" viewBox="0 0 120 70"><rect x="4" y="10" width="68" height="40" rx="6" fill="#DE3A2E" /><rect x="4" y="10" width="68" height="8" rx="4" fill="#F06B5F" /><path d="M72 22h22l14 14v14H72z" fill="#B8231B" /><path d="M78 27h13l9 9H78z" fill="#CFEFF6" /><text x="38" y="38" textAnchor="middle" fontWeight="800" fontSize="16" fill="#fff">€</text><g className="mh-wiel"><circle cx="24" cy="54" r="10" fill="#151827" /><circle cx="24" cy="54" r="4" fill="#E9E2D2" /><path d="M24 46v16M16 54h16" stroke="#E9E2D2" strokeWidth="1.5" /></g><g className="mh-wiel mh-wiel2"><circle cx="92" cy="54" r="10" fill="#151827" /><circle cx="92" cy="54" r="4" fill="#E9E2D2" /><path d="M92 46v16M84 54h16" stroke="#E9E2D2" strokeWidth="1.5" /></g></svg></span>
+        </Link>
+        <Link to="/claims" className="mh-cijfer">
+          <span className="mh-ct"><small>Geld terug onderweg</small><b data-tel={som(d.ingediend)}>€ {heel(som(d.ingediend))}</b><span>{d.ingediend.length} bij leveranciers</span></span>
+          <span className="mh-art mh-terug" aria-hidden="true"><i className="mh-baan" /><i className="mh-munt mh-vlieg"><em>€</em></i><svg className="mh-kluis" viewBox="0 0 70 60"><rect x="4" y="14" width="62" height="42" rx="9" fill="#2F95A9" /><rect x="4" y="14" width="62" height="12" rx="6" fill="#5FC2D4" /><rect x="24" y="8" width="22" height="10" rx="3" fill="#1D6E7E" /><circle cx="35" cy="40" r="8" fill="#fff" /><path d="M31 40l3 3 5-6" stroke="#2F95A9" strokeWidth="2.6" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
+        </Link>
+      </section>
+
 
       <div className="mh-groet">
         <p>{DAGEN[vandaag.getDay()]} {vandaag.toLocaleDateString("nl-NL", { day: "numeric", month: "long" })} · {inst.vestiging || "Vestiging Meppel"}</p>
@@ -241,11 +262,6 @@ export function HuisDash() {
         })}
       </nav>
 
-      <section className="mh-cijfers">
-        <Link to="/rapportage" className="mh-cijfer"><small>Totaal geclaimd {d.jaar}</small><b>€ {heel(d.eigenSom + d.uitSom)}</b><span>eigen € {heel(d.eigenSom)}</span></Link>
-        <Link to="/uitbesteed" className="mh-cijfer mh-r"><small>Uitbesteed {d.jaar}</small><b>€ {heel(d.uitSom)}</b><span>{d.uitN} {d.uitN === 1 ? "claim" : "claims"}{d.partners.length ? ` · ${d.partners.join(" & ")}` : ""}</span></Link>
-        <Link to="/claims" className="mh-cijfer"><small>Geld terug onderweg</small><b>€ {heel(som(d.ingediend))}</b><span>{d.ingediend.length} bij leveranciers</span></Link>
-      </section>
 
       <p className="mh-slogan">Met de juiste claims haal je <em>elk onderdeel</em> terug.</p>
       <div className="mh-onder"><Link to="/claims" className="mh-pil mh-pil-donker">Bekijk alle {d.n} claims <span aria-hidden="true">→</span></Link></div>
