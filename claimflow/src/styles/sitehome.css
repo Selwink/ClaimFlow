@@ -92,8 +92,54 @@ html body .sh.sh.sh.sh .sh-uit.sh-in{opacity:1 !important;translate:0 0 !importa
 html body .sh.sh.sh.sh .sh-tegel:nth-child(4n+2){transition-delay:0s,.08s,.08s,0s !important}
 html body .sh.sh.sh.sh .sh-tegel:nth-child(4n+3){transition-delay:0s,.16s,.16s,0s !important}
 html body .sh.sh.sh.sh .sh-tegel:nth-child(4n+4){transition-delay:0s,.24s,.24s,0s !important}
+html body .sh.sh.sh.sh .sh-doel{display:grid !important;grid-template-columns:auto minmax(0,1fr) minmax(0,260px) !important;gap:30px !important;align-items:center !important;padding:28px 32px !important;margin:0 0 26px !important;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px)) !important;transition:transform .5s cubic-bezier(.2,.7,.2,1) !important}
+html body .sh.sh.sh.sh .sh-doel::after{content:"" !important;position:absolute !important;inset:0 !important;border-radius:inherit !important;pointer-events:none !important;background:radial-gradient(260px circle at var(--lx,50%) var(--ly,-40%),rgba(255,255,255,.7),transparent 60%) !important;opacity:0 !important;transition:opacity .3s !important}
+html body .sh.sh.sh.sh .sh-doelring{position:relative !important;width:170px !important;height:170px !important;perspective:700px !important}
+html body .sh.sh.sh.sh .sh-ringvlak{position:absolute !important;inset:0 !important;animation:shringwieg 7s ease-in-out infinite !important;transform-style:preserve-3d !important}
+html body .sh.sh.sh.sh .sh-ringvlak svg{width:100% !important;height:100% !important;filter:drop-shadow(0 16px 18px rgba(40,30,90,.25)) !important}
+html body .sh.sh.sh.sh .sh-ringvol{transition:stroke-dashoffset 1.6s cubic-bezier(.2,.7,.2,1) !important}
+html body .sh.sh.sh.sh .sh-ringpunt{position:absolute !important;inset:0 !important;transition:transform 1.6s cubic-bezier(.2,.7,.2,1) !important;pointer-events:none !important}
+html body .sh.sh.sh.sh .sh-ringpunt i{position:absolute !important;top:2px !important;left:calc(50% - 9px) !important;width:18px !important;height:18px !important;border-radius:50% !important;background:#fff !important;box-shadow:0 0 0 4px rgba(124,90,214,.35),0 0 18px rgba(124,90,214,.7) !important}
+html body .sh.sh.sh.sh .sh-ringtekst{position:absolute !important;inset:0 !important;display:grid !important;place-content:center !important;text-align:center !important}
+html body .sh.sh.sh.sh .sh-ringtekst b{font-size:38px !important;font-weight:800 !important;letter-spacing:-.04em !important;line-height:1 !important;color:#0E0F14 !important;-webkit-text-fill-color:#0E0F14 !important}
+html body .sh.sh.sh.sh .sh-ringtekst small{font-size:12px !important;font-weight:700 !important;color:#4A4E5C !important;-webkit-text-fill-color:#4A4E5C !important;margin-top:4px !important}
+html body .sh.sh.sh.sh .sh-munt3d{position:absolute !important;right:-10px !important;top:-6px !important;width:46px !important;height:46px !important;transform-style:preserve-3d !important;animation:shmunt 4s linear infinite !important}
+html body .sh.sh.sh.sh .sh-munt3d i{position:absolute !important;inset:0 !important;border-radius:50% !important;display:grid !important;place-items:center !important;font-style:normal !important;font-weight:800 !important;font-size:22px !important;color:#8A5A00 !important;-webkit-text-fill-color:#8A5A00 !important;background:radial-gradient(circle at 35% 30%,#FFF4C2,#F2C14E 45%,#C98A12) !important;box-shadow:inset 0 0 0 3px rgba(255,255,255,.45),0 10px 18px -6px rgba(201,138,18,.6) !important}
+html body .sh.sh.sh.sh .sh-doellab{display:inline-block !important;font-size:12px !important;font-weight:800 !important;letter-spacing:.08em !important;text-transform:uppercase !important;color:#7C5AD6 !important;-webkit-text-fill-color:#7C5AD6 !important}
+html body .sh.sh.sh.sh .sh-doeltekst h2{margin:6px 0 14px !important;font-size:clamp(26px,3vw,38px) !important;font-weight:800 !important;letter-spacing:-.04em !important;line-height:1.05 !important;color:#0E0F14 !important;-webkit-text-fill-color:#0E0F14 !important}
+html body .sh.sh.sh.sh .sh-doeltekst h2 span{font-size:.55em !important;font-weight:700 !important;letter-spacing:-.02em !important;color:#4A4E5C !important;-webkit-text-fill-color:#4A4E5C !important}
+html body .sh.sh.sh.sh .sh-doelbalk{position:relative !important;height:14px !important;border-radius:999px !important;background:rgba(124,90,214,.14) !important;box-shadow:inset 0 2px 4px rgba(14,15,20,.08) !important}
+html body .sh.sh.sh.sh .sh-doelbalk i{position:absolute !important;left:0 !important;top:0 !important;bottom:0 !important;border-radius:inherit !important;background:linear-gradient(90deg,#D3261D,#7C5AD6 55%,#3FB2C6) !important;box-shadow:0 4px 12px -2px rgba(124,90,214,.55) !important;transition:width 1.6s cubic-bezier(.2,.7,.2,1) !important}
+html body .sh.sh.sh.sh .sh-doel-ok .sh-doelbalk i{background:linear-gradient(90deg,#1E9A5A,#3FB2C6) !important}
+html body .sh.sh.sh.sh .sh-doelbalk em{position:absolute !important;top:-6px !important;bottom:-6px !important;width:3px !important;margin-left:-1.5px !important;border-radius:2px !important;background:#0E0F14 !important;opacity:.55 !important}
+html body .sh.sh.sh.sh .sh-doelzin{margin:14px 0 6px !important;font-size:15px !important;color:#4A4E5C !important;-webkit-text-fill-color:#4A4E5C !important}
+html body .sh.sh.sh.sh .sh-doelzin b{color:#0E0F14 !important;-webkit-text-fill-color:#0E0F14 !important;font-weight:800 !important}
+html body .sh.sh.sh.sh .sh-tempo{display:flex !important;align-items:center !important;gap:8px !important;margin:0 !important;font-size:13.5px !important;font-weight:700 !important}
+html body .sh.sh.sh.sh .sh-tempo i{width:9px !important;height:9px !important;border-radius:50% !important;flex:none !important}
+html body .sh.sh.sh.sh .sh-tempo.ok{color:#1E7A48 !important;-webkit-text-fill-color:#1E7A48 !important}
+html body .sh.sh.sh.sh .sh-tempo.ok i{background:#1E9A5A !important;box-shadow:0 0 0 4px rgba(30,154,90,.18) !important}
+html body .sh.sh.sh.sh .sh-tempo.laag{color:#B26A00 !important;-webkit-text-fill-color:#B26A00 !important}
+html body .sh.sh.sh.sh .sh-tempo.laag i{background:#E8A91C !important;box-shadow:0 0 0 4px rgba(232,169,28,.2) !important}
+html body .sh.sh.sh.sh .sh-doellink{margin-top:12px !important;border:0 !important;background:none !important;padding:0 !important;font:700 14px 'Plus Jakarta Sans',sans-serif !important;color:#7C5AD6 !important;-webkit-text-fill-color:#7C5AD6 !important;cursor:pointer !important;text-decoration:underline !important;text-underline-offset:3px !important}
+html body .sh.sh.sh.sh .sh-doelbewerk{display:flex !important;flex-wrap:wrap !important;align-items:center !important;gap:8px !important;margin-top:12px !important}
+html body .sh.sh.sh.sh .sh-doelbewerk > button:not(.sh-btn):not(.sh-doellink){width:40px !important;height:40px !important;border-radius:12px !important;border:0 !important;background:#fff !important;font-size:20px !important;font-weight:800 !important;color:#0E0F14 !important;-webkit-text-fill-color:#0E0F14 !important;cursor:pointer !important;box-shadow:inset 0 0 0 1px rgba(14,15,20,.1),0 3px 0 rgba(62,74,102,.25) !important}
+html body .sh.sh.sh.sh .sh-doelbewerk label{display:flex !important;align-items:center !important;gap:4px !important;height:40px !important;padding:0 12px !important;border-radius:12px !important;background:#fff !important;box-shadow:inset 0 0 0 1px rgba(14,15,20,.12) !important}
+html body .sh.sh.sh.sh .sh-doelbewerk input{width:84px !important;border:0 !important;background:transparent !important;outline:none !important;font:800 16px 'Plus Jakarta Sans',sans-serif !important;color:#0E0F14 !important;-webkit-text-fill-color:#0E0F14 !important;padding:0 !important}
+html body .sh.sh.sh.sh .sh-doelbewerk .sh-btn{min-height:40px !important;padding:0 16px !important;border-radius:12px !important;font-size:14px !important}
+html body .sh.sh.sh.sh .sh-doelbewerk .sh-doellink{margin:0 !important}
+html body .sh.sh.sh.sh .sh-doelmaanden{margin-top:22px !important;position:relative !important;display:grid !important;grid-template-columns:repeat(6,minmax(0,1fr)) !important;gap:8px !important;align-items:end !important;height:150px !important;padding-bottom:22px !important}
+html body .sh.sh.sh.sh .sh-dm{position:relative !important;height:100% !important;display:flex !important;flex-direction:column !important;justify-content:flex-end !important;align-items:center !important}
+html body .sh.sh.sh.sh .sh-dm i{width:100% !important;max-width:30px !important;border-radius:9px 9px 4px 4px !important;background:linear-gradient(180deg,rgba(124,90,214,.55),rgba(124,90,214,.25)) !important;box-shadow:inset 0 2px 0 rgba(255,255,255,.6) !important;transition:height 1.2s cubic-bezier(.2,.7,.2,1) !important}
+html body .sh.sh.sh.sh .sh-dm.ok i{background:linear-gradient(180deg,#3FB2C6,#1E9A5A) !important}
+html body .sh.sh.sh.sh .sh-dm.nu i{background:linear-gradient(180deg,#E8392F,#7C5AD6) !important;box-shadow:inset 0 2px 0 rgba(255,255,255,.5),0 8px 16px -6px rgba(211,38,29,.55) !important}
+html body .sh.sh.sh.sh .sh-dm small{position:absolute !important;bottom:-22px !important;font-size:11.5px !important;font-weight:700 !important;color:#4A4E5C !important;-webkit-text-fill-color:#4A4E5C !important}
+html body .sh.sh.sh.sh .sh-dm.nu small{color:#0E0F14 !important;-webkit-text-fill-color:#0E0F14 !important}
+html body .sh.sh.sh.sh .sh-doellijn{position:absolute !important;left:0 !important;right:0 !important;margin-bottom:22px !important;border-top:2px dashed rgba(14,15,20,.35) !important;z-index:1 !important;pointer-events:none !important}
+html body .sh.sh.sh.sh .sh-doellijn small{position:absolute !important;left:0 !important;top:-18px !important;font-size:10.5px !important;font-weight:800 !important;letter-spacing:.06em !important;text-transform:uppercase !important;color:#4A4E5C !important;-webkit-text-fill-color:#4A4E5C !important}
 html body .sh.sh.sh.sh .mh-slogan{display:none !important}
 @media (max-width:1000px){
+html body .sh.sh.sh.sh .sh-doel{grid-template-columns:auto minmax(0,1fr) !important}
+html body .sh.sh.sh.sh .sh-doelmaanden{grid-column:1 / -1 !important;height:120px !important}
 html body .sh.sh.sh.sh .sh-tegels{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
 }
 @media (max-width:900px){
@@ -134,6 +180,9 @@ html body .sh.sh.sh.sh .sh-tegel b{font-size:15px !important;margin-top:4px !imp
 html body .sh.sh.sh.sh .sh-ic{width:44px !important;height:44px !important;border-radius:14px !important}
 html body .sh.sh.sh.sh .sh-ic svg{width:28px !important}
 html body .sh.sh.sh.sh .sh-n{top:14px !important;right:14px !important}
+html body .sh.sh.sh.sh .sh-doel{grid-template-columns:minmax(0,1fr) !important;justify-items:stretch !important;gap:20px !important;padding:22px !important}
+html body .sh.sh.sh.sh .sh-doelring{justify-self:center !important;width:150px !important;height:150px !important}
+html body .sh.sh.sh.sh .sh-ringtekst b{font-size:32px !important}
 html body .sh.sh.sh.sh .sh-slot{flex-direction:column !important;align-items:flex-start !important;gap:18px !important;padding:24px !important}
 html body .sh.sh.sh.sh .sh-slot .sh-orb3{width:80px !important;height:80px !important;margin:16px !important}
 }
@@ -150,6 +199,8 @@ html[data-sitehome][data-huis] body{background:transparent !important}
 @keyframes shbol{50%{translate:0 -16px}}
 @keyframes shdraai{to{transform:rotate(360deg)}}
 @keyframes shpuls{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+@keyframes shringwieg{0%,100%{transform:rotateX(14deg) rotateY(-16deg)}50%{transform:rotateX(-8deg) rotateY(16deg)}}
+@keyframes shmunt{to{transform:rotateY(360deg)}}
 @keyframes shscan{from{transform:translateY(0)}to{transform:translateY(300px)}}
 html body .sh.sh.sh.sh .sh-scan{animation:shscan 3.6s ease-in-out infinite alternate}
-@media (prefers-reduced-motion:reduce){html body .sh.sh.sh.sh :is(.sh-irid,.sh-stoel,.sh-call,.sh-kubus,.sh-plat,.sh-bol,.sh-scan,.sh-r,.sh-ring,.sh-baan){animation:none !important}html body .sh.sh.sh.sh .sh-uit{opacity:1 !important;translate:none !important;rotate:none !important}}
+@media (prefers-reduced-motion:reduce){html body .sh.sh.sh.sh :is(.sh-ringvlak,.sh-munt3d,.sh-irid,.sh-stoel,.sh-call,.sh-kubus,.sh-plat,.sh-bol,.sh-scan,.sh-r,.sh-ring,.sh-baan){animation:none !important}html body .sh.sh.sh.sh .sh-uit{opacity:1 !important;translate:none !important;rotate:none !important}}
