@@ -5,6 +5,7 @@ import { useStore } from "../state/Store";
 import { afgehandeldOp, dagenOpen, doorlooptijd, isOpen, levLetters, overTermijn, som, statusVan, titelVan } from "../lib/claims";
 import { dezeMaand, euroKort } from "../lib/format";
 import "../styles/mphome.css";
+import "../styles/sitehome.css";
 import { claimMaand, geclaimdDezeMaand } from "../lib/team";
 import { IllKlok } from "./HomeIll";
 import { openPalet } from "./Palet";
@@ -91,6 +92,37 @@ const TEGEL_ICOON: Record<string, JSX.Element> = {
   klok: <svg viewBox="0 0 90 62" fill="none" stroke="#fff" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round"><circle cx="45" cy="31" r="25" /><path d="M45 16v15l10 7" /></svg>,
 };
 
+
+/* 3D scene from the public site: glass chair with the broken column marked, built once as an SVG string */
+const POOT = [[70, 262], [276, 258], [110, 226], [236, 222], [176, 274]];
+const STOEL = `<defs><linearGradient id="shfr" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#3FB2C6"/><stop offset=".55" stop-color="#7C5AD6"/><stop offset="1" stop-color="#F6A0B6"/></linearGradient>
+<linearGradient id="shglas" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".6" stop-color="#E9E2FA" stop-opacity=".6"/><stop offset="1" stop-color="#D6F1F5" stop-opacity=".65"/></linearGradient>
+<radialGradient id="shhot"><stop offset="0" stop-color="#D3261D" stop-opacity=".6"/><stop offset="1" stop-color="#D3261D" stop-opacity="0"/></radialGradient>
+<linearGradient id="shbeam" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3FB2C6" stop-opacity="0"/><stop offset=".5" stop-color="#3FB2C6" stop-opacity=".55"/><stop offset="1" stop-color="#3FB2C6" stop-opacity="0"/></linearGradient>
+<clipPath id="shcl"><rect width="340" height="300"/></clipPath></defs>
+<ellipse cx="172" cy="286" rx="150" ry="11" fill="rgba(40,30,90,.14)"/>
+<g stroke-linecap="round" stroke-linejoin="round">
+<rect x="118" y="66" width="12" height="60" rx="4" fill="url(#shfr)"/>
+<rect x="96" y="6" width="98" height="94" rx="34" fill="url(#shglas)" stroke="url(#shfr)" stroke-width="4"/><path d="M110 22h70" stroke="#fff" stroke-width="6" opacity=".9"/>
+<path d="M90 120V86" stroke="url(#shfr)" stroke-width="7" fill="none"/><rect x="60" y="74" width="62" height="14" rx="7" fill="url(#shfr)"/>
+<rect x="126" y="142" width="90" height="16" rx="6" fill="#3E4A66"/>
+<rect x="84" y="112" width="174" height="40" rx="20" fill="url(#shglas)" stroke="#E8A91C" stroke-width="4"/><path d="M100 122h140" stroke="#fff" stroke-width="5" opacity=".9"/>
+<path d="M252 116V82" stroke="url(#shfr)" stroke-width="7" fill="none"/><rect x="222" y="70" width="64" height="14" rx="7" fill="url(#shfr)"/>
+<rect x="150" y="154" width="42" height="26" rx="6" fill="#3E4A66"/>
+<circle cx="171" cy="206" r="50" fill="url(#shhot)"/><rect x="158" y="176" width="26" height="64" rx="6" fill="#D3261D"/><path d="M171 182V234" stroke="#fff" stroke-width="2.5" stroke-dasharray="4 7"/>
+<g fill="none" stroke="url(#shfr)" stroke-width="12">${POOT.map(([x, y]) => `<path d="M171 240L${x} ${y}"/>`).join("")}</g>
+${POOT.map(([x, y]) => `<circle cx="${x}" cy="${y + 7}" r="11" fill="#2A2A30"/><circle cx="${x}" cy="${y + 7}" r="4" fill="#8E9099"/>`).join("")}
+<path d="M80 252C48 220 44 160 34 104" fill="none" stroke="url(#shfr)" stroke-width="5"/><circle cx="34" cy="96" r="9" fill="#7C5AD6"/></g>
+<g clip-path="url(#shcl)"><g class="sh-scan"><rect x="-10" y="-20" width="360" height="44" fill="url(#shbeam)"/><line x1="-10" y1="2" x2="350" y2="2" stroke="#3FB2C6" stroke-width="1.5"/></g></g>`;
+
+const Orb = ({ banen }: { banen?: boolean }) => (
+  <span className={`sh-orb${banen ? " sh-orb3" : ""}`} aria-hidden="true">{banen && <><span className="sh-baan" /><span className="sh-baan b" /></>}<span className="sh-ring" /><span className="sh-ring b" /><span className="sh-r" /><span className="sh-k" /></span>
+);
+
+/* tile colours: the site's icon squares */
+const TEGEL_KLEUR: Record<string, string> = { scan: "#D3261D", zoek: "#3FB2C6", claims: "#7C5AD6", bord: "#3FB2C6", uit: "#E8A91C", lev: "#1E9A5A", form: "#3E4A66", rap: "#1E9A5A", plus: "#D3261D", klok: "#E8A91C" };
+const TEGEL_SUB: Record<string, string> = { scan: "Foto of pdf, velden vullen zichzelf", zoek: "Naam, nummer of leverancier", claims: "Alle claims met hun termijn", bord: "Waar elke claim nu staat", uit: "Wat partners voor ons claimen", lev: "Contact en doorlooptijd", form: "Formulieren per leverancier", rap: "Wat er per maand terugkomt", plus: "Zelf een claim invullen", klok: "Het rapport van deze maand" };
+
 /** Home in the Medipoint style with a premium finish: last claim, greeting, two banners, red "Direct naar" tiles, totals. */
 export function HuisDash() {
   const { actief, inst, naam, magBewerken } = useStore();
@@ -104,8 +136,28 @@ export function HuisDash() {
       const stap = (nu: number) => { const p = Math.min(1, (nu - t0) / 1400), e = 1 - Math.pow(1 - p, 4); b.textContent = `€ ${heel(n * e)}`; if (p < 1) requestAnimationFrame(stap); };
       requestAnimationFrame(stap);
     });
-    el.querySelectorAll<HTMLElement>(".mh-tegel,.mh-ban,.mh-cijfer,.mh-laatst").forEach((k) => {
-      const sterk = k.classList.contains("mh-ban") ? 5 : 8;
+    // scene: layers move with the mouse, or rock by themselves on touch screens
+    const fijn = matchMedia("(hover:hover) and (pointer:fine)").matches;
+    const beeld = el.querySelector<HTMLElement>(".sh-beeld"), lagen = beeld ? [...beeld.querySelectorAll<HTMLElement>("[data-d]")] : [];
+    let mx = 0, my = 0, tx = 0, ty = 0, muis = 0, raf = 0;
+    const pm = (e: PointerEvent) => { if (!beeld || e.pointerType !== "mouse") return; const r = beeld.getBoundingClientRect();
+      tx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width / 1.4))); ty = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (r.height / 1.4))); muis = performance.now(); };
+    if (fijn) addEventListener("pointermove", pm);
+    const glas = [...el.querySelectorAll<HTMLElement>(".sh-gl")];
+    const tik = (t: number) => {
+      if (t - muis > 2500) { tx = Math.sin(t / 2300) * .75; ty = Math.cos(t / 3100) * .55; }
+      mx += (tx - mx) * .06; my += (ty - my) * .06;
+      for (const l of lagen) { const dd = Number(l.dataset.d); l.style.transform = `translate3d(${(mx * dd * 12).toFixed(2)}px,${(my * dd * 9).toFixed(2)}px,0) rotateY(${(mx * dd * 7).toFixed(2)}deg) rotateX(${(-my * dd * 5).toFixed(2)}deg)`; }
+      if (!fijn) { const h = innerHeight; for (const k of glas) { const r = k.getBoundingClientRect(); if (r.bottom < 0 || r.top > h) continue; k.style.setProperty("--rx", `${(((r.top + r.height / 2) / h - .5) * -14).toFixed(2)}deg`); } }
+      raf = requestAnimationFrame(tik); };
+    raf = requestAnimationFrame(tik);
+    af.push(() => { cancelAnimationFrame(raf); removeEventListener("pointermove", pm); });
+    // cards turn in as they scroll into view
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("sh-in"); io.unobserve(e.target); } }), { threshold: .1 });
+    el.querySelectorAll<HTMLElement>(".sh-rv").forEach((x) => { x.classList.add("sh-uit"); io.observe(x); });
+    af.push(() => io.disconnect());
+    el.querySelectorAll<HTMLElement>(".mh-tegel,.mh-ban,.mh-cijfer,.mh-laatst,.sh-tegel,.sh-glk").forEach((k) => {
+      const sterk = k.classList.contains("mh-ban") || k.classList.contains("sh-glk") ? 5 : 9;
       const mv = (e: PointerEvent) => { if (e.pointerType !== "mouse") return; const r = k.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
         k.classList.add("mh-kantel"); k.style.setProperty("--rx", `${(-y * sterk).toFixed(2)}deg`); k.style.setProperty("--ry", `${(x * sterk).toFixed(2)}deg`);
         k.style.setProperty("--lx", `${((x + .5) * 100).toFixed(1)}%`); k.style.setProperty("--ly", `${((y + .5) * 100).toFixed(1)}%`); };
@@ -115,6 +167,9 @@ export function HuisDash() {
     });
     return () => af.forEach((f) => f());
   }, [actief]);
+  // the site's pastel background behind the whole page while Home is shown
+  useEffect(() => { document.documentElement.dataset.sitehome = "1"; return () => { delete document.documentElement.dataset.sitehome; }; }, []);
+  const klaar = useMemo(() => werkbak(actief, inst.dagen).filter((t) => t.reden === "indienen").length, [actief, inst.dagen]);
   const d = useMemo(() => {
     const jaar = dezeMaand().slice(0, 4);
     const open = actief.filter((c) => isOpen(c) && !c.uitbesteed);
@@ -150,7 +205,7 @@ export function HuisDash() {
   ];
 
   return (
-    <section className="hd mh" ref={wortel} aria-label="Overzicht">
+    <section className="hd mh sh" ref={wortel} aria-label="Overzicht">
       {d.laatste && (
         <Link to={`/claims/${d.laatste.id}`} className="mh-laatst" aria-label={`Laatst geclaimd: ${titelVan(d.laatste)}`}>
           <small>Laatst geclaimd</small>
@@ -160,7 +215,35 @@ export function HuisDash() {
         </Link>
       )}
 
-      <section className="mh-cijfers mh-top" aria-label="Totalen">
+      <div className="sh-hero">
+        <div className="sh-tekst">
+          <span className="sh-chip"><i />{DAGEN[vandaag.getDay()]} {vandaag.toLocaleDateString("nl-NL", { day: "numeric", month: "long" })} · {inst.vestiging || "Vestiging Meppel"}</span>
+          <h1>{groet}{voornaam ? `, ${voornaam}.` : "."}<br /><span className="sh-irid">Flow regelt de rest.</span></h1>
+          <p className="sh-lead">Deze maand al <b>{euroKort(gm.bedrag)}</b> geclaimd. {d.open.length} {d.open.length === 1 ? "claim staat" : "claims staan"} open{d.laat.length ? `, ${d.laat.length} over de termijn van ${inst.dagen} dagen` : ` en alles zit binnen de termijn van ${inst.dagen} dagen`}.</p>
+          <div className="sh-knoppen">
+            {magBewerken ? <Link to="/nieuw?bron=camera" className="sh-btn">LGAR scannen</Link> : <button type="button" className="sh-btn" onClick={openPalet}>Zoeken</button>}
+            <Link to="/claims" className="sh-btn sh-lt">Alle {d.n} claims</Link>
+          </div>
+          <div className="sh-feiten">
+            <div><b data-tel={d.terug}>€ {heel(d.terug)}</b><small>teruggehaald {d.jaar}</small></div>
+            <div><b>{d.doorloop != null ? `${d.doorloop} dagen` : "—"}</b><small>gemiddelde doorloop</small></div>
+            <div><b>{d.laat.length}</b><small>over termijn</small></div>
+          </div>
+        </div>
+        <div className="sh-beeld" aria-hidden="true">
+          <div className="sh-gl sh-vlak" data-d="-.5" />
+          <div className="sh-d3 sh-plat-pl" data-d=".5"><div className="sh-plat" /></div>
+          <div className="sh-d3 sh-kub-pl" data-d="2"><div className="sh-kubus"><i /><i /><i /><i /><i /><i /></div></div>
+          <div className="sh-d3 sh-bolt-pl" data-d="1.4"><span className="sh-bol t" /></div>
+          <svg className="sh-stoel" data-d="1" viewBox="0 0 340 300" dangerouslySetInnerHTML={{ __html: STOEL }} />
+          <div className="sh-call sh-c1" data-d="2.4">{eerst ? <><b className="sh-rd">● {titelVan(eerst)}</b>{dg - inst.dagen} {dg - inst.dagen === 1 ? "dag" : "dagen"} over termijn</> : <><b className="sh-gr">● Alles op tijd</b>geen claim over termijn</>}</div>
+          <div className="sh-call sh-c2" data-d="2.8"><b className="sh-gd">● {d.ingediend.length} bij leverancier</b>€ {heel(som(d.ingediend))} onderweg</div>
+          <div className="sh-call sh-c3" data-d="2.2"><Orb /><span><b>Flow: {klaar ? `${klaar} klaar om in te dienen` : "niets te indienen"}</b>termijn {inst.dagen} dagen bewaakt</span></div>
+          <div className="sh-d3 sh-bol-pl" data-d="3"><span className="sh-bol" /></div>
+        </div>
+      </div>
+
+      <section className="mh-cijfers mh-top sh-rv" aria-label="Totalen">
         <Link to="/rapportage" className="mh-cijfer">
           <span className="mh-ct"><small>Totaal geclaimd {d.jaar}</small><b data-tel={d.eigenSom + d.uitSom}>€ {heel(d.eigenSom + d.uitSom)}</b><span>eigen € {heel(d.eigenSom)}</span></span>
           <span className="mh-art mh-munten" aria-hidden="true"><i className="mh-st s1" /><i className="mh-st s2" /><i className="mh-st s3" /><i className="mh-munt"><em>€</em></i></span>
@@ -176,12 +259,7 @@ export function HuisDash() {
       </section>
 
 
-      <div className="mh-groet">
-        <p>{DAGEN[vandaag.getDay()]} {vandaag.toLocaleDateString("nl-NL", { day: "numeric", month: "long" })} · {inst.vestiging || "Vestiging Meppel"}</p>
-        <h1>{groet}{voornaam ? <>, <em>{voornaam}.</em></> : "."}</h1>
-      </div>
-
-      <div className="mh-grootvak">
+      <div className="mh-grootvak sh-rv">
         <article className="hd-kaart hd-in aan mh-groot">
           <div className="hd-beeld" aria-hidden="true">
             <svg viewBox="0 0 600 300" preserveAspectRatio="xMidYMid slice">
@@ -216,13 +294,13 @@ export function HuisDash() {
             <div className="hd-kpi">
               <span><b className="hd-goud" data-tel={d.terug} data-voor="€ ">€ {heel(d.terug)}</b><small>teruggehaald dit jaar</small></span>
               <span><b className="hd-goud">{d.doorloop != null ? `${d.doorloop} d` : "—"}</b><small>gemiddelde doorloop</small></span>
-              <span><b className="hd-goud" data-tel={d.laat.length}>{d.laat.length}</b><small>over termijn</small></span>
+              <span><b className="hd-goud">{d.laat.length}</b><small>over termijn</small></span>
             </div>
           </div>
         </article>
       </div>
 
-      <div className="mh-banners">
+      <div className="mh-banners sh-rv">
         <Link to={magBewerken ? "/nieuw?bron=camera" : "/claims"} className="mh-ban mh-teal">
           <div className="mh-paneel">
             <h2>Een LGAR-bon?<big>Scan hem.</big></h2>
@@ -254,16 +332,19 @@ export function HuisDash() {
         )}
       </div>
 
-      <h2 className="mh-kop2">Direct naar</h2>
-      <nav className="mh-direct" aria-label="Direct naar">
+      <h2 className="sh-h2 sh-rv">Direct <span className="sh-irid">naar</span></h2>
+      <nav className="sh-tegels" aria-label="Direct naar">
         {tegels.map((g) => {
-          const inh = <>{TEGEL_ICOON[g.ic]}<span className="mh-tt">{g.t}</span>{g.n ? <span className="mh-n">{g.n}</span> : null}<span className="mh-pijl" aria-hidden="true" /></>;
-          return g.to ? <Link key={g.t} to={g.to} className="mh-tegel">{inh}</Link> : <button key={g.t} type="button" onClick={g.klik} className="mh-tegel">{inh}</button>;
+          const inh = <><span className="sh-ic" style={{ background: TEGEL_KLEUR[g.ic] }}>{TEGEL_ICOON[g.ic]}</span><b>{g.t}</b><small>{TEGEL_SUB[g.ic]}</small>{g.n ? <span className="sh-n">{g.n}</span> : null}</>;
+          return g.to ? <Link key={g.t} to={g.to} className="sh-tegel sh-gl sh-rv">{inh}</Link> : <button key={g.t} type="button" onClick={g.klik} className="sh-tegel sh-gl sh-rv">{inh}</button>;
         })}
       </nav>
 
-
-      <p className="mh-slogan">Met de juiste claims haal je <em>elk onderdeel</em> terug.</p>
+      <div className="sh-slot sh-gl sh-glk sh-rv">
+        <Orb banen />
+        <div><h2>Met de juiste claims haal je <span className="sh-irid">elk onderdeel</span> terug.</h2><p>Flow kijkt elke dag naar alle claims en zegt wat je nu het beste kunt doen.</p></div>
+        <Link to="/claims" className="sh-btn">Bekijk alle {d.n} claims →</Link>
+      </div>
       <div className="mh-onder"><Link to="/claims" className="mh-pil mh-pil-donker">Bekijk alle {d.n} claims <span aria-hidden="true">→</span></Link></div>
     </section>
   );
