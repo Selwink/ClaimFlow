@@ -156,15 +156,15 @@ html body .mh.mh.mh .mh-top .mh-cijfer{padding:18px 14px 18px 20px !important}
 html body .mh.mh.mh .mh-art{width:96px !important;height:78px !important}
 html body .mh.mh.mh .mh-top .mh-cijfer b{font-size:1.9rem !important}
 }
-html body .mh.mh.mh .mh-laatst{margin-top:8px !important;background:linear-gradient(135deg,#3CC062,#1E8F3E) !important;border:0 !important;color:#fff !important;box-shadow:0 6px 0 #146B2D,0 8px 2px rgba(10,60,25,.3),0 24px 36px -18px rgba(20,107,45,.7),inset 0 2px 0 rgba(255,255,255,.28) !important}
-html body .mh.mh.mh .mh-laatst::after{content:"" !important;position:absolute !important;inset:0 !important;border-radius:inherit !important;background:radial-gradient(260px circle at var(--lx,20%) var(--ly,0%),rgba(255,255,255,.2),transparent 60%) !important;pointer-events:none !important}
-html body .mh.mh.mh .mh-laatst{position:relative !important}
-html body .mh.mh.mh .mh-laatst > small{color:#fff !important}
-html body .mh.mh.mh .mh-laatst > small::before{background:#fff !important;box-shadow:0 0 0 4px rgba(255,255,255,.3) !important;animation:mhpuls 1.8s ease-in-out infinite !important}
-html body .mh.mh.mh .mh-laatst .mh-lv{background:#fff !important;color:#1E8F3E !important;box-shadow:0 3px 0 #146B2D,0 8px 12px -6px rgba(10,60,25,.5) !important}
-html body .mh.mh.mh .mh-lt b,html body .mh.mh.mh .mh-bd{color:#fff !important;text-shadow:0 2px 0 rgba(10,60,25,.35) !important}
-html body .mh.mh.mh .mh-lt span{color:rgba(255,255,255,.88) !important}
-html body .mh.mh.mh .mh-laatst:active{transform:translateY(4px) !important;box-shadow:0 2px 0 #146B2D !important}
+html body .mh.mh.mh .mh-laatst{position:relative !important;margin-top:8px !important;background:linear-gradient(135deg,rgba(74,201,110,.20),rgba(45,181,93,.12)) !important;-webkit-backdrop-filter:blur(14px) saturate(1.4) !important;backdrop-filter:blur(14px) saturate(1.4) !important;border:1px solid rgba(45,181,93,.32) !important;color:#14532D !important;box-shadow:0 5px 0 rgba(45,181,93,.22),0 22px 34px -22px rgba(20,107,45,.45),inset 0 1px 0 rgba(255,255,255,.75) !important}
+html body .mh.mh.mh .mh-laatst::after{content:"" !important;position:absolute !important;inset:0 !important;border-radius:inherit !important;background:radial-gradient(260px circle at var(--lx,-40%) var(--ly,-40%),rgba(255,255,255,.3),transparent 60%) !important;pointer-events:none !important;z-index:0 !important}
+html body .mh.mh.mh .mh-laatst > *{position:relative !important;z-index:1 !important}
+html body .mh.mh.mh .mh-laatst > small{color:#1E8F3E !important}
+html body .mh.mh.mh .mh-laatst > small::before{background:#2DB55D !important;animation:mhpuls 1.8s ease-in-out infinite !important}
+html body .mh.mh.mh .mh-laatst .mh-lv{background:rgba(255,255,255,.85) !important;color:#1E8F3E !important;box-shadow:0 3px 0 rgba(45,181,93,.3),inset 0 1px 0 #fff !important}
+html body .mh.mh.mh .mh-lt b,html body .mh.mh.mh .mh-bd{color:#14532D !important}
+html body .mh.mh.mh .mh-lt span{color:rgba(20,83,45,.72) !important}
+html body .mh.mh.mh .mh-laatst:active{transform:translateY(3px) !important;box-shadow:0 2px 0 rgba(45,181,93,.22) !important}
 html body .mh.mh.mh .mh-top{margin:20px 0 26px !important}
 @keyframes mhdraai{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
 @keyframes mhzweef{0%,100%{translate:0 0}50%{translate:0 -8px}}
@@ -174,4 +174,4 @@ html body .mh.mh.mh .mh-top{margin:20px 0 26px !important}
 @keyframes mhwiel{to{transform:rotate(360deg)}}
 @keyframes mhvlieg{0%{transform:translate(0,0) rotateY(0) scale(1);opacity:0}12%{opacity:1}55%{transform:translate(40px,-34px) rotateY(360deg) scale(1.05)}88%{transform:translate(64px,10px) rotateY(720deg) scale(.7);opacity:1}100%{transform:translate(66px,16px) rotateY(720deg) scale(.6);opacity:0}}
 @media (prefers-reduced-motion:reduce){html body .mh.mh.mh :is(.mh-munt,.mh-truck,.mh-wiel,.mh-weg){animation:none !important}}
-@keyframes mhpuls{0%,100%{box-shadow:0 0 0 3px rgba(255,255,255,.35)}50%{box-shadow:0 0 0 7px rgba(255,255,255,0)}}
+@keyframes mhpuls{0%,100%{box-shadow:0 0 0 3px rgba(45,181,93,.4)}50%{box-shadow:0 0 0 7px rgba(45,181,93,0)}}
