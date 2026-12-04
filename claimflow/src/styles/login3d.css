@@ -1,0 +1,72 @@
+/* Home in Medipoint-stijl met premium afwerking (strong selectors + !important to beat older theme layers) */
+html body .lg3.lg3{--r:#C8281F;--goud:#C9A45C;--goud-d:#9A7A3A;--ink:#151827;--zacht:#646979;--lijn:rgba(21,24,39,.08);position:relative !important;min-height:100vh !important;min-height:100dvh !important;display:grid !important;grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;align-items:stretch !important;place-items:stretch !important;justify-items:stretch !important;justify-content:stretch !important;padding:0 !important;margin:0 !important;background:#F8F6F1 !important;overflow:hidden !important}
+html body .lg3.lg3 *:not(.lg3-logo *){font-family:'Fira Sans',system-ui,sans-serif !important}
+html body .lg3.lg3 :is(.lg3-bol,.lg3-hoek,.lg3-motto){display:none !important}
+html body .lg3.lg3 .lg3-terug{position:absolute !important;top:18px !important;left:18px !important;z-index:5 !important;width:46px !important;height:46px !important;border-radius:14px !important;background:rgba(255,255,255,.95) !important;display:grid !important;place-items:center !important;color:var(--ink) !important;box-shadow:0 4px 0 rgba(120,16,10,.35),0 12px 22px -12px rgba(0,0,0,.4) !important}
+html body .lg3.lg3 .lg3-ban{position:relative !important;display:block !important;width:100% !important;align-self:stretch !important;justify-self:stretch !important;min-height:100% !important;background:radial-gradient(90% 90% at 80% 30%,#FFFDF8,#EFE4D0) !important}
+html body .lg3.lg3 .lg3-ban-p{position:absolute !important;inset:0 12% 0 0 !important;padding:90px 90px 60px 64px !important;display:flex !important;flex-direction:column !important;justify-content:center !important;color:#fff !important;background:linear-gradient(150deg,#DE3A2E,#A81F18) !important;border-radius:0 300px 300px 0/0 50% 50% 0 !important;box-shadow:inset 0 2px 0 rgba(255,255,255,.3),inset -10px 0 0 rgba(0,0,0,.1),24px 0 60px -20px rgba(120,16,10,.45) !important}
+html body .lg3.lg3 .lg3-ban-p::before{content:"" !important;position:absolute !important;inset:0 !important;border-radius:inherit !important;background:radial-gradient(120% 80% at 0% 0%,rgba(255,255,255,.22),transparent 55%) !important;pointer-events:none !important}
+html body .lg3.lg3 .lg3-ban-p small{position:relative !important;font-size:.78rem !important;font-weight:700 !important;letter-spacing:.14em !important;text-transform:uppercase !important;color:rgba(255,255,255,.85) !important}
+html body .lg3.lg3 .lg3-ban-p h2{position:relative !important;margin:14px 0 0 !important;font-style:italic !important;font-weight:800 !important;font-size:2.6rem !important;line-height:1.02 !important;color:#fff !important;text-shadow:0 3px 0 rgba(0,0,0,.14),0 12px 28px rgba(0,0,0,.2) !important}
+html body .lg3.lg3 .lg3-ban-p h2 big{display:block !important;font-size:4rem !important;letter-spacing:-.01em !important;color:#fff !important}
+html body .lg3.lg3 .lg3-ban-p p{position:relative !important;max-width:400px !important;margin:18px 0 0 !important;font-size:1.08rem !important;line-height:1.45 !important;color:#fff !important;opacity:.95 !important}
+html body .lg3.lg3 .lg3-ban-stap{position:relative !important;display:flex !important;align-items:center !important;gap:12px !important;margin-top:34px !important}
+html body .lg3.lg3 .lg3-ban-stap b{padding:9px 16px !important;border-radius:999px !important;background:#fff !important;color:var(--r) !important;font-weight:700 !important;font-size:.92rem !important;box-shadow:0 4px 0 #E6D9D7,0 12px 20px -10px rgba(0,0,0,.45) !important}
+html body .lg3.lg3 .lg3-ban-stap i{width:22px !important;height:2px !important;background:rgba(255,255,255,.6) !important}
+html body .lg3.lg3 .lg3-kolom{position:relative !important;z-index:2 !important;display:flex !important;flex-direction:column !important;align-items:center !important;justify-content:center !important;width:100% !important;max-width:none !important;margin:0 !important;padding:50px 40px !important;gap:0 !important}
+html body .lg3.lg3 .lg3-logo{width:110px !important;height:110px !important;border-radius:30px !important;background:linear-gradient(150deg,#DE3A2E,#A81F18) !important;box-shadow:0 8px 0 #8E1912,0 10px 3px rgba(80,10,6,.3),0 30px 40px -18px rgba(120,16,10,.7),inset 0 2px 0 rgba(255,255,255,.3) !important;margin:0 0 26px !important;transform:rotate(-4deg) !important}
+html body .lg3.lg3 .lg3-logo svg{transform:scale(.9) !important}
+html body .lg3.lg3 .lg3-kaart{width:min(440px,100%) !important;background:#fff !important;border:1px solid var(--lijn) !important;border-radius:26px !important;padding:34px 32px 30px !important;box-shadow:0 8px 0 #ECE5D6,0 10px 2px rgba(21,24,39,.05),0 40px 60px -32px rgba(21,24,39,.5) !important;text-align:left !important}
+html body .lg3.lg3 .lg3-kaart h1{margin:0 !important;font-size:2.3rem !important;font-weight:800 !important;letter-spacing:-.02em !important;color:var(--ink) !important;text-align:left !important;text-shadow:0 3px 0 rgba(21,24,39,.06) !important}
+html body .lg3.lg3 .lg3-kaart h1 em{font-style:italic !important;background:linear-gradient(100deg,#D8342A,#9E1E17) !important;-webkit-background-clip:text !important;background-clip:text !important;color:transparent !important;-webkit-text-fill-color:transparent !important;padding-right:.08em !important}
+html body .lg3.lg3 .lg3-sub{margin:4px 0 22px !important;letter-spacing:0 !important;text-transform:none !important;font-size:1rem !important;font-weight:500 !important;color:var(--zacht) !important;text-align:left !important}
+html body .lg3.lg3 .lg3-veld{background:#FBFAF7 !important;border:1px solid var(--lijn) !important;border-radius:16px !important;box-shadow:0 4px 0 #ECE5D6,inset 0 1px 0 #fff !important}
+html body .lg3.lg3 .lg3-veld:focus-within{border-color:rgba(200,40,31,.45) !important;box-shadow:0 4px 0 #F1D3D0,0 0 0 4px rgba(200,40,31,.1) !important}
+html body .lg3.lg3 .lg3-veld input{background:transparent !important;color:var(--ink) !important}
+html body .lg3.lg3 .lg3-ic{color:var(--r) !important}
+html body .lg3.lg3 .lg3-knop{border-radius:999px !important;background:linear-gradient(180deg,#E0392D,#B8231B) !important;box-shadow:0 6px 0 #8E1912,0 8px 2px rgba(80,10,6,.3),0 22px 30px -14px rgba(184,35,27,.8),inset 0 2px 0 rgba(255,255,255,.28) !important;transition:transform .12s,box-shadow .12s !important}
+html body .lg3.lg3 .lg3-knop:hover{transform:translateY(-2px) !important;box-shadow:0 8px 0 #8E1912,0 26px 34px -14px rgba(184,35,27,.85),inset 0 2px 0 rgba(255,255,255,.3) !important}
+html body .lg3.lg3 .lg3-knop:active{transform:translateY(5px) !important;box-shadow:0 1px 0 #8E1912,0 6px 12px -6px rgba(184,35,27,.6) !important}
+html body .lg3.lg3 .lg3-knop span{font-weight:800 !important}
+html body .lg3.lg3 .lg3-knop i{background:rgba(255,255,255,.18) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3) !important}
+html body .lg3.lg3 .lg3-of span{letter-spacing:.12em !important;color:var(--goud-d) !important;font-weight:700 !important}
+html body .lg3.lg3 .lg3-of::before,html body .lg3.lg3 .lg3-of::after{background:linear-gradient(90deg,transparent,rgba(201,164,92,.6)) !important}
+html body .lg3.lg3 .lg3-uitleg{color:var(--zacht) !important}
+html body .lg3.lg3 :is(.lg3-link,.lg3-hint){color:var(--r) !important}
+@media (max-width:900px) {
+html body .lg3.lg3{grid-template-columns:1fr !important;grid-template-rows:auto 1fr !important}
+html body .lg3.lg3 .lg3-ban{min-height:230px !important}
+html body .lg3.lg3 .lg3-ban-p{inset:0 0 0 0 !important;padding:70px 26px 34px !important;border-radius:0 0 50% 50%/0 0 60px 60px !important;align-items:center !important;text-align:center !important}
+html body .lg3.lg3 .lg3-ban-p small{font-size:.66rem !important}
+html body .lg3.lg3 .lg3-ban-p h2{font-size:1.5rem !important;margin-top:8px !important}
+html body .lg3.lg3 .lg3-ban-p h2 big{font-size:2.3rem !important}
+html body .lg3.lg3 .lg3-ban-p p,html body .lg3.lg3 .lg3-ban-stap{display:none !important}
+html body .lg3.lg3 .lg3-kolom{padding:0 18px 40px !important;margin-top:-34px !important;justify-content:flex-start !important}
+html body .lg3.lg3 .lg3-logo{display:none !important}
+html body .lg3.lg3 .lg3-kaart{padding:26px 22px 24px !important;border-radius:24px !important}
+html body .lg3.lg3 .lg3-kaart h1{font-size:1.9rem !important}
+}
+/* Home in Medipoint-stijl met premium afwerking (strong selectors + !important to beat older theme layers) */
+html body .pv.pv h1 em{font-style:italic !important;background:linear-gradient(100deg,#D8342A,#9E1E17) !important;-webkit-background-clip:text !important;background-clip:text !important;color:transparent !important;-webkit-text-fill-color:transparent !important;padding-right:.08em !important}
+html body .pv.pv h1{text-shadow:0 3px 0 rgba(21,24,39,.06) !important}
+html body .pv.pv .pv-kn{border-radius:999px !important;background:linear-gradient(180deg,#E0392D,#B8231B) !important;color:#fff !important;box-shadow:0 6px 0 #8E1912,0 8px 2px rgba(80,10,6,.3),0 22px 30px -14px rgba(184,35,27,.8),inset 0 2px 0 rgba(255,255,255,.28) !important;transition:transform .12s,box-shadow .12s !important}
+html body .pv.pv .pv-kn:active{transform:translateY(5px) !important;box-shadow:0 1px 0 #8E1912 !important}
+html body .pv.pv .pv-kn2{border-radius:999px !important;background:#fff !important;box-shadow:0 5px 0 #E4DCCB,0 14px 22px -14px rgba(21,24,39,.4),inset 0 1px 0 #fff !important;transition:transform .12s,box-shadow .12s !important}
+html body .pv.pv .pv-kn2:active{transform:translateY(4px) !important;box-shadow:0 1px 0 #E4DCCB !important}
+html body .pv.pv .pv-bar-kn{border-radius:999px !important;box-shadow:0 3px 0 #EBD2CF,0 8px 14px -10px rgba(184,35,27,.5) !important}
+html body .pv.pv .pv-feit b{color:#C8281F !important;-webkit-text-fill-color:#C8281F !important;text-shadow:0 2px 0 rgba(200,40,31,.15) !important}
+html body .pv.pv .pv-kaart{transform:perspective(1100px) rotateY(-8deg) rotateX(4deg) !important;box-shadow:0 10px 0 #ECE5D6,0 12px 3px rgba(21,24,39,.06),0 50px 70px -34px rgba(21,24,39,.55) !important}
+html body .pv.pv .pv-zwevend{box-shadow:0 5px 0 #ECE5D6,0 26px 40px -18px rgba(21,24,39,.5) !important}
+html body .pv.pv .pv-stap{gap:16px !important;border:0 !important}
+html body .pv.pv .pv-stap > li{position:relative !important;border:0 !important;border-radius:18px !important;padding:22px 22px 24px !important;background:linear-gradient(135deg,#DC372B,#BE241C) !important;color:#fff !important;box-shadow:0 7px 0 #8E1912,0 9px 2px rgba(80,10,6,.3),0 26px 40px -18px rgba(120,16,10,.7),inset 0 2px 0 rgba(255,255,255,.25) !important}
+html body .pv.pv .pv-stap > li *{color:#fff !important;-webkit-text-fill-color:#fff !important}
+html body .pv.pv .pv-stap > li :is(b,h3){text-shadow:0 2px 0 rgba(120,16,10,.6) !important}
+html body .pv.pv .pv-raster{gap:16px !important}
+html body .pv.pv .pv-func .pv-raster > *{box-shadow:0 6px 0 #ECE5D6,0 8px 2px rgba(21,24,39,.04),0 26px 40px -26px rgba(21,24,39,.45) !important;border-radius:18px !important}
+html body .pv.pv .pv-ic{background:linear-gradient(150deg,#DE3A2E,#A81F18) !important;color:#fff !important;border:0 !important;box-shadow:0 4px 0 #8E1912,0 10px 16px -8px rgba(120,16,10,.6),inset 0 1px 0 rgba(255,255,255,.3) !important}
+html body .pv.pv .pv-ic svg{color:#fff !important;stroke:#fff !important}
+html body .pv.pv .pv-slot{background:linear-gradient(150deg,#DE3A2E,#A81F18) !important;border:0 !important;color:#fff !important;border-radius:26px !important;box-shadow:0 9px 0 #8E1912,0 11px 3px rgba(80,10,6,.3),0 40px 60px -30px rgba(120,16,10,.7),inset 0 2px 0 rgba(255,255,255,.28) !important}
+html body .pv.pv .pv-slot :is(h2,p,span,small){color:#fff !important;-webkit-text-fill-color:#fff !important}
+html body .pv.pv .pv-slot h2{font-style:italic !important;text-shadow:0 3px 0 rgba(0,0,0,.14) !important}
+html body .pv.pv .pv-slot .pv-kn{background:#fff !important;color:#C8281F !important;box-shadow:0 5px 0 #E6D9D7,0 16px 26px -12px rgba(0,0,0,.5) !important}
+html body .pv.pv .pv-slot .pv-kn *{color:#C8281F !important;-webkit-text-fill-color:#C8281F !important}
