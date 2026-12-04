@@ -94,25 +94,32 @@ const TEGEL_ICOON: Record<string, JSX.Element> = {
 
 
 /* 3D scene from the public site: glass chair with the broken column marked, built once as an SVG string */
-const POOT = [[70, 262], [276, 258], [110, 226], [236, 222], [176, 274]];
+/* trippelstoel (seat lift chair) in glass: padded back and seat, T-armrests, actuator column marked as broken, curved legs on castors, lift lever with ball */
+const WIEL_A = [[112, 226], [256, 222]]; // back castors
+const WIEL_V = [[62, 268], [298, 262]];  // front castors
+const poot = ([x, y]: number[], dy: number) => `<path d="M181 250Q${(181 + x) / 2} ${(250 + y) / 2 + dy} ${x} ${y - 6}"/>`;
+const wiel = ([x, y]: number[]) => `<rect x="${x - 3}" y="${y - 12}" width="6" height="10" rx="2" fill="#3E4A66"/><circle cx="${x}" cy="${y + 5}" r="12" fill="#2A2A30"/><circle cx="${x}" cy="${y + 5}" r="4.5" fill="#8E9099"/>`;
 const STOEL = `<defs><linearGradient id="shfr" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#3FB2C6"/><stop offset=".55" stop-color="#7C5AD6"/><stop offset="1" stop-color="#F6A0B6"/></linearGradient>
-<linearGradient id="shglas" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".6" stop-color="#E9E2FA" stop-opacity=".6"/><stop offset="1" stop-color="#D6F1F5" stop-opacity=".65"/></linearGradient>
-<radialGradient id="shhot"><stop offset="0" stop-color="#D3261D" stop-opacity=".6"/><stop offset="1" stop-color="#D3261D" stop-opacity="0"/></radialGradient>
+<linearGradient id="shglas" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".92"/><stop offset=".6" stop-color="#E9E2FA" stop-opacity=".62"/><stop offset="1" stop-color="#D6F1F5" stop-opacity=".68"/></linearGradient>
+<linearGradient id="shblok" x1="0" x2="1"><stop offset="0" stop-color="#56627F"/><stop offset=".5" stop-color="#3E4A66"/><stop offset="1" stop-color="#2C3550"/></linearGradient>
+<radialGradient id="shhot"><stop offset="0" stop-color="#D3261D" stop-opacity=".55"/><stop offset="1" stop-color="#D3261D" stop-opacity="0"/></radialGradient>
 <linearGradient id="shbeam" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3FB2C6" stop-opacity="0"/><stop offset=".5" stop-color="#3FB2C6" stop-opacity=".55"/><stop offset="1" stop-color="#3FB2C6" stop-opacity="0"/></linearGradient>
 <clipPath id="shcl"><rect width="340" height="300"/></clipPath></defs>
-<ellipse cx="172" cy="286" rx="150" ry="11" fill="rgba(40,30,90,.14)"/>
+<ellipse cx="180" cy="284" rx="150" ry="11" fill="rgba(40,30,90,.14)"/>
 <g stroke-linecap="round" stroke-linejoin="round">
-<rect x="118" y="66" width="12" height="60" rx="4" fill="url(#shfr)"/>
-<rect x="96" y="6" width="98" height="94" rx="34" fill="url(#shglas)" stroke="url(#shfr)" stroke-width="4"/><path d="M110 22h70" stroke="#fff" stroke-width="6" opacity=".9"/>
-<path d="M90 120V86" stroke="url(#shfr)" stroke-width="7" fill="none"/><rect x="60" y="74" width="62" height="14" rx="7" fill="url(#shfr)"/>
-<rect x="126" y="142" width="90" height="16" rx="6" fill="#3E4A66"/>
-<rect x="84" y="112" width="174" height="40" rx="20" fill="url(#shglas)" stroke="#E8A91C" stroke-width="4"/><path d="M100 122h140" stroke="#fff" stroke-width="5" opacity=".9"/>
-<path d="M252 116V82" stroke="url(#shfr)" stroke-width="7" fill="none"/><rect x="222" y="70" width="64" height="14" rx="7" fill="url(#shfr)"/>
-<rect x="150" y="154" width="42" height="26" rx="6" fill="#3E4A66"/>
-<circle cx="171" cy="206" r="50" fill="url(#shhot)"/><rect x="158" y="176" width="26" height="64" rx="6" fill="#D3261D"/><path d="M171 182V234" stroke="#fff" stroke-width="2.5" stroke-dasharray="4 7"/>
-<g fill="none" stroke="url(#shfr)" stroke-width="12">${POOT.map(([x, y]) => `<path d="M171 240L${x} ${y}"/>`).join("")}</g>
-${POOT.map(([x, y]) => `<circle cx="${x}" cy="${y + 7}" r="11" fill="#2A2A30"/><circle cx="${x}" cy="${y + 7}" r="4" fill="#8E9099"/>`).join("")}
-<path d="M80 252C48 220 44 160 34 104" fill="none" stroke="url(#shfr)" stroke-width="5"/><circle cx="34" cy="96" r="9" fill="#7C5AD6"/></g>
+<g fill="none" stroke="url(#shfr)" stroke-width="11" opacity=".85">${WIEL_A.map((w) => poot(w, -4)).join("")}</g>${WIEL_A.map(wiel).join("")}
+<path d="M114 250C86 228 70 182 60 116" fill="none" stroke="url(#shfr)" stroke-width="5"/><circle cx="59" cy="107" r="10" fill="#7C5AD6"/><circle cx="56" cy="104" r="3.5" fill="#fff" opacity=".7"/>
+<rect x="155" y="86" width="15" height="34" rx="5" fill="url(#shblok)"/>
+<path d="M120 20c0-12 9-18 21-18h42c14 0 23 8 23 20v50c0 12-8 20-20 20h-48c-12 0-18-8-18-20z" fill="url(#shglas)" stroke="url(#shfr)" stroke-width="4"/><path d="M134 16h56" stroke="#fff" stroke-width="6" opacity=".9"/>
+<path d="M118 158l-24 6M122 166l-28 12" stroke="#3E4A66" stroke-width="5"/>
+<path d="M98 130c0-10 8-16 20-16h130c14 0 24 6 24 18v6c0 12-10 20-24 22l-130 2c-12 0-20-6-20-16z" fill="url(#shglas)" stroke="#E8A91C" stroke-width="4"/><path d="M116 124h128" stroke="#fff" stroke-width="5" opacity=".9"/>
+<path d="M106 140V100" stroke="#3E4A66" stroke-width="9"/><rect x="72" y="90" width="66" height="14" rx="7" fill="url(#shfr)"/>
+<path d="M262 132V88" stroke="#3E4A66" stroke-width="9"/><rect x="236" y="78" width="66" height="14" rx="7" fill="url(#shfr)"/>
+<rect x="146" y="160" width="72" height="22" rx="6" fill="url(#shblok)"/><rect x="216" y="166" width="14" height="10" rx="3" fill="#3E4A66"/>
+<circle cx="181" cy="212" r="54" fill="url(#shhot)"/><rect x="158" y="180" width="46" height="66" rx="7" fill="#D3261D"/><rect x="162" y="184" width="11" height="58" rx="3" fill="#fff" opacity=".2"/><path d="M181 186V238" stroke="#fff" stroke-width="2.5" stroke-dasharray="4 7"/>
+<rect x="156" y="242" width="50" height="14" rx="5" fill="url(#shblok)"/>
+<g fill="none" stroke="url(#shfr)" stroke-width="13">${WIEL_V.map((w) => poot(w, 10)).join("")}</g>${WIEL_V.map(wiel).join("")}
+</g>
 <g clip-path="url(#shcl)"><g class="sh-scan"><rect x="-10" y="-20" width="360" height="44" fill="url(#shbeam)"/><line x1="-10" y1="2" x2="350" y2="2" stroke="#3FB2C6" stroke-width="1.5"/></g></g>`;
 
 const Orb = ({ banen }: { banen?: boolean }) => (
@@ -345,7 +352,6 @@ export function HuisDash() {
         <div><h2>Met de juiste claims haal je <span className="sh-irid">elk onderdeel</span> terug.</h2><p>Flow kijkt elke dag naar alle claims en zegt wat je nu het beste kunt doen.</p></div>
         <Link to="/claims" className="sh-btn">Bekijk alle {d.n} claims →</Link>
       </div>
-      <div className="mh-onder"><Link to="/claims" className="mh-pil mh-pil-donker">Bekijk alle {d.n} claims <span aria-hidden="true">→</span></Link></div>
     </section>
   );
 }
