@@ -94,6 +94,53 @@ footer{padding:40px 0 calc(30px + env(safe-area-inset-bottom));color:var(--sub);
 footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .mobiel{display:none}
 @media(max-width:600px){.mobiel{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;gap:8px;padding:8px;border-radius:24px}.mobiel .btn{flex:1}footer{padding-bottom:110px}}
+/* ===== 3D beweging ===== */
+@keyframes zweef{50%{translate:0 -12px}}
+@keyframes dobber{50%{translate:0 -9px}}
+@keyframes kubdraai{from{transform:rotateX(-24deg) rotateY(0)}to{transform:rotateX(-24deg) rotateY(360deg)}}
+@keyframes platdraai{to{transform:rotateX(74deg) rotateZ(360deg)}}
+@keyframes baan{from{transform:rotateX(72deg) rotateY(-14deg) rotateZ(0)}to{transform:rotateX(72deg) rotateY(-14deg) rotateZ(360deg)}}
+@keyframes baan2{from{transform:rotateX(64deg) rotateY(38deg) rotateZ(360deg)}to{transform:rotateX(64deg) rotateY(38deg) rotateZ(0)}}
+@keyframes iris{to{background-position:200% 50%}}
+@keyframes bolzweef{50%{translate:0 -16px}}
+.irid{background-size:200% 100%;animation:iris 7s linear infinite;background-image:linear-gradient(95deg,var(--rood),var(--paars) 25%,var(--teal) 50%,var(--paars) 75%,var(--rood))}
+.btn{box-shadow:0 5px 0 #8E1912,0 20px 30px -16px var(--rood);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 0 #8E1912,0 26px 34px -16px var(--rood)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #8E1912,0 10px 20px -14px var(--rood)}
+.btn.zw{box-shadow:0 5px 0 #000,0 18px 30px -18px rgba(0,0,0,.6)}.btn.zw:hover{box-shadow:0 8px 0 #000,0 24px 32px -18px rgba(0,0,0,.6)}.btn.zw:active{box-shadow:0 1px 0 #000}
+.btn.lt{box-shadow:inset 0 0 0 1px rgba(14,15,20,.1),0 5px 0 rgba(62,74,102,.28)}.btn.lt:hover{box-shadow:inset 0 0 0 1px rgba(14,15,20,.1),0 8px 0 rgba(62,74,102,.28)}.btn.lt:active{box-shadow:inset 0 0 0 1px rgba(14,15,20,.1),0 1px 0 rgba(62,74,102,.28)}
+.beeld{perspective:1100px}
+.beeld [data-d]{will-change:transform}
+.stoel{filter:drop-shadow(0 30px 26px rgba(40,30,90,.28))}
+.call{animation:dobber 5s ease-in-out infinite}.c2{animation-delay:-1.6s}.c3{animation-delay:-3.2s}
+.d3{position:absolute;pointer-events:none}
+.kub-pl{right:9%;top:5%;z-index:1}
+.kubus{position:relative;width:62px;height:62px;transform-style:preserve-3d;animation:kubdraai 12s linear infinite}
+.kubus i{position:absolute;inset:0;border-radius:12px;background:linear-gradient(135deg,rgba(255,255,255,.85),rgba(124,90,214,.35) 60%,rgba(63,178,198,.45));box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.9),inset 0 0 18px rgba(124,90,214,.35)}
+.kubus i:nth-child(1){transform:translateZ(31px)}.kubus i:nth-child(2){transform:rotateY(180deg) translateZ(31px)}
+.kubus i:nth-child(3){transform:rotateY(90deg) translateZ(31px)}.kubus i:nth-child(4){transform:rotateY(-90deg) translateZ(31px)}
+.kubus i:nth-child(5){transform:rotateX(90deg) translateZ(31px)}.kubus i:nth-child(6){transform:rotateX(-90deg) translateZ(31px)}
+.bol-pl{left:13%;bottom:20%;z-index:4}
+.bol{display:block;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,#F6A0B6 38%,#D3261D 78%,#8E1912);box-shadow:0 22px 24px -12px rgba(211,38,29,.55);animation:bolzweef 4.4s ease-in-out infinite}
+.bol.t{width:30px;height:30px;background:radial-gradient(circle at 32% 28%,#fff,#9FE3EE 40%,#3FB2C6 78%,#1C7F91);box-shadow:0 18px 20px -10px rgba(63,178,198,.6);animation-delay:-2s}
+.bolt-pl{right:16%;bottom:34%;z-index:1}
+.plat-pl{left:50%;bottom:4%;width:min(78%,400px);aspect-ratio:1;margin-left:calc(min(78%,400px)/-2);z-index:1;perspective:900px}
+.plat{position:absolute;inset:0;border-radius:50%;border:2px dashed rgba(63,178,198,.65);box-shadow:0 0 0 14px rgba(63,178,198,.08),0 0 40px rgba(63,178,198,.35),inset 0 0 40px rgba(124,90,214,.25);transform:rotateX(74deg);animation:platdraai 16s linear infinite;translate:0 38%}
+.plat::after{content:"";position:absolute;width:14px;height:14px;border-radius:50%;top:-7px;left:calc(50% - 7px);background:#3FB2C6;box-shadow:0 0 16px #3FB2C6}
+.orb.d3x{perspective:600px}
+.orb .baan{position:absolute;inset:-24%;border-radius:50%;border:2px solid rgba(63,178,198,.55);animation:baan 7s linear infinite}
+.orb .baan::after{content:"";position:absolute;width:14px;height:14px;border-radius:50%;top:-8px;left:calc(50% - 7px);background:#3FB2C6;box-shadow:0 0 14px #3FB2C6}
+.orb .baan.b{inset:-36%;border-color:rgba(211,38,29,.4);animation:baan2 10s linear infinite}.orb .baan.b::after{background:#D3261D;box-shadow:0 0 14px #D3261D}
+.stappen,.kaarten,#flow,section>.slot{perspective:1200px}
+.stappen>.gl,.kaarten>.gl,.gl.flow,.gl.slot{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px));transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .4s;box-shadow:inset 0 2px 0 #fff,0 6px 0 rgba(124,90,214,.16),0 40px 60px -36px rgba(40,30,90,.5)}
+.gl.kantel{transition:transform .12s linear,box-shadow .3s;--ty:-6px;box-shadow:inset 0 2px 0 #fff,0 10px 0 rgba(124,90,214,.18),0 50px 70px -34px rgba(40,30,90,.6)}
+.gl .glans{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(260px circle at var(--lx,50%) var(--ly,-40%),rgba(255,255,255,.75),transparent 60%);opacity:0;transition:opacity .3s}
+.gl.kantel .glans{opacity:1}
+.stap .n,.kaart .ic{box-shadow:0 4px 0 rgba(14,15,20,.22),0 12px 18px -8px rgba(14,15,20,.35);transform:translateZ(30px)}
+.rv{opacity:0;translate:0 46px;rotate:x 22deg;transition:opacity .8s ease,translate .9s cubic-bezier(.2,.7,.2,1),rotate .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;translate:0 0;rotate:x 0deg}
+@media(max-width:600px){.kubus{width:40px;height:40px}.kubus i:nth-child(1){transform:translateZ(20px)}.kubus i:nth-child(2){transform:rotateY(180deg) translateZ(20px)}.kubus i:nth-child(3){transform:rotateY(90deg) translateZ(20px)}.kubus i:nth-child(4){transform:rotateY(-90deg) translateZ(20px)}.kubus i:nth-child(5){transform:rotateX(90deg) translateZ(20px)}.kubus i:nth-child(6){transform:rotateX(-90deg) translateZ(20px)}.kub-pl{right:6%;top:0}.bol{width:32px;height:32px}.bol.t{width:22px;height:22px}.bol-pl{left:6%;bottom:12%}.bolt-pl{right:8%;bottom:30%}}
+@media(prefers-reduced-motion:reduce){.irid,.call,.kubus,.plat,.orb .baan,.bol{animation:none}.rv{opacity:1;translate:none;rotate:none}}
 </style>
 </head>
 <body>
@@ -114,11 +161,15 @@ footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div class="feiten"><div><b>42 dagen</b><small>termijn bewaakt</small></div><div><b>1 tik</b><small>VAM-besluit vastleggen</small></div><div><b>0 papier</b><small>alles in de app</small></div></div>
     </div>
     <div class="beeld">
-      <div class="gl vlak"></div>
-      <svg class="stoel" id="stoel" viewBox="0 0 340 300" role="img" aria-label="Werkstoel met middenkolom, de kolom is gemarkeerd als kapot onderdeel"></svg>
-      <div class="call gl c1"><b style="color:#D3261D">● Kolom · stuk</b>garantieclaim klaar</div>
-      <div class="call gl c2"><b style="color:#B8860B">● Zitting</b>nog in garantie</div>
-      <div class="call gl c3"><span class="orb" style="width:40px;height:40px"><span class="ring"></span><span class="ring b"></span><span class="r"></span><span class="k"></span></span><span><b>Flow: klaar om in te dienen</b>termijn loopt nog 40 dagen</span></div>
+      <div class="gl vlak" data-d="-.5"></div>
+      <div class="d3 plat-pl" data-d=".5" aria-hidden="true"><div class="plat"></div></div>
+      <div class="d3 kub-pl" data-d="2" aria-hidden="true"><div class="kubus"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="d3 bolt-pl" data-d="1.4" aria-hidden="true"><span class="bol t"></span></div>
+      <svg class="stoel" data-d="1" id="stoel" viewBox="0 0 340 300" role="img" aria-label="Werkstoel met middenkolom, de kolom is gemarkeerd als kapot onderdeel"></svg>
+      <div class="call gl c1" data-d="2.4"><b style="color:#D3261D">● Kolom · stuk</b>garantieclaim klaar</div>
+      <div class="call gl c2" data-d="2.8"><b style="color:#B8860B">● Zitting</b>nog in garantie</div>
+      <div class="call gl c3" data-d="2.2"><span class="orb" style="width:40px;height:40px"><span class="ring"></span><span class="ring b"></span><span class="r"></span><span class="k"></span></span><span><b>Flow: klaar om in te dienen</b>termijn loopt nog 40 dagen</span></div>
+      <div class="d3 bol-pl" data-d="3" aria-hidden="true"><span class="bol"></span></div>
     </div>
   </div>
 
@@ -135,7 +186,7 @@ footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
   <section id="flow">
     <div class="gl flow">
-      <span class="orb" style="width:150px;height:150px"><span class="ring"></span><span class="ring b"></span><span class="r"></span><span class="k"></span></span>
+      <span class="orb d3x" style="width:150px;height:150px"><span class="baan"></span><span class="baan b"></span><span class="ring"></span><span class="ring b"></span><span class="r"></span><span class="k"></span></span>
       <div>
         <h2>Flow denkt mee</h2>
         <p class="sub" style="margin:0">Flow is de assistent in ClaimFlow. Hij kijkt elke dag naar alle claims en zegt wat je nu het beste kunt doen.</p>
@@ -202,6 +253,35 @@ document.getElementById('stoel').innerHTML=`<defs><linearGradient id="fr" x1="0"
 ${bas.map(([x,y])=>`<circle cx="${x}" cy="${y+7}" r="11" fill="#2A2A30"/><circle cx="${x}" cy="${y+7}" r="4" fill="#8E9099"/>`).join('')}
 <path d="M80 252C48 220 44 160 34 104" fill="none" stroke="url(#fr)" stroke-width="5"/><circle cx="34" cy="96" r="9" fill="#7C5AD6"/></g>
 <g clip-path="url(#cl)"><g class="scan"><rect x="-10" y="-20" width="360" height="44" fill="url(#beam)"/><line x1="-10" y1="2" x2="350" y2="2" stroke="#3FB2C6" stroke-width="1.5"/></g></g>`;
+}
+{
+const rust=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const fijn=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const kaarten=[...document.querySelectorAll('.stappen>.gl,.kaarten>.gl,.gl.flow,.gl.slot')];
+kaarten.forEach(k=>{const g=document.createElement('span');g.className='glans';k.appendChild(g)});
+if(!rust){
+  /* inschuiven bij scrollen */
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('section h2,section .sub,.stappen>.gl,.kaarten>.gl,.gl.flow,.gl.slot').forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=(el.parentElement.classList.contains('stappen')||el.parentElement.classList.contains('kaarten')?[...el.parentElement.children].indexOf(el)%3*90:0)+'ms';io.observe(el)});
+  /* hero-scene: muis of vanzelf */
+  const beeld=document.querySelector('.beeld'),lagen=[...beeld.querySelectorAll('[data-d]')];
+  let mx=0,my=0,tx=0,ty=0,muis=0;
+  if(fijn){
+    addEventListener('pointermove',e=>{const r=beeld.getBoundingClientRect();tx=Math.max(-1,Math.min(1,(e.clientX-(r.left+r.width/2))/(r.width/1.4)));ty=Math.max(-1,Math.min(1,(e.clientY-(r.top+r.height/2))/(r.height/1.4)));muis=performance.now()});
+  }
+  const tik=t=>{
+    if(t-muis>2500){tx=Math.sin(t/2300)*.75;ty=Math.cos(t/3100)*.55+Math.min(scrollY/600,1)*.4}
+    mx+=(tx-mx)*.06;my+=(ty-my)*.06;
+    for(const el of lagen){const d=+el.dataset.d;el.style.transform=`translate3d(${(mx*d*12).toFixed(2)}px,${(my*d*9).toFixed(2)}px,0) rotateY(${(mx*d*7).toFixed(2)}deg) rotateX(${(-my*d*5).toFixed(2)}deg)`}
+    if(!fijn){const h=innerHeight;for(const k of kaarten){const r=k.getBoundingClientRect();if(r.bottom<0||r.top>h)continue;const p=((r.top+r.height/2)/h-.5)*2;k.style.setProperty('--rx',(p*-9).toFixed(2)+'deg')}}
+    requestAnimationFrame(tik)};
+  requestAnimationFrame(tik);
+  /* kaarten kantelen onder de muis */
+  if(fijn)kaarten.forEach(k=>{
+    k.addEventListener('pointermove',e=>{const r=k.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;k.classList.add('kantel');k.style.setProperty('--ry',((x-.5)*14).toFixed(2)+'deg');k.style.setProperty('--rx',((.5-y)*12).toFixed(2)+'deg');k.style.setProperty('--lx',x*100+'%');k.style.setProperty('--ly',y*100+'%')});
+    k.addEventListener('pointerleave',()=>{k.classList.remove('kantel');k.style.setProperty('--rx','0deg');k.style.setProperty('--ry','0deg')});
+  });
+}
 }
 </script>
 </body>
