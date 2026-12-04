@@ -136,6 +136,22 @@ html body .sh.sh.sh.sh .sh-dm small{position:absolute !important;bottom:-22px !i
 html body .sh.sh.sh.sh .sh-dm.nu small{color:#0E0F14 !important;-webkit-text-fill-color:#0E0F14 !important}
 html body .sh.sh.sh.sh .sh-doellijn{position:absolute !important;left:0 !important;right:0 !important;margin-bottom:22px !important;border-top:2px dashed rgba(14,15,20,.35) !important;z-index:1 !important;pointer-events:none !important}
 html body .sh.sh.sh.sh .sh-doellijn small{position:absolute !important;left:0 !important;top:-18px !important;font-size:10.5px !important;font-weight:800 !important;letter-spacing:.06em !important;text-transform:uppercase !important;color:#4A4E5C !important;-webkit-text-fill-color:#4A4E5C !important}
+html body .sh.sh.sh.sh .sh-dmini{display:flex !important;flex-wrap:wrap !important;align-items:center !important;gap:12px !important;width:100% !important;max-width:none !important;margin:0 0 12px !important;padding:8px 14px 8px 10px !important;border-radius:20px !important;text-align:left !important;background:linear-gradient(145deg,rgba(255,255,255,.85),rgba(255,255,255,.5)) !important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.95),0 0 0 1px rgba(124,90,214,.16),0 4px 0 rgba(124,90,214,.14),0 18px 28px -18px rgba(40,30,90,.45) !important;-webkit-backdrop-filter:blur(14px) !important;backdrop-filter:blur(14px) !important}
+html body .sh.sh.sh.sh .sh-dmring{flex:none !important;width:44px !important;height:44px !important;perspective:300px !important}
+html body .sh.sh.sh.sh .sh-dmring svg{width:100% !important;height:100% !important;animation:shringwieg 7s ease-in-out infinite !important}
+html body .sh.sh.sh.sh .sh-dmring circle{transition:stroke-dashoffset 1.4s cubic-bezier(.2,.7,.2,1) !important}
+html body .sh.sh.sh.sh .sh-dmt{flex:1 !important;display:grid !important;gap:3px !important;min-width:0 !important}
+html body .sh.sh.sh.sh .sh-dmt small{font-size:11px !important;font-weight:800 !important;letter-spacing:.07em !important;text-transform:uppercase !important;color:#7C5AD6 !important;-webkit-text-fill-color:#7C5AD6 !important}
+html body .sh.sh.sh.sh .sh-dmt small b{color:#0E0F14 !important;-webkit-text-fill-color:#0E0F14 !important}
+html body .sh.sh.sh.sh .sh-dmt > span:not(.sh-dmbalk){font-size:15px !important;font-weight:800 !important;letter-spacing:-.02em !important;color:#0E0F14 !important;-webkit-text-fill-color:#0E0F14 !important;line-height:1.25 !important}
+html body .sh.sh.sh.sh .sh-dmt em{font-style:normal !important;font-weight:600 !important;color:#4A4E5C !important;-webkit-text-fill-color:#4A4E5C !important}
+html body .sh.sh.sh.sh .sh-dmt i{font-style:normal !important;font-weight:600 !important;font-size:13px !important;color:#4A4E5C !important;-webkit-text-fill-color:#4A4E5C !important}
+html body .sh.sh.sh.sh .sh-dmt i.sh-dmok{color:#1E7A48 !important;-webkit-text-fill-color:#1E7A48 !important;font-weight:800 !important}
+html body .sh.sh.sh.sh .sh-dmbalk{position:relative !important;display:block !important;height:6px !important;border-radius:999px !important;background:rgba(124,90,214,.14) !important;margin-top:3px !important}
+html body .sh.sh.sh.sh .sh-dmbalk i{position:absolute !important;left:0 !important;top:0 !important;bottom:0 !important;border-radius:inherit !important;background:linear-gradient(90deg,#D3261D,#7C5AD6 55%,#3FB2C6) !important;transition:width 1.4s cubic-bezier(.2,.7,.2,1) !important}
+html body .sh.sh.sh.sh .sh-dmini.ok .sh-dmbalk i{background:linear-gradient(90deg,#1E9A5A,#3FB2C6) !important}
+html body .sh.sh.sh.sh .sh-dmpen{flex:none !important;width:34px !important;height:34px !important;border-radius:11px !important;border:0 !important;background:#fff !important;cursor:pointer !important;font-size:15px !important;color:#7C5AD6 !important;-webkit-text-fill-color:#7C5AD6 !important;box-shadow:inset 0 0 0 1px rgba(14,15,20,.1),0 3px 0 rgba(62,74,102,.22) !important}
+html body .sh.sh.sh.sh .sh-dmini .sh-doelbewerk{flex-basis:100% !important;margin-top:4px !important}
 html body .sh.sh.sh.sh .mh-slogan{display:none !important}
 @media (max-width:1000px){
 html body .sh.sh.sh.sh .sh-doel{grid-template-columns:auto minmax(0,1fr) !important}
@@ -183,6 +199,10 @@ html body .sh.sh.sh.sh .sh-n{top:14px !important;right:14px !important}
 html body .sh.sh.sh.sh .sh-doel{grid-template-columns:minmax(0,1fr) !important;justify-items:stretch !important;gap:20px !important;padding:22px !important}
 html body .sh.sh.sh.sh .sh-doelring{justify-self:center !important;width:150px !important;height:150px !important}
 html body .sh.sh.sh.sh .sh-ringtekst b{font-size:32px !important}
+html body .sh.sh.sh.sh .sh-dmt > span:not(.sh-dmbalk) i{display:none !important}
+html body .sh.sh.sh.sh .sh-dmring{width:36px !important;height:36px !important}
+html body .sh.sh.sh.sh .sh-dmt > span:not(.sh-dmbalk){font-size:14px !important}
+html body .sh.sh.sh.sh .sh-dmpen{width:30px !important;height:30px !important;font-size:13px !important}
 html body .sh.sh.sh.sh .sh-slot{flex-direction:column !important;align-items:flex-start !important;gap:18px !important;padding:24px !important}
 html body .sh.sh.sh.sh .sh-slot .sh-orb3{width:80px !important;height:80px !important;margin:16px !important}
 }
@@ -203,4 +223,4 @@ html[data-sitehome][data-huis] body{background:transparent !important}
 @keyframes shmunt{to{transform:rotateY(360deg)}}
 @keyframes shscan{from{transform:translateY(0)}to{transform:translateY(300px)}}
 html body .sh.sh.sh.sh .sh-scan{animation:shscan 3.6s ease-in-out infinite alternate}
-@media (prefers-reduced-motion:reduce){html body .sh.sh.sh.sh :is(.sh-ringvlak,.sh-munt3d,.sh-irid,.sh-stoel,.sh-call,.sh-kubus,.sh-plat,.sh-bol,.sh-scan,.sh-r,.sh-ring,.sh-baan){animation:none !important}html body .sh.sh.sh.sh .sh-uit{opacity:1 !important;translate:none !important;rotate:none !important}}
+@media (prefers-reduced-motion:reduce){html body .sh.sh.sh.sh :is(.sh-dmring svg,.sh-ringvlak,.sh-munt3d,.sh-irid,.sh-stoel,.sh-call,.sh-kubus,.sh-plat,.sh-bol,.sh-scan,.sh-r,.sh-ring,.sh-baan){animation:none !important}html body .sh.sh.sh.sh .sh-uit{opacity:1 !important;translate:none !important;rotate:none !important}}
