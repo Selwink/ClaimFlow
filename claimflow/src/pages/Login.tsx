@@ -4,7 +4,6 @@ import { useStore } from "../state/Store";
 import { Icon } from "../components/Icon";
 import { LogoMerk } from "../components/LogoMerk";
 import { BASIS } from "../lib/config";
-import { type IconNaam } from "../components/Icon";
 import "../styles/voorpagina.css";
 import "../styles/login3d.css";
 
@@ -22,7 +21,7 @@ function sterkte(pw: string): { score: number; tekst: string } {
   return { score: s, tekst: pw.length < MIN ? `Nog ${MIN - pw.length} tekens` : ["Zwak", "Redelijk", "Goed", "Sterk", "Sterk"][s] };
 }
 
-function LoginFormulier({ uitleg }: { uitleg: () => void }) {
+function LoginFormulier() {
   const { naInloggen } = useStore();
   const [stand, setStand] = useState<Stand>("inloggen");
   const [naam, setNaam] = useState("");
@@ -128,7 +127,7 @@ function LoginFormulier({ uitleg }: { uitleg: () => void }) {
           </form>
         )}
         <div className="opties lg4-opties">
-          <button type="button" className="nc-kaart nc-form" onClick={uitleg}>
+          <button type="button" className="nc-kaart nc-form" onClick={() => wissel(stand === "aanmelden" ? "inloggen" : "aanmelden")}>
             <span className="nc-ill" aria-hidden="true">
               <span className="nc-venster">
                 <span className="nc-balk"><i /><i /><i /></span>
@@ -140,7 +139,7 @@ function LoginFormulier({ uitleg }: { uitleg: () => void }) {
               </span>
               <span className="nc-cursor" />
             </span>
-            <span className="nc-kt"><b>Nog geen account?</b><span>Vul je eigen naam en de vestigingscode in, dan maakt de app er een voor je aan.</span><em>Wat kun je met ClaimFlow? <Icon naam="pijl" maat={16} /></em></span>
+            <span className="nc-kt"><b>Nog geen account?</b><span>Vul je eigen naam en de vestigingscode in, dan maakt de app er een voor je aan.</span><em>{stand === "aanmelden" ? "Ik heb al een account" : "Account maken"} <Icon naam="pijl" maat={16} /></em></span>
           </button>
           <div className="nc-kaart nc-zelf">
             <span className="nc-ill" aria-hidden="true">
@@ -161,88 +160,7 @@ function LoginFormulier({ uitleg }: { uitleg: () => void }) {
   );
 }
 
-const KAN: Array<{ ic: IconNaam; t: string; s: string }> = [
-  { ic: "camera", t: "LGAR-bon scannen", s: "Foto of pdf. Leverancier, nummers, storing en bedrag vullen zichzelf in." },
-  { ic: "tandwiel", t: "Alleen het kapotte onderdeel", s: "Claim de kolom, het wiel of de motor die stuk is, niet het hele hulpmiddel." },
-  { ic: "vink", t: "VAM-terugkoppeling", s: "Het oordeel van VAM en wat je met het onderdeel mag doen, direct bij de claim." },
-  { ic: "klok", t: "Termijn van 42 dagen", s: "Je ziet per claim hoeveel dagen er nog zijn en krijgt op tijd een seintje." },
-  { ic: "zoek", t: "Alles terugvinden", s: "Zoek op frame-, inkoop- of voorzieningnummer, of scan de sticker." },
-  { ic: "grafiek", t: "Inzicht in de opbrengst", s: "Per maand en per leverancier, inclusief wat leveranciers zelf oppakken." },
-];
-
-/** What you can do with ClaimFlow, shown before the login form once per browser session. */
-function Uitleg({ verder }: { verder: () => void }) {
-  return (
-    <main className="pv">
-      <header className="pv-bar">
-        <a className="pv-terug" href={`${BASIS}site/`} aria-label="Naar de website"><Icon naam="terug" maat={18} /></a>
-        <span className="pv-merk"><LogoMerk maat={28} /><b>ClaimFlow</b><small>Medipoint Meppel</small></span>
-        <button type="button" className="pv-bar-kn" onClick={verder}>Inloggen <Icon naam="pijl" maat={16} /></button>
-      </header>
-
-      <section className="pv-held">
-        <div className="pv-held-tekst">
-          <p className="pv-ey"><i aria-hidden="true" />Garantieclaims · Werkplaats</p>
-          <h1>Garantieclaims zonder <em>papierwerk.</em></h1>
-          <p className="pv-lead">Van kapot onderdeel tot geld terug van de leverancier. Scannen, claimen, termijn bewaken en rapporteren in één rustige app.</p>
-          <div className="pv-kn-rij">
-            <button type="button" className="pv-kn" onClick={verder}>Inloggen <Icon naam="pijl" maat={18} /></button>
-            <a className="pv-kn2" href="#pv-werk">Zo werkt het</a>
-          </div>
-          <ul className="pv-feit">
-            <li><b>42</b><span>dagen termijn<br />bewaakt</span></li>
-            <li><b>1</b><span>register voor alle<br />claims</span></li>
-            <li><b>24/7</b><span>back-up, elke<br />nacht</span></li>
-          </ul>
-        </div>
-
-        <div className="pv-demo" aria-hidden="true">
-          <div className="pv-kaart">
-            <div className="pv-kaart-kop"><span className="pv-lev">EU</span><div><b>Kolom hoog-laag</b><small>Eureva · Sta-opstoel</small></div><span className="pv-chip">Ingediend</span></div>
-            <div className="pv-bedrag"><small>Claimbedrag</small><b>€ 299,00</b></div>
-            <div className="pv-termijn"><div className="pv-ring"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" /><circle cx="22" cy="22" r="19" className="v" /></svg><b>30</b></div><div><b>30 dagen</b><small>nog binnen de termijn</small></div></div>
-            <ol className="pv-lijn"><li className="k">Scan</li><li className="k">Claim</li><li className="n">VAM</li><li>Geld terug</li></ol>
-          </div>
-          <div className="pv-zwevend"><Icon naam="vink" maat={16} /><span><b>VAM akkoord</b><small>Onderdeel retour sturen</small></span></div>
-        </div>
-      </section>
-
-      <section className="pv-werk" id="pv-werk">
-        <p className="pv-ey pv-ey-d"><i aria-hidden="true" />Zo werkt het</p>
-        <h2>Vier stappen, van bon tot betaling</h2>
-        <ol className="pv-stap">
-          {[["Scan", "Foto of pdf van de LGAR-bon."], ["Claim", "Alleen het kapotte onderdeel."], ["VAM", "Controleert en koppelt terug."], ["Geld terug", "Binnen de termijn van 42 dagen."]].map(([a, b], i) => (
-            <li key={a}><span>{String(i + 1).padStart(2, "0")}</span><b>{a}</b><small>{b}</small></li>
-          ))}
-        </ol>
-      </section>
-
-      <section className="pv-func">
-        <p className="pv-ey pv-ey-d"><i aria-hidden="true" />Functies</p>
-        <h2>Alles wat de werkplaats nodig heeft</h2>
-        <ul className="pv-raster">
-          {KAN.map((x) => (
-            <li key={x.t}><span className="pv-ic"><Icon naam={x.ic} maat={20} /></span><b>{x.t}</b><p>{x.s}</p></li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="pv-slot">
-        <div>
-          <h2>Klaar om te claimen?</h2>
-          <p>Nog geen account? Op de volgende pagina maak je er een met je naam en de vestigingscode.</p>
-        </div>
-        <button type="button" className="pv-kn" onClick={verder}>Inloggen <Icon naam="pijl" maat={18} /></button>
-      </section>
-      <footer className="pv-voet"><span>ClaimFlow · Medipoint Meppel</span><span>Garantieclaims voor de werkplaats</span></footer>
-    </main>
-  );
-}
-
-/** Before login: first the explanation page (once per browser session), then the form. */
+/** Before login: one page with the login form (new account and password reset switch in place). */
 export function Login() {
-  const SLEUTEL = "claimflow-uitleg";
-  const [formulier, setFormulier] = useState(() => { try { return sessionStorage.getItem(SLEUTEL) === "gezien"; } catch { return false; } });
-  const naarFormulier = () => { try { sessionStorage.setItem(SLEUTEL, "gezien"); } catch { /* geen opslag */ } setFormulier(true); window.scrollTo(0, 0); };
-  return formulier ? <LoginFormulier uitleg={() => { setFormulier(false); window.scrollTo(0, 0); }} /> : <Uitleg verder={naarFormulier} />;
+  return <LoginFormulier />;
 }
