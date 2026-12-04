@@ -5,7 +5,6 @@ import { Icon } from "../components/Icon";
 import { LogoMerk } from "../components/LogoMerk";
 import { BASIS } from "../lib/config";
 import { type IconNaam } from "../components/Icon";
-import { IllBon } from "../components/HomeIll";
 import "../styles/voorpagina.css";
 import "../styles/login3d.css";
 
@@ -67,28 +66,25 @@ function LoginFormulier({ uitleg }: { uitleg: () => void }) {
     <main className="lg3">
       <i className="lg3-bol b1" aria-hidden="true" /><i className="lg3-bol b2" aria-hidden="true" /><i className="lg3-bol b3" aria-hidden="true" /><i className="lg3-bol b4" aria-hidden="true" />
       <a className="lg3-terug" href={`${BASIS}site/`} aria-label="Naar de website"><Icon naam="terug" maat={22} /></a>
-      <aside className="lg3-ban" aria-hidden="true">
-        <div className="lg3-ban-p">
-          <small>ClaimFlow · Medipoint Meppel</small>
-          <h2>Wat kapot gaat,<big>komt terug.</big></h2>
-          <p>Scan de LGAR-bon, claim het kapotte onderdeel en ClaimFlow bewaakt de termijn tot het geld terug is.</p>
-          <span className="lg3-ban-stap"><b>Scan</b><i /><b>Claim</b><i /><b>Geld terug</b></span>
-        </div>
-      </aside>
-      <div className="lg3-kolom">
-        <div className="lg3-logo lg3-scan" aria-hidden="true"><IllBon /><span className="lg3-merk"><LogoMerk maat={34} /></span></div>
+      <div className="lg3-kolom lg4">
+        <h1 className="lg4-titel">{stand === "aanmelden" ? "Account maken." : stand === "herstel" ? "Nieuw wachtwoord." : "Inloggen."}<span>{stand === "herstel" ? "Kies een nieuw wachtwoord" : "Welkom terug bij ClaimFlow"}</span></h1>
         {wachtOp ? (
-          <div className="lg3-kaart" role="status">
-            <h1>Account aangemaakt</h1>
+          <div className="lg3-kaart nc-scan lg4-scan" role="status">
+            <h2 className="lg4-kop">Account aangemaakt</h2>
             <p className="lg3-sub">Wacht op goedkeuring</p>
             <p className="lg3-uitleg">Bedankt, {wachtOp.split(" ")[0]}. Een beheerder krijgt een melding en moet je account nog goedkeuren. Daarna log je in met je naam en de vestigingscode.</p>
             <button type="button" className="lg3-knop" onClick={() => { setWachtOp(""); wissel("inloggen"); }}><span>Naar inloggen</span><i aria-hidden="true"><Icon naam="pijl" maat={18} /></i></button>
           </div>
         ) : (
-          <form className={`lg3-kaart${schud ? " schud" : ""}`} key={`${stand}-${schud}`} onSubmit={verstuur} noValidate>
-            <h1>{stand === "aanmelden" ? "Account maken" : stand === "herstel" ? "Nieuw wachtwoord" : <>Welkom <em>terug.</em></>}</h1>
-            <p className="lg3-sub">{stand === "herstel" ? "Kies een nieuw wachtwoord" : "Log in om verder te gaan"}</p>
-            {stand === "herstel" && <p className="lg3-uitleg">Dit werkt nadat de beheerder een nieuw wachtwoord voor je heeft toegestaan in Beheer.</p>}
+          <form className={`lg3-kaart nc-scan lg4-scan${schud ? " schud" : ""}`} key={`${stand}-${schud}`} onSubmit={verstuur} noValidate>
+            <div className="nc-beeld" aria-hidden="true">
+              <div className="nc-bon"><b>LGAR · Garantiebon</b><i /><i /><i /><i className="kort" /><span>€ 780,00</span></div>
+              <span className="nc-straal" />
+              <span className="nc-hoek h1" /><span className="nc-hoek h2" /><span className="nc-hoek h3" /><span className="nc-hoek h4" />
+              <span className="lg4-merk"><LogoMerk maat={30} /></span>
+            </div>
+            <h2 className="lg4-kop">{stand === "inloggen" ? "Log in met je naam" : stand === "aanmelden" ? "Maak je account" : "Nieuw wachtwoord"}</h2>
+            <p className="lg3-sub">{stand === "herstel" ? "Dit werkt nadat de beheerder het heeft toegestaan in Beheer." : "Vul je naam en de vestigingscode in."}</p>
             <label className="lg3-veld">
               <span className="lg3-ic"><Icon naam="persoon" maat={20} /></span>
               <input name="username" value={naam} onChange={(e) => { setNaam(e.target.value); setFout(""); }} autoComplete="username" autoCapitalize="words"
@@ -129,12 +125,36 @@ function LoginFormulier({ uitleg }: { uitleg: () => void }) {
               <span>{bezig ? "Even geduld…" : KNOP[stand]}</span>
               <i aria-hidden="true">{bezig ? <span className="mini-spinner" /> : <Icon naam="pijl" maat={18} />}</i>
             </button>
-            <div className="lg3-of"><span>Nog geen account?</span></div>
-            <p className="lg3-uitleg" style={{ textAlign: "center", margin: 0 }}>Vul je eigen naam en de vestigingscode in, dan maakt de app er een voor je aan.</p>
-            <button type="button" className="lg3-link" style={{ justifySelf: "center" }} onClick={uitleg}>Wat kun je met ClaimFlow?</button>
           </form>
         )}
-        <p className="lg3-motto">Scan <b>·</b> Claim <b>·</b> Geld terug</p>
+        <div className="opties lg4-opties">
+          <button type="button" className="nc-kaart nc-form" onClick={uitleg}>
+            <span className="nc-ill" aria-hidden="true">
+              <span className="nc-venster">
+                <span className="nc-balk"><i /><i /><i /></span>
+                <b>Nieuw account</b>
+                <span className="nc-veld"><em /><span className="nc-tik" /></span>
+                <span className="nc-veld"><em /></span>
+                <span className="nc-vinkjes"><i className="aan" /><i className="aan" /><i /></span>
+                <span className="nc-verstuur">Aanmaken</span>
+              </span>
+              <span className="nc-cursor" />
+            </span>
+            <span className="nc-kt"><b>Nog geen account?</b><span>Vul je eigen naam en de vestigingscode in, dan maakt de app er een voor je aan.</span><em>Wat kun je met ClaimFlow? <Icon naam="pijl" maat={16} /></em></span>
+          </button>
+          <div className="nc-kaart nc-zelf">
+            <span className="nc-ill" aria-hidden="true">
+              <span className="nc-blok">
+                <span className="nc-ring"><i /><i /><i /><i /></span>
+                <span className="nc-regel r1"><small>Naam</small><i /></span>
+                <span className="nc-regel r2"><small>Code</small><i /></span>
+                <span className="nc-regel r3"><small>Klaar</small><i /></span>
+              </span>
+              <span className="nc-pen" />
+            </span>
+            <span className="nc-kt"><b>Code vergeten?</b><span>De vestigingscode krijg je van je werkvoorbereider. Je blijft 30 dagen ingelogd.</span><em>Vraag je werkvoorbereider</em></span>
+          </div>
+        </div>
       </div>
       <p className="lg3-hoek" aria-hidden="true">Wat kapot<br />gaat, komt<br />terug<i /></p>
     </main>
