@@ -7,6 +7,7 @@ import { BASIS } from "../lib/config";
 import { type IconNaam } from "../components/Icon";
 import { IllBon } from "../components/HomeIll";
 import "../styles/voorpagina.css";
+import "../styles/login3d.css";
 
 type Stand = "inloggen" | "aanmelden" | "herstel";
 const MIN = 8;
@@ -66,6 +67,14 @@ function LoginFormulier({ uitleg }: { uitleg: () => void }) {
     <main className="lg3">
       <i className="lg3-bol b1" aria-hidden="true" /><i className="lg3-bol b2" aria-hidden="true" /><i className="lg3-bol b3" aria-hidden="true" /><i className="lg3-bol b4" aria-hidden="true" />
       <a className="lg3-terug" href={`${BASIS}site/`} aria-label="Naar de website"><Icon naam="terug" maat={22} /></a>
+      <aside className="lg3-ban" aria-hidden="true">
+        <div className="lg3-ban-p">
+          <small>ClaimFlow · Medipoint Meppel</small>
+          <h2>Wat kapot gaat,<big>komt terug.</big></h2>
+          <p>Scan de LGAR-bon, claim het kapotte onderdeel en ClaimFlow bewaakt de termijn tot het geld terug is.</p>
+          <span className="lg3-ban-stap"><b>Scan</b><i /><b>Claim</b><i /><b>Geld terug</b></span>
+        </div>
+      </aside>
       <div className="lg3-kolom">
         <div className="lg3-logo lg3-scan" aria-hidden="true"><IllBon /><span className="lg3-merk"><LogoMerk maat={34} /></span></div>
         {wachtOp ? (
@@ -77,7 +86,7 @@ function LoginFormulier({ uitleg }: { uitleg: () => void }) {
           </div>
         ) : (
           <form className={`lg3-kaart${schud ? " schud" : ""}`} key={`${stand}-${schud}`} onSubmit={verstuur} noValidate>
-            <h1>{stand === "aanmelden" ? "Account maken" : stand === "herstel" ? "Nieuw wachtwoord" : "Welkom terug"}</h1>
+            <h1>{stand === "aanmelden" ? "Account maken" : stand === "herstel" ? "Nieuw wachtwoord" : <>Welkom <em>terug.</em></>}</h1>
             <p className="lg3-sub">{stand === "herstel" ? "Kies een nieuw wachtwoord" : "Log in om verder te gaan"}</p>
             {stand === "herstel" && <p className="lg3-uitleg">Dit werkt nadat de beheerder een nieuw wachtwoord voor je heeft toegestaan in Beheer.</p>}
             <label className="lg3-veld">

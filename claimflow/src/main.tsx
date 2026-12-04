@@ -23,7 +23,7 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const los = () => { if (!actief) return; actief.classList.remove("kantel3d"); actief.style.removeProperty("--rx"); actief.style.removeProperty("--ry"); actief = null; };
   document.addEventListener("pointermove", (e) => {
     if (e.pointerType !== "mouse") return;
-    const k = (e.target as Element | null)?.closest?.<HTMLElement>(".kaart,.levkaart,.rp-kaart,.cl-flow,.bord-kaart");
+    const k = (e.target as Element | null)?.closest?.<HTMLElement>(".kaart,.levkaart,.rp-kaart,.cl-flow,.bord-kaart,.lg3-kaart");
     if (k !== actief) los();
     if (!k || k.closest(".mh")) return;
     const r = k.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
