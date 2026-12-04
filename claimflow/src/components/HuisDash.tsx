@@ -123,74 +123,40 @@ const Orb = ({ banen }: { banen?: boolean }) => (
 const TEGEL_KLEUR: Record<string, string> = { scan: "#D3261D", zoek: "#3FB2C6", claims: "#7C5AD6", bord: "#3FB2C6", uit: "#E8A91C", lev: "#1E9A5A", form: "#3E4A66", rap: "#1E9A5A", plus: "#D3261D", klok: "#E8A91C" };
 const TEGEL_SUB: Record<string, string> = { scan: "Foto of pdf, velden vullen zichzelf", zoek: "Naam, nummer of leverancier", claims: "Alle claims met hun termijn", bord: "Waar elke claim nu staat", uit: "Wat partners voor ons claimen", lev: "Contact en doorlooptijd", form: "Formulieren per leverancier", rap: "Wat er per maand terugkomt", plus: "Zelf een claim invullen", klok: "Het rapport van deze maand" };
 
-/* Monthly goal in the site style: a 3D ring that fills up, the pace for the rest of the month and the last six months against the goal */
-function DoelKaart() {
+/* Monthly goal, small, under the hero heading: a mini 3D ring, the amount and a thin bar; managers can change it in place */
+function DoelMini() {
   const { actief, inst, rol, bewaarInst } = useStore();
   const doel = inst.maanddoel || 3000;
   const gm = geclaimdDezeMaand(actief);
   const nu = new Date(), dag = nu.getDate(), dim = new Date(nu.getFullYear(), nu.getMonth() + 1, 0).getDate(), rest = dim - dag;
   const vol = Math.min(1, gm.bedrag / doel), pct = Math.min(100, Math.round((gm.bedrag / doel) * 100)), gehaald = gm.bedrag >= doel;
-  const verwacht = Math.round((gm.bedrag / dag) * dim), nog = Math.max(0, doel - gm.bedrag), perDag = rest > 0 ? nog / rest : nog;
-  const opKoers = verwacht >= doel, vroeg = dag < 7;
-  const maanden = useMemo(() => {
-    const uit: Array<{ m: string; b: number }> = [];
-    for (let i = 5; i >= 0; i--) { const d = new Date(nu.getFullYear(), nu.getMonth() - i, 1); uit.push({ m: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`, b: 0 }); }
-    for (const c of actief) { if (c.verwijderd) continue; const x = uit.find((u) => u.m === claimMaand(c)); if (x) x.b += Number(c.bedrag) || 0; }
-    return uit;
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [actief]);
-  const top = Math.max(doel, ...maanden.map((x) => x.b)) * 1.1;
+  const nog = Math.max(0, doel - gm.bedrag);
   const [aan, setAan] = useState(false);
-  useEffect(() => { const t = setTimeout(() => setAan(true), 250); return () => clearTimeout(t); }, []);
+  useEffect(() => { const t = setTimeout(() => setAan(true), 300); return () => clearTimeout(t); }, []);
   const [bewerk, setBewerk] = useState(false), [nieuw, setNieuw] = useState(doel), [bezig, setBezig] = useState(false);
   const bewaar = async () => { setBezig(true); try { await bewaarInst({ ...inst, maanddoel: Math.max(100, Math.round(nieuw)) }); setBewerk(false); } finally { setBezig(false); } };
-  const maandNaam = nu.toLocaleDateString("nl-NL", { month: "long" });
-  const O = 2 * Math.PI * 64;
+  const O = 2 * Math.PI * 15;
   return (
-    <section className={`sh-doel sh-gl sh-glk sh-rv${gehaald ? " sh-doel-ok" : ""}`} aria-label="Doel deze maand">
-      <div className="sh-doelring" aria-hidden="true">
-        <div className="sh-ringvlak">
-          <svg viewBox="0 0 160 160">
-            <defs><linearGradient id="shdoelg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stopColor={gehaald ? "#1E9A5A" : "#D3261D"} /><stop offset=".5" stopColor={gehaald ? "#3FB2C6" : "#7C5AD6"} /><stop offset="1" stopColor="#3FB2C6" /></linearGradient></defs>
-            <circle cx="80" cy="80" r="64" fill="none" stroke="rgba(124,90,214,.14)" strokeWidth="14" />
-            <circle cx="80" cy="80" r="64" fill="none" stroke="url(#shdoelg)" strokeWidth="14" strokeLinecap="round" strokeDasharray={O} strokeDashoffset={aan ? O * (1 - vol) : O} transform="rotate(-90 80 80)" className="sh-ringvol" />
-          </svg>
-          <span className="sh-ringpunt" style={{ transform: `rotate(${(aan ? vol : 0) * 360}deg)` }}><i /></span>
-          <span className="sh-ringtekst"><b>{pct}%</b><small>{gehaald ? "gehaald" : "van het doel"}</small></span>
-        </div>
-        <span className="sh-munt3d"><i>€</i></span>
-      </div>
-      <div className="sh-doeltekst">
-        <span className="sh-doellab">Doel {maandNaam}</span>
-        <h2><b data-tel={gm.bedrag}>€ {heel(gm.bedrag)}</b> <span>van € {heel(doel)}</span></h2>
-        <div className="sh-doelbalk" role="progressbar" aria-label="Maanddoel" aria-valuenow={Math.min(100, pct)} aria-valuemin={0} aria-valuemax={100}>
-          <i style={{ width: `${(aan ? vol : 0) * 100}%` }} />
-          {!gehaald && !vroeg && verwacht > 0 && <em style={{ left: `${Math.min(100, (verwacht / doel) * 100)}%` }} title="Verwacht aan het eind van de maand" />}
-        </div>
-        <p className="sh-doelzin">{gehaald
-          ? <><b>Doel gehaald!</b> Al € {heel(gm.bedrag - doel)} boven het doel, en nog {rest} {rest === 1 ? "dag" : "dagen"} te gaan.</>
-          : <>Nog <b>€ {heel(nog)}</b> in {rest} {rest === 1 ? "dag" : "dagen"}: ongeveer <b>€ {heel(perDag)}</b> per dag.</>}</p>
-        <p className={`sh-tempo ${gehaald || opKoers || vroeg ? "ok" : "laag"}`}><i />{gehaald ? (vroeg ? "Al binnen in de eerste week" : `Op weg naar € ${heel(verwacht)} deze maand`) : vroeg ? "Nog vroeg in de maand, het tempo volgt na de eerste week" : opKoers ? `Op koers: verwacht € ${heel(verwacht)} deze maand` : `Achter op schema: verwacht € ${heel(verwacht)}`}</p>
-        {rol === "beheer" && (bewerk ? (
-          <div className="sh-doelbewerk">
-            <button type="button" onClick={() => setNieuw((n) => Math.max(500, n - 500))} aria-label="€ 500 lager">−</button>
-            <label><span>€</span><input type="number" min={100} step={100} inputMode="numeric" value={nieuw} onChange={(e) => setNieuw(Number(e.target.value))} aria-label="Nieuw maanddoel" /></label>
-            <button type="button" onClick={() => setNieuw((n) => n + 500)} aria-label="€ 500 hoger">+</button>
-            <button type="button" className="sh-btn" disabled={bezig} onClick={() => void bewaar()}>{bezig ? "Bewaren…" : "Bewaar"}</button>
-            <button type="button" className="sh-doellink" onClick={() => { setBewerk(false); setNieuw(doel); }}>Annuleer</button>
-          </div>
-        ) : <button type="button" className="sh-doellink" onClick={() => { setNieuw(doel); setBewerk(true); }}>Doel aanpassen</button>)}
-      </div>
-      <div className="sh-doelmaanden" aria-label="Laatste zes maanden">
-        <span className="sh-doellijn" style={{ bottom: `${(doel / top) * 100}%` }}><small>doel</small></span>
-        {maanden.map((x, i) => (
-          <span key={x.m} className={`sh-dm${x.b >= doel ? " ok" : ""}${i === 5 ? " nu" : ""}`}>
-            <i style={{ height: `${aan ? Math.max(3, (x.b / top) * 100) : 3}%`, transitionDelay: `${i * 80}ms` }} title={`€ ${heel(x.b)}`} />
-            <small>{new Date(`${x.m}-15`).toLocaleDateString("nl-NL", { month: "short" }).replace(".", "")}</small>
-          </span>
-        ))}
-      </div>
-    </section>
+    <div className={`sh-dmini${gehaald ? " ok" : ""}`}>
+      <span className="sh-dmring" aria-hidden="true">
+        <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="none" stroke="rgba(124,90,214,.16)" strokeWidth="5" /><circle cx="20" cy="20" r="15" fill="none" stroke={gehaald ? "#1E9A5A" : "#7C5AD6"} strokeWidth="5" strokeLinecap="round" strokeDasharray={O} strokeDashoffset={aan ? O * (1 - vol) : O} transform="rotate(-90 20 20)" /></svg>
+      </span>
+      <span className="sh-dmt">
+        <small>Doel {nu.toLocaleDateString("nl-NL", { month: "long" })} · <b>{pct}%</b></small>
+        <span>€ {heel(gm.bedrag)} <em>van € {heel(doel)}</em>{gehaald ? <i className="sh-dmok"> gehaald</i> : <i> · nog € {heel(nog)} in {rest} {rest === 1 ? "dag" : "dagen"}</i>}</span>
+        <span className="sh-dmbalk" role="progressbar" aria-label="Maanddoel" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}><i style={{ width: `${(aan ? vol : 0) * 100}%` }} /></span>
+      </span>
+      {rol === "beheer" && !bewerk && <button type="button" className="sh-dmpen" onClick={() => { setNieuw(doel); setBewerk(true); }} aria-label="Doel aanpassen">✎</button>}
+      {bewerk && (
+        <span className="sh-doelbewerk">
+          <button type="button" onClick={() => setNieuw((n) => Math.max(500, n - 500))} aria-label="€ 500 lager">−</button>
+          <label><span>€</span><input type="number" min={100} step={100} inputMode="numeric" value={nieuw} onChange={(e) => setNieuw(Number(e.target.value))} aria-label="Nieuw maanddoel" /></label>
+          <button type="button" onClick={() => setNieuw((n) => n + 500)} aria-label="€ 500 hoger">+</button>
+          <button type="button" className="sh-btn" disabled={bezig} onClick={() => void bewaar()}>{bezig ? "Bewaren…" : "Bewaar"}</button>
+          <button type="button" className="sh-doellink" onClick={() => setBewerk(false)}>Annuleer</button>
+        </span>
+      )}
+    </div>
   );
 }
 
@@ -277,6 +243,7 @@ export function HuisDash() {
 
   return (
     <section className="hd mh sh" ref={wortel} aria-label="Overzicht">
+      <DoelMini />
       {d.laatste && (
         <Link to={`/claims/${d.laatste.id}`} className="mh-laatst" aria-label={`Laatst geclaimd: ${titelVan(d.laatste)}`}>
           <small>Laatst geclaimd</small>
@@ -329,8 +296,6 @@ export function HuisDash() {
         </Link>
       </section>
 
-
-      <DoelKaart />
 
       <div className="mh-grootvak sh-rv">
         <article className="hd-kaart hd-in aan mh-groot">
