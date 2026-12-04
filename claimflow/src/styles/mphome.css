@@ -101,3 +101,29 @@ html body .mh.mh.mh .mh-bonbeeld svg{width:min(170px,100%) !important;height:aut
 @media (max-width:560px) {
 html body .mh.mh.mh .mh-bonbeeld svg{width:100% !important}
 }
+html body .mh.mh.mh .mh-direct,html body .mh.mh.mh .mh-banners,html body .mh.mh.mh .mh-cijfers{perspective:1100px !important}
+html body .mh.mh.mh :is(.mh-tegel,.mh-ban,.mh-cijfer,.mh-laatst){transform-style:preserve-3d !important;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(0) !important;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s !important}
+html body .mh.mh.mh :is(.mh-tegel,.mh-ban,.mh-cijfer,.mh-laatst).mh-kantel{transition:transform .08s linear,box-shadow .2s !important}
+html body .mh.mh.mh .mh-tegel{box-shadow:0 7px 0 #8E1912,0 9px 2px rgba(80,10,6,.35),0 26px 40px -18px rgba(120,16,10,.75),inset 0 2px 0 rgba(255,255,255,.28),inset 0 -3px 0 rgba(0,0,0,.12) !important;margin-bottom:7px !important}
+html body .mh.mh.mh .mh-tegel:hover{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-3px) !important;box-shadow:0 10px 0 #8E1912,0 12px 3px rgba(80,10,6,.3),0 34px 50px -18px rgba(120,16,10,.8),inset 0 2px 0 rgba(255,255,255,.3),inset 0 -3px 0 rgba(0,0,0,.12) !important}
+html body .mh.mh.mh .mh-tegel:active{transform:translateY(6px) !important;box-shadow:0 1px 0 #8E1912,0 6px 14px -8px rgba(120,16,10,.6),inset 0 2px 0 rgba(255,255,255,.2) !important}
+html body .mh.mh.mh .mh-tegel::after{content:"" !important;position:absolute !important;inset:0 !important;border-radius:inherit !important;background:radial-gradient(260px circle at var(--lx,30%) var(--ly,0%),rgba(255,255,255,.22),transparent 60%) !important;pointer-events:none !important}
+html body .mh.mh.mh .mh-tegel svg{transform:translateZ(40px) !important;filter:drop-shadow(0 3px 0 rgba(120,16,10,.55)) drop-shadow(0 10px 12px rgba(60,6,3,.35)) !important}
+html body .mh.mh.mh .mh-tt{transform:translateZ(30px) !important;text-shadow:0 2px 0 rgba(120,16,10,.6),0 6px 14px rgba(60,6,3,.3) !important}
+html body .mh.mh.mh .mh-pijl{transform:translateZ(24px) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 4px 8px -2px rgba(60,6,3,.4) !important}
+html body .mh.mh.mh .mh-n{transform:translateZ(36px) !important;box-shadow:0 3px 0 #E7C9C5,0 8px 14px -4px rgba(60,6,3,.45) !important}
+html body .mh.mh.mh .mh-ban{box-shadow:0 8px 0 #E2DACB,0 10px 2px rgba(21,24,39,.08),0 40px 60px -30px rgba(21,24,39,.55) !important;margin-bottom:8px !important}
+html body .mh.mh.mh .mh-ban.mh-rood{box-shadow:0 8px 0 #D9DDE3,0 10px 2px rgba(21,24,39,.08),0 40px 60px -30px rgba(21,24,39,.55) !important}
+html body .mh.mh.mh .mh-paneel{transform:translateZ(20px) !important;box-shadow:inset 0 2px 0 rgba(255,255,255,.3),inset -6px 0 0 rgba(0,0,0,.08),18px 0 40px -14px rgba(0,0,0,.35) !important}
+html body .mh.mh.mh .mh-paneel h2{transform:translateZ(30px) !important;text-shadow:0 3px 0 rgba(0,0,0,.14),0 10px 24px rgba(0,0,0,.18) !important}
+html body .mh.mh.mh .mh-pil-wit{box-shadow:0 4px 0 #E6D9D7,0 12px 22px -10px rgba(0,0,0,.5) !important}
+html body .mh.mh.mh .mh-pil-wit:active{transform:translateY(3px) !important;box-shadow:0 1px 0 #E6D9D7 !important}
+html body .mh.mh.mh .mh-kaartje{transform:translateZ(50px) rotate(-3deg) !important;box-shadow:0 5px 0 #EFE6D4,0 30px 50px -18px rgba(21,24,39,.5) !important}
+html body .mh.mh.mh .mh-bonbeeld svg{transform:translateZ(50px) rotate(-6deg) !important;filter:drop-shadow(0 5px 0 #E2DACB) drop-shadow(0 26px 30px rgba(0,0,0,.25)) !important}
+html body .mh.mh.mh .mh-ring{transform:translateZ(40px) !important}
+html body .mh.mh.mh .mh-cijfer{box-shadow:0 6px 0 #ECE5D6,0 8px 2px rgba(21,24,39,.05),0 26px 40px -24px rgba(21,24,39,.45) !important;margin-bottom:6px !important}
+html body .mh.mh.mh .mh-cijfer b{text-shadow:0 2px 0 rgba(21,24,39,.08) !important}
+html body .mh.mh.mh .mh-laatst{box-shadow:0 5px 0 #ECE5D6,0 22px 34px -24px rgba(21,24,39,.45) !important}
+html body .mh.mh.mh .mh-lv{box-shadow:inset 0 1px 0 #fff,0 3px 0 #E4D3AE !important}
+html body .mh.mh.mh .mh-pil-donker{box-shadow:0 5px 0 #05060B,0 18px 30px -10px rgba(21,24,39,.7),inset 0 1px 0 rgba(255,255,255,.18) !important}
+html body .mh.mh.mh .mh-grootvak .mh-groot{box-shadow:0 8px 0 #ECE5D6,0 40px 60px -32px rgba(21,24,39,.5) !important}

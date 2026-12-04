@@ -181,3 +181,8 @@ html[data-premium][data-huis] body :is(.paginakop h1 em.sier,.bord-kop h1 em){fo
 html[data-premium][data-huis] body :is(.knop-rood,.knop.knop-rood){border-radius:999px !important;background:linear-gradient(180deg,#E0392D,#B8231B) !important;box-shadow:0 10px 22px -12px rgba(184,35,27,.9),inset 0 1px 0 rgba(255,255,255,.25) !important;font-weight:700 !important}
 html[data-premium][data-huis] body :is(.knop,.knop-zacht,.knop-turk){border-radius:999px !important;font-weight:700 !important}
 html[data-premium][data-huis] body :is(.kaart,.tabelkader,.lv-kaart,.rp-kaart,.wp-balk){border-radius:18px !important}
+
+/* ===== 3D: knoppen en kaarten met een dikke onderrand, indrukken bij klikken ===== */
+html[data-premium][data-huis] body :is(.knop-rood,.knop.knop-rood){box-shadow:0 4px 0 #8E1912,0 12px 22px -10px rgba(184,35,27,.8),inset 0 1px 0 rgba(255,255,255,.3) !important;transition:transform .12s,box-shadow .12s !important}
+html[data-premium][data-huis] body :is(.knop-rood,.knop.knop-rood):active{transform:translateY(3px) !important;box-shadow:0 1px 0 #8E1912,0 4px 10px -6px rgba(184,35,27,.6) !important}
+html[data-premium][data-huis] body :is(.kaart,.tabelkader,.lv-kaart,.rp-kaart,.wp-balk,.hd-lijst){box-shadow:0 5px 0 #ECE5D6,0 7px 2px rgba(21,24,39,.04),0 24px 40px -26px rgba(21,24,39,.4) !important}

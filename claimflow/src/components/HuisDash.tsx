@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import type { Claim } from "../lib/types";
 import { useStore } from "../state/Store";
@@ -94,6 +94,22 @@ const TEGEL_ICOON: Record<string, JSX.Element> = {
 /** Home in the Medipoint style with a premium finish: last claim, greeting, two banners, red "Direct naar" tiles, totals. */
 export function HuisDash() {
   const { actief, inst, naam, magBewerken } = useStore();
+  const wortel = useRef<HTMLElement>(null);
+  // 3D: tiles, banners and cards tilt toward the mouse, with a moving light spot
+  useEffect(() => {
+    const el = wortel.current; if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const af: Array<() => void> = [];
+    el.querySelectorAll<HTMLElement>(".mh-tegel,.mh-ban,.mh-cijfer,.mh-laatst").forEach((k) => {
+      const sterk = k.classList.contains("mh-ban") ? 5 : 8;
+      const mv = (e: PointerEvent) => { if (e.pointerType !== "mouse") return; const r = k.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        k.classList.add("mh-kantel"); k.style.setProperty("--rx", `${(-y * sterk).toFixed(2)}deg`); k.style.setProperty("--ry", `${(x * sterk).toFixed(2)}deg`);
+        k.style.setProperty("--lx", `${((x + .5) * 100).toFixed(1)}%`); k.style.setProperty("--ly", `${((y + .5) * 100).toFixed(1)}%`); };
+      const lv = () => { k.classList.remove("mh-kantel"); k.style.setProperty("--rx", "0deg"); k.style.setProperty("--ry", "0deg"); };
+      k.addEventListener("pointermove", mv); k.addEventListener("pointerleave", lv);
+      af.push(() => { k.removeEventListener("pointermove", mv); k.removeEventListener("pointerleave", lv); });
+    });
+    return () => af.forEach((f) => f());
+  }, [actief]);
   const d = useMemo(() => {
     const jaar = dezeMaand().slice(0, 4);
     const open = actief.filter((c) => isOpen(c) && !c.uitbesteed);
@@ -129,7 +145,7 @@ export function HuisDash() {
   ];
 
   return (
-    <section className="hd mh" aria-label="Overzicht">
+    <section className="hd mh" ref={wortel} aria-label="Overzicht">
       {d.laatste && (
         <Link to={`/claims/${d.laatste.id}`} className="mh-laatst" aria-label={`Laatst geclaimd: ${titelVan(d.laatste)}`}>
           <small>Laatst geclaimd</small>
