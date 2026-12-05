@@ -198,16 +198,3 @@ html[data-premium][data-huis] body :is(.knop,.knop-zacht,.knop-turk,.icoonknop,.
 html[data-premium][data-huis] body :is(.topbalk,.pf-band){box-shadow:0 5px 0 #ECE5D6,0 20px 34px -24px rgba(21,24,39,.4) !important}
 html[data-premium][data-huis] body :is(.paginakop h1,.bord-kop h1){text-shadow:0 3px 0 rgba(21,24,39,.07),0 10px 24px rgba(21,24,39,.08) !important}
 @media (prefers-reduced-motion:reduce){html[data-premium][data-huis] body :is(.bord-kaart,.levkaart,.kaart,.rp-kaart,.bord-kol,.cl-flow){transform:none !important}}
-/* ===== maanddoel klein onder het woord ClaimFlow in de bovenbalk ===== */
-html[data-huis] body .pf-band a.pf-logo.pf-logo{display:grid !important;grid-template-columns:auto auto;grid-template-areas:"m w" "m d";column-gap:10px;row-gap:0;align-items:center;justify-content:start;align-content:center}
-html[data-huis] body .pf-band a.pf-logo.pf-logo > :first-child{grid-area:m}
-html[data-huis] body .pf-band a.pf-logo.pf-logo .pf-woord{grid-area:w;align-self:end}
-html[data-huis] body .pf-band a.pf-logo.pf-logo .top-doel{grid-area:d;align-self:start;display:flex;align-items:center;gap:6px;margin-top:5px;font:600 11.5px/1 'Plus Jakarta Sans','Fira Sans',system-ui,sans-serif !important;color:#4A4E5C !important;-webkit-text-fill-color:#4A4E5C !important;white-space:nowrap;letter-spacing:0 !important}
-html[data-huis] body .pf-band a.pf-logo.pf-logo .top-doel *{font-family:inherit !important;letter-spacing:0 !important}
-html[data-huis] body .pf-band a.pf-logo.pf-logo .top-doel b{font-size:11.5px !important;font-weight:800 !important;color:#7C5AD6 !important;-webkit-text-fill-color:#7C5AD6 !important}
-html[data-huis] body .pf-band a.pf-logo.pf-logo .top-doel.ok b{color:#1E7A48 !important;-webkit-text-fill-color:#1E7A48 !important}
-html[data-huis] body .pf-band a.pf-logo.pf-logo .top-doelbalk{position:relative;display:block;width:58px;height:6px;border-radius:999px;background:rgba(124,90,214,.16);overflow:hidden}
-html[data-huis] body .pf-band a.pf-logo.pf-logo .top-doelbalk i{position:absolute;left:0;top:0;bottom:0;border-radius:inherit;background:linear-gradient(90deg,#D3261D,#7C5AD6 55%,#3FB2C6);animation:topdoelin 1.4s cubic-bezier(.2,.7,.2,1) both}
-html[data-huis] body .pf-band a.pf-logo.pf-logo .top-doel.ok .top-doelbalk i{background:linear-gradient(90deg,#1E9A5A,#3FB2C6)}
-@keyframes topdoelin{from{width:0}}
-@media (prefers-reduced-motion:reduce){html[data-huis] body .pf-band a.pf-logo.pf-logo .top-doelbalk i{animation:none}}
