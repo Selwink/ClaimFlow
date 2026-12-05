@@ -18,8 +18,8 @@ import "./styles/premium.css";
 import "./styles/alles.css";
 
 document.documentElement.dataset.premium = "1";
-// achtergrond van de hele app: pastel (standaard) of lichtrood
-try { document.documentElement.dataset.stijl = localStorage.getItem("claimflow-stijl") === "rood" ? "rood" : "pastel"; } catch { document.documentElement.dataset.stijl = "pastel"; }
+// achtergrond van de hele app: lichtrood (standaard) of pastel
+try { document.documentElement.dataset.stijl = localStorage.getItem("claimflow-stijl") === "pastel" ? "pastel" : "rood"; } catch { document.documentElement.dataset.stijl = "rood"; }
 // 3D: cards on every page tilt slightly toward the mouse
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
   let actief: HTMLElement | null = null;
