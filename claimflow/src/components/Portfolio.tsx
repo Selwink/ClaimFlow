@@ -4,7 +4,7 @@ import type { Claim } from "../lib/types";
 import { useStore } from "../state/Store";
 import { isOpen, som, statusVan, titelVan } from "../lib/claims";
 import { euro, euroKort } from "../lib/format";
-import { geclaimdDezeMaand, teruggehaaldPerMaand } from "../lib/team";
+import { teruggehaaldPerMaand } from "../lib/team";
 import { Icon } from "./Icon";
 import { SnelZoek } from "./SnelZoek";
 import { LogoMerk } from "./LogoMerk";
@@ -107,16 +107,11 @@ function MenuDropdown() {
 
 /** Top band: dropdown menu, logo, search and + new claim — everything else lives in the menu. */
 export function PfBand() {
-  const { magBewerken, actief, inst } = useStore();
-  // monthly goal, small under the ClaimFlow word
-  const doel = inst.maanddoel || 3000;
-  const pct = actief.length ? Math.min(100, Math.round((geclaimdDezeMaand(actief).bedrag / doel) * 100)) : null;
+  const { magBewerken } = useStore();
   return (
     <header className="pf-band">
       <MenuDropdown />
-      <Link to="/" className="pf-logo" aria-label="Home"><LogoMerk maat={30} /><b className="pf-woord">ClaimFlow</b>{pct != null && (
-        <span className={`top-doel${pct >= 100 ? " ok" : ""}`} aria-label={`Maanddoel ${pct}%`}><span className="top-doelbalk"><i style={{ width: `${pct}%` }} /></span><b>{pct}%</b><span className="top-doelvan"> van doel € {new Intl.NumberFormat("nl-NL").format(doel)}</span></span>
-      )}</Link>
+      <Link to="/" className="pf-logo" aria-label="Home"><LogoMerk maat={30} /><b className="pf-woord">ClaimFlow</b></Link>
       <SnelZoek />
       {magBewerken && <span className="pf-acties"><Link to="/nieuw" className="pf-plus" aria-label="Nieuwe claim" title="Nieuwe claim"><Icon naam="plus" maat={20} /></Link></span>}
       <i className="pf-streep" aria-hidden="true"><b /><b /><b /><b /><b /></i>
