@@ -37,8 +37,9 @@ export function Splash({ klaar, kort }: { klaar: boolean; kort?: boolean }) {
             </defs>
             <circle className="emb-gloed" cx="60" cy="60" r="56" />
             <circle className="emb-ring" cx="60" cy="60" r="50" pathLength="100" />
-            <circle className="emb-punt" cx="96" cy="26" r="7" />
-            <path className="emb-vink" d="M36 62 L53 79 L86 40" pathLength="100" />
+            <path className="emb-c" d="M82 38 A30 30 0 1 0 84 80" pathLength="100" />
+            <circle className="emb-c-bol" cx="82" cy="38" r="9" />
+            <path className="emb-vink" d="M45 61 L56 72 L76 49" pathLength="100" />
           </svg>
         </div>
         <div className="splash-woord" aria-hidden="true">
