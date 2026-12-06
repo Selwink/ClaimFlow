@@ -2,12 +2,12 @@
    Alle bestaande plaatjes blijven; alleen de omlijsting krijgt de stijl van medipoint.nl:
    Barlow, lichtgrijze achtergrond, witte kaarten met dunne rand, gekleurd streepje, schuine koppen,
    pilknoppen met een "drukrand" en 3D-binnenkomst/kantelen. */
-html[data-gstijl]{--g-rood:#D9291C;--g-turk:#5FC6CC;--g-navy:#3E4A63;--g-geel:#F2B33D;--g-roze:#F6CDD2;--g-ink:#1D1D1F;--g-lijn:#DCDBD6;--g-bg:#D8F0F1;
+html[data-gstijl]{--g-rood:#D9291C;--g-turk:#5FC6CC;--g-navy:#3E4A63;--g-geel:#F2B33D;--g-roze:#F6CDD2;--g-ink:#1D1D1F;--g-lijn:#DCDBD6;--g-bg:#FBE4E0;--g-achter:radial-gradient(40% 32% at 84% 4%,rgba(206,30,20,.62),transparent 70%),radial-gradient(42% 36% at 4% 12%,rgba(226,52,34,.58),transparent 70%),radial-gradient(42% 36% at 96% 55%,rgba(214,38,26,.52),transparent 70%),radial-gradient(46% 40% at 8% 86%,rgba(230,70,44,.58),transparent 70%),linear-gradient(165deg,#F8CFC5,#EEB3A6);
   --body:Barlow,system-ui,sans-serif !important;--display:Barlow,system-ui,sans-serif !important}
 
 /* achtergrond: rustig lichtgrijs i.p.v. de pastelwolken */
-html[data-gstijl],html[data-gstijl][data-sitehome],html[data-gstijl][data-sitehome][data-huis],html[data-gstijl][data-stijl][data-huis],html[data-gstijl][data-stijl][data-sitehome][data-huis]{background:var(--g-bg) !important}
-html[data-gstijl] body,html[data-gstijl][data-sitehome][data-huis] body,html[data-gstijl][data-stijl][data-huis] body{background:var(--g-bg) !important;font-family:Barlow,system-ui,sans-serif !important}
+html[data-gstijl],html[data-gstijl][data-sitehome],html[data-gstijl][data-sitehome][data-huis],html[data-gstijl][data-stijl][data-huis],html[data-gstijl][data-stijl][data-sitehome][data-huis]{background:var(--g-achter) !important}
+html[data-gstijl] body,html[data-gstijl][data-sitehome][data-huis] body,html[data-gstijl][data-stijl][data-huis] body{background:transparent !important;font-family:Barlow,system-ui,sans-serif !important}
 html[data-gstijl][data-gstijl][data-gstijl][data-gstijl][data-gstijl][data-gstijl] body *:not(.mono):not(code):not(kbd):not(svg *){font-family:Barlow,system-ui,sans-serif !important}
 html[data-gstijl] body .mono{font-family:var(--mono)}
 
@@ -129,7 +129,7 @@ html[data-gstijl][data-gstijl][data-gstijl][data-gstijl][data-gstijl] body .inho
 html[data-gstijl][data-gstijl][data-gstijl][data-gstijl][data-gstijl] body .inhoud .sh-chip,html[data-gstijl][data-gstijl][data-gstijl][data-gstijl][data-gstijl] body .inhoud .chip-paars{background:#fff !important}
 
 /* ===== inlogpagina: turquoise, witte kaarten, plaatjes blijven ===== */
-html[data-gstijl][data-gstijl][data-gstijl][data-gstijl][data-gstijl] body main.lg3.lg3.lg3.lg3.lg3.lg3{background:var(--g-bg) !important;font-family:Barlow,system-ui,sans-serif !important}
+html[data-gstijl][data-gstijl][data-gstijl][data-gstijl][data-gstijl] body main.lg3.lg3.lg3.lg3.lg3.lg3{background:var(--g-achter) !important;font-family:Barlow,system-ui,sans-serif !important}
 html[data-gstijl][data-gstijl][data-gstijl][data-gstijl][data-gstijl] body main.lg3.lg3.lg3.lg3.lg3.lg3::before{content:"";position:fixed;left:0;right:0;top:0;height:9px;z-index:5;background:linear-gradient(90deg,var(--g-roze) 0 10%,var(--g-turk) 10% 20%,var(--g-navy) 20% 30%,var(--g-geel) 30% 40%,var(--g-rood) 40%);transform-origin:left;animation:g-schuif 1.2s cubic-bezier(.2,.8,.2,1) both}
 html[data-gstijl][data-gstijl][data-gstijl][data-gstijl][data-gstijl] body main.lg3.lg3.lg3.lg3.lg3.lg3 .lg3-bol{display:none !important}
 html[data-gstijl][data-gstijl][data-gstijl][data-gstijl][data-gstijl] body main.lg3.lg3.lg3.lg3.lg3.lg3 :is(.lg3-kaart,.nc-kaart,.nc-scan){background:#fff !important;background-image:none !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;border:2px solid var(--g-lijn) !important;border-radius:8px !important;box-shadow:0 18px 30px -26px rgba(0,0,0,.35) !important}
@@ -149,7 +149,7 @@ html[data-gstijl][data-gstijl][data-gstijl][data-gstijl][data-gstijl] body main.
 html[data-gstijl][data-gstijl][data-gstijl][data-gstijl][data-gstijl] body main.lg3.lg3.lg3.lg3.lg3.lg3 .lg3-terug{background:#fff !important;border:2px solid var(--g-lijn) !important;border-radius:50% !important;box-shadow:0 4px 0 var(--g-lijn) !important}
 
 /* ===== beginscherm (splash) ===== */
-html[data-gstijl][data-gstijl][data-gstijl][data-gstijl][data-gstijl] body .splash.splash.splash{background:var(--g-bg) !important}
+html[data-gstijl][data-gstijl][data-gstijl][data-gstijl][data-gstijl] body .splash.splash.splash{background:var(--g-achter) !important}
 html[data-gstijl][data-gstijl][data-gstijl][data-gstijl][data-gstijl] body .splash.splash.splash::before{content:"";position:absolute;left:0;right:0;top:0;height:9px;z-index:3;background:linear-gradient(90deg,var(--g-roze) 0 10%,var(--g-turk) 10% 20%,var(--g-navy) 20% 30%,var(--g-geel) 30% 40%,var(--g-rood) 40%);transform-origin:left;animation:g-schuif 1.2s cubic-bezier(.2,.8,.2,1) both}
 html[data-gstijl][data-gstijl][data-gstijl][data-gstijl][data-gstijl] body .splash.splash.splash .splash-ringen,html[data-gstijl][data-gstijl][data-gstijl][data-gstijl][data-gstijl] body .splash.splash.splash .splash-ringen *{border-color:rgba(255,255,255,.9) !important}
 html[data-gstijl][data-gstijl][data-gstijl][data-gstijl][data-gstijl] body .splash.splash.splash .emb-gloed{background:radial-gradient(closest-side,rgba(255,255,255,.95),transparent) !important}
