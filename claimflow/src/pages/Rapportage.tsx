@@ -7,7 +7,6 @@ import { download, naarCsv } from "../lib/export";
 import { Icon } from "../components/Icon";
 import { Leeg, PaginaKop } from "../components/ui";
 import { LevAvatar } from "./Leveranciers";
-import { TeamPerMaand } from "../components/Team";
 
 export function Rapportage() {
   const { actief, inst } = useStore();
@@ -118,11 +117,6 @@ export function Rapportage() {
                 );
               })}
             </div>
-          </section>
-
-          <section className="kaart ranglijst-kaart">
-            <h2 className="sectiekop">Teamresultaat per maand</h2>
-            <TeamPerMaand />
           </section>
 
           <div className="rapport-raster">

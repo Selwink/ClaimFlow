@@ -16,7 +16,6 @@ import { Verhuizen } from "../components/Verhuizen";
 import { MijnProfiel } from "../components/MijnProfiel";
 import { Gebruikers, WachtwoordWijzigen } from "../components/Gebruikers";
 import { BonTest } from "../components/BonTest";
-import { toonDoelFeest } from "../components/Team";
 import { PushMeldingen } from "../components/PushMeldingen";
 import { datumOntbreekt } from "../lib/claims";
 
@@ -89,7 +88,6 @@ export function Beheer() {
       <Blok titel="Jij">
         <Rij icoon="persoon" titel={s.naam || "Je account"} tekst={s.rol === "beheer" ? "Je kunt claims toevoegen en wijzigen. Je naam komt in de tijdlijn." : "Je kunt alles zien maar niets wijzigen. Vraag een beheerder om meer rechten."} />
         <WachtwoordWijzigen />
-        <Rij icoon="vink" titel="Doel-viering bekijken" tekst="Zo ziet het eruit als het team het maanddoel haalt." onClick={toonDoelFeest} />
         {s.magBewerken && <BonTest />}
         <Rij icoon="uitloggen" titel="Uitloggen" tekst="Wist ook de opgeslagen gegevens op dit apparaat." onClick={s.uitloggen} />
       </Blok>
@@ -169,8 +167,6 @@ export function Beheer() {
           <fieldset disabled={uit} className="velden">
             <label className="veld"><span className="veld-label">Vestiging</span><input value={i.vestiging} onChange={(e) => setI({ ...i, vestiging: e.target.value })} /></label>
             <label className="veld"><span className="veld-label">Termijn (dagen)</span><input type="number" min={1} value={i.dagen} onChange={(e) => setI({ ...i, dagen: Number(e.target.value) })} /></label>
-            <label className="veld"><span className="veld-label">Maanddoel teruggehaald (€)</span><input type="number" min={100} step={100} inputMode="numeric" value={i.maanddoel} onChange={(e) => setI({ ...i, maanddoel: Number(e.target.value) })} />
-              <span className="veld-hint">Het team ziet op Vandaag hoe ver jullie zijn; bij het halen volgt een felicitatie.</span></label>
             <label className="veld"><span className="veld-label">Leveranciers (één per regel)</span><textarea rows={6} value={levTekst} onChange={(e) => setLevTekst(e.target.value)} /></label>
             <label className="veld"><span className="veld-label">Altijd uitbesteed</span><textarea rows={6} value={uitTekst} onChange={(e) => setUitTekst(e.target.value)} /></label>
             <div className="veld veld-breed"><span className="veld-label">Vaste bedragen — worden ingevuld als het woord in de storing staat</span>

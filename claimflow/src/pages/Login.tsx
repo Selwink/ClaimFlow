@@ -66,6 +66,7 @@ function LoginFormulier() {
       <i className="lg3-bol b1" aria-hidden="true" /><i className="lg3-bol b2" aria-hidden="true" /><i className="lg3-bol b3" aria-hidden="true" /><i className="lg3-bol b4" aria-hidden="true" />
       <a className="lg3-terug" href={`${BASIS}site/`} aria-label="Naar de website"><Icon naam="terug" maat={22} /></a>
       <div className="lg3-kolom lg4">
+        <span className="lg5-chip"><i aria-hidden="true" />Medipoint · Garantieclaims</span>
         <h1 className="lg4-titel">{stand === "aanmelden" ? "Account maken." : stand === "herstel" ? "Nieuw wachtwoord." : "Inloggen."}<span>{stand === "herstel" ? "Kies een nieuw wachtwoord" : "Welkom terug bij ClaimFlow"}</span></h1>
         {wachtOp ? (
           <div className="lg3-kaart nc-scan lg4-scan" role="status">

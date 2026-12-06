@@ -7,7 +7,7 @@ import { datum, euroKort, meervoud } from "../lib/format";
 import { GROEP, laterDatum, laterTekst, VAM_GEVRAAGD, WEER_OPGEPAKT, werkbak, type Bak, type Taak } from "../lib/werkbak";
 import { Icon } from "../components/Icon";
 import { Leeg, Sheet } from "../components/ui";
-import { TeamKaart, TotaalKaart, UitbesteedKaart } from "../components/Team";
+import { TotaalKaart, UitbesteedKaart } from "../components/Team";
 import { EcoDashboard } from "../components/Eco";
 import { PortfolioDash } from "../components/Portfolio";
 import { RoodDash } from "../components/RoodDash";
@@ -171,7 +171,7 @@ export function Werkbak() {
 
       <section className="wb-maand" aria-label="Deze maand">
         <h2 className="wb-kop">Deze maand</h2>
-        <div className="werkbak-doel"><TotaalKaart /><UitbesteedKaart /><TeamKaart /></div>
+        <div className="werkbak-doel"><TotaalKaart /><UitbesteedKaart /></div>
       </section>
 
       <Sheet titel="Inkoopnummer invullen" open={!!inkoop} sluit={() => setInkoop(null)}

@@ -17,11 +17,12 @@ import "./styles/huis.css";
 import "./styles/premium.css";
 import "./styles/alles.css";
 import "./styles/splash2.css";
+import "./styles/login-home.css";
 
 document.documentElement.dataset.premium = "1";
 // achtergrond van de hele app: lichtrood (standaard) of pastel
-// opstartscherm: donker (standaard) of lichtrood
-try { document.documentElement.dataset.splashStijl = localStorage.getItem("claimflow-splash") === "rood" ? "rood" : "donker"; } catch { document.documentElement.dataset.splashStijl = "donker"; }
+// opstartscherm: lichtrood zoals Home (standaard) of donker
+try { document.documentElement.dataset.splashStijl = localStorage.getItem("claimflow-splash") === "donker" ? "donker" : "rood"; } catch { document.documentElement.dataset.splashStijl = "rood"; }
 try { document.documentElement.dataset.stijl = localStorage.getItem("claimflow-stijl") === "pastel" ? "pastel" : "rood"; } catch { document.documentElement.dataset.stijl = "rood"; }
 // 3D: cards on every page tilt slightly toward the mouse
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
