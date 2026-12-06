@@ -177,6 +177,60 @@ footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @keyframes vloerpuls{50%{transform:scale(1.12);opacity:.5}}
 @media(max-width:600px){.kj{font-size:11px;padding:7px 10px;border-radius:12px}.kj b{font-size:12px}.kub{transform:translate3d(110px,-130px,-60px)}.feiten .gl{padding:12px 8px;border-radius:18px}.feiten small{font-size:11.5px}.hero2 .knoppen .btn{flex:1}.hero2 .knoppen{width:100%}}
 @media(prefers-reduced-motion:reduce){.carr,.kj,.vloer i,.podium .stoel{animation:none}}
+
+/* ===== vier stappen in 3D: kaartenstapel die bij scrollen wegkantelt ===== */
+.d3-vloer i{display:none !important}.d3-vloer{transform:none !important;bottom:24% !important;width:70% !important;height:60px !important;border-radius:50%;background:radial-gradient(closest-side,rgba(120,20,15,.35),transparent);filter:blur(6px)}
+.d3s{height:330vh;position:relative}
+.d3-plak{position:sticky;top:70px;height:calc(100vh - 70px);height:calc(100svh - 70px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:30px;align-items:center}
+.d3-tekst h2{margin-top:0}
+.d3-lijst{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px}
+.d3-lijst li{display:flex;align-items:center;gap:12px;font-weight:800;font-size:18px;color:var(--sub);opacity:.55;transition:opacity .3s,transform .3s}
+.d3-lijst li.aan{opacity:1;color:var(--ink);transform:translateX(8px)}
+.d3-lijst i{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-style:normal;color:#fff;background:var(--k);box-shadow:0 4px 0 color-mix(in srgb,var(--k) 60%,#000)}
+.d3-scene{position:relative;height:min(560px,70vh);perspective:1100px;perspective-origin:50% 30%}
+.d3-vloer{position:absolute;left:50%;bottom:-2%;width:110%;height:34%;translate:-50% 0;transform:rotateX(76deg);transform-style:preserve-3d;pointer-events:none}
+.d3-vloer i{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:radial-gradient(closest-side,rgba(255,255,255,.55),transparent 70%);animation:vloerdraai 30s linear infinite}
+.d3-vloer i+i{inset:16%;border:2px dashed rgba(211,38,29,.45);background:none;animation-direction:reverse}
+.d3k{--w:min(420px,86vw);position:absolute;left:50%;top:4%;width:var(--w);margin-left:calc(var(--w)/-2);padding:22px 24px 26px;border-radius:30px;display:grid;gap:8px;align-content:start;
+  background:linear-gradient(150deg,#fff,#FBF4F2);box-shadow:inset 0 2px 0 #fff,0 8px 0 color-mix(in srgb,var(--k) 45%,transparent),0 50px 70px -40px rgba(40,20,30,.6);
+  transform-origin:50% 100%;transform-style:preserve-3d;will-change:transform,opacity;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.d3k::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.7) 48%,transparent 62%);opacity:var(--gl,0)}
+.d3k>*{transition:opacity .25s;opacity:var(--c,1)}.d3k>.d3-n{opacity:1}.d3k b{font-size:22px;letter-spacing:-.02em}.d3k p{margin:0;font-size:15.5px;color:var(--sub)}
+.d3-n{position:absolute;top:-18px;right:22px;width:56px;height:56px;border-radius:18px;display:grid;place-items:center;font-weight:800;font-size:24px;color:#fff;background:var(--k);transform:translateZ(50px);
+  box-shadow:0 2px 0 color-mix(in srgb,var(--k) 80%,#000),0 4px 0 color-mix(in srgb,var(--k) 70%,#000),0 6px 0 color-mix(in srgb,var(--k) 60%,#000),0 22px 24px -10px rgba(0,0,0,.4)}
+.d3-beeld{position:relative;height:150px;margin:-4px -6px 8px;border-radius:22px;display:grid;place-items:center;overflow:hidden;background:radial-gradient(80% 90% at 50% 100%,color-mix(in srgb,var(--k) 26%,transparent),transparent 70%),color-mix(in srgb,var(--k) 9%,#fff);transform:translateZ(30px);transform-style:preserve-3d}
+.d3-bon{width:120px;padding:12px;border-radius:10px;background:#FBFAF6;box-shadow:0 14px 20px -10px rgba(0,0,0,.35);transform:rotate(-6deg) translateZ(20px);display:grid;gap:6px;font-size:9px}
+.d3-bon b{font-size:9.5px;color:#D3261D}.d3-bon i{height:5px;border-radius:3px;background:#E2DED6}.d3-bon i.k{width:60%}.d3-bon span{justify-self:end;font-weight:800;font-size:12px}
+.d3-straal{position:absolute;left:12%;right:12%;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,#E8392F,transparent);box-shadow:0 0 14px #E8392F;animation:d3scan 2.4s ease-in-out infinite}
+@keyframes d3scan{0%,100%{top:22%}50%{top:76%}}
+.b-claim svg{width:118px;height:118px;transform:rotate(-90deg)}
+.b-claim .r0{fill:none;stroke:rgba(14,15,20,.08);stroke-width:12}
+.b-claim .r1{fill:none;stroke:var(--k);stroke-width:12;stroke-linecap:round;stroke-dasharray:72 100;animation:d3ring 3s ease-in-out infinite alternate}
+@keyframes d3ring{from{stroke-dasharray:8 100}}
+.b-claim em{position:absolute;font-style:normal;font-weight:800;font-size:28px;line-height:1;text-align:center}.b-claim em small{display:block;font-size:11px;color:var(--sub)}
+.d3-vlieg{position:absolute;right:16%;top:18%;font-size:26px;color:var(--k);animation:d3vlieg 2.6s ease-in-out infinite}
+@keyframes d3vlieg{50%{transform:translate(10px,-8px) rotate(-12deg)}}
+.b-vam{grid-auto-flow:column;gap:10px}
+.b-vam span{padding:10px 14px;border-radius:14px;background:#fff;font-weight:800;font-size:13px;color:var(--sub);box-shadow:0 4px 0 rgba(62,74,102,.22)}
+.b-vam span.aan{background:var(--k);color:#fff;box-shadow:0 5px 0 #5B3FB0,0 16px 20px -10px var(--k);transform:translateY(-6px) translateZ(30px);animation:d3tik 2.4s ease-in-out infinite}
+@keyframes d3tik{0%,70%,100%{transform:translateY(-6px)}80%{transform:translateY(0)}}
+.b-geld{perspective:500px}
+.d3-munt{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 34% 30%,#FFF1B8,#F2C14E 45%,#C9921C 80%);box-shadow:inset 0 0 0 5px rgba(255,255,255,.35),0 18px 22px -10px rgba(160,100,10,.6);animation:d3munt 3.2s linear infinite}
+.d3-munt i{font-style:normal;font-weight:800;font-size:38px;color:#9A6A0E}
+.d3-munt.m2{position:absolute;width:54px;height:54px;right:22%;top:16%;animation-duration:4.4s;animation-direction:reverse}.d3-munt.m2 i{font-size:24px}
+@keyframes d3munt{to{transform:rotateY(360deg)}}
+@media(min-width:861px){.d3k{--w:500px;padding:26px 30px 30px}.d3k b{font-size:26px}.d3k p{font-size:17px}.d3-beeld{height:200px}.d3-scene{height:min(620px,76vh)}.d3-vloer{bottom:4%}}
+@media(max-width:860px){
+  .d3s{height:360vh}
+  .d3-plak{grid-template-columns:minmax(0,1fr);align-content:start;gap:8px;padding-top:12px}
+  .d3-tekst .sub{display:none}
+  .d3-lijst{grid-auto-flow:column;gap:6px;margin-top:10px}
+  .d3-lijst li{font-size:12px;flex-direction:column;gap:4px;text-align:center}.d3-lijst li.aan{transform:translateY(-3px)}
+  .d3-lijst i{width:30px;height:30px}
+  .d3-scene{height:min(470px,62svh)}
+  .d3-beeld{height:120px}
+}
+@media(prefers-reduced-motion:reduce){.d3s{height:auto}.d3-plak{position:static;height:auto}.d3-scene{height:auto;display:grid;gap:30px;perspective:none}.d3k{position:relative;left:auto;margin:0 auto;transform:none !important;opacity:1 !important}.d3-vloer{display:none}}
 </style>
 </head>
 <body>
@@ -214,14 +268,32 @@ footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="feiten"><div class="gl"><b>42 dagen</b><small>termijn bewaakt</small></div><div class="gl"><b>1 tik</b><small>VAM-besluit vastleggen</small></div><div class="gl"><b>0 papier</b><small>alles in de app</small></div></div>
   </div>
 
-  <section id="hoe">
-    <h2>Vier stappen, <span class="irid">één flow</span></h2>
-    <p class="sub">We claimen alleen het kapotte onderdeel. VAM controleert de claim en laat weten wat we met het onderdeel mogen doen.</p>
-    <div class="stappen">
-      <div class="gl stap"><span class="n" style="background:#3FB2C6">1</span><b>Scan</b><p>Foto of pdf van de LGAR-bon. Leverancier, nummers, storing en bedrag vullen zichzelf in.</p></div>
-      <div class="gl stap"><span class="n" style="background:#E8A91C">2</span><b>Claim</b><p>De werkvoorbereider dient de claim in bij de leverancier. De termijn van 42 dagen loopt vanaf nu.</p></div>
-      <div class="gl stap"><span class="n" style="background:#7C5AD6">3</span><b>VAM</b><p>VAM controleert de claim. Met één tik leg je vast of het onderdeel retour moet, bewaard wordt of weg mag.</p></div>
-      <div class="gl stap"><span class="n" style="background:#D3261D">4</span><b>Geld terug</b><p>Flow laat zien wanneer het geld naar verwachting binnenkomt en seint als een leverancier stil is.</p></div>
+  <section id="hoe" class="d3s">
+    <div class="d3-plak">
+      <div class="d3-tekst">
+        <h2>Vier stappen, <span class="irid">één flow</span></h2>
+        <p class="sub">We claimen alleen het kapotte onderdeel. VAM controleert de claim en laat weten wat we met het onderdeel mogen doen.</p>
+        <ol class="d3-lijst"><li class="aan"><i style="--k:#3FB2C6">1</i>Scan</li><li><i style="--k:#E8A91C">2</i>Claim</li><li><i style="--k:#7C5AD6">3</i>VAM</li><li><i style="--k:#D3261D">4</i>Geld terug</li></ol>
+      </div>
+      <div class="d3-scene" aria-hidden="false">
+        <div class="d3-vloer"><i></i><i></i></div>
+        <article class="d3k" style="--k:#3FB2C6;--i:0">
+          <div class="d3-beeld b-scan"><div class="d3-bon"><b>LGAR · Garantiebon</b><i></i><i></i><i class="k"></i><span>€ 780,00</span></div><span class="d3-straal"></span></div>
+          <span class="d3-n">1</span><b>Scan</b><p>Foto of pdf van de LGAR-bon. Leverancier, nummers, storing en bedrag vullen zichzelf in.</p>
+        </article>
+        <article class="d3k" style="--k:#E8A91C;--i:1">
+          <div class="d3-beeld b-claim"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="46" class="r0"/><circle cx="60" cy="60" r="46" class="r1" pathLength="100"/></svg><em>42<small>dagen</small></em><span class="d3-vlieg">➤</span></div>
+          <span class="d3-n">2</span><b>Claim</b><p>De werkvoorbereider dient de claim in bij de leverancier. De termijn van 42 dagen loopt vanaf nu.</p>
+        </article>
+        <article class="d3k" style="--k:#7C5AD6;--i:2">
+          <div class="d3-beeld b-vam"><span class="v1">Retour</span><span class="v2 aan">✓ Bewaren</span><span class="v3">Weg</span></div>
+          <span class="d3-n">3</span><b>VAM</b><p>VAM controleert de claim. Met één tik leg je vast of het onderdeel retour moet, bewaard wordt of weg mag.</p>
+        </article>
+        <article class="d3k" style="--k:#D3261D;--i:3">
+          <div class="d3-beeld b-geld"><span class="d3-munt"><i>€</i></span><span class="d3-munt m2"><i>€</i></span></div>
+          <span class="d3-n">4</span><b>Geld terug</b><p>Flow laat zien wanneer het geld naar verwachting binnenkomt en seint als een leverancier stil is.</p>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -324,6 +396,18 @@ if(!rust){
   });
 }
 }
+
+// vier stappen in 3D: scroll door de stapel
+(()=>{const sec=document.querySelector('.d3s');if(!sec||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const ks=[...sec.querySelectorAll('.d3k')],li=[...sec.querySelectorAll('.d3-lijst li')];
+const zet=()=>{const r=sec.getBoundingClientRect(),tot=sec.offsetHeight-innerHeight;let p=Math.min(1,Math.max(0,-r.top/Math.max(1,tot)))*3.6;
+ ks.forEach((k,i)=>{const d=i-p;let t,o=1,g=0;
+  if(d<=-1){t='translateY(-40%) translateZ(-120px) rotateX(78deg)';o=0}
+  else if(d<0){const f=-d;t=`translateY(${-60*f}%) translateZ(${-160*f}px) rotateX(${84*f}deg)`;o=Math.max(0,1-f*1.8);g=f}
+  else{t=`translateY(${-d*26}px) translateZ(${-d*70}px) rotateX(${d*4}deg) scale(${1-d*.04})`;o=d>3?0:1}
+  k.style.transform=t;k.style.opacity=o;k.style.setProperty('--c',d>.35?0:1);k.style.zIndex=10-i;k.style.setProperty('--gl',g)});
+ const a=Math.min(3,Math.round(p));li.forEach((l,i)=>l.classList.toggle('aan',i===a))};
+addEventListener('scroll',()=>requestAnimationFrame(zet),{passive:true});addEventListener('resize',zet);zet()})();
 </script>
 </body>
 </html>
