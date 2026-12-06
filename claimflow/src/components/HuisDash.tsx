@@ -214,7 +214,6 @@ export function HuisDash() {
 
   return (
     <section className="hd mh sh" ref={wortel} aria-label="Overzicht">
-      <MaandDoel />
       {d.laatste && (
         <Link to={`/claims/${d.laatste.id}`} className="mh-laatst" aria-label={`Laatst geclaimd: ${titelVan(d.laatste)}`}>
           <small>Laatst geclaimd</small>
@@ -223,6 +222,7 @@ export function HuisDash() {
           <span className="mh-bd">{d.laatste.bedrag ? `€ ${heel(Number(d.laatste.bedrag))}` : "—"}</span>
         </Link>
       )}
+      <MaandDoel />
 
       <div className="sh-hero">
         <div className="sh-tekst">
