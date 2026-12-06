@@ -165,5 +165,9 @@ export function metAfgehandeld(c: Claim, op: string, wie: string): Claim {
  * No suggestion for the decision date: nothing stored reliably points to it, and a guess would distort turnaround times.
  */
 export function voorstelDatums(c: Claim): { ingediend: string; afgehandeld: string } {
-  return { ingediend: c.datum || (isPeriode(c.periode) ? `${c.periode}-01` : ""), afgehandeld: "" };
+  const ingediendNotitie = (c.notities || []).filter((x) => x.soort === "status" && x.naar === "ingediend").map((x) => (x.d || "").slice(0, 10)).sort()[0];
+  const ingediend = c.datum ? String(c.datum).slice(0, 10) : ingediendNotitie || (isPeriode(c.periode) ? `${c.periode}-01` : "");
+  // suggestion for "gehonoreerd/afgewezen op": the day the claim was submitted
+  const afgehandeld = !isOpen(c) && !afgehandeldOp(c) ? ingediendNotitie || ingediend : "";
+  return { ingediend, afgehandeld };
 }
