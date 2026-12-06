@@ -19,12 +19,22 @@ import "./styles/alles.css";
 import "./styles/splash2.css";
 import "./styles/login-home.css";
 import "./styles/stijl3d.css";
+import "./styles/stijl-g.css";
 
 document.documentElement.dataset.premium = "1";
 // achtergrond van de hele app: lichtrood (standaard) of pastel
 // opstartscherm: lichtrood zoals Home (standaard) of donker
 try { document.documentElement.dataset.splashStijl = localStorage.getItem("claimflow-splash") === "donker" ? "donker" : "rood"; } catch { document.documentElement.dataset.splashStijl = "rood"; }
 try { document.documentElement.dataset.stijl = localStorage.getItem("claimflow-stijl") === "pastel" ? "pastel" : "rood"; } catch { document.documentElement.dataset.stijl = "rood"; }
+// G · Medipoint-websitestijl (voorbeeld: alleen aan met localStorage claimflow-g = "aan")
+try {
+  if (localStorage.getItem("claimflow-g") === "aan") {
+    document.documentElement.dataset.gstijl = "1";
+    const l = document.createElement("link"); l.rel = "stylesheet";
+    l.href = "https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap";
+    document.head.appendChild(l);
+  }
+} catch { /* geen opslag */ }
 // premium 3D-stijl (voorbeeld: alleen aan met localStorage claimflow-3d = "aan")
 try { if (localStorage.getItem("claimflow-3d") === "aan") document.documentElement.dataset.d3stijl = "1"; } catch { /* geen opslag */ }
 // 3D: cards on every page tilt slightly toward the mouse
