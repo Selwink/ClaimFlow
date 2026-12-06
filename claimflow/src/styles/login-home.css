@@ -1,5 +1,5 @@
 /* ===== inlogscherm in dezelfde stijl als Home: lichtrood, glas, Jakarta, kleurverloop ===== */
-html body main.lg3.lg3.lg3.lg3.lg3.lg3{background:radial-gradient(40% 32% at 84% 4%,rgba(206,30,20,.62),transparent 70%),radial-gradient(42% 36% at 4% 12%,rgba(226,52,34,.58),transparent 70%),radial-gradient(42% 36% at 96% 55%,rgba(214,38,26,.52),transparent 70%),radial-gradient(46% 40% at 8% 86%,rgba(230,70,44,.58),transparent 70%),linear-gradient(165deg,#F8CFC5,#EEB3A6) !important}
+html body main.lg3.lg3.lg3.lg3.lg3.lg3{background:radial-gradient(40% 32% at 84% 4%,rgba(176,22,14,.72),transparent 70%),radial-gradient(42% 36% at 4% 12%,rgba(196,36,22,.66),transparent 70%),radial-gradient(42% 36% at 96% 55%,rgba(184,28,18,.6),transparent 70%),radial-gradient(46% 40% at 8% 86%,rgba(204,52,30,.64),transparent 70%),linear-gradient(165deg,#EDA999,#DD8A7A) !important}
 html body main.lg3.lg3.lg3.lg3.lg3.lg3 .lg3-bol{display:none !important}
 html body main.lg3.lg3.lg3.lg3.lg3.lg3, html body main.lg3.lg3.lg3.lg3.lg3.lg3 *{font-family:'Plus Jakarta Sans','Fira Sans',system-ui,sans-serif !important}
 html body main.lg3.lg3.lg3.lg3.lg3.lg3 .lg3-kolom{display:flex !important;flex-direction:column !important;align-items:stretch}
