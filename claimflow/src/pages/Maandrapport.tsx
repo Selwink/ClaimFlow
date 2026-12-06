@@ -34,7 +34,6 @@ export function Maandrapport() {
     return { lijst, eigen, uit, binnen, buiten, terug, geh, afg, open, laat, levs, rijen };
   }, [actief, maand, inst.dagen]);
   const totaal = som(r.eigen) + som(r.uit);
-  const doel = inst.maanddoel || 0, pct = doel ? Math.min(100, Math.round((totaal / doel) * 100)) : 0;
   const titel = `Maandrapport ${periodLabel(maand).toLowerCase()}`;
 
   const mail = async () => {
@@ -42,7 +41,7 @@ export function Maandrapport() {
     const res = await stuur({
       _subject: `ClaimFlow ${titel}`,
       _soort: "Maandoverzicht",
-      _intro: `Het overzicht van ${periodLabel(maand).toLowerCase()} voor ${inst.vestiging || "Medipoint Meppel"}${doel ? `: ${pct}% van het maanddoel` : ""}.`,
+      _intro: `Het overzicht van ${periodLabel(maand).toLowerCase()} voor ${inst.vestiging || "Medipoint Meppel"}.`,
       _bedrag: euro(totaal),
       _bedraglabel: "Totaal geclaimd",
       _knop: "Rapport openen",
@@ -53,7 +52,6 @@ export function Maandrapport() {
       Binnenmonteur: euro(som(r.binnen)), Buitenmonteur: euro(som(r.buiten)),
       Teruggehaald: `${euro(r.terug.bedrag)} (${r.terug.aantal} gehonoreerd)`,
       "Open / over termijn": `${r.open.length} open · ${r.laat.length} over termijn · ${r.afg.length} afgewezen`,
-      ...(doel ? { Maanddoel: `${pct}% van ${euro(doel)}` } : {}),
       "Per leverancier": r.levs.map((l) => `${l.naam}: ${l.n} claims, ${euro(l.totaal)}`).join("\n"),
       "Gemaakt door": naam || "onbekend",
     });
@@ -105,7 +103,6 @@ export function Maandrapport() {
               <tr><td>Nog open</td><td className="r">{r.open.length}</td><td className="r">{euro(som(r.open))}</td></tr>
               <tr><td>Over termijn</td><td className="r">{r.laat.length}</td><td className="r">{euro(som(r.laat))}</td></tr>
             </tbody></table>
-            {doel > 0 && <p className="mr-doel">Maanddoel: <b>{pct}%</b> van {euro(doel)} <span><u style={{ width: `${Math.min(100, pct)}%` }} /></span></p>}
           </div>
         </section>
 

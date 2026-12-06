@@ -11,7 +11,6 @@ import { ClaimPop } from "./ClaimPop";
 import { Diepte } from "./Diepte";
 import { IndienCheck } from "./IndienCheck";
 import { leesProfiel, pasProfielToe } from "../lib/profiel";
-import { DoelGehaald } from "./Team";
 import { PfBand } from "./Portfolio";
 import { Palet, openPalet } from "./Palet";
 
@@ -151,7 +150,6 @@ export function Layout() {
       <Diepte />
       <IndienCheck />
       <Palet />
-      <DoelGehaald />
       <main className="inhoud" id="inhoud">
         <PfBand />
         {!online && <div className="offline-band">Geen verbinding — je ziet de laatst opgehaalde gegevens.</div>}
