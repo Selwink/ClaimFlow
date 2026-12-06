@@ -1,0 +1,43 @@
+/* ===== inlogscherm in dezelfde stijl als Home: lichtrood, glas, Jakarta, kleurverloop ===== */
+html body main.lg3.lg3.lg3.lg3.lg3.lg3{background:radial-gradient(40% 32% at 84% 4%,rgba(232,57,47,.26),transparent 70%),radial-gradient(42% 36% at 4% 12%,rgba(255,160,150,.55),transparent 70%),radial-gradient(42% 36% at 96% 55%,rgba(246,140,160,.38),transparent 70%),radial-gradient(46% 40% at 8% 86%,rgba(255,196,178,.55),transparent 70%),linear-gradient(165deg,#FFF4F2,#FCE6E3) !important}
+html body main.lg3.lg3.lg3.lg3.lg3.lg3 .lg3-bol{display:none !important}
+html body main.lg3.lg3.lg3.lg3.lg3.lg3, html body main.lg3.lg3.lg3.lg3.lg3.lg3 *{font-family:'Plus Jakarta Sans','Fira Sans',system-ui,sans-serif !important}
+html body main.lg3.lg3.lg3.lg3.lg3.lg3 .lg3-kolom{display:flex !important;flex-direction:column !important;align-items:stretch}
+html body main.lg3.lg3.lg3.lg3.lg3.lg3 .lg5-chip{align-self:center;display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;background:rgba(255,255,255,.82);color:#3E4A66;-webkit-text-fill-color:#3E4A66;box-shadow:inset 0 0 0 1px rgba(14,15,20,.08);margin-bottom:12px}
+html body main.lg3.lg3.lg3.lg3.lg3.lg3 .lg5-chip i{width:8px;height:8px;border-radius:50%;background:#7C5AD6;box-shadow:0 0 0 4px rgba(124,90,214,.18)}
+html body main.lg3.lg3.lg3.lg3.lg3.lg3 .lg4-titel{font-weight:800 !important;letter-spacing:-.04em !important;color:#0E0F14 !important;-webkit-text-fill-color:#0E0F14 !important;text-shadow:0 3px 0 rgba(21,24,39,.07),0 10px 24px rgba(21,24,39,.08) !important}
+html body main.lg3.lg3.lg3.lg3.lg3.lg3 .lg4-titel span{display:block;margin-top:6px;font-weight:800 !important;letter-spacing:-.02em !important;background:linear-gradient(95deg,#D3261D,#7C5AD6 25%,#3FB2C6 50%,#7C5AD6 75%,#D3261D);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent !important;-webkit-text-fill-color:transparent !important;animation:lg5iris 7s linear infinite;text-shadow:none !important}
+@keyframes lg5iris{to{background-position:200% 0}}
+/* formulier: glazen kaart */
+html body main.lg3.lg3.lg3.lg3.lg3.lg3 .lg4-scan, html body main.lg3.lg3.lg3.lg3.lg3.lg3 .nc-kaart{background:linear-gradient(145deg,rgba(255,255,255,.8),rgba(255,255,255,.4)) !important;border:0 !important;border-radius:28px !important;box-shadow:inset 0 2px 0 #fff,0 6px 0 rgba(124,90,214,.16),0 40px 60px -36px rgba(40,30,90,.5) !important;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);color:#0E0F14 !important}
+html body main.lg3.lg3.lg3.lg3.lg3.lg3 .lg4-scan::after, html body main.lg3.lg3.lg3.lg3.lg3.lg3 .nc-kaart::after{background:linear-gradient(110deg,transparent 38%,rgba(255,255,255,.6) 50%,transparent 62%) !important}
+html body main.lg3.lg3.lg3.lg3.lg3.lg3 .lg4-kop{color:#0E0F14 !important;-webkit-text-fill-color:#0E0F14 !important;font-weight:800 !important;letter-spacing:-.03em !important}
+html body main.lg3.lg3.lg3.lg3.lg3.lg3 .lg3-sub, html body main.lg3.lg3.lg3.lg3.lg3.lg3 .lg3-uitleg{color:#4A4E5C !important;-webkit-text-fill-color:#4A4E5C !important}
+html body main.lg3.lg3.lg3.lg3.lg3.lg3 .lg4-scan .lg3-veld{background:#fff !important;border:0 !important;border-radius:16px !important;box-shadow:inset 0 0 0 1px rgba(14,15,20,.08),0 3px 0 rgba(62,74,102,.16) !important}
+html body main.lg3.lg3.lg3.lg3.lg3.lg3 .lg4-scan .lg3-veld:focus-within{box-shadow:inset 0 0 0 2px #7C5AD6,0 0 0 4px rgba(124,90,214,.16) !important}
+html body main.lg3.lg3.lg3.lg3.lg3.lg3 .lg4-scan .lg3-veld input{color:#0E0F14 !important;-webkit-text-fill-color:#0E0F14 !important}
+html body main.lg3.lg3.lg3.lg3.lg3.lg3 .lg4-scan .lg3-veld input::placeholder{color:#8A8D99 !important;-webkit-text-fill-color:#8A8D99 !important}
+html body main.lg3.lg3.lg3.lg3.lg3.lg3 .lg4-scan .lg3-ic, html body main.lg3.lg3.lg3.lg3.lg3.lg3 .lg4-scan .lg3-oog{color:#7C5AD6 !important}
+html body main.lg3.lg3.lg3.lg3.lg3.lg3 .lg3-vink{color:#3E4A66 !important;-webkit-text-fill-color:#3E4A66 !important}
+html body main.lg3.lg3.lg3.lg3.lg3.lg3 .lg3-vink i{background:#7C5AD6 !important;color:#fff !important;border:0 !important;box-shadow:0 2px 0 #5B3FB0 !important}
+html body main.lg3.lg3.lg3.lg3.lg3.lg3 :is(.lg3-hint,.lg3-link){color:#7C5AD6 !important;-webkit-text-fill-color:#7C5AD6 !important;font-weight:700 !important}
+html body main.lg3.lg3.lg3.lg3.lg3.lg3 .lg3-knop{background:linear-gradient(135deg,#E8392F,#B4241B) !important;border:0 !important;border-radius:18px !important;box-shadow:0 5px 0 #8E1912,0 20px 30px -16px #D3261D !important;color:#fff !important}
+html body main.lg3.lg3.lg3.lg3.lg3.lg3 .lg3-knop span{color:#fff !important;-webkit-text-fill-color:#fff !important;font-weight:800 !important}
+html body main.lg3.lg3.lg3.lg3.lg3.lg3 .lg3-knop i{background:rgba(255,255,255,.22) !important;color:#fff !important;border:0 !important}
+html body main.lg3.lg3.lg3.lg3.lg3.lg3 .lg3-knop:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 #8E1912,0 10px 20px -14px #D3261D !important}
+/* scanbeeld: bon op glas, rode scanlijn */
+html body main.lg3.lg3.lg3.lg3.lg3.lg3 .nc-beeld .nc-straal{background:linear-gradient(90deg,transparent,#E8392F,transparent) !important;box-shadow:0 0 16px rgba(232,57,47,.6) !important}
+html body main.lg3.lg3.lg3.lg3.lg3.lg3 .nc-beeld .nc-hoek{border-color:#7C5AD6 !important}
+html body main.lg3.lg3.lg3.lg3.lg3.lg3 .nc-scan .nc-bon{filter:drop-shadow(0 12px 16px rgba(40,30,90,.22)) !important}
+/* kaarten onder het formulier */
+html body main.lg3.lg3.lg3.lg3.lg3.lg3 .nc-kaart .nc-kt b{color:#0E0F14 !important;-webkit-text-fill-color:#0E0F14 !important;font-weight:800 !important}
+html body main.lg3.lg3.lg3.lg3.lg3.lg3 .nc-kaart .nc-kt span{color:#4A4E5C !important;-webkit-text-fill-color:#4A4E5C !important}
+html body main.lg3.lg3.lg3.lg3.lg3.lg3 .nc-kaart .nc-kt em, html body main.lg3.lg3.lg3.lg3.lg3.lg3 .nc-kaart .nc-kt > :last-child{color:#7C5AD6 !important;-webkit-text-fill-color:#7C5AD6 !important;font-weight:800 !important;font-style:normal}
+html body main.lg3.lg3.lg3.lg3.lg3.lg3 .nc-kaart .nc-ill{filter:drop-shadow(0 10px 14px rgba(40,30,90,.2)) !important}
+html body main.lg3.lg3.lg3.lg3.lg3.lg3 .lg3-terug{background:rgba(255,255,255,.85) !important;color:#0E0F14 !important;box-shadow:inset 0 0 0 1px rgba(14,15,20,.08),0 4px 0 rgba(62,74,102,.2) !important}
+html body main.lg3.lg3.lg3.lg3.lg3.lg3 .lg3-hoek{color:#3E4A66 !important}
+html body main.lg3.lg3.lg3.lg3.lg3.lg3 .lg3-fout{background:rgba(211,38,29,.1) !important;color:#9E1B1F !important;-webkit-text-fill-color:#9E1B1F !important;border:0 !important}
+@media (prefers-reduced-motion:reduce){html body main.lg3.lg3.lg3.lg3.lg3.lg3 .lg4-titel span{animation:none}}
+html body main.lg3.lg3.lg3.lg3.lg3.lg3 .lg4-titel, html body main.lg3.lg3.lg3.lg3.lg3.lg3 .lg4-titel span{text-align:center !important;align-self:center;width:100%}
+html body main.lg3.lg3.lg3.lg3.lg3.lg3 .lg3-kolom{width:100%;max-width:560px !important;margin-inline:auto !important}
+html body main.lg3.lg3.lg3.lg3.lg3.lg3 .lg4-opties{display:grid !important;grid-template-columns:minmax(0,1fr) !important;gap:14px !important;width:100% !important}
