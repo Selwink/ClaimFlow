@@ -60,7 +60,7 @@ export function Datums() {
         <Leeg titel="Alle datums zijn compleet" tekst="De termijnring en de doorlooptijd kloppen nu voor elke claim."><Link to="/rapportage" className="knop knop-zacht">Naar rapportage</Link></Leeg>
       ) : (
         <>
-          <p className="datums-uitleg">Met deze datums kloppen de termijnring en de doorlooptijd in Rapportage. Een <span className="voorstel-voorbeeld">gele datum</span> is een voorstel: de eerste dag van de maand van de claim. Pas hem aan als je de echte datum weet, of sla hem zo op. De datum van gehonoreerd of afgewezen vul je zelf in, bijvoorbeeld uit de creditnota.</p>
+          <p className="datums-uitleg">Met deze datums kloppen de termijnring en de doorlooptijd in Rapportage. Een <span className="voorstel-voorbeeld">gele datum</span> is een voorstel: de datum waarop de claim is ingediend (of de eerste dag van de maand als die onbekend is). Dat geldt ook voor gehonoreerd en afgewezen. Pas een datum aan als je de echte weet, of sla alles in één keer op met Alles opslaan.</p>
           <ul className="datumlijst">
             {lijst.map((c) => {
               const m = missendeDatums(c);
