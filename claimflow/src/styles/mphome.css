@@ -175,3 +175,11 @@ html body .mh.mh.mh .mh-top{margin:20px 0 26px !important}
 @keyframes mhvlieg{0%{transform:translate(0,0) rotateY(0) scale(1);opacity:0}12%{opacity:1}55%{transform:translate(40px,-34px) rotateY(360deg) scale(1.05)}88%{transform:translate(64px,10px) rotateY(720deg) scale(.7);opacity:1}100%{transform:translate(66px,16px) rotateY(720deg) scale(.6);opacity:0}}
 @media (prefers-reduced-motion:reduce){html body .mh.mh.mh :is(.mh-munt,.mh-truck,.mh-wiel,.mh-weg){animation:none !important}}
 @keyframes mhpuls{0%,100%{box-shadow:0 0 0 3px rgba(45,181,93,.4)}50%{box-shadow:0 0 0 7px rgba(45,181,93,0)}}
+/* ===== laatst geclaimd: duidelijk groen ===== */
+html body .mh.mh.mh.mh a.mh-laatst.mh-laatst{background:linear-gradient(100deg,rgba(46,204,104,.3),rgba(30,180,90,.46)),linear-gradient(rgba(240,255,244,.34),rgba(240,255,244,.34)) !important;-webkit-backdrop-filter:blur(16px) saturate(1.5) !important;backdrop-filter:blur(16px) saturate(1.5) !important;border:1.5px solid rgba(255,255,255,.45) !important;color:#fff !important;box-shadow:0 5px 0 rgba(19,105,58,.3),0 22px 34px -18px rgba(20,107,45,.4),inset 0 1px 0 rgba(255,255,255,.6) !important}
+html body .mh.mh.mh.mh a.mh-laatst.mh-laatst *:not(.mh-lv):not(.mh-lv *){color:#0E4A2A !important;-webkit-text-fill-color:#0E4A2A !important;text-shadow:none}
+html body .mh.mh.mh.mh a.mh-laatst.mh-laatst small{color:#17703F !important;-webkit-text-fill-color:#17703F !important}
+html body .mh.mh.mh.mh a.mh-laatst.mh-laatst > small::before{background:#22B35E !important;box-shadow:0 0 0 4px rgba(34,179,94,.22) !important}
+html body .mh.mh.mh.mh a.mh-laatst.mh-laatst .mh-lv{background:rgba(255,255,255,.9) !important;color:#17803F !important;-webkit-text-fill-color:#17803F !important;box-shadow:0 3px 0 rgba(19,105,58,.5) !important}
+html body .mh.mh.mh.mh a.mh-laatst.mh-laatst::after{background:radial-gradient(260px circle at var(--lx,-40%) var(--ly,-40%),rgba(255,255,255,.28),transparent 60%) !important}
+html body .mh.mh.mh.mh a.mh-laatst.mh-laatst:active{box-shadow:0 2px 0 #13693A !important}
