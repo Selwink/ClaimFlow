@@ -162,3 +162,7 @@ html[data-gstijl][data-gstijl][data-gstijl][data-gstijl][data-gstijl] body .spla
 html[data-gstijl][data-gstijl][data-gstijl][data-gstijl][data-gstijl][data-gstijl] body main.lg3.lg3.lg3.lg3.lg3.lg3 .lg4-titel span{background:none !important;color:var(--g-rood) !important;-webkit-text-fill-color:var(--g-rood) !important;font-style:italic;animation:none !important}
 html[data-gstijl][data-gstijl][data-gstijl][data-gstijl][data-gstijl][data-gstijl] body main.lg3.lg3.lg3.lg3.lg3.lg3 :is(.lg3-hint,.nc-kt em,.nc-kt em *){color:var(--g-rood) !important;-webkit-text-fill-color:var(--g-rood) !important}
 html[data-gstijl][data-gstijl][data-gstijl][data-gstijl][data-gstijl][data-gstijl] body main.lg3.lg3.lg3.lg3.lg3.lg3 .nc-kt b{color:var(--g-ink) !important;-webkit-text-fill-color:var(--g-ink) !important}
+
+/* layout: knoppen in de paginakop lopen niet meer van het scherm; formulier past op de telefoon */
+@media (max-width:520px){html[data-gstijl] body .paginakop .paginakop-acties{flex-wrap:wrap !important;max-width:100% !important;row-gap:8px !important}}
+@media (max-width:700px){html body .wp-vel .wp-groot.wp-vier{grid-template-columns:1fr !important}html body .wp-vel .wp-groot.wp-vier>div{border-left:0 !important}html body .wp-vel .wp-groot.wp-vier>div+div{border-top:2px solid #AE2535 !important}}

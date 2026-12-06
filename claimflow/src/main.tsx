@@ -30,9 +30,6 @@ try { document.documentElement.dataset.stijl = localStorage.getItem("claimflow-s
 try {
   if (localStorage.getItem("claimflow-g") !== "uit") {
     document.documentElement.dataset.gstijl = "1";
-    const l = document.createElement("link"); l.rel = "stylesheet";
-    l.href = "https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap";
-    document.head.appendChild(l);
   }
 } catch { /* geen opslag */ }
 // premium 3D-stijl (voorbeeld: alleen aan met localStorage claimflow-3d = "aan")

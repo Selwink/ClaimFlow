@@ -5,12 +5,12 @@ import { useEffect, useState } from "react";
  * one by one, and a loading bar. When data is ready it flows over into the next screen (login or app).
  * Shown on every page load, a little shorter when the user is already logged in.
  */
-const UIT_MS = 750;
+const UIT_MS = 500;
 
 export function Splash({ klaar, kort }: { klaar: boolean; kort?: boolean }) {
   const [min, setMin] = useState(false);
   const [weg, setWeg] = useState(false);
-  const [duur] = useState(() => (kort ? 1600 : 2400));
+  const [duur] = useState(() => (kort ? 1100 : 2000));
   useEffect(() => { const t = setTimeout(() => setMin(true), duur); return () => clearTimeout(t); }, [duur]);
   const sluit = klaar && min;
   // While the splash covers the page, the screen behind it holds its entrance animation.
