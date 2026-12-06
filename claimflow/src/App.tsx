@@ -21,9 +21,7 @@ const laad = {
   Beheer: () => import("./pages/Beheer"),
   Prullenbak: () => import("./pages/Prullenbak"),
   Datums: () => import("./pages/Datums"),
-  Frame: () => import("./pages/Frame"),
   Werkplaats: () => import("./pages/Werkplaats"),
-  Notities: () => import("./pages/Notities"),
   Assistent: () => import("./pages/Assistent"),
   Leveranciers: () => import("./pages/Leveranciers"),
 };
@@ -37,9 +35,7 @@ const Uitbesteed = lazy(() => laad.Uitbesteed().then((m) => ({ default: m.Uitbes
 const Beheer = lazy(() => laad.Beheer().then((m) => ({ default: m.Beheer })));
 const Prullenbak = lazy(() => laad.Prullenbak().then((m) => ({ default: m.Prullenbak })));
 const Datums = lazy(() => laad.Datums().then((m) => ({ default: m.Datums })));
-const Frame = lazy(() => laad.Frame().then((m) => ({ default: m.Frame })));
 const Werkplaats = lazy(() => laad.Werkplaats().then((m) => ({ default: m.Werkplaats })));
-const Notities = lazy(() => laad.Notities().then((m) => ({ default: m.Notities })));
 const Assistent = lazy(() => laad.Assistent().then((m) => ({ default: m.Assistent })));
 const Leveranciers = lazy(() => laad.Leveranciers().then((m) => ({ default: m.Leveranciers })));
 const LeverancierDetail = lazy(() => laad.Leveranciers().then((m) => ({ default: m.LeverancierDetail })));
@@ -80,9 +76,9 @@ function AppRoutes() {
             <Route path="onderdelen" element={<Navigate to="/" replace />} />
             <Route path="voorraad" element={<Navigate to="/" replace />} />
             <Route path="handleidingen" element={<Navigate to="/" replace />} />
-            <Route path="frame" element={<Frame />} />
-            <Route path="frame/:nr" element={<Frame />} />
-            <Route path="notities" element={<Notities />} />
+            <Route path="frame" element={<Navigate to="/" replace />} />
+            <Route path="frame/:nr" element={<Navigate to="/" replace />} />
+            <Route path="notities" element={<Navigate to="/" replace />} />
             <Route path="assistent" element={<Assistent />} />
             <Route path="*" element={<NietGevonden />} />
           </Route>
