@@ -15,7 +15,8 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;color:var(--ink);font:16px/1.55 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:clip;
-  background:radial-gradient(38% 30% at 82% 6%,rgba(124,90,214,.42),transparent 70%),radial-gradient(40% 34% at 4% 14%,rgba(246,160,182,.7),transparent 70%),radial-gradient(42% 36% at 96% 52%,rgba(63,178,198,.5),transparent 70%),radial-gradient(44% 40% at 10% 80%,rgba(232,169,28,.3),transparent 70%),linear-gradient(165deg,#F4F3F9,#EFEAF3) fixed}
+  background:#FCE4E0}
+body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(40% 32% at 84% 4%,rgba(232,57,47,.36),transparent 70%),radial-gradient(42% 36% at 4% 12%,rgba(255,138,124,.62),transparent 70%),radial-gradient(42% 36% at 96% 55%,rgba(240,108,128,.44),transparent 70%),radial-gradient(46% 40% at 8% 86%,rgba(255,168,148,.62),transparent 70%),linear-gradient(165deg,#FFEDEA,#F9DCD7)}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:radial-gradient(rgba(14,15,20,.06) 1px,transparent 1px);background-size:22px 22px;-webkit-mask:linear-gradient(180deg,#000,transparent 60%);mask:linear-gradient(180deg,#000,transparent 60%)}
 a{color:inherit}
 .w{max-width:1240px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right))}
@@ -30,7 +31,7 @@ a{color:inherit}
 .chip i{width:8px;height:8px;border-radius:50%;background:var(--paars);box-shadow:0 0 0 4px rgba(124,90,214,.18)}
 /* nav */
 header{position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top)}
-header::before{content:"";position:absolute;inset:0;background:rgba(244,243,249,.7);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);z-index:-1}
+header::before{content:"";position:absolute;inset:0;background:rgba(255,238,235,.72);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);z-index:-1}
 .nav{display:flex;align-items:center;gap:26px;min-height:72px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--rood);text-decoration:none}
 .logo img{width:36px;height:36px;border-radius:11px;box-shadow:0 8px 16px -8px var(--groen)}
@@ -147,7 +148,7 @@ footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .hero2 .lead{margin:0 auto 24px;max-width:34em}
 .hero2 .knoppen{justify-content:center}
 .podium{overflow-x:clip;position:relative;width:100%;max-width:980px;height:clamp(340px,46vw,520px);margin:18px auto 0;perspective:1100px;perspective-origin:50% 30%}
-.gloed{position:absolute;left:50%;bottom:6%;width:min(80%,640px);height:46%;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,rgba(124,90,214,.35),rgba(63,178,198,.18) 60%,transparent);filter:blur(10px)}
+.gloed{position:absolute;left:50%;bottom:6%;width:min(80%,640px);height:46%;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,rgba(232,57,47,.32),rgba(124,90,214,.16) 60%,transparent);filter:blur(10px)}
 .scene{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(-10deg);will-change:transform}
 .scene>*{position:absolute;left:50%;top:50%;transform-style:preserve-3d}
 .vloer{width:var(--vl);height:var(--vl);margin:calc(var(--vl)/-2) 0 0 calc(var(--vl)/-2);--vl:min(78vw,620px);transform:translateY(calc(var(--h)*.36)) rotateX(90deg);--h:clamp(340px,46vw,520px)}
