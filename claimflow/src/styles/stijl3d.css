@@ -1,0 +1,91 @@
+/* ===== Premium 3D-stijl over de hele app (html[data-d3stijl]) =====
+   Kaarten als dikke glazen tegels met een lichtstreep, knoppen die je indrukt, verzonken velden,
+   3D-titels met bewegend verloop, 3D-icoontegels en zwevende 3D-vormen op de achtergrond. */
+@property --s3hoek{syntax:"<angle>";inherits:false;initial-value:0deg}
+.s3{display:none}
+html[data-d3stijl] .s3{display:block;position:fixed;inset:0;z-index:0;opacity:.8;pointer-events:none;overflow:hidden;perspective:1100px}
+html[data-d3stijl] body .inhoud.inhoud{position:relative !important;z-index:1 !important}
+html[data-d3stijl] .s3-d{position:absolute;transform-style:preserve-3d;animation:s3zweef 9s ease-in-out infinite}
+html[data-d3stijl] .s3-a{left:-34px;top:30%}
+html[data-d3stijl] .s3-b{right:-46px;top:16%;animation-delay:-3s}
+html[data-d3stijl] .s3-c{right:-26px;top:66%;animation-delay:-5s}
+html[data-d3stijl] .s3-e{left:-18px;top:80%;animation-delay:-2s}
+html[data-d3stijl] .s3-f{left:50%;bottom:-30px;top:auto;animation-delay:-6s}
+html[data-d3stijl] .s3-g{right:24%;top:-14px;animation-delay:-4s}
+html[data-d3stijl] .s3-h{left:-30px;top:6%;animation-delay:-7s;opacity:.7}
+@keyframes s3zweef{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-26px,40px)}}
+/* glazen kubus */
+html[data-d3stijl] .s3-kub{--k:84px;width:var(--k);height:var(--k);position:relative;transform-style:preserve-3d;animation:s3draai 22s linear infinite}
+html[data-d3stijl] .s3-kub.s3-klein{--k:52px;animation-duration:16s;animation-direction:reverse}
+html[data-d3stijl] .s3-kub i{position:absolute;inset:0;border-radius:18px;border:1.5px solid rgba(255,255,255,.75);background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(185,160,255,.3) 55%,rgba(120,200,230,.28));box-shadow:inset 0 0 22px rgba(255,255,255,.45)}
+html[data-d3stijl] .s3-kub i:nth-child(1){transform:translateZ(calc(var(--k)/2))}
+html[data-d3stijl] .s3-kub i:nth-child(2){transform:rotateY(180deg) translateZ(calc(var(--k)/2))}
+html[data-d3stijl] .s3-kub i:nth-child(3){transform:rotateY(90deg) translateZ(calc(var(--k)/2))}
+html[data-d3stijl] .s3-kub i:nth-child(4){transform:rotateY(-90deg) translateZ(calc(var(--k)/2))}
+html[data-d3stijl] .s3-kub i:nth-child(5){transform:rotateX(90deg) translateZ(calc(var(--k)/2))}
+html[data-d3stijl] .s3-kub i:nth-child(6){transform:rotateX(-90deg) translateZ(calc(var(--k)/2))}
+@keyframes s3draai{from{transform:rotateX(-18deg) rotateY(0)}to{transform:rotateX(-18deg) rotateY(360deg)}}
+/* ring */
+html[data-d3stijl] .s3-ring{width:120px;height:120px;border-radius:50%;border:16px solid transparent;background:linear-gradient(#0000,#0000) padding-box,conic-gradient(from 0deg,#D3261D,#E8A91C,#3FB2C6,#7C5AD6,#D3261D) border-box;-webkit-mask:radial-gradient(farthest-side,#0000 calc(100% - 16px),#000 calc(100% - 15px));mask:radial-gradient(farthest-side,#0000 calc(100% - 16px),#000 calc(100% - 15px));filter:drop-shadow(0 18px 18px rgba(120,20,10,.3));animation:s3kantel 14s linear infinite;opacity:.85}
+html[data-d3stijl] .s3-ring.s3-geel{width:70px;height:70px;animation-duration:10s;animation-direction:reverse}
+@keyframes s3kantel{from{transform:rotateX(64deg) rotateZ(0)}to{transform:rotateX(64deg) rotateZ(360deg)}}
+/* munt */
+html[data-d3stijl] .s3-munt{width:74px;height:74px;position:relative;transform-style:preserve-3d;animation:s3munt 6s linear infinite}
+html[data-d3stijl] .s3-munt i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE9A3,#E8A91C 55%,#B57A0C);transform:translateZ(calc(var(--n) * 1.4px - 5px));box-shadow:0 0 0 2px #C98A10 inset}
+html[data-d3stijl] .s3-munt b{position:absolute;inset:0;display:grid;place-items:center;font:800 32px/1 "Plus Jakarta Sans",sans-serif;color:#9A6200;transform:translateZ(6px)}
+@keyframes s3munt{from{transform:rotateY(0) rotateX(12deg)}to{transform:rotateY(360deg) rotateX(12deg)}}
+/* bollen */
+html[data-d3stijl] .s3-bol{display:block;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,#FF8A7E 28%,#D3261D 70%,#8E140E);box-shadow:0 26px 30px -14px rgba(120,20,10,.5)}
+html[data-d3stijl] .s3-bol.s3-paars{width:40px;height:40px;background:radial-gradient(circle at 32% 28%,#fff,#B9A2FF 30%,#7C5AD6 70%,#4A2DA0)}
+@media (max-width:700px){html[data-d3stijl] .s3-a{left:-56px}html[data-d3stijl] .s3-b{right:-70px}html[data-d3stijl] .s3-c{right:-50px;transform:scale(.7)}html[data-d3stijl] .s3-e{left:-34px}html[data-d3stijl] .s3-h,html[data-d3stijl] .s3-f{display:none}html[data-d3stijl] .s3{opacity:.75}}
+
+/* ----- kaarten: dikke glazen tegels met lichtstreep ----- */
+html[data-d3stijl] body .inhoud.inhoud :is(.kaart,.tabelkader,.instelrij,.cl-flow,.ringkaart,.detail-kop-binnen,.beheerblok,.mp-kop,.cl-zoekveld,.cl-filterknop,.actiebalk){
+  background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.5) 48%,transparent 58%) -200% 0/250% 100% no-repeat,linear-gradient(160deg,rgba(255,255,255,.95),rgba(255,245,242,.88)) !important;
+  -webkit-backdrop-filter:blur(18px) saturate(1.4) !important;backdrop-filter:blur(18px) saturate(1.4) !important;
+  border:1.5px solid rgba(255,255,255,.85) !important;
+  box-shadow:inset 0 1.5px 0 #fff,inset 0 -3px 0 rgba(150,110,200,.08),0 7px 0 -1px rgba(196,140,160,.45),0 8px 0 0 rgba(255,255,255,.4),0 34px 50px -26px rgba(120,20,10,.5) !important;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,background-position 1.2s ease !important}
+html[data-d3stijl] body .inhoud.inhoud :is(.kaart,.instelrij,.cl-flow,.ringkaart,.beheerblok):hover{background-position:200% 0,0 0 !important;box-shadow:inset 0 1.5px 0 #fff,0 10px 0 -1px rgba(196,140,160,.5),0 44px 60px -28px rgba(120,20,10,.55) !important}
+html[data-d3stijl] body .inhoud.inhoud .instelrij:hover{transform:translateY(-3px) !important}
+html[data-d3stijl] body .inhoud.inhoud :is(.cl-zoekveld,.cl-filterknop){box-shadow:inset 0 2px 6px rgba(120,20,10,.12),inset 0 1px 0 rgba(255,255,255,.6),0 1px 0 rgba(255,255,255,.9) !important}
+/* Flow-voorstel: bewegende regenboogrand */
+html[data-d3stijl] body .inhoud.inhoud .cl-flow{border:2px solid transparent !important;background:linear-gradient(160deg,#fff,#FFF4F1) padding-box,conic-gradient(from var(--s3hoek),#D3261D,#E8A91C,#3FB2C6,#7C5AD6,#D3261D) border-box !important;animation:s3rand 6s linear infinite}
+@keyframes s3rand{to{--s3hoek:360deg}}
+/* bovenbalk */
+html[data-d3stijl] body header.pf-band.pf-band{box-shadow:inset 0 1.5px 0 #fff,0 6px 0 -1px rgba(196,140,160,.45),0 26px 40px -24px rgba(120,20,10,.45) !important;border:1.5px solid rgba(255,255,255,.85) !important}
+
+/* ----- titels: 3D-letters met bewegend verloop ----- */
+html[data-d3stijl] body .inhoud.inhoud h1{filter:drop-shadow(0 1.5px 0 rgba(255,255,255,.95)) drop-shadow(0 3px 0 rgba(170,70,110,.22)) drop-shadow(0 10px 12px rgba(120,20,10,.18));background-size:220% 100% !important;animation:s3verloop 8s ease-in-out infinite alternate}
+@keyframes s3verloop{from{background-position:0% 50%}to{background-position:100% 50%}}
+
+/* ----- knoppen: 3D, indrukbaar ----- */
+html[data-d3stijl] body .inhoud.inhoud :is(.knop,.pil,.cl-tab,.actie,.lg-toevoegen,.icoonknop,.terugknop),html[data-d3stijl] body header.pf-band :is(.knop,.icoonknop){transition:transform .12s ease,box-shadow .12s ease,filter .2s !important;will-change:transform}
+html[data-d3stijl] body .inhoud.inhoud .knop.knop-rood,html[data-d3stijl] body header.pf-band .knop.knop-rood{background:linear-gradient(180deg,#F0463B,#C81E16) !important;color:#fff !important;border:0 !important;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.45),0 5px 0 #8E140E,0 16px 22px -10px rgba(200,30,22,.6) !important}
+html[data-d3stijl] body .inhoud.inhoud :is(.knop.knop-zacht,.pil,.cl-tab,.lg-toevoegen,.icoonknop,.terugknop){background:linear-gradient(180deg,#fff,#FBF3F1) !important;border:1px solid rgba(255,255,255,.95) !important;box-shadow:inset 0 1px 0 #fff,0 4px 0 #E2CFCB,0 12px 18px -10px rgba(120,20,10,.35) !important}
+html[data-d3stijl] body .inhoud.inhoud :is(.cl-tab[aria-pressed="true"],.cl-tab.aan,.pil.aan,.pil[aria-pressed="true"]){background:linear-gradient(180deg,#2A2230,#15101A) !important;color:#fff !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 4px 0 #000,0 12px 18px -10px rgba(0,0,0,.5) !important}
+html[data-d3stijl] body :is(.inhoud,header.pf-band) :is(.knop,.pil,.cl-tab,.actie,.lg-toevoegen,.icoonknop,.terugknop):hover{transform:translateY(-2px);filter:brightness(1.03)}
+html[data-d3stijl] body :is(.inhoud,header.pf-band) :is(.knop,.pil,.cl-tab,.lg-toevoegen,.icoonknop,.terugknop):active{transform:translateY(4px) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 1px 0 rgba(0,0,0,.25) !important}
+
+/* ----- velden: verzonken ----- */
+html[data-d3stijl] body .inhoud.inhoud :is(.veld,.velden,form,.prijsrij) :is(input:not([type=checkbox]):not([type=radio]):not(.schakelaar),select,textarea){background:linear-gradient(180deg,#F6EEEC,#fff) !important;border:1px solid rgba(160,110,110,.18) !important;box-shadow:inset 0 2px 5px rgba(120,20,10,.12),0 1px 0 rgba(255,255,255,.9) !important;border-radius:12px !important}
+html[data-d3stijl] body .inhoud.inhoud :is(input,select,textarea):focus{box-shadow:inset 0 2px 5px rgba(120,20,10,.1),0 0 0 3px rgba(124,90,214,.25) !important}
+
+/* ----- icoontegels: 3D-blokjes ----- */
+html[data-d3stijl] body .inhoud.inhoud :is(.rij-ic,.lg-ic,.vam-ic,.tl-ic){background:linear-gradient(160deg,#9B7BEA,#6A45C9) !important;color:#fff !important;border-radius:12px !important;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.4),0 4px 0 #46288F,0 10px 14px -6px rgba(90,50,180,.5) !important;transform:translateY(-2px)}
+html[data-d3stijl] body .inhoud.inhoud :is(.rij-ic,.lg-ic,.vam-ic,.tl-ic) svg{color:#fff !important;stroke:#fff !important}
+
+/* ----- tabel: rijen komen omhoog onder de muis ----- */
+html[data-d3stijl] body .inhoud.inhoud .tabelkader tbody tr{transition:transform .25s ease,box-shadow .25s ease,background .25s}
+html[data-d3stijl] body .inhoud.inhoud .tabelkader tbody tr:hover{transform:translateY(-2px) scale(1.004);background:rgba(255,255,255,.9) !important;box-shadow:0 10px 22px -12px rgba(120,20,10,.45);position:relative;z-index:2}
+
+/* ----- Home: dezelfde tegels ----- */
+html[data-d3stijl] body .mh.mh.mh.mh :is(.mh-cijfer,.mh-tegel,.kd){box-shadow:inset 0 1.5px 0 #fff,0 7px 0 -1px rgba(196,140,160,.45),0 34px 50px -26px rgba(120,20,10,.5) !important}
+html[data-d3stijl] body .mh.mh.mh.mh .kd{border:2px solid transparent;background:linear-gradient(100deg,#fff,#FFF4F1) padding-box,conic-gradient(from var(--s3hoek),#D3261D,#E8A91C,#3FB2C6,#7C5AD6,#D3261D) border-box;animation:s3rand 6s linear infinite}
+
+/* ----- binnenkomst: kaarten zakken in 3D op hun plek (bovenop de bestaande) ----- */
+html[data-d3stijl] body .inhoud.inhoud > *{animation:s3in .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes s3in{from{opacity:0;transform:perspective(1200px) translateY(26px) rotateX(10deg)}to{opacity:1;transform:none}}
+
+@media (prefers-reduced-motion:reduce){html[data-d3stijl] *{animation:none !important}}
+html[data-rustig] .s3{display:none !important}
