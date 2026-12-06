@@ -1,413 +1,158 @@
-<!doctype html>
-<html lang="nl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ClaimFlow · Kapot onderdeel? Flow regelt de rest</title>
-<meta name="description" content="ClaimFlow van Medipoint Meppel: garantieclaims voor kapotte onderdelen van hulpmiddelen. Scan de bon, Flow bewaakt de termijn en houdt bij wat VAM besluit.">
-<link rel="icon" href="../icon-192.png">
-<link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<meta name="theme-color" content="#F4F3F9">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="ClaimFlow leest de LGAR-bon, bewaakt de termijn van 42 dagen en laat zien wanneer het geld binnenkomt.">
+<meta name="theme-color" content="#FFFFFF">
+<title>ClaimFlow · Garantieclaims op tijd</title>
+<link rel="icon" href="../icon-192.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
 <style>
-:root{--ink:#0E0F14;--sub:#4A4E5C;--rood:#D3261D;--teal:#3FB2C6;--paars:#7C5AD6;--goud:#E8A91C;--groen:#1E9A5A}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;color:var(--ink);font:16px/1.55 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:clip;
-  background:#E39A8B}
+:root{--ink:#0E0F14;--sub:#4A4E5C;--rood:#D3261D;--teal:#3FB2C6;--paars:#7C5AD6;--goud:#E8A91C;--groen:#1E9A5A;--papier:#FFFDF8;--lijn:#E4DCCB}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:16px/1.55 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:clip;background:#E39A8B}
 body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(40% 32% at 84% 4%,rgba(176,22,14,.72),transparent 70%),radial-gradient(42% 36% at 4% 12%,rgba(196,36,22,.66),transparent 70%),radial-gradient(42% 36% at 96% 55%,rgba(184,28,18,.6),transparent 70%),radial-gradient(46% 40% at 8% 86%,rgba(204,52,30,.64),transparent 70%),linear-gradient(165deg,#EDA999,#DD8A7A)}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:radial-gradient(rgba(14,15,20,.06) 1px,transparent 1px);background-size:22px 22px;-webkit-mask:linear-gradient(180deg,#000,transparent 60%);mask:linear-gradient(180deg,#000,transparent 60%)}
-a{color:inherit}
-.w{max-width:1240px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right))}
-.gl{position:relative;background:linear-gradient(145deg,rgba(255,255,255,.76),rgba(255,255,255,.32));border-radius:28px;box-shadow:inset 0 2px 0 #fff,0 40px 60px -36px rgba(40,30,90,.5);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
-.gl::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;background:linear-gradient(120deg,#fff,rgba(124,90,214,.6),rgba(63,178,198,.55),rgba(246,160,182,.7),#fff);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
-.irid{background:linear-gradient(95deg,var(--rood),var(--paars) 45%,var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:18px;padding:0 24px;font-weight:800;font-size:16px;color:#fff;text-decoration:none;background:linear-gradient(135deg,#E8392F,#B4241B);box-shadow:0 18px 30px -16px var(--rood);transition:transform .2s}
-.btn:hover{transform:translateY(-2px)}
-.btn.zw{background:var(--ink);box-shadow:0 18px 30px -18px rgba(0,0,0,.6)}
-.btn.lt{background:rgba(255,255,255,.85);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(14,15,20,.1)}
-.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;background:rgba(255,255,255,.82);color:#3E4A66;box-shadow:inset 0 0 0 1px rgba(14,15,20,.08)}
-.chip i{width:8px;height:8px;border-radius:50%;background:var(--paars);box-shadow:0 0 0 4px rgba(124,90,214,.18)}
-/* nav */
-header{position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top)}
-header::before{content:"";position:absolute;inset:0;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);z-index:-1}
+a{color:inherit}.w{max-width:1200px;margin:0 auto;padding:0 max(16px,4vw)}
+header{position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top);background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
 .nav{display:flex;align-items:center;gap:26px;min-height:72px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--rood);text-decoration:none}
 .logo img{width:36px;height:36px;border-radius:11px;box-shadow:0 8px 16px -8px var(--groen)}
-.nav nav{display:flex;gap:24px}
-.nav nav a{font-size:15px;font-weight:600;color:#3E4A66;text-decoration:none}
-.nav .sp{flex:1}
-.nav .btn{min-height:44px;padding:0 18px;font-size:15px}
+.nav nav{display:flex;gap:24px}.nav nav a{font-size:15px;font-weight:600;color:#3E4A66;text-decoration:none}.nav .sp{flex:1}
 @media(max-width:860px){.nav nav{display:none}}
-/* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;padding:clamp(24px,5vw,56px) 0 30px}
-h1{font-size:clamp(44px,6.6vw,84px);font-weight:800;letter-spacing:-.05em;line-height:.98;margin:20px 0 18px}
-.lead{font-size:clamp(17px,1.6vw,19px);color:var(--sub);margin:0 0 26px;max-width:32em}
-.knoppen{display:flex;gap:12px;flex-wrap:wrap}
-.feiten{display:flex;gap:32px;flex-wrap:wrap;margin-top:34px}
-.feiten b{display:block;font-size:30px;font-weight:800;letter-spacing:-.03em}
-.feiten small{color:var(--sub);font-size:14px}
-.beeld{position:relative;min-height:540px;display:grid;place-items:center}
-.beeld .vlak{position:absolute;inset:24px 6px 18px 26px;border-radius:40px}
-.stoel{position:relative;z-index:2;width:min(100%,470px);height:auto;animation:zweef 6s ease-in-out infinite}
-.call{position:absolute;z-index:3;padding:10px 14px;border-radius:16px;font-size:13px;color:var(--sub)}
-.call b{display:block;font-size:14px;color:var(--ink)}
-.c1{right:0;top:58%}.c2{left:0;top:30%}.c3{left:30px;bottom:24px;display:flex;align-items:center;gap:12px}
-@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.beeld{min-height:420px}.c3{display:none}}
-@media(max-width:600px){.beeld{min-height:300px}.stoel{width:260px}.beeld .vlak{inset:10px 20px}.call{font-size:11.5px;padding:7px 10px;border-radius:12px}.call b{font-size:12.5px}.c1{top:56%}.c2{top:18%}h1{margin-top:14px}}
-/* orb */
-.orb{position:relative;border-radius:50%;flex:none}
-.orb .r{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,#7C5AD6,#3FB2C6,#E8A91C,#F6A0B6,#D3261D,#7C5AD6);animation:draai 9s linear infinite;box-shadow:0 0 40px rgba(124,90,214,.45),0 0 90px rgba(63,178,198,.3)}
-.orb .k{position:absolute;inset:9%;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff,rgba(255,255,255,.9) 34%,rgba(255,255,255,.35) 72%)}
-.orb .ring{position:absolute;inset:-16%;border-radius:50%;border:1.5px solid rgba(124,90,214,.3);animation:puls 3s ease-out infinite}
-.orb .ring.b{animation-delay:1.5s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:18px;padding:0 24px;font-weight:800;font-size:16px;color:#fff;text-decoration:none;background:linear-gradient(135deg,#E8392F,#B4241B);box-shadow:0 5px 0 #8E1912,0 18px 30px -16px #D3261D;transition:transform .15s,box-shadow .15s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #8E1912}
+.btn.zw{background:var(--ink);box-shadow:0 4px 0 #000;min-height:44px;padding:0 18px;font-size:15px}
+.btn.lt{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(14,15,20,.1),0 5px 0 rgba(62,74,102,.28)}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;font:700 13px 'Plus Jakarta Sans';background:#fff;color:#3E4A66;box-shadow:inset 0 0 0 1px rgba(14,15,20,.08)}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--paars);box-shadow:0 0 0 4px rgba(124,90,214,.18)}
+.irid{background:linear-gradient(95deg,var(--rood),var(--paars) 25%,var(--teal) 50%,var(--paars) 75%,var(--rood));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:iris 7s linear infinite}
+@keyframes iris{to{background-position:200% 0}}
+.scene{perspective:1400px;padding:46px 16px 90px}
+.bon{position:relative;max-width:640px;margin:0 auto;background:var(--papier);padding:46px clamp(20px,6vw,56px) 56px;font-family:'JetBrains Mono',monospace;font-size:14.5px;
+ border-radius:6px;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1);
+ box-shadow:0 10px 0 rgba(120,20,10,.25),0 60px 90px -40px rgba(80,5,0,.75);animation:print 1.4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes print{from{clip-path:inset(0 0 100% 0);translate:0 -24px}to{clip-path:inset(-60px -60px -60px -60px)}}
+.bon::before,.bon::after{content:"";position:absolute;left:0;right:0;height:14px;background:radial-gradient(circle at 7px 0,transparent 7px,var(--papier) 7.5px) 0 0/14px 14px repeat-x}
+.bon::before{top:-13px;transform:rotate(180deg)}.bon::after{bottom:-13px}
+.glans{position:absolute;inset:0;pointer-events:none;background:radial-gradient(400px circle at var(--lx,50%) var(--ly,-30%),rgba(255,255,255,.7),transparent 60%);mix-blend-mode:soft-light}
+.kop{text-align:center;border-bottom:2px dashed var(--lijn);padding-bottom:24px}
+.kop h1{font:800 clamp(2.5rem,9vw,4.2rem)/.95 'Plus Jakarta Sans';letter-spacing:-.05em;margin:16px 0 12px}
+.kop p{margin:0 auto;max-width:40ch;color:var(--sub);font-size:14px}
+.blok{padding:22px 0;border-bottom:2px dashed var(--lijn)}
+.blok h2{font:800 12.5px 'Plus Jakarta Sans';letter-spacing:.2em;margin:0 0 10px;color:var(--paars)}
+.r{display:flex;justify-content:space-between;gap:16px;padding:7px 0}.r span{color:var(--sub)}.r b{text-align:right}
+.stap{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px 0;opacity:0;transform:translateY(14px) translateZ(0);transition:.6s}
+.stap.in{opacity:1;transform:none}
+.stap i{font:800 16px 'Plus Jakarta Sans';font-style:normal;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#fff;background:var(--k);box-shadow:0 4px 0 color-mix(in srgb,var(--k) 60%,#000)}
+.stap b{display:block;font:800 17px 'Plus Jakarta Sans'}.stap p{margin:2px 0 0;color:var(--sub);font-size:13px}
+.stap em{font-style:normal;font-size:12px;color:var(--sub);white-space:nowrap;padding:3px 8px;border-radius:8px;background:#F4EEE2;margin-top:6px}
+ul.v{list-style:none;padding:0;margin:0}ul.v li{padding:6px 0;display:flex;gap:10px}ul.v li::before{content:"✓";flex:none;width:20px;height:20px;border-radius:6px;display:grid;place-items:center;background:var(--groen);color:#fff;font:800 12px 'Plus Jakarta Sans';margin-top:1px}
+.som{position:relative;display:flex;justify-content:space-between;align-items:baseline;padding:22px 0 6px;font-family:'Plus Jakarta Sans';font-weight:800}
+.som span{font-size:14px;letter-spacing:.14em;color:var(--sub)}.som b{font-size:clamp(2.3rem,8vw,3.2rem);letter-spacing:-.04em;color:var(--groen)}
+.stempel{position:absolute;left:30%;top:-34px;transform:rotate(-14deg) scale(1.7);opacity:0;border:4px solid var(--rood);color:var(--rood);border-radius:12px;padding:8px 14px;font:800 20px/1 'Plus Jakarta Sans';letter-spacing:.12em;text-align:center;mix-blend-mode:multiply;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+.stempel small{display:block;font-size:10px;letter-spacing:.2em;margin-top:4px}.stempel.in{opacity:.85;transform:rotate(-14deg) scale(1)}
+.streep{height:54px;margin:26px auto 8px;max-width:300px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 7px,transparent 7px 9px,var(--ink) 9px 10px,transparent 10px 13px)}
+.onder{text-align:center;color:var(--sub);font-size:12px}
+.kn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px;font-family:'Plus Jakarta Sans'}
+.flow{max-width:640px;margin:0 auto 60px;padding:26px;border-radius:28px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;
+ background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(255,255,255,.55));box-shadow:inset 0 2px 0 #fff,0 6px 0 rgba(124,90,214,.18),0 40px 60px -36px rgba(40,10,10,.6);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.orb{width:84px;height:84px;border-radius:50%;background:conic-gradient(from 0deg,#7C5AD6,#3FB2C6,#E8A91C,#F6A0B6,#D3261D,#7C5AD6);animation:draai 9s linear infinite;position:relative}
+.orb::after{content:"";position:absolute;inset:10%;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff,rgba(255,255,255,.9) 34%,rgba(255,255,255,.4) 72%)}
 @keyframes draai{to{transform:rotate(360deg)}}
-@keyframes puls{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.35);opacity:0}}
-@keyframes zweef{50%{transform:translateY(-10px)}}
-@keyframes scan{from{transform:translateY(0)}to{transform:translateY(300px)}}
-.scan{animation:scan 3.6s ease-in-out infinite alternate}
-@media(prefers-reduced-motion:reduce){.orb .r,.orb .ring,.scan,.stoel{animation:none}}
-/* sections */
-section{padding:clamp(36px,6vw,72px) 0 0}
-h2{font-size:clamp(30px,3.6vw,44px);letter-spacing:-.035em;line-height:1.05;margin:0 0 10px}
-.sub{color:var(--sub);margin:0 0 26px;max-width:42em;font-size:17px}
-.stappen{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.stap{padding:24px;display:grid;gap:8px;align-content:start}
-.stap .n{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-weight:800;color:#fff}
-.stap b{font-size:19px}.stap p{margin:0;font-size:15px;color:var(--sub)}
-@media(max-width:900px){.stappen{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.stappen{grid-template-columns:minmax(0,1fr)}}
-.flow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,44px);align-items:center;padding:clamp(24px,4vw,44px)}
-.flow ul{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:10px}
-.flow li{display:flex;gap:12px;align-items:flex-start;font-size:16px}
-.flow li i{flex:none;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;color:#fff;font-style:normal;font-size:13px;font-weight:800;background:var(--groen);margin-top:1px}
-@media(max-width:700px){.flow{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:left}}
-.kaarten{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.kaart{padding:24px;display:grid;gap:8px;align-content:start}
-.kaart .ic{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:20px}
-.kaart b{font-size:18px}.kaart p{margin:0;color:var(--sub);font-size:15px}
-.kaart small{font-size:12px;font-weight:800;color:var(--paars);letter-spacing:.06em;text-transform:uppercase}
-@media(max-width:900px){.kaarten{grid-template-columns:minmax(0,1fr)}}
-.slot{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:clamp(24px,4vw,40px)}
-.slot h2{margin:0}
-footer{padding:40px 0 calc(30px + env(safe-area-inset-bottom));color:var(--sub);font-size:14px}
-footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.mobiel{display:none}
-@media(max-width:600px){.mobiel{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;gap:8px;padding:8px;border-radius:24px}.mobiel .btn{flex:1}footer{padding-bottom:110px}}
-/* ===== 3D beweging ===== */
-@keyframes zweef{50%{translate:0 -12px}}
-@keyframes dobber{50%{translate:0 -9px}}
-@keyframes kubdraai{from{transform:rotateX(-24deg) rotateY(0)}to{transform:rotateX(-24deg) rotateY(360deg)}}
-@keyframes platdraai{to{transform:rotateX(74deg) rotateZ(360deg)}}
-@keyframes baan{from{transform:rotateX(72deg) rotateY(-14deg) rotateZ(0)}to{transform:rotateX(72deg) rotateY(-14deg) rotateZ(360deg)}}
-@keyframes baan2{from{transform:rotateX(64deg) rotateY(38deg) rotateZ(360deg)}to{transform:rotateX(64deg) rotateY(38deg) rotateZ(0)}}
-@keyframes iris{to{background-position:200% 50%}}
-@keyframes bolzweef{50%{translate:0 -16px}}
-.irid{background-size:200% 100%;animation:iris 7s linear infinite;background-image:linear-gradient(95deg,var(--rood),var(--paars) 25%,var(--teal) 50%,var(--paars) 75%,var(--rood))}
-.btn{box-shadow:0 5px 0 #8E1912,0 20px 30px -16px var(--rood);transition:transform .15s,box-shadow .15s}
-.btn:hover{transform:translateY(-3px);box-shadow:0 8px 0 #8E1912,0 26px 34px -16px var(--rood)}
-.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #8E1912,0 10px 20px -14px var(--rood)}
-.btn.zw{box-shadow:0 5px 0 #000,0 18px 30px -18px rgba(0,0,0,.6)}.btn.zw:hover{box-shadow:0 8px 0 #000,0 24px 32px -18px rgba(0,0,0,.6)}.btn.zw:active{box-shadow:0 1px 0 #000}
-.btn.lt{box-shadow:inset 0 0 0 1px rgba(14,15,20,.1),0 5px 0 rgba(62,74,102,.28)}.btn.lt:hover{box-shadow:inset 0 0 0 1px rgba(14,15,20,.1),0 8px 0 rgba(62,74,102,.28)}.btn.lt:active{box-shadow:inset 0 0 0 1px rgba(14,15,20,.1),0 1px 0 rgba(62,74,102,.28)}
-.beeld{perspective:1100px}
-.beeld [data-d]{will-change:transform}
-.stoel{filter:drop-shadow(0 30px 26px rgba(40,30,90,.28))}
-.call{animation:dobber 5s ease-in-out infinite}.c2{animation-delay:-1.6s}.c3{animation-delay:-3.2s}
-.d3{position:absolute;pointer-events:none}
-.kub-pl{right:9%;top:5%;z-index:1}
-.kubus{position:relative;width:62px;height:62px;transform-style:preserve-3d;animation:kubdraai 12s linear infinite}
-.kubus i{position:absolute;inset:0;border-radius:12px;background:linear-gradient(135deg,rgba(255,255,255,.85),rgba(124,90,214,.35) 60%,rgba(63,178,198,.45));box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.9),inset 0 0 18px rgba(124,90,214,.35)}
-.kubus i:nth-child(1){transform:translateZ(31px)}.kubus i:nth-child(2){transform:rotateY(180deg) translateZ(31px)}
-.kubus i:nth-child(3){transform:rotateY(90deg) translateZ(31px)}.kubus i:nth-child(4){transform:rotateY(-90deg) translateZ(31px)}
-.kubus i:nth-child(5){transform:rotateX(90deg) translateZ(31px)}.kubus i:nth-child(6){transform:rotateX(-90deg) translateZ(31px)}
-.bol-pl{left:13%;bottom:20%;z-index:4}
-.bol{display:block;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,#F6A0B6 38%,#D3261D 78%,#8E1912);box-shadow:0 22px 24px -12px rgba(211,38,29,.55);animation:bolzweef 4.4s ease-in-out infinite}
-.bol.t{width:30px;height:30px;background:radial-gradient(circle at 32% 28%,#fff,#9FE3EE 40%,#3FB2C6 78%,#1C7F91);box-shadow:0 18px 20px -10px rgba(63,178,198,.6);animation-delay:-2s}
-.bolt-pl{right:16%;bottom:34%;z-index:1}
-.plat-pl{left:50%;bottom:4%;width:min(78%,400px);aspect-ratio:1;margin-left:calc(min(78%,400px)/-2);z-index:1;perspective:900px}
-.plat{position:absolute;inset:0;border-radius:50%;border:2px dashed rgba(63,178,198,.65);box-shadow:0 0 0 14px rgba(63,178,198,.08),0 0 40px rgba(63,178,198,.35),inset 0 0 40px rgba(124,90,214,.25);transform:rotateX(74deg);animation:platdraai 16s linear infinite;translate:0 38%}
-.plat::after{content:"";position:absolute;width:14px;height:14px;border-radius:50%;top:-7px;left:calc(50% - 7px);background:#3FB2C6;box-shadow:0 0 16px #3FB2C6}
-.orb.d3x{perspective:600px}
-.orb .baan{position:absolute;inset:-24%;border-radius:50%;border:2px solid rgba(63,178,198,.55);animation:baan 7s linear infinite}
-.orb .baan::after{content:"";position:absolute;width:14px;height:14px;border-radius:50%;top:-8px;left:calc(50% - 7px);background:#3FB2C6;box-shadow:0 0 14px #3FB2C6}
-.orb .baan.b{inset:-36%;border-color:rgba(211,38,29,.4);animation:baan2 10s linear infinite}.orb .baan.b::after{background:#D3261D;box-shadow:0 0 14px #D3261D}
-.stappen,.kaarten,#flow,section>.slot{perspective:1200px}
-.stappen>.gl,.kaarten>.gl,.gl.flow,.gl.slot{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px));transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .4s;box-shadow:inset 0 2px 0 #fff,0 6px 0 rgba(124,90,214,.16),0 40px 60px -36px rgba(40,30,90,.5)}
-.gl.kantel{transition:transform .12s linear,box-shadow .3s;--ty:-6px;box-shadow:inset 0 2px 0 #fff,0 10px 0 rgba(124,90,214,.18),0 50px 70px -34px rgba(40,30,90,.6)}
-.gl .glans{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(260px circle at var(--lx,50%) var(--ly,-40%),rgba(255,255,255,.75),transparent 60%);opacity:0;transition:opacity .3s}
-.gl.kantel .glans{opacity:1}
-.stap .n,.kaart .ic{box-shadow:0 4px 0 rgba(14,15,20,.22),0 12px 18px -8px rgba(14,15,20,.35);transform:translateZ(30px)}
-.rv{opacity:0;translate:0 46px;rotate:x 22deg;transition:opacity .8s ease,translate .9s cubic-bezier(.2,.7,.2,1),rotate .9s cubic-bezier(.2,.7,.2,1)}
-.rv.in{opacity:1;translate:0 0;rotate:x 0deg}
-@media(max-width:600px){.kubus{width:40px;height:40px}.kubus i:nth-child(1){transform:translateZ(20px)}.kubus i:nth-child(2){transform:rotateY(180deg) translateZ(20px)}.kubus i:nth-child(3){transform:rotateY(90deg) translateZ(20px)}.kubus i:nth-child(4){transform:rotateY(-90deg) translateZ(20px)}.kubus i:nth-child(5){transform:rotateX(90deg) translateZ(20px)}.kubus i:nth-child(6){transform:rotateX(-90deg) translateZ(20px)}.kub-pl{right:6%;top:0}.bol{width:32px;height:32px}.bol.t{width:22px;height:22px}.bol-pl{left:6%;bottom:12%}.bolt-pl{right:8%;bottom:30%}}
-@media(prefers-reduced-motion:reduce){.irid,.call,.kubus,.plat,.orb .baan,.bol{animation:none}.rv{opacity:1;translate:none;rotate:none}}
-/* ===== nieuwe opzet: gecentreerde kop + 3D-podium met draaiende baan ===== */
-.hero2{display:grid;justify-items:center;text-align:center;padding:clamp(24px,5vw,56px) 0 10px}
-.hero2 h1{margin:18px 0 16px}
-.hero2 .lead{margin:0 auto 24px;max-width:34em}
-.hero2 .knoppen{justify-content:center}
-.podium{overflow-x:clip;position:relative;width:100%;max-width:980px;height:clamp(340px,46vw,520px);margin:18px auto 0;perspective:1100px;perspective-origin:50% 30%}
-.gloed{position:absolute;left:50%;bottom:6%;width:min(80%,640px);height:46%;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,rgba(232,57,47,.32),rgba(124,90,214,.16) 60%,transparent);filter:blur(10px)}
-.scene{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(-10deg);will-change:transform}
-.scene>*{position:absolute;left:50%;top:50%;transform-style:preserve-3d}
-.vloer{width:var(--vl);height:var(--vl);margin:calc(var(--vl)/-2) 0 0 calc(var(--vl)/-2);--vl:min(78vw,620px);transform:translateY(calc(var(--h)*.36)) rotateX(90deg);--h:clamp(340px,46vw,520px)}
-.vloer i{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(124,90,214,.35);box-shadow:0 0 30px rgba(63,178,198,.25),inset 0 0 40px rgba(124,90,214,.18)}
-.vloer i:nth-child(1){background:radial-gradient(closest-side,rgba(255,255,255,.7),rgba(255,255,255,.15) 70%,transparent);border-style:dashed;border-color:rgba(63,178,198,.7);animation:vloerdraai 30s linear infinite}
-.vloer i:nth-child(2){inset:16%;border-color:rgba(211,38,29,.35);animation:vloerdraai 18s linear infinite reverse}
-.vloer i:nth-child(3){inset:34%;border:6px solid rgba(63,178,198,.35);animation:vloerpuls 3s ease-in-out infinite}
-.zuil{width:2px;height:40%;margin-left:-1px;background:linear-gradient(transparent,rgba(63,178,198,.6));transform:translateY(-10%)}
-.podium .stoel{width:clamp(200px,28vw,320px);height:auto;margin:0;translate:-50% -46%;animation:zweef 6s ease-in-out infinite;filter:drop-shadow(0 30px 26px rgba(40,30,90,.3))}
-.vorm{pointer-events:none}
-.kub{transform:translate3d(clamp(110px,22vw,300px),-150px,-120px)}
-.bl1{transform:translate3d(clamp(-280px,-20vw,-100px),40px,90px)}
-.bl2{transform:translate3d(clamp(80px,16vw,220px),-40px,160px)}
-.carr{--r:clamp(150px,30vw,330px);animation:carr 26s linear infinite}
-.baanplek{position:absolute;transform:rotateY(calc(var(--i)*72deg)) translateZ(var(--r)) translateY(20px);transform-style:preserve-3d}
-.kj{position:absolute;translate:-50% -50%;white-space:nowrap;padding:10px 14px;border-radius:16px;font-size:13px;line-height:1.4;color:var(--sub);text-align:left;background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(255,255,255,.78));box-shadow:inset 0 0 0 1.5px #fff,0 0 0 1px rgba(124,90,214,.2),0 22px 30px -16px rgba(40,30,90,.5);animation:tegen 26s linear infinite}
-.kj b{display:block;font-size:14px;color:var(--ink)}
-.kj-o{display:flex;align-items:center;gap:10px}
-.feiten{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:100%;max-width:760px;margin:6px auto 0}
-.feiten .gl{padding:16px 12px;border-radius:22px}
-.feiten b{font-size:clamp(20px,2.6vw,30px)}
-.feiten small{font-size:13px;line-height:1.3;display:block}
-@keyframes carr{from{transform:rotateY(0)}to{transform:rotateY(-360deg)}}
-@keyframes tegen{from{transform:rotateY(calc(var(--i)*-72deg))}to{transform:rotateY(calc(var(--i)*-72deg + 360deg))}}
-@keyframes vloerdraai{to{transform:rotate(360deg)}}
-@keyframes vloerpuls{50%{transform:scale(1.12);opacity:.5}}
-@media(max-width:600px){.kj{font-size:11px;padding:7px 10px;border-radius:12px}.kj b{font-size:12px}.kub{transform:translate3d(110px,-130px,-60px)}.feiten .gl{padding:12px 8px;border-radius:18px}.feiten small{font-size:11.5px}.hero2 .knoppen .btn{flex:1}.hero2 .knoppen{width:100%}}
-@media(prefers-reduced-motion:reduce){.carr,.kj,.vloer i,.podium .stoel{animation:none}}
+.flow h3{margin:0 0 4px;font-size:22px;letter-spacing:-.03em}.flow p{margin:0;color:var(--sub);font-size:15px}
+footer{color:rgba(255,255,255,.9);font-size:13px;padding:10px 0 40px}footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:520px){.kn{grid-template-columns:1fr}.flow{grid-template-columns:1fr;text-align:center}.orb{margin:0 auto}.stempel{left:18%}}
 
-/* ===== vier stappen in 3D: kaartenstapel die bij scrollen wegkantelt ===== */
-.d3-vloer i{display:none !important}.d3-vloer{transform:none !important;bottom:24% !important;width:70% !important;height:60px !important;border-radius:50%;background:radial-gradient(closest-side,rgba(120,20,15,.35),transparent);filter:blur(6px)}
-.d3s{height:330vh;position:relative}
-.d3-plak{position:sticky;top:70px;height:calc(100vh - 70px);height:calc(100svh - 70px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:30px;align-items:center}
-.d3-tekst h2{margin-top:0}
-.d3-lijst{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px}
-.d3-lijst li{display:flex;align-items:center;gap:12px;font-weight:800;font-size:18px;color:var(--sub);opacity:.55;transition:opacity .3s,transform .3s}
-.d3-lijst li.aan{opacity:1;color:var(--ink);transform:translateX(8px)}
-.d3-lijst i{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-style:normal;color:#fff;background:var(--k);box-shadow:0 4px 0 color-mix(in srgb,var(--k) 60%,#000)}
-.d3-scene{position:relative;height:min(560px,70vh);perspective:1100px;perspective-origin:50% 30%}
-.d3-vloer{position:absolute;left:50%;bottom:-2%;width:110%;height:34%;translate:-50% 0;transform:rotateX(76deg);transform-style:preserve-3d;pointer-events:none}
-.d3-vloer i{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:radial-gradient(closest-side,rgba(255,255,255,.55),transparent 70%);animation:vloerdraai 30s linear infinite}
-.d3-vloer i+i{inset:16%;border:2px dashed rgba(211,38,29,.45);background:none;animation-direction:reverse}
-.d3k{--w:min(420px,86vw);position:absolute;left:50%;top:4%;width:var(--w);margin-left:calc(var(--w)/-2);padding:22px 24px 26px;border-radius:30px;display:grid;gap:8px;align-content:start;
-  background:linear-gradient(150deg,#fff,#FBF4F2);box-shadow:inset 0 2px 0 #fff,0 8px 0 color-mix(in srgb,var(--k) 45%,transparent),0 50px 70px -40px rgba(40,20,30,.6);
-  transform-origin:50% 100%;transform-style:preserve-3d;will-change:transform,opacity;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
-.d3k::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.7) 48%,transparent 62%);opacity:var(--gl,0)}
-.d3k>*{transition:opacity .25s;opacity:var(--c,1)}.d3k>.d3-n{opacity:1}.d3k b{font-size:22px;letter-spacing:-.02em}.d3k p{margin:0;font-size:15.5px;color:var(--sub)}
-.d3-n{position:absolute;top:-18px;right:22px;width:56px;height:56px;border-radius:18px;display:grid;place-items:center;font-weight:800;font-size:24px;color:#fff;background:var(--k);transform:translateZ(50px);
-  box-shadow:0 2px 0 color-mix(in srgb,var(--k) 80%,#000),0 4px 0 color-mix(in srgb,var(--k) 70%,#000),0 6px 0 color-mix(in srgb,var(--k) 60%,#000),0 22px 24px -10px rgba(0,0,0,.4)}
-.d3-beeld{position:relative;height:150px;margin:-4px -6px 8px;border-radius:22px;display:grid;place-items:center;overflow:hidden;background:radial-gradient(80% 90% at 50% 100%,color-mix(in srgb,var(--k) 26%,transparent),transparent 70%),color-mix(in srgb,var(--k) 9%,#fff);transform:translateZ(30px);transform-style:preserve-3d}
-.d3-bon{width:120px;padding:12px;border-radius:10px;background:#FBFAF6;box-shadow:0 14px 20px -10px rgba(0,0,0,.35);transform:rotate(-6deg) translateZ(20px);display:grid;gap:6px;font-size:9px}
-.d3-bon b{font-size:9.5px;color:#D3261D}.d3-bon i{height:5px;border-radius:3px;background:#E2DED6}.d3-bon i.k{width:60%}.d3-bon span{justify-self:end;font-weight:800;font-size:12px}
-.d3-straal{position:absolute;left:12%;right:12%;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,#E8392F,transparent);box-shadow:0 0 14px #E8392F;animation:d3scan 2.4s ease-in-out infinite}
-@keyframes d3scan{0%,100%{top:22%}50%{top:76%}}
-.b-claim svg{width:118px;height:118px;transform:rotate(-90deg)}
-.b-claim .r0{fill:none;stroke:rgba(14,15,20,.08);stroke-width:12}
-.b-claim .r1{fill:none;stroke:var(--k);stroke-width:12;stroke-linecap:round;stroke-dasharray:72 100;animation:d3ring 3s ease-in-out infinite alternate}
-@keyframes d3ring{from{stroke-dasharray:8 100}}
-.b-claim em{position:absolute;font-style:normal;font-weight:800;font-size:28px;line-height:1;text-align:center}.b-claim em small{display:block;font-size:11px;color:var(--sub)}
-.d3-vlieg{position:absolute;right:16%;top:18%;font-size:26px;color:var(--k);animation:d3vlieg 2.6s ease-in-out infinite}
-@keyframes d3vlieg{50%{transform:translate(10px,-8px) rotate(-12deg)}}
-.b-vam{grid-auto-flow:column;gap:10px}
-.b-vam span{padding:10px 14px;border-radius:14px;background:#fff;font-weight:800;font-size:13px;color:var(--sub);box-shadow:0 4px 0 rgba(62,74,102,.22)}
-.b-vam span.aan{background:var(--k);color:#fff;box-shadow:0 5px 0 #5B3FB0,0 16px 20px -10px var(--k);transform:translateY(-6px) translateZ(30px);animation:d3tik 2.4s ease-in-out infinite}
-@keyframes d3tik{0%,70%,100%{transform:translateY(-6px)}80%{transform:translateY(0)}}
-.b-geld{perspective:500px}
-.d3-munt{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 34% 30%,#FFF1B8,#F2C14E 45%,#C9921C 80%);box-shadow:inset 0 0 0 5px rgba(255,255,255,.35),0 18px 22px -10px rgba(160,100,10,.6);animation:d3munt 3.2s linear infinite}
-.d3-munt i{font-style:normal;font-weight:800;font-size:38px;color:#9A6A0E}
-.d3-munt.m2{position:absolute;width:54px;height:54px;right:22%;top:16%;animation-duration:4.4s;animation-direction:reverse}.d3-munt.m2 i{font-size:24px}
-@keyframes d3munt{to{transform:rotateY(360deg)}}
-@media(min-width:861px){.d3k{--w:500px;padding:26px 30px 30px}.d3k b{font-size:26px}.d3k p{font-size:17px}.d3-beeld{height:200px}.d3-scene{height:min(620px,76vh)}.d3-vloer{bottom:4%}}
-@media(max-width:860px){
-  .d3s{height:360vh}
-  .d3-plak{grid-template-columns:minmax(0,1fr);align-content:start;gap:8px;padding-top:12px}
-  .d3-tekst .sub{display:none}
-  .d3-lijst{grid-auto-flow:column;gap:6px;margin-top:10px}
-  .d3-lijst li{font-size:12px;flex-direction:column;gap:4px;text-align:center}.d3-lijst li.aan{transform:translateY(-3px)}
-  .d3-lijst i{width:30px;height:30px}
-  .d3-scene{height:min(470px,62svh)}
-  .d3-beeld{height:120px}
+/* ===== 3D-beelden rond de bon ===== */
+.scene{position:relative;isolation:isolate}
+.deco{position:absolute;inset:0;pointer-events:none;z-index:0;perspective:1000px}
+.bon{z-index:2}
+.d{position:absolute;transform-style:preserve-3d;transform:translate3d(0,calc(var(--py,0)*var(--v,0)*1px),var(--z,0px))}
+.scene .d{--py:inherit}
+/* glazen kubus met zes vlakken */
+.kub{width:var(--s,90px);height:var(--s,90px);transform-style:preserve-3d;animation:kubdraai 14s linear infinite}
+.kub i{position:absolute;inset:0;border-radius:16px;background:linear-gradient(135deg,rgba(255,255,255,.75),rgba(124,90,214,.35) 60%,rgba(63,178,198,.45));box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.9),inset 0 0 22px rgba(124,90,214,.35)}
+.kub i:nth-child(1){transform:translateZ(calc(var(--s,90px)/2))}.kub i:nth-child(2){transform:rotateY(180deg) translateZ(calc(var(--s,90px)/2))}
+.kub i:nth-child(3){transform:rotateY(90deg) translateZ(calc(var(--s,90px)/2))}.kub i:nth-child(4){transform:rotateY(-90deg) translateZ(calc(var(--s,90px)/2))}
+.kub i:nth-child(5){transform:rotateX(90deg) translateZ(calc(var(--s,90px)/2))}.kub i:nth-child(6){transform:rotateX(-90deg) translateZ(calc(var(--s,90px)/2))}
+@keyframes kubdraai{from{transform:rotateX(-24deg) rotateY(0)}to{transform:rotateX(-24deg) rotateY(360deg)}}
+/* bol */
+.bol{width:var(--s,60px);height:var(--s,60px);border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,#F6A0B6 34%,#D3261D 74%,#7E1510);box-shadow:0 30px 30px -14px rgba(90,10,5,.6);animation:zweef 5s ease-in-out infinite}
+.bol.t{background:radial-gradient(circle at 32% 28%,#fff,#9FE3EE 40%,#3FB2C6 76%,#1C7F91);animation-delay:-2s}
+@keyframes zweef{50%{translate:0 -16px}}
+/* gouden munt met dikte */
+.munt{width:var(--s,96px);height:var(--s,96px);transform-style:preserve-3d;animation:muntdraai 6s linear infinite}
+.munt i{position:absolute;inset:0;border-radius:50%;background:#B9850F;transform:translateZ(calc(var(--n)*1.3px - 6px))}
+.munt i:first-child,.munt i:last-child{background:radial-gradient(circle at 34% 30%,#FFF1B8,#F2C14E 45%,#C9921C 80%);box-shadow:inset 0 0 0 5px rgba(255,255,255,.35);display:grid;place-items:center;font:800 calc(var(--s,96px)*.44) 'Plus Jakarta Sans';color:#9A6A0E;font-style:normal}
+@keyframes muntdraai{to{transform:rotateY(360deg)}}
+/* mini-telefoon met bon-scan */
+.tel3{width:110px;height:210px;border-radius:24px;background:#0E0F14;padding:7px;box-shadow:0 40px 50px -24px rgba(60,5,0,.7);transform:rotateY(24deg) rotateX(8deg) rotateZ(-6deg);animation:zweef 6s ease-in-out infinite}
+.tel3 div{height:100%;border-radius:18px;background:#FFF4F2;position:relative;overflow:hidden;padding:30px 9px 9px}
+.tel3 b{display:block;font:800 9px 'Plus Jakarta Sans';color:#D3261D}.tel3 u{display:block;height:5px;border-radius:3px;background:#E8DED3;margin:6px 0;text-decoration:none}
+.tel3 em{position:absolute;left:6px;right:6px;height:2px;background:#E8392F;box-shadow:0 0 10px #E8392F;animation:tscan 2.2s ease-in-out infinite}@keyframes tscan{0%,100%{top:25%}50%{top:80%}}
+/* ringen-vloer onder de bon */
+.vloer3{position:absolute;left:50%;bottom:-40px;z-index:0;width:min(900px,120vw);height:260px;translate:-50% 0;transform:rotateX(78deg);transform-style:preserve-3d;pointer-events:none;z-index:0}
+.vloer3 i{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,255,255,.55);animation:vdraai 40s linear infinite}
+.vloer3 i+i{inset:14%;border:2px dashed rgba(255,255,255,.4);animation-direction:reverse}
+.vloer3 i+i+i{inset:30%;border:0;background:radial-gradient(closest-side,rgba(255,255,255,.4),transparent)}
+@keyframes vdraai{to{transform:rotate(360deg)}}
+/* stap-nummers als echte 3D-blokjes */
+.stap i{position:relative;background:none !important;box-shadow:none !important;transform-style:preserve-3d;transform:rotateX(-18deg) rotateY(-28deg);transition:transform 1s cubic-bezier(.2,1.4,.4,1)}
+.stap.in i{transform:rotateX(-14deg) rotateY(-22deg)}
+.stap i span{position:absolute;inset:0;border-radius:9px;display:grid;place-items:center;background:var(--k);color:#fff}
+.stap i span:nth-child(1){transform:translateZ(19px)}
+.stap i span:nth-child(2){transform:rotateY(90deg) translateZ(19px);background:color-mix(in srgb,var(--k) 70%,#000)}
+.stap i span:nth-child(3){transform:rotateX(90deg) translateZ(19px);background:color-mix(in srgb,var(--k) 75%,#fff)}
+.stap i span:nth-child(4){transform:rotateY(180deg) translateZ(19px)}
+.stap:not(.in) i{transform:rotateX(-18deg) rotateY(-120deg)}
+.d1{left:4%;top:120px;--v:-.35;--z:60px}.d2{right:6%;top:80px;--v:-.2;--z:120px}.d3{left:9%;top:640px;--v:-.5;--z:40px}.d4{right:5%;top:560px;--v:-.6;--z:80px}
+.d5{left:14%;top:1100px;--v:-.3;--z:30px}.d6{right:12%;top:1050px;--v:-.45;--z:90px}.d7{right:16%;top:330px;--v:-.25;--z:150px}
+@media(max-width:900px){
+ .d1{left:-30px;top:-6px}.d2{right:-30px;top:40px}.d3{left:-34px;top:560px}.d4{right:-30px;top:900px}.d5{left:-20px;top:1350px}.d6{right:-24px;top:1600px}.d7{display:none}
+ .kub{--s:62px}.munt{--s:64px}.tel3{display:none}.bol{--s:44px}
 }
-@media(prefers-reduced-motion:reduce){.d3s{height:auto}.d3-plak{position:static;height:auto}.d3-scene{height:auto;display:grid;gap:30px;perspective:none}.d3k{position:relative;left:auto;margin:0 auto;transform:none !important;opacity:1 !important}.d3-vloer{display:none}}
-</style>
-</head>
-<body>
+@media(prefers-reduced-motion:reduce){.kub,.munt,.bol,.tel3,.vloer3 i{animation:none}}
+@media(prefers-reduced-motion:reduce){.bon,.stap,.irid{animation:none;transition:none}.stap{opacity:1;transform:none}}
+</style></head><body>
 <header><div class="w nav">
   <a class="logo" href="./"><img src="../icon-192.png" alt="">ClaimFlow</a>
-  <nav><a href="#hoe">Hoe het werkt</a><a href="#flow">Flow</a><a href="#kan">Wat het kan</a><a href="#straks">Straks</a></nav>
-  <span class="sp"></span>
-  <a class="btn zw" href="../">Inloggen →</a>
+  <nav><a href="#verloop">Hoe het werkt</a><a href="#inbegrepen">Wat het kan</a><a href="#flow">Flow</a></nav>
+  <span class="sp"></span><a class="btn zw" href="../">Inloggen →</a>
 </div></header>
+<main class="scene">
+<div class="deco" aria-hidden="true">
+  <div class="d d1"><div class="kub" style="--s:96px"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <div class="d d2"><div class="munt" style="--s:100px"><i style="--n:0">€</i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i><i style="--n:8"></i><i style="--n:9">€</i></div></div>
+  <div class="d d3"><span class="bol"></span></div>
+  <div class="d d4"><div class="kub" style="--s:70px;animation-duration:18s;animation-direction:reverse"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <div class="d d5"><span class="bol t" style="--s:50px"></span></div>
+  <div class="d d6"><div class="munt" style="--s:64px;animation-duration:8s"><i style="--n:0">€</i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i><i style="--n:8"></i><i style="--n:9">€</i></div></div>
+  <div class="d d7"><div class="tel3"><div><b>LGAR · Garantiebon</b><u></u><u></u><u style="width:60%"></u><em></em></div></div></div>
+</div>
+<div class="vloer3" aria-hidden="true"><i></i><i></i><i></i></div>
 
-<main class="w">
-  <div class="hero2">
-    <span class="chip"><i></i>Medipoint Meppel · garantie, maar dan vanzelf</span>
-    <h1>Kapot onderdeel?<br><span class="irid">Flow regelt de rest.</span></h1>
-    <p class="lead">Scan de LGAR-bon. ClaimFlow vult de claim in, bewaakt de termijn van 42 dagen en laat zien wanneer het geld binnenkomt.</p>
-    <div class="knoppen"><a class="btn" href="../">Open de app</a><a class="btn lt" href="#hoe">Zo werkt het</a></div>
-    <div class="podium" aria-hidden="true">
-      <div class="gloed"></div>
-      <div class="scene" id="scene">
-        <div class="vloer"><i></i><i></i><i></i></div>
-        <div class="zuil"></div>
-        <svg class="stoel" id="stoel" viewBox="0 0 340 300"></svg>
-        <div class="vorm kub"><div class="kubus"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-        <div class="vorm bl1"><span class="bol"></span></div>
-        <div class="vorm bl2"><span class="bol t"></span></div>
-        <div class="carr">
-          <div class="baanplek" style="--i:0"><div class="kj"><b style="color:#D3261D">● Kolom · stuk</b>garantieclaim klaar</div></div>
-          <div class="baanplek" style="--i:1"><div class="kj"><b style="color:#B8860B">● Zitting</b>nog in garantie</div></div>
-          <div class="baanplek" style="--i:2"><div class="kj kj-o"><span class="orb" style="width:30px;height:30px"><span class="r"></span><span class="k"></span></span><span><b>Flow</b>klaar om in te dienen</span></div></div>
-          <div class="baanplek" style="--i:3"><div class="kj"><b style="color:#7C5AD6">● VAM</b>onderdeel retour</div></div>
-          <div class="baanplek" style="--i:4"><div class="kj"><b style="color:#1E9A5A">€ 780</b>geld onderweg</div></div>
-        </div>
-      </div>
-    </div>
-    <div class="feiten"><div class="gl"><b>42 dagen</b><small>termijn bewaakt</small></div><div class="gl"><b>1 tik</b><small>VAM-besluit vastleggen</small></div><div class="gl"><b>0 papier</b><small>alles in de app</small></div></div>
-  </div>
-
-  <section id="hoe" class="d3s">
-    <div class="d3-plak">
-      <div class="d3-tekst">
-        <h2>Vier stappen, <span class="irid">één flow</span></h2>
-        <p class="sub">We claimen alleen het kapotte onderdeel. VAM controleert de claim en laat weten wat we met het onderdeel mogen doen.</p>
-        <ol class="d3-lijst"><li class="aan"><i style="--k:#3FB2C6">1</i>Scan</li><li><i style="--k:#E8A91C">2</i>Claim</li><li><i style="--k:#7C5AD6">3</i>VAM</li><li><i style="--k:#D3261D">4</i>Geld terug</li></ol>
-      </div>
-      <div class="d3-scene" aria-hidden="false">
-        <div class="d3-vloer"><i></i><i></i></div>
-        <article class="d3k" style="--k:#3FB2C6;--i:0">
-          <div class="d3-beeld b-scan"><div class="d3-bon"><b>LGAR · Garantiebon</b><i></i><i></i><i class="k"></i><span>€ 780,00</span></div><span class="d3-straal"></span></div>
-          <span class="d3-n">1</span><b>Scan</b><p>Foto of pdf van de LGAR-bon. Leverancier, nummers, storing en bedrag vullen zichzelf in.</p>
-        </article>
-        <article class="d3k" style="--k:#E8A91C;--i:1">
-          <div class="d3-beeld b-claim"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="46" class="r0"/><circle cx="60" cy="60" r="46" class="r1" pathLength="100"/></svg><em>42<small>dagen</small></em><span class="d3-vlieg">➤</span></div>
-          <span class="d3-n">2</span><b>Claim</b><p>De werkvoorbereider dient de claim in bij de leverancier. De termijn van 42 dagen loopt vanaf nu.</p>
-        </article>
-        <article class="d3k" style="--k:#7C5AD6;--i:2">
-          <div class="d3-beeld b-vam"><span class="v1">Retour</span><span class="v2 aan">✓ Bewaren</span><span class="v3">Weg</span></div>
-          <span class="d3-n">3</span><b>VAM</b><p>VAM controleert de claim. Met één tik leg je vast of het onderdeel retour moet, bewaard wordt of weg mag.</p>
-        </article>
-        <article class="d3k" style="--k:#D3261D;--i:3">
-          <div class="d3-beeld b-geld"><span class="d3-munt"><i>€</i></span><span class="d3-munt m2"><i>€</i></span></div>
-          <span class="d3-n">4</span><b>Geld terug</b><p>Flow laat zien wanneer het geld naar verwachting binnenkomt en seint als een leverancier stil is.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="flow">
-    <div class="gl flow">
-      <span class="orb d3x" style="width:150px;height:150px"><span class="baan"></span><span class="baan b"></span><span class="ring"></span><span class="ring b"></span><span class="r"></span><span class="k"></span></span>
-      <div>
-        <h2>Flow denkt mee</h2>
-        <p class="sub" style="margin:0">Flow is de assistent in ClaimFlow. Hij kijkt elke dag naar alle claims en zegt wat je nu het beste kunt doen.</p>
-        <ul>
-          <li><i>✓</i>Seint bij claims die over de termijn dreigen te gaan</li>
-          <li><i>✓</i>Laat zien welke claims nog op VAM wachten</li>
-          <li><i>✓</i>Voorspelt per leverancier wanneer het geld komt</li>
-          <li><i>✓</i>Zoekt een claim op framenummer met je camera</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section id="kan">
-    <h2>Alles wat je nodig hebt</h2>
-    <p class="sub">Op je telefoon in de werkplaats en op de computer op kantoor.</p>
-    <div class="kaarten">
-      <div class="gl kaart"><span class="ic" style="background:#D3261D">◎</span><b>Bon scannen</b><p>LGAR-pdf of foto: de app leest de gegevens en bewaart de bon bij de claim.</p></div>
-      <div class="gl kaart"><span class="ic" style="background:#E8A91C">◷</span><b>Termijn in beeld</b><p>Elke claim heeft een balk met de dagen die nog over zijn. Over termijn wordt rood.</p></div>
-      <div class="gl kaart"><span class="ic" style="background:#7C5AD6">◆</span><b>VAM-terugkoppeling</b><p>Wacht op VAM, retour, bewaren of mag weg: per claim zichtbaar, met een eigen tab.</p></div>
-      <div class="gl kaart"><span class="ic" style="background:#3FB2C6">⌕</span><b>Snel zoeken</b><p>Op naam, leverancier, inkoop-, voorziening- of framenummer, of met de camera.</p></div>
-      <div class="gl kaart"><span class="ic" style="background:#1E9A5A">↗</span><b>Rapportage</b><p>Wat er per maand en per leverancier terugkomt, en wat uitbesteed is.</p></div>
-      <div class="gl kaart"><span class="ic" style="background:#3E4A66">☰</span><b>Samen werken</b><p>De werkvoorbereider vult in, het team kijkt mee. Een tijdlijn per claim laat zien wie wat deed.</p></div>
-    </div>
-  </section>
-
-  <section id="straks">
-    <h2>Straks <span class="irid">nog slimmer</span></h2>
-    <p class="sub">Waar ClaimFlow naartoe groeit. Deze onderdelen zitten nog niet in de app.</p>
-    <div class="kaarten">
-      <div class="gl kaart"><small>Volgende stap</small><b>VAM-mail automatisch</b><p>Flow leest de mail van VAM direct uit de mailbox, zonder plakken.</p></div>
-      <div class="gl kaart"><small>Toekomst</small><b>Camera herkent het onderdeel</b><p>Richt je telefoon op het hulpmiddel en Flow ziet welk onderdeel stuk is.</p></div>
-      <div class="gl kaart"><small>Toekomst</small><b>Digitale tweeling</b><p>Elk hulpmiddel als model met garantie per onderdeel, zodat je claimt voordat de garantie verloopt.</p></div>
-    </div>
-  </section>
-
-  <section>
-    <div class="gl slot"><h2>Klaar om nooit meer<br>een claim te vergeten?</h2><a class="btn" href="../">Open ClaimFlow →</a></div>
-  </section>
+<article class="bon" id="bon"><span class="glans"></span>
+  <div class="kop"><span class="chip"><i></i>LGAR · Garantiebon · Medipoint Meppel</span><h1>Wat kapot gaat,<br><span class="irid">komt terug.</span></h1><p>ClaimFlow leest de bon, bewaakt de termijn en laat zien wanneer het geld binnenkomt.</p></div>
+  <div class="blok"><h2>CLAIM</h2>
+    <div class="r"><span>Hulpmiddel</span><b>Vela Tango 700E</b></div><div class="r"><span>Leverancier</span><b>Eureva</b></div>
+    <div class="r"><span>Onderdeel</span><b>Kolom · stuk</b></div><div class="r"><span>Termijn</span><b>42 dagen</b></div></div>
+  <div class="blok" id="verloop"><h2>VERLOOP</h2>
+    <div class="stap"><i style="--k:#3FB2C6"><span>1</span><span></span><span></span><span></span></i><div><b>Scan</b><p>Foto of pdf van de LGAR-bon. Alles vult zichzelf in.</p></div><em>dag 0</em></div>
+    <div class="stap"><i style="--k:#E8A91C"><span>2</span><span></span><span></span><span></span></i><div><b>Claim</b><p>De werkvoorbereider dient in bij de leverancier.</p></div><em>dag 0</em></div>
+    <div class="stap"><i style="--k:#7C5AD6"><span>3</span><span></span><span></span><span></span></i><div><b>VAM</b><p>VAM controleert. Eén tik: retour, bewaren of weg.</p></div><em>dag 18</em></div>
+    <div class="stap"><i style="--k:#D3261D"><span>4</span><span></span><span></span><span></span></i><div><b>Geld terug</b><p>Flow laat zien wanneer het binnenkomt.</p></div><em>dag 31</em></div></div>
+  <div class="blok" id="inbegrepen"><h2>INBEGREPEN</h2><ul class="v"><li>Bon scannen met je telefoon</li><li>Termijnen in beeld, over termijn wordt rood</li><li>Flow zegt wat er nu moet gebeuren</li><li>Zoeken op framenummer</li><li>Rapportage per maand en leverancier</li></ul></div>
+  <div class="som"><span>TERUG</span><b>€ 780,00</b><div class="stempel" id="stempel">GEHONOREERD<small>DOOR EUREVA</small></div></div>
+  <div class="streep"></div><div class="onder">Bewaar deze bon niet. ClaimFlow doet het voor je.</div>
+  <div class="kn"><a class="btn" href="../">Open de app →</a><a class="btn lt" href="#verloop">Hoe werkt het</a></div>
+</article>
 </main>
-
+<section class="w" id="flow"><div class="flow"><span class="orb"></span><div><h3>Flow denkt mee</h3><p>Flow kijkt elke dag naar alle claims en zegt wat je nu het beste kunt doen, en welke claims nog op de VAM wachten.</p></div></div></section>
 <footer><div class="w"><span><b>ClaimFlow</b> · Medipoint Meppel</span><span>Scan · Claim · Geld terug</span></div></footer>
-<div class="mobiel gl"><a class="btn" href="../">Open de app</a><a class="btn lt" href="#hoe">Hoe werkt het</a></div>
-
 <script>
-{
-const bas=[[70,262],[276,258],[110,226],[236,222],[176,274]];
-document.getElementById('stoel').innerHTML=`<defs><linearGradient id="fr" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#3FB2C6"/><stop offset=".55" stop-color="#7C5AD6"/><stop offset="1" stop-color="#F6A0B6"/></linearGradient>
-<linearGradient id="glas" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".6" stop-color="#E9E2FA" stop-opacity=".6"/><stop offset="1" stop-color="#D6F1F5" stop-opacity=".65"/></linearGradient>
-<radialGradient id="hot"><stop offset="0" stop-color="#D3261D" stop-opacity=".6"/><stop offset="1" stop-color="#D3261D" stop-opacity="0"/></radialGradient>
-<linearGradient id="beam" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3FB2C6" stop-opacity="0"/><stop offset=".5" stop-color="#3FB2C6" stop-opacity=".55"/><stop offset="1" stop-color="#3FB2C6" stop-opacity="0"/></linearGradient>
-<clipPath id="cl"><rect width="340" height="300"/></clipPath></defs>
-<ellipse cx="172" cy="286" rx="150" ry="11" fill="rgba(40,30,90,.14)"/><ellipse cx="172" cy="286" rx="122" ry="7" fill="none" stroke="#3FB2C6" stroke-opacity=".5" stroke-width="1.5"/>
-<g stroke-linecap="round" stroke-linejoin="round">
-<rect x="118" y="66" width="12" height="60" rx="4" fill="url(#fr)"/>
-<rect x="96" y="6" width="98" height="94" rx="34" fill="url(#glas)" stroke="url(#fr)" stroke-width="4"/><path d="M110 22h70" stroke="#fff" stroke-width="6" opacity=".9"/>
-<path d="M90 120V86" stroke="url(#fr)" stroke-width="7" fill="none"/><rect x="60" y="74" width="62" height="14" rx="7" fill="url(#fr)"/>
-<rect x="126" y="142" width="90" height="16" rx="6" fill="#3E4A66"/>
-<rect x="84" y="112" width="174" height="40" rx="20" fill="url(#glas)" stroke="#E8A91C" stroke-width="4"/><path d="M100 122h140" stroke="#fff" stroke-width="5" opacity=".9"/>
-<path d="M252 116V82" stroke="url(#fr)" stroke-width="7" fill="none"/><rect x="222" y="70" width="64" height="14" rx="7" fill="url(#fr)"/>
-<rect x="150" y="154" width="42" height="26" rx="6" fill="#3E4A66"/>
-<circle cx="171" cy="206" r="50" fill="url(#hot)"/><rect x="158" y="176" width="26" height="64" rx="6" fill="#D3261D"/><path d="M171 182V234" stroke="#fff" stroke-width="2.5" stroke-dasharray="4 7"/>
-<g fill="none" stroke="url(#fr)" stroke-width="12">${bas.map(([x,y])=>`<path d="M171 240L${x} ${y}"/>`).join('')}</g>
-${bas.map(([x,y])=>`<circle cx="${x}" cy="${y+7}" r="11" fill="#2A2A30"/><circle cx="${x}" cy="${y+7}" r="4" fill="#8E9099"/>`).join('')}
-<path d="M80 252C48 220 44 160 34 104" fill="none" stroke="url(#fr)" stroke-width="5"/><circle cx="34" cy="96" r="9" fill="#7C5AD6"/></g>
-<g clip-path="url(#cl)"><g class="scan"><rect x="-10" y="-20" width="360" height="44" fill="url(#beam)"/><line x1="-10" y1="2" x2="350" y2="2" stroke="#3FB2C6" stroke-width="1.5"/></g></g>`;
-}
-{
-const rust=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const fijn=matchMedia('(hover:hover) and (pointer:fine)').matches;
-const kaarten=[...document.querySelectorAll('.stappen>.gl,.kaarten>.gl,.gl.flow,.gl.slot')];
-kaarten.forEach(k=>{const g=document.createElement('span');g.className='glans';k.appendChild(g)});
-if(!rust){
-  /* inschuiven bij scrollen */
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-  document.querySelectorAll('section h2,section .sub,.stappen>.gl,.kaarten>.gl,.gl.flow,.gl.slot').forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=(el.parentElement.classList.contains('stappen')||el.parentElement.classList.contains('kaarten')?[...el.parentElement.children].indexOf(el)%3*90:0)+'ms';io.observe(el)});
-  /* hero-scene: het podium kantelt mee met de muis, of wiegt vanzelf */
-  const scene=document.getElementById('scene'),podium=scene.parentElement;
-  let mx=0,my=0,tx=0,ty=0,muis=0;
-  if(fijn){
-    addEventListener('pointermove',e=>{const r=podium.getBoundingClientRect();tx=Math.max(-1,Math.min(1,(e.clientX-(r.left+r.width/2))/(r.width/2)));ty=Math.max(-1,Math.min(1,(e.clientY-(r.top+r.height/2))/(r.height/1.2)));muis=performance.now()});
-  }
-  const tik=t=>{
-    if(t-muis>2500){const r=podium.getBoundingClientRect();tx=Math.sin(t/2600)*.6;ty=Math.cos(t/3400)*.4+Math.max(-1,Math.min(1,(r.top+r.height/2-innerHeight/2)/innerHeight))*.8}
-    mx+=(tx-mx)*.06;my+=(ty-my)*.06;
-    scene.style.transform=`rotateX(${(-10-my*10).toFixed(2)}deg) rotateY(${(mx*22).toFixed(2)}deg)`;
-    if(!fijn){const h=innerHeight;for(const k of kaarten){const r=k.getBoundingClientRect();if(r.bottom<0||r.top>h)continue;const p=((r.top+r.height/2)/h-.5)*2;k.style.setProperty('--rx',(p*-9).toFixed(2)+'deg')}}
-    requestAnimationFrame(tik)};
-  requestAnimationFrame(tik);
-  /* kaarten kantelen onder de muis */
-  if(fijn)kaarten.forEach(k=>{
-    k.addEventListener('pointermove',e=>{const r=k.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;k.classList.add('kantel');k.style.setProperty('--ry',((x-.5)*14).toFixed(2)+'deg');k.style.setProperty('--rx',((.5-y)*12).toFixed(2)+'deg');k.style.setProperty('--lx',x*100+'%');k.style.setProperty('--ly',y*100+'%')});
-    k.addEventListener('pointerleave',()=>{k.classList.remove('kantel');k.style.setProperty('--rx','0deg');k.style.setProperty('--ry','0deg')});
-  });
-}
-}
-
-// vier stappen in 3D: scroll door de stapel
-(()=>{const sec=document.querySelector('.d3s');if(!sec||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-const ks=[...sec.querySelectorAll('.d3k')],li=[...sec.querySelectorAll('.d3-lijst li')];
-const zet=()=>{const r=sec.getBoundingClientRect(),tot=sec.offsetHeight-innerHeight;let p=Math.min(1,Math.max(0,-r.top/Math.max(1,tot)))*3.6;
- ks.forEach((k,i)=>{const d=i-p;let t,o=1,g=0;
-  if(d<=-1){t='translateY(-40%) translateZ(-120px) rotateX(78deg)';o=0}
-  else if(d<0){const f=-d;t=`translateY(${-60*f}%) translateZ(${-160*f}px) rotateX(${84*f}deg)`;o=Math.max(0,1-f*1.8);g=f}
-  else{t=`translateY(${-d*26}px) translateZ(${-d*70}px) rotateX(${d*4}deg) scale(${1-d*.04})`;o=d>3?0:1}
-  k.style.transform=t;k.style.opacity=o;k.style.setProperty('--c',d>.35?0:1);k.style.zIndex=10-i;k.style.setProperty('--gl',g)});
- const a=Math.min(3,Math.round(p));li.forEach((l,i)=>l.classList.toggle('aan',i===a))};
-addEventListener('scroll',()=>requestAnimationFrame(zet),{passive:true});addEventListener('resize',zet);zet()})();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.4});
+document.querySelectorAll('.stap').forEach((s,i)=>{s.style.transitionDelay=i*.12+'s';io.observe(s)});
+const st=document.getElementById('stempel');new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setTimeout(()=>st.classList.add('in'),300)}),{threshold:1}).observe(document.querySelector('.som'));
+const bon=document.getElementById('bon');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ if(matchMedia('(hover:hover)').matches){addEventListener('mousemove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;bon.style.setProperty('--ry',x*8+'deg');bon.style.setProperty('--rx',-y*6+'deg');bon.style.setProperty('--lx',(x+.5)*100+'%');bon.style.setProperty('--ly',(y+.5)*100+'%')})}
+ else{const z=()=>{const r=bon.getBoundingClientRect(),p=(innerHeight/2-(r.top+r.height/2))/r.height;bon.style.setProperty('--rx',(-p*6).toFixed(2)+'deg');bon.style.setProperty('--ly',(50+p*80)+'%')};addEventListener('scroll',z,{passive:true});z()}
+ const sc=document.querySelector('.scene');const pz=()=>sc.style.setProperty('--py',scrollY);addEventListener('scroll',()=>requestAnimationFrame(pz),{passive:true});pz()}
 </script>
-</body>
-</html>
+</body></html>
