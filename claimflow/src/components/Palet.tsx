@@ -44,7 +44,6 @@ export function Palet() {
     { sleutel: "a-rap", titel: "Rapportage", sub: "Cijfers en grafieken", doe: ga("/rapportage"), icoon: "grafiek" },
     { sleutel: "a-mr", titel: "Maandrapport", sub: "Overzicht van deze maand", doe: ga("/rapport"), icoon: "document" },
     { sleutel: "a-flow", titel: "Vraag het Flow", sub: "De assistent", doe: ga("/assistent"), icoon: "robot" },
-    { sleutel: "a-not", titel: "Notities", sub: "Alle notities", doe: ga("/notities"), icoon: "notitie" },
     { sleutel: "a-prof", titel: "Profiel en instellingen", sub: "Weergave, mail, agenda", doe: ga("/beheer"), icoon: "persoon" },
   // eslint-disable-next-line react-hooks/exhaustive-deps
   ], [magBewerken]);

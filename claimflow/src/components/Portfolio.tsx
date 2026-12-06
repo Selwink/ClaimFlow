@@ -54,7 +54,7 @@ function CameraZoek({ rij }: { rij?: boolean }) {
 /** Every page gets its own Medipoint colour. */
 const KLEUR: Record<string, string> = { "/": "#D3261D", "/claims": "#3FB2C6", "/bord": "#7C5AD6", "/notities": "#E8A91C", "/frame": "#0D6F82", "/onderdelen": "#B8924A", "/voorraad": "#B8924A", "/formulieren": "#9E1B1F", "/formulieren/keuring": "#0D6F82", "/formulieren/rapportage": "#AE2535", "/leveranciers": "#3E4A66", "/uitbesteed": "#C9478E", "/rapportage": "#1E9A5A", "/datums": "#F08A3C", "/assistent": "#5A8DEE", "/prullenbak": "#8E9099", "/beheer": "#0E6B80" };
 const MENU: Array<{ groep: string; items: Array<[string, string, IconNaam, string]> }> = [
-  { groep: "Werk", items: [["/", "Home", "huis", "Wat er vandaag moet gebeuren"], ["/claims", "Claims", "lijst", "Alle claims met filters"], ["/bord", "Flow-bord", "bord", "Claims per status slepen"], ["/notities", "Notities", "notitie", "Alle notities"], ["/frame", "Framenummer", "zoek", "Alles wat er op één frame gebeurde"]] },
+  { groep: "Werk", items: [["/", "Home", "huis", "Wat er vandaag moet gebeuren"], ["/claims", "Claims", "lijst", "Alle claims met filters"], ["/bord", "Flow-bord", "bord", "Claims per status slepen"]] },
   { groep: "Formulieren", items: [["/formulieren", "Garantie- & bestelformulier", "printer", "Formulier voor de monteur uitprinten"], ["/formulieren/keuring", "Keuring bedden", "vink", "Keuringsformulier uitprinten"], ["/formulieren/rapportage", "Technische rapportage", "printer", "Reparatievoorstel zorgverzekeraar uitprinten"]] },
   { groep: "Overzicht", items: [["/leveranciers", "Leveranciers", "fabriek", "Scores en totalen"], ["/uitbesteed", "Uitbesteed", "extern", "Wat de leverancier oppakt"], ["/rapportage", "Rapportage", "grafiek", "Cijfers en grafieken"], ["/datums", "Datums", "agenda", "Ontbrekende datums aanvullen"]] },
   { groep: "Meer", items: [["/assistent", "Assistent Flow", "robot", "Vraag het Flow"], ["/prullenbak", "Prullenbak", "prullenbak", "Verwijderde claims"], ["/beheer", "Profiel", "persoon", "Account en instellingen"]] },
@@ -81,7 +81,7 @@ function MenuDropdown() {
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d={open ? "M6 6l12 12M18 6L6 18" : "M4 7h16M4 12h16M4 17h16"} /></svg>
       </button>
       {open && (
-        <nav className="pf-menu-lijst" id="pf-menu-lijst" aria-label="Alle pagina's" style={{ top: pos.top, left: pos.left }}>
+        <nav className="pf-menu-lijst" id="pf-menu-lijst" aria-label="Alle pagina's" style={{ top: pos.top, left: pos.left, ["--pf-mh" as string]: `${Math.max(240, (window.visualViewport?.height ?? window.innerHeight) - pos.top - 16)}px` }}>
           <div className="pf-menu-groep pf-menu-snel"><small>Snel</small>
             {magBewerken && <NavLink to="/nieuw" className="pf-menu-nieuw" style={{ ["--mk" as string]: "#D3261D" }}><i><Icon naam="plus" maat={18} /></i><span><b>Nieuwe claim</b><em>LGAR-bon scannen of invullen</em></span></NavLink>}
             <button type="button" className="pf-cam-rij" onClick={() => { setOpen(false); openPalet(); }}><i style={{ color: "#5A8DEE", background: "color-mix(in srgb,#5A8DEE 13%,#fff)" }}><Icon naam="zoek" maat={18} /></i><span><b>Zoeken</b><em>Claim, leverancier of actie · Ctrl K</em></span></button>

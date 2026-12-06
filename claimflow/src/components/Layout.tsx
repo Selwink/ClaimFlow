@@ -20,7 +20,6 @@ const NAV: NavItem[] = [
   { naar: "/", label: "Home", kort: "Home", icoon: "huis", einde: true },
   { naar: "/claims", label: "Claims", icoon: "lijst" },
   { naar: "/bord", label: "Flow-bord", icoon: "bord" },
-  { naar: "/notities", label: "Notities", icoon: "notitie" },
   { naar: "/leveranciers", label: "Leveranciers", icoon: "fabriek" },
   { naar: "/uitbesteed", label: "Uitbesteed", icoon: "extern" },
   { naar: "/rapportage", label: "Rapportage", kort: "Cijfers", icoon: "grafiek" },
@@ -128,7 +127,6 @@ export function Layout() {
           {magBewerken && <NavLink to="/nieuw" className="lade-link"><Icon naam="plus" maat={18} />Nieuwe claim</NavLink>}
           <NavLink to="/leveranciers" className="lade-link"><Icon naam="fabriek" maat={18} />Leveranciers</NavLink>
           <NavLink to="/uitbesteed" className="lade-link"><Icon naam="extern" maat={18} />Uitbesteed</NavLink>
-          <NavLink to="/notities" className="lade-link"><Icon naam="notitie" maat={18} />Notities</NavLink>
           <NavLink to="/assistent" className="lade-link"><Icon naam="robot" maat={18} />Assistent Flow</NavLink>
           <div className="lade-groep">Overzicht</div>
           <NavLink to="/rapportage" className="lade-link"><Icon naam="grafiek" maat={18} />Rapportage</NavLink>

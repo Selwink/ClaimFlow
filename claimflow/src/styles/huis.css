@@ -353,7 +353,7 @@ html[data-huis] body .frame .tabbalk.tabbalk{background:linear-gradient(145deg,r
 .pf-menu-lijst a.active{background:rgba(211,38,29,.08)}.pf-menu-lijst a.active i{background:#D3261D;color:#fff}
 @media (prefers-reduced-motion:reduce){.pf-menu-lijst{animation:none}}
 
-.pf-menu-lijst{position:fixed !important;z-index:500 !important;max-height:calc(100vh - 120px) !important;background:rgba(255,255,255,.96) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;box-shadow:0 30px 60px -20px rgba(18,19,24,.45),0 0 0 1px rgba(18,19,24,.06) !important}
+.pf-menu-lijst{position:fixed !important;z-index:500 !important;max-height:var(--pf-mh,calc(100vh - 120px)) !important;overflow-y:auto !important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;background:rgba(255,255,255,.96) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;box-shadow:0 30px 60px -20px rgba(18,19,24,.45),0 0 0 1px rgba(18,19,24,.06) !important}
 .pf-menu-k.open svg{transform:none}
 .pf-menu-lijst a i{background:#F3F2F5}
 html body .pf-menu-lijst{z-index:1000 !important;background:#FFFFFF !important;opacity:1 !important}

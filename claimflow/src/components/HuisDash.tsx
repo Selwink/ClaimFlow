@@ -6,7 +6,7 @@ import { afgehandeldOp, dagenOpen, doorlooptijd, isOpen, levLetters, overTermijn
 import { dezeMaand, euroKort } from "../lib/format";
 import "../styles/mphome.css";
 import "../styles/sitehome.css";
-import { claimMaand, geclaimdDezeMaand } from "../lib/team";
+import { claimMaand, geclaimdDezeMaand, geclaimdPerMaand, vorigeMaand } from "../lib/team";
 import { IllKlok } from "./HomeIll";
 import { MaandDoel } from "./MaandDoel";
 import { openPalet } from "./Palet";
@@ -194,7 +194,17 @@ export function HuisDash() {
     const partners = [...new Set(uitL.map((c) => (c.leverancier || "").trim()).filter(Boolean))].slice(0, 2);
     const gemaakt = (c: Claim) => (c.notities || []).find((n) => /^Claim (aangemaakt|vastgelegd)/.test(n.t))?.d?.slice(0, 10) || c.datum?.slice(0, 10) || (c.periode ? `${c.periode}-01` : "");
     const laatste = [...actief].sort((a, b) => gemaakt(b).localeCompare(gemaakt(a)) || (b.bijgewerkt || "").localeCompare(a.bijgewerkt || ""))[0];
-    return { jaar, terug, doorloop, open, ingediend, laat, eigenSom, uitSom, uitN: uitL.length, uitOpen, partners, n: actief.length, laatste, laatsteOp: laatste ? gemaakt(laatste) : "" };
+    // extra info for the scene: next deadline, longest at supplier, returned this month, last month
+    const maand = dezeMaand();
+    const binnen = actief.filter((c) => isOpen(c) && !c.uitbesteed && !overTermijn(c, inst.dagen))
+      .map((c) => ({ c, rest: inst.dagen - (dagenOpen(c)?.dagen ?? 0) })).filter((x) => dagenOpen(x.c)).sort((a, b) => a.rest - b.rest);
+    const volgende = binnen[0];
+    const langst = [...ingediend].map((c) => ({ c, dagen: dagenOpen(c)?.dagen ?? 0 })).sort((a, b) => b.dagen - a.dagen)[0];
+    const terugM = actief.filter((c) => statusVan(c) === "gehonoreerd" && !c.uitbesteed && (afgehandeldOp(c) || "").slice(0, 7) === maand);
+    const vorige = geclaimdPerMaand(actief).get(vorigeMaand(maand))?.bedrag ?? 0;
+    const beslist = actief.filter((c) => !c.uitbesteed && (statusVan(c) === "gehonoreerd" || statusVan(c) === "afgewezen"));
+    const honorering = beslist.length ? Math.round((beslist.filter((c) => statusVan(c) === "gehonoreerd").length / beslist.length) * 100) : null;
+    return { honorering, volgende, langst, terugMaand: som(terugM), terugMaandN: terugM.length, vorige, jaar, terug, doorloop, open, ingediend, laat, eigenSom, uitSom, uitN: uitL.length, uitOpen, partners, n: actief.length, laatste, laatsteOp: laatste ? gemaakt(laatste) : "" };
   }, [actief, inst.dagen]);
   const gm = geclaimdDezeMaand(actief);
   const uur = new Date().getHours(), groet = uur < 6 ? "Goedenacht" : uur < 12 ? "Goedemorgen" : uur < 18 ? "Goedemiddag" : "Goedenavond";
@@ -228,7 +238,7 @@ export function HuisDash() {
         <div className="sh-tekst">
           <span className="sh-chip"><i />{DAGEN[vandaag.getDay()]} {vandaag.toLocaleDateString("nl-NL", { day: "numeric", month: "long" })} · {inst.vestiging || "Vestiging Meppel"}</span>
           <h1>{groet}{voornaam ? `, ${voornaam}.` : "."}<br /><span className="sh-irid">Flow regelt de rest.</span></h1>
-          <p className="sh-lead">Deze maand al <b>{euroKort(gm.bedrag)}</b> geclaimd. {d.open.length} {d.open.length === 1 ? "claim staat" : "claims staan"} open{d.laat.length ? `, ${d.laat.length} over de termijn van ${inst.dagen} dagen` : ` en alles zit binnen de termijn van ${inst.dagen} dagen`}.</p>
+          <p className="sh-lead">Deze maand al <b>{euroKort(gm.bedrag)}</b> geclaimd{d.vorige ? <> (vorige maand {euroKort(d.vorige)})</> : null}. {d.open.length} {d.open.length === 1 ? "claim staat" : "claims staan"} open{d.laat.length ? `, ${d.laat.length} over de termijn van ${inst.dagen} dagen` : ` en alles zit binnen de termijn van ${inst.dagen} dagen`}.</p>
           <div className="sh-knoppen">
             {magBewerken ? <Link to="/nieuw?bron=camera" className="sh-btn">LGAR scannen</Link> : <button type="button" className="sh-btn" onClick={openPalet}>Zoeken</button>}
             <Link to="/claims" className="sh-btn sh-lt">Alle {d.n} claims</Link>
@@ -236,7 +246,7 @@ export function HuisDash() {
           <div className="sh-feiten">
             <div><b data-tel={d.terug}>€ {heel(d.terug)}</b><small>teruggehaald {d.jaar}</small></div>
             <div><b>{d.doorloop != null ? `${d.doorloop} dagen` : "—"}</b><small>gemiddelde doorloop</small></div>
-            <div><b>{d.laat.length}</b><small>over termijn</small></div>
+            {d.laat.length || d.honorering == null ? <div><b>{d.laat.length}</b><small>over termijn</small></div> : <div><b>{d.honorering}%</b><small>gehonoreerd</small></div>}
           </div>
         </div>
         <div className="sh-beeld" aria-hidden="true">
@@ -245,9 +255,9 @@ export function HuisDash() {
           <div className="sh-d3 sh-kub-pl" data-d="2"><div className="sh-kubus"><i /><i /><i /><i /><i /><i /></div></div>
           <div className="sh-d3 sh-bolt-pl" data-d="1.4"><span className="sh-bol t" /></div>
           <svg className="sh-stoel" data-d="1" viewBox="0 0 340 300" dangerouslySetInnerHTML={{ __html: STOEL }} />
-          <div className="sh-call sh-c1" data-d="2.4">{eerst ? <><b className="sh-rd">● {titelVan(eerst)}</b>{dg - inst.dagen} {dg - inst.dagen === 1 ? "dag" : "dagen"} over termijn</> : <><b className="sh-gr">● Alles op tijd</b>geen claim over termijn</>}</div>
-          <div className="sh-call sh-c2" data-d="2.8"><b className="sh-gd">● {d.ingediend.length} bij leverancier</b>€ {heel(som(d.ingediend))} onderweg</div>
-          <div className="sh-call sh-c3" data-d="2.2"><Orb /><span><b>Flow: {klaar ? `${klaar} klaar om in te dienen` : "niets te indienen"}</b>termijn {inst.dagen} dagen bewaakt</span></div>
+          <div className="sh-call sh-c1" data-d="2.4">{eerst ? <><b className="sh-rd">● {titelVan(eerst)}</b>{dg - inst.dagen} {dg - inst.dagen === 1 ? "dag" : "dagen"} over termijn</> : d.volgende ? <><b className="sh-gr">● Eerstvolgende termijn</b>{titelVan(d.volgende.c)} · nog {d.volgende.rest} {d.volgende.rest === 1 ? "dag" : "dagen"}</> : <><b className="sh-gr">● Alles op tijd</b>geen claim over termijn</>}</div>
+          <div className="sh-call sh-c2" data-d="2.8"><b className="sh-gd">● {d.ingediend.length} bij leverancier</b>€ {heel(som(d.ingediend))} onderweg{d.langst ? ` · langst ${d.langst.dagen} dagen` : ""}</div>
+          <div className="sh-call sh-c3" data-d="2.2"><Orb /><span>{klaar ? <><b>Flow: {klaar} klaar om in te dienen</b>dien ze vandaag in, termijn {inst.dagen} dagen</> : d.terugMaand ? <><b>Deze maand € {heel(d.terugMaand)} terug</b>{d.terugMaandN} gehonoreerd · termijn {inst.dagen} dagen bewaakt</> : <><b>Flow: niets in te dienen</b>termijn {inst.dagen} dagen bewaakt</>}</span></div>
           <div className="sh-d3 sh-bol-pl" data-d="3"><span className="sh-bol" /></div>
         </div>
       </div>
