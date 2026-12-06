@@ -26,9 +26,9 @@ document.documentElement.dataset.premium = "1";
 // opstartscherm: lichtrood zoals Home (standaard) of donker
 try { document.documentElement.dataset.splashStijl = localStorage.getItem("claimflow-splash") === "donker" ? "donker" : "rood"; } catch { document.documentElement.dataset.splashStijl = "rood"; }
 try { document.documentElement.dataset.stijl = localStorage.getItem("claimflow-stijl") === "pastel" ? "pastel" : "rood"; } catch { document.documentElement.dataset.stijl = "rood"; }
-// G · Medipoint-websitestijl (voorbeeld: alleen aan met localStorage claimflow-g = "aan")
+// G · Medipoint-websitestijl: standaard aan (uit te zetten met localStorage claimflow-g = "uit")
 try {
-  if (localStorage.getItem("claimflow-g") === "aan") {
+  if (localStorage.getItem("claimflow-g") !== "uit") {
     document.documentElement.dataset.gstijl = "1";
     const l = document.createElement("link"); l.rel = "stylesheet";
     l.href = "https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap";
