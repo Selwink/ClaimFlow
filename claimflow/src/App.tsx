@@ -1,5 +1,5 @@
+import { lazy, Suspense } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
-import { Bord } from "./pages/Bord";
 import { BASIS } from "./lib/config";
 import { ToastProvider } from "./state/Toast";
 import { StoreProvider, useStore } from "./state/Store";
@@ -8,21 +8,46 @@ import { Splash } from "./components/Splash";
 import { Login } from "./pages/Login";
 import { Werkbak } from "./pages/Werkbak";
 import { Claims } from "./pages/Claims";
-import { ClaimDetail } from "./pages/ClaimDetail";
-import { Bewerken } from "./pages/Bewerken";
-import { NieuweClaim } from "./pages/NieuweClaim";
-import { LeverancierDetail, Leveranciers } from "./pages/Leveranciers";
-import { Rapportage } from "./pages/Rapportage";
-import { Maandrapport } from "./pages/Maandrapport";
-import { Uitbesteed } from "./pages/Uitbesteed";
-import { Beheer } from "./pages/Beheer";
-import { Prullenbak } from "./pages/Prullenbak";
-import { Datums } from "./pages/Datums";
-import { Frame } from "./pages/Frame";
-import { Werkplaats } from "./pages/Werkplaats";
 import { NietGevonden } from "./pages/NietGevonden";
-import { Notities } from "./pages/Notities";
-import { Assistent } from "./pages/Assistent";
+
+const laad = {
+  Bord: () => import("./pages/Bord"),
+  ClaimDetail: () => import("./pages/ClaimDetail"),
+  Bewerken: () => import("./pages/Bewerken"),
+  NieuweClaim: () => import("./pages/NieuweClaim"),
+  Rapportage: () => import("./pages/Rapportage"),
+  Maandrapport: () => import("./pages/Maandrapport"),
+  Uitbesteed: () => import("./pages/Uitbesteed"),
+  Beheer: () => import("./pages/Beheer"),
+  Prullenbak: () => import("./pages/Prullenbak"),
+  Datums: () => import("./pages/Datums"),
+  Frame: () => import("./pages/Frame"),
+  Werkplaats: () => import("./pages/Werkplaats"),
+  Notities: () => import("./pages/Notities"),
+  Assistent: () => import("./pages/Assistent"),
+  Leveranciers: () => import("./pages/Leveranciers"),
+};
+const Bord = lazy(() => laad.Bord().then((m) => ({ default: m.Bord })));
+const ClaimDetail = lazy(() => laad.ClaimDetail().then((m) => ({ default: m.ClaimDetail })));
+const Bewerken = lazy(() => laad.Bewerken().then((m) => ({ default: m.Bewerken })));
+const NieuweClaim = lazy(() => laad.NieuweClaim().then((m) => ({ default: m.NieuweClaim })));
+const Rapportage = lazy(() => laad.Rapportage().then((m) => ({ default: m.Rapportage })));
+const Maandrapport = lazy(() => laad.Maandrapport().then((m) => ({ default: m.Maandrapport })));
+const Uitbesteed = lazy(() => laad.Uitbesteed().then((m) => ({ default: m.Uitbesteed })));
+const Beheer = lazy(() => laad.Beheer().then((m) => ({ default: m.Beheer })));
+const Prullenbak = lazy(() => laad.Prullenbak().then((m) => ({ default: m.Prullenbak })));
+const Datums = lazy(() => laad.Datums().then((m) => ({ default: m.Datums })));
+const Frame = lazy(() => laad.Frame().then((m) => ({ default: m.Frame })));
+const Werkplaats = lazy(() => laad.Werkplaats().then((m) => ({ default: m.Werkplaats })));
+const Notities = lazy(() => laad.Notities().then((m) => ({ default: m.Notities })));
+const Assistent = lazy(() => laad.Assistent().then((m) => ({ default: m.Assistent })));
+const Leveranciers = lazy(() => laad.Leveranciers().then((m) => ({ default: m.Leveranciers })));
+const LeverancierDetail = lazy(() => laad.Leveranciers().then((m) => ({ default: m.LeverancierDetail })));
+/** after the first screen is shown, fetch the other pages quietly so opening them is instant */
+if (typeof window !== "undefined") {
+  const vooruit = () => Object.values(laad).forEach((f) => void f().catch(() => undefined));
+  window.addEventListener("load", () => ("requestIdleCallback" in window ? (window as Window & { requestIdleCallback: (f: () => void) => void }).requestIdleCallback(vooruit) : setTimeout(vooruit, 1500)), { once: true });
+}
 
 function AppRoutes() {
   const { rol, geladen } = useStore();
@@ -30,6 +55,7 @@ function AppRoutes() {
     <>
       <Splash klaar={!rol || geladen} kort={!!rol} />
       {!rol ? <Login /> : (
+        <Suspense fallback={null}>
         <Routes>
           <Route path="vandaag" element={<Navigate to="/" replace />} />
           <Route path="logistiek" element={<Navigate to="/" replace />} />
@@ -61,6 +87,7 @@ function AppRoutes() {
             <Route path="*" element={<NietGevonden />} />
           </Route>
         </Routes>
+        </Suspense>
       )}
     </>
   );
