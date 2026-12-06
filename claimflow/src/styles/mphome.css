@@ -191,7 +191,7 @@ html body .mh.mh.mh .kd-lab{display:flex;align-items:center;gap:10px;font-size:1
 html body .mh.mh.mh .kd-lab::before{content:"";width:14px;height:2px;background:#E8A91C;border-radius:2px}
 html body .mh.mh.mh .kd-aan{font-size:12px;font-weight:700;color:#7A4FD0;background:#fff;border-radius:99px;padding:6px 12px;text-decoration:none}
 html body .mh.mh.mh .kd-groot{display:block;margin-top:10px;font-size:42px;font-weight:800;letter-spacing:-.04em;line-height:1;color:#1B1320;-webkit-text-fill-color:#1B1320}
-html body .mh.mh.mh .kd-groot small{font-size:17px;color:#7A6C70;-webkit-text-fill-color:#7A6C70;font-weight:700;letter-spacing:0}
+html body .mh.mh.mh .kd-groot small{white-space:nowrap;font-size:17px;color:#7A6C70;-webkit-text-fill-color:#7A6C70;font-weight:700;letter-spacing:0}
 html body .mh.mh.mh .kd-weg{position:relative;height:16px;background:rgba(0,0,0,.07);border-radius:16px;margin:50px 24px 38px 8px}
 html body .mh.mh.mh .kd-vul{position:absolute;inset:0 auto 0 0;border-radius:16px;background:linear-gradient(90deg,#3FB2C6,#7C5AD6 55%,#D3261D);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
 html body .mh.mh.mh .kd-mp{position:absolute;top:50%;width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:14px;color:#5A4A50;box-shadow:0 2px 8px rgba(0,0,0,.15)}
@@ -208,3 +208,4 @@ html body .mh.mh.mh .kd-mnd .later{opacity:.6}
 html body .mh.mh.mh .kd-hint{margin-top:14px;background:linear-gradient(100deg,rgba(124,90,214,.14),rgba(63,178,198,.14));border-radius:14px;padding:12px 14px;font-size:14px;font-weight:600;color:#1B1320}
 html body .mh.mh.mh .kd-gehaald .kd-hint{background:linear-gradient(100deg,rgba(46,204,104,.2),rgba(30,180,90,.26));color:#0E4A2A}
 @media (max-width:700px){html body .mh.mh.mh .kd{padding:20px 18px}html body .mh.mh.mh .kd-groot{font-size:34px}html body .mh.mh.mh .kd-mnd b{font-size:16px}html body .mh.mh.mh .kd-aan{display:none}}
+html body .mh.mh.mh .kd-pct{display:inline-block;vertical-align:middle;margin-left:10px;font-size:14px;font-weight:800;letter-spacing:0;color:#fff;-webkit-text-fill-color:#fff;background:linear-gradient(135deg,#22B35E,#17803F);border-radius:99px;padding:5px 11px;box-shadow:0 3px 0 rgba(19,105,58,.3)}

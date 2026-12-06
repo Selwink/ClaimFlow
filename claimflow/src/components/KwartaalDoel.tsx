@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import { useStore } from "../state/Store";
-import { claimMaand } from "../lib/team";
+import { claimMaand, kwartaalDoelAuto, kwartaalMaanden } from "../lib/team";
 import { dezeMaand, euroKort } from "../lib/format";
 
 const MIJLPALEN = [
@@ -10,6 +10,7 @@ const MIJLPALEN = [
   { naam: "Goud", deel: 0.75, ic: "★" },
   { naam: "Doel", deel: 1, ic: "🏆" },
 ];
+const totaal0 = (m: Map<string, number>) => [...m.values()].reduce((a, b) => a + b, 0);
 const MAAND = ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "oktober", "november", "december"];
 
 /** Quarter goal: what the team claimed in the three months of this quarter, with bronze/silver/gold milestones on the way. */
@@ -17,7 +18,7 @@ export function KwartaalDoel() {
   const { actief, inst, magBewerken } = useStore();
   const nu = dezeMaand();
   const jaar = Number(nu.slice(0, 4)), m = Number(nu.slice(5, 7)), q = Math.floor((m - 1) / 3);
-  const maanden = [0, 1, 2].map((i) => `${jaar}-${String(q * 3 + i + 1).padStart(2, "0")}`);
+  const maanden = kwartaalMaanden(jaar, q);
   const perMaand = useMemo(() => {
     const uit = new Map(maanden.map((k) => [k, 0]));
     for (const c of actief) {
@@ -28,8 +29,10 @@ export function KwartaalDoel() {
     return uit;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [actief, nu]);
-  const doel = inst.kwartaaldoel || 9000;
-  const totaal = [...perMaand.values()].reduce((a, b) => a + b, 0);
+  const auto = useMemo(() => kwartaalDoelAuto(actief), [actief]);
+  const doel = inst.kwartaaldoel || auto;
+  const pct = Math.round((totaal0(perMaand) / doel) * 100);
+  const totaal = totaal0(perMaand);
   const deel = Math.min(1, totaal / doel);
   const volgende = MIJLPALEN.find((p) => totaal < p.deel * doel);
   const eind = new Date(jaar, q * 3 + 3, 0);
@@ -38,10 +41,10 @@ export function KwartaalDoel() {
   return (
     <section className={`kd sh-rv${volgende ? "" : " kd-gehaald"}`} aria-labelledby="kd-kop">
       <div className="kd-kop">
-        <span className="kd-lab" id="kd-kop">Kwartaaldoel · Q{q + 1} · {MAAND[q * 3].slice(0, 3)} – {MAAND[q * 3 + 2].slice(0, 3)}</span>
+        <span className="kd-lab" id="kd-kop">Kwartaaldoel · Q{q + 1}{inst.kwartaaldoel ? "" : " · automatisch"}</span>
         {magBewerken && <Link to="/beheer" className="kd-aan">Doel aanpassen</Link>}
       </div>
-      <b className="kd-groot">{euroKort(totaal)} <small>van {euroKort(doel)}</small></b>
+      <b className="kd-groot">{euroKort(totaal)} <small>van {euroKort(doel)}</small>{pct >= 100 && <span className="kd-pct">{pct}%</span>}</b>
       <div className="kd-weg" role="progressbar" aria-label="Kwartaaldoel" aria-valuenow={Math.round(deel * 100)} aria-valuemin={0} aria-valuemax={100}>
         <i className="kd-vul" style={{ width: `${deel * 100}%` }} />
         {MIJLPALEN.map((p) => (
@@ -58,7 +61,7 @@ export function KwartaalDoel() {
       <p className="kd-hint">
         {volgende
           ? <>Nog <b>{euroKort(volgende.deel * doel - totaal)}</b> tot {volgende.naam === "Doel" ? "het kwartaaldoel" : volgende.naam}. Nog {dagenOver} {dagenOver === 1 ? "dag" : "dagen"} in dit kwartaal.</>
-          : <><b>Kwartaaldoel gehaald!</b> Mooi werk, team.</>}
+          : <><b>Kwartaaldoel gehaald!</b> {totaal > doel ? <>{euroKort(totaal - doel)} boven het doel. </> : null}Mooi werk, team.</>}
       </p>
     </section>
   );

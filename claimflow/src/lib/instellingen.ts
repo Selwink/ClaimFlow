@@ -16,7 +16,7 @@ export const INST_STANDAARD: Instellingen = {
   herinnermail: true,
   mail: false,
   maanddoel: 3000,
-  kwartaaldoel: 9000,
+  kwartaaldoel: 0,
   prijzen: [
     { woord: "speling", bedrag: 780 }, { woord: "beremd wiel", bedrag: 114 },
     { woord: "seatsupport", bedrag: 507 }, { woord: "seat support", bedrag: 507 }, { woord: "jukmotor", bedrag: 351 },
@@ -37,7 +37,7 @@ export function leesInstellingen(o: unknown): Instellingen {
     herinnermail: x.herinnermail !== false,
     mail: x.mail === true,
     maanddoel: Number(x.maanddoel) > 0 ? Math.round(Number(x.maanddoel)) : INST_STANDAARD.maanddoel,
-    kwartaaldoel: Number(x.kwartaaldoel) > 0 ? Math.round(Number(x.kwartaaldoel)) : INST_STANDAARD.kwartaaldoel,
+    kwartaaldoel: Number(x.kwartaaldoel) > 0 ? Math.round(Number(x.kwartaaldoel)) : 0,
     prijzen: Array.isArray(x.prijzen) ? x.prijzen.filter((r) => r?.woord && Number(r.bedrag) > 0) : INST_STANDAARD.prijzen,
   };
 }

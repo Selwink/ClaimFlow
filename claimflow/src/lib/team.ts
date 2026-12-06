@@ -114,3 +114,30 @@ export function reeks(claims: Claim[], naam: string): number {
   while (dagen.has(d.toISOString().slice(0, 10))) { n++; d.setDate(d.getDate() - 1); }
   return n;
 }
+
+/** Months (YYYY-MM) of quarter q (0-3) of a year. */
+export const kwartaalMaanden = (jaar: number, q: number) => [0, 1, 2].map((i) => `${jaar}-${String(q * 3 + i + 1).padStart(2, "0")}`);
+
+/**
+ * Automatic quarter goal: the average of the last two quarters that had claims, plus 10%, rounded up to €500.
+ * So the goal grows with the team instead of being reached in the first weeks. No history: €9.000.
+ */
+export function kwartaalDoelAuto(claims: Claim[]): number {
+  const perMaand = new Map<string, number>();
+  for (const c of claims) {
+    if (c.verwijderd) continue;
+    const k = claimMaand(c);
+    if (k) perMaand.set(k, (perMaand.get(k) || 0) + (Number(c.bedrag) || 0));
+  }
+  const nu = dezeMaand();
+  let jaar = Number(nu.slice(0, 4)), q = Math.floor((Number(nu.slice(5, 7)) - 1) / 3);
+  const sommen: number[] = [];
+  for (let n = 0; n < 8 && sommen.length < 2; n++) {
+    q--; if (q < 0) { q = 3; jaar--; }
+    const t = kwartaalMaanden(jaar, q).reduce((a, k) => a + (perMaand.get(k) || 0), 0);
+    if (t > 0) sommen.push(t);
+  }
+  if (!sommen.length) return 9000;
+  const gem = sommen.reduce((a, b) => a + b, 0) / sommen.length;
+  return Math.max(500, Math.ceil((gem * 1.1) / 500) * 500);
+}
