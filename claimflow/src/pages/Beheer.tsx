@@ -9,7 +9,7 @@ import { AgendaKoppelen } from "../components/AgendaKoppelen";
 import { maildienst, stuur, verstuurWachtrij, wachtrijLengte, type Dienst } from "../lib/mail";
 import { weekOverzicht } from "../lib/overzicht";
 import { dezeMaand, euro, euroKort, geleden, meervoud, parseBedrag, vandaag } from "../lib/format";
-import { kwartaalDoelAuto } from "../lib/team";
+import { maandDoelAuto } from "../lib/team";
 import { Icon, type IconNaam } from "../components/Icon";
 import { PaginaKop } from "../components/ui";
 import { Backups } from "../components/Backups";
@@ -58,7 +58,7 @@ export function Beheer() {
   const bewaarInst = (e: FormEvent) => {
     e.preventDefault();
     const vast: VastBedrag[] = prijzen.map((p) => ({ woord: p.woord.trim(), bedrag: parseBedrag(p.bedrag) || 0 })).filter((p) => p.woord && p.bedrag > 0);
-    void s.bewaarInst({ ...i, dagen: Math.max(1, Math.round(i.dagen) || 42), maanddoel: Math.max(100, Math.round(i.maanddoel) || 3000), kwartaaldoel: Math.round(i.kwartaaldoel) > 0 ? Math.max(100, Math.round(i.kwartaaldoel)) : 0, leveranciers: levs, uitbesteedLev: tekstNaarLijst(uitTekst), prijzen: vast });
+    void s.bewaarInst({ ...i, dagen: Math.max(1, Math.round(i.dagen) || 42), maanddoel: Math.max(100, Math.round(i.maanddoel) || 3000), doelMaand: Math.round(i.doelMaand) > 0 ? Math.max(100, Math.round(i.doelMaand)) : 0, leveranciers: levs, uitbesteedLev: tekstNaarLijst(uitTekst), prijzen: vast });
   };
   const testMail = async () => {
     setMailStatus("Versturen…");
@@ -168,7 +168,7 @@ export function Beheer() {
           <fieldset disabled={uit} className="velden">
             <label className="veld"><span className="veld-label">Vestiging</span><input value={i.vestiging} onChange={(e) => setI({ ...i, vestiging: e.target.value })} /></label>
             <label className="veld"><span className="veld-label">Termijn (dagen)</span><input type="number" min={1} value={i.dagen} onChange={(e) => setI({ ...i, dagen: Number(e.target.value) })} /></label>
-            <label className="veld"><span className="veld-label">Kwartaaldoel (€ geclaimd in 3 maanden) — leeg = automatisch {euroKort(kwartaalDoelAuto(s.actief))}</span><input type="number" min={0} step={500} placeholder={`Automatisch: ${euroKort(kwartaalDoelAuto(s.actief))}`} value={i.kwartaaldoel || ""} onChange={(e) => setI({ ...i, kwartaaldoel: Number(e.target.value) || 0 })} /></label>
+            <label className="veld"><span className="veld-label">Maanddoel (€ geclaimd per maand) — leeg = automatisch {euroKort(maandDoelAuto(s.actief))}</span><input type="number" min={0} step={250} placeholder={`Automatisch: ${euroKort(maandDoelAuto(s.actief))}`} value={i.doelMaand || ""} onChange={(e) => setI({ ...i, doelMaand: Number(e.target.value) || 0 })} /></label>
             <label className="veld"><span className="veld-label">Leveranciers (één per regel)</span><textarea rows={6} value={levTekst} onChange={(e) => setLevTekst(e.target.value)} /></label>
             <label className="veld"><span className="veld-label">Altijd uitbesteed</span><textarea rows={6} value={uitTekst} onChange={(e) => setUitTekst(e.target.value)} /></label>
             <div className="veld veld-breed"><span className="veld-label">Vaste bedragen — worden ingevuld als het woord in de storing staat</span>

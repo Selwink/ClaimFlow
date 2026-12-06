@@ -73,8 +73,8 @@ export interface Instellingen {
   mail: boolean;
   /** Monthly team goal: euros to get back. */
   maanddoel: number;
-  /** Quarter goal: euros claimed in three months, with bronze/silver/gold milestones at 25/50/75%. 0 = worked out from the last quarters. */
-  kwartaaldoel: number;
+  /** Month goal on Home: euros claimed this month, with bronze/silver/gold milestones at 25/50/75%. 0 = worked out from the last months. */
+  doelMaand: number;
   prijzen: VastBedrag[];
 }
 

@@ -8,7 +8,7 @@ import "../styles/mphome.css";
 import "../styles/sitehome.css";
 import { claimMaand, geclaimdDezeMaand } from "../lib/team";
 import { IllKlok } from "./HomeIll";
-import { KwartaalDoel } from "./KwartaalDoel";
+import { MaandDoel } from "./MaandDoel";
 import { openPalet } from "./Palet";
 import { metRegel } from "../lib/claims";
 import { laterDatum, laterTekst, VAM_GEVRAAGD, werkbak, type Taak } from "../lib/werkbak";
@@ -214,6 +214,7 @@ export function HuisDash() {
 
   return (
     <section className="hd mh sh" ref={wortel} aria-label="Overzicht">
+      <MaandDoel />
       {d.laatste && (
         <Link to={`/claims/${d.laatste.id}`} className="mh-laatst" aria-label={`Laatst geclaimd: ${titelVan(d.laatste)}`}>
           <small>Laatst geclaimd</small>
@@ -266,8 +267,6 @@ export function HuisDash() {
         </Link>
       </section>
 
-
-      <KwartaalDoel />
 
       <div className="mh-grootvak sh-rv">
         <article className="hd-kaart hd-in aan mh-groot">

@@ -115,29 +115,39 @@ export function reeks(claims: Claim[], naam: string): number {
   return n;
 }
 
-/** Months (YYYY-MM) of quarter q (0-3) of a year. */
-export const kwartaalMaanden = (jaar: number, q: number) => [0, 1, 2].map((i) => `${jaar}-${String(q * 3 + i + 1).padStart(2, "0")}`);
+/** The month before "YYYY-MM". */
+export function vorigeMaand(k: string): string {
+  const j = Number(k.slice(0, 4)), m = Number(k.slice(5, 7));
+  return m === 1 ? `${j - 1}-12` : `${j}-${String(m - 1).padStart(2, "0")}`;
+}
 
-/**
- * Automatic quarter goal: the average of the last two quarters that had claims, plus 10%, rounded up to €500.
- * So the goal grows with the team instead of being reached in the first weeks. No history: €9.000.
- */
-export function kwartaalDoelAuto(claims: Claim[]): number {
-  const perMaand = new Map<string, number>();
+/** Amount claimed per month (YYYY-MM), all claims whatever their status. */
+export function geclaimdPerMaand(claims: Claim[]): Map<string, { bedrag: number; aantal: number }> {
+  const uit = new Map<string, { bedrag: number; aantal: number }>();
   for (const c of claims) {
     if (c.verwijderd) continue;
-    const k = claimMaand(c);
-    if (k) perMaand.set(k, (perMaand.get(k) || 0) + (Number(c.bedrag) || 0));
+    const k = claimMaand(c); if (!k) continue;
+    const e = uit.get(k) || { bedrag: 0, aantal: 0 };
+    e.bedrag += Number(c.bedrag) || 0; e.aantal++;
+    uit.set(k, e);
   }
-  const nu = dezeMaand();
-  let jaar = Number(nu.slice(0, 4)), q = Math.floor((Number(nu.slice(5, 7)) - 1) / 3);
+  return uit;
+}
+
+/**
+ * Automatic month goal: the average of the last three months that had claims, plus 10%, rounded up to €250.
+ * So the goal grows with the team instead of being reached in the first week. No history: €3.000.
+ */
+export function maandDoelAuto(claims: Claim[]): number {
+  const per = geclaimdPerMaand(claims);
+  let k = dezeMaand();
   const sommen: number[] = [];
-  for (let n = 0; n < 8 && sommen.length < 2; n++) {
-    q--; if (q < 0) { q = 3; jaar--; }
-    const t = kwartaalMaanden(jaar, q).reduce((a, k) => a + (perMaand.get(k) || 0), 0);
+  for (let n = 0; n < 12 && sommen.length < 3; n++) {
+    k = vorigeMaand(k);
+    const t = per.get(k)?.bedrag || 0;
     if (t > 0) sommen.push(t);
   }
-  if (!sommen.length) return 9000;
+  if (!sommen.length) return 3000;
   const gem = sommen.reduce((a, b) => a + b, 0) / sommen.length;
-  return Math.max(500, Math.ceil((gem * 1.1) / 500) * 500);
+  return Math.max(250, Math.ceil((gem * 1.1) / 250) * 250);
 }
