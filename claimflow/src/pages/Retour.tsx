@@ -15,25 +15,28 @@ const wanneer = (r: RetourItem) => r.verstuurd || r.klaar;
 const MAANDEN = ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "oktober", "november", "december"];
 const maandNaam = (d: string) => (d ? `${MAANDEN[Number(d.slice(5, 7)) - 1] || ""} ${d.slice(0, 4)}` : "Zonder datum");
 
-/** Thumbnail of the first photo of a chair; only loads once it scrolls into view. */
+/** Photo of a chair in the list: large when there is one, a small camera button when there is none. Loads once it scrolls into view. */
 function Duim({ r, open }: { r: RetourItem; open: (r: RetourItem) => void }) {
   const [src, setSrc] = useState<string | null>(null);
+  const [mis, setMis] = useState(false);
   const el = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     if (!r.fotos || !REMOTE || !el.current) return;
     let af = false;
-    const io = new IntersectionObserver((e) => {
-      if (!e[0]?.isIntersecting) return;
-      io.disconnect();
-      haalFotos(fotoSleutel(r.id)).then((f) => { if (!af) setSrc(f[0]?.data || null); }).catch(() => undefined);
-    }, { rootMargin: "200px" });
+    const laad = (poging: number) => haalFotos(fotoSleutel(r.id))
+      .then((f) => { if (af) return; if (f[0]?.data) { setSrc(f[0].data); setMis(false); } else if (poging < 2) setTimeout(() => laad(poging + 1), 1500); else setMis(true); })
+      .catch(() => { if (!af) { if (poging < 2) setTimeout(() => laad(poging + 1), 1500); else setMis(true); } });
+    const io = new IntersectionObserver((e) => { if (!e[0]?.isIntersecting) return; io.disconnect(); laad(0); }, { rootMargin: "300px" });
     io.observe(el.current);
     return () => { af = true; io.disconnect(); };
   }, [r.id, r.fotos]);
+  if (!r.fotos) return (
+    <button ref={el} type="button" className="rt-duim" onClick={() => open(r)} aria-label={`Foto toevoegen bij frame ${r.frame}`}><Icon naam="camera" maat={20} /></button>
+  );
   return (
-    <button ref={el} type="button" className={`rt-duim${r.fotos ? " heeft" : ""}`} onClick={() => open(r)} aria-label={r.fotos ? `Foto’s van frame ${r.frame}` : `Foto toevoegen bij frame ${r.frame}`}>
-      {src ? <img src={src} alt="" /> : <Icon naam="camera" maat={20} />}
-      {(r.fotos || 0) > 1 && <span className="rt-duim-n">{r.fotos}</span>}
+    <button ref={el} type="button" className="rt-beeld" onClick={() => open(r)} aria-label={`Foto’s van frame ${r.frame}`}>
+      {src ? <img src={src} alt={`Frame ${r.frame}`} /> : <span className="rt-beeld-laad"><Icon naam="camera" maat={26} />{mis ? "Tik om de foto te openen" : "Foto laden…"}</span>}
+      {(r.fotos || 0) > 1 && <span className="rt-duim-n"><Icon naam="camera" maat={13} /> {r.fotos}</span>}
     </button>
   );
 }
@@ -130,10 +133,9 @@ export function Retour() {
       <PaginaKop boven="Wellco" titel="Retour Wellco" />
       <p className="rt-uitleg">Stoelen die we niet meer gebruiken gaan direct retour naar Wellco. Vul het framenummer in, zet er eventueel een foto bij en hij staat meteen op verstuurd.</p>
 
-      <div className="rt-tellers">
+      <div className="rt-tellers rt-tellers-2">
         <div className="rt-teller"><b>{lijst ? alle.length + RETOUR_EERDER : "—"}</b><span>Totaal verstuurd</span></div>
         <div className="rt-teller"><b>{dezeMaand}</b><span>Deze maand</span></div>
-        <div className="rt-teller"><b>{RETOUR_EERDER}</b><span>Eerder, zonder framenummer</span></div>
       </div>
 
       {magBewerken && (
@@ -169,7 +171,7 @@ export function Retour() {
             <h3 className="rt-maand">{maandNaam(k)}<span>{rijen.length}</span></h3>
             <ul className="rt-lijst">
               {rijen.map((r) => (
-                <li key={r.id} className="kaart rt-item">
+                <li key={r.id} className={`kaart rt-item${r.fotos ? " rt-met-foto" : ""}`}>
                   <Duim r={r} open={openFotos} />
                   <div className="rt-tekst">
                     <span className="rt-frame mono">{r.frame}</span>
@@ -182,9 +184,6 @@ export function Retour() {
           </section>
         ))}
 
-      {!zoek && lijst && !fout && (
-        <div className="rt-eerder"><Icon naam="vink" maat={18} /><span><b>{RETOUR_EERDER} stoelen</b> zijn eerder al naar Wellco gegaan, zonder framenummer.</span></div>
-      )}
 
       <Sheet titel={bekijk ? `Frame ${bekijk.frame}` : ""} open={!!bekijk} sluit={() => { setBekijk(null); setGroot(null); }}
         voet={magBewerken ? <button type="button" className="knop knop-zacht" disabled={bezig} onClick={() => kiesErbij.current?.click()}><Icon naam="camera" maat={18} /> {bezig ? "Opslaan…" : "Foto toevoegen"}</button> : undefined}>

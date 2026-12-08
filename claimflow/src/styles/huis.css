@@ -2058,3 +2058,11 @@ img.wp-beeld.wp-liggend{max-width:1123px;aspect-ratio:auto}
 .rt-groot img{width:100%;max-height:62vh;object-fit:contain;border-radius:14px;background:#111;display:block}
 .rt-groot-k{display:flex;gap:8px;margin-top:10px}
 .rt-sheet-sub{color:#666;font-size:.85rem;margin:12px 0 0}
+.rt-item.rt-item.rt-met-foto{grid-template-columns:1fr auto;padding:10px 10px 12px 12px !important}
+.rt-met-foto .rt-beeld{grid-column:1 / -1}
+.rt-beeld{position:relative;display:block;width:100%;aspect-ratio:4 / 3;max-height:360px;border:0;padding:0;border-radius:14px;overflow:hidden;background:#ECEBE7;cursor:pointer}
+.rt-beeld img{width:100%;height:100%;object-fit:cover;display:block}
+.rt-beeld-laad{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:6px;color:#77767C;font-size:.85rem;font-weight:600}
+.rt-beeld .rt-duim-n{right:10px;bottom:10px;display:flex;align-items:center;gap:4px;padding:4px 9px;font-size:.78rem}
+.rt-met-foto .rt-tekst{padding-left:4px}
+.rt-tellers.rt-tellers-2{grid-template-columns:repeat(2,minmax(0,1fr))}
