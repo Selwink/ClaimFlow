@@ -35,10 +35,11 @@ try {
 } catch { /* geen opslag */ }
 // M · moderne stijl (voorbeeld: alleen aan met localStorage claimflow-modern = "aan")
 try {
-  if (localStorage.getItem("claimflow-modern") === "aan") {
-    document.documentElement.dataset.mstijl = "1";
+  const m = localStorage.getItem("claimflow-modern");
+  if (m === "aan" || m === "donker" || m === "zacht" || m === "strak") {
+    document.documentElement.dataset.mstijl = m === "aan" ? "1" : m;
     const l = document.createElement("link"); l.rel = "stylesheet";
-    l.href = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap";
+    l.href = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap";
     document.head.appendChild(l);
   }
 } catch { /* geen opslag */ }
