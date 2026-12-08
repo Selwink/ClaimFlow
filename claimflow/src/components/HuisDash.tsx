@@ -284,7 +284,7 @@ export function HuisDash() {
           <span className="mh-art mh-terug" aria-hidden="true"><i className="mh-baan" /><i className="mh-munt mh-vlieg"><em>€</em></i><svg className="mh-kluis" viewBox="0 0 70 60"><rect x="4" y="14" width="62" height="42" rx="9" fill="#2F95A9" /><rect x="4" y="14" width="62" height="12" rx="6" fill="#5FC2D4" /><rect x="24" y="8" width="22" height="10" rx="3" fill="#1D6E7E" /><circle cx="35" cy="40" r="8" fill="#fff" /><path d="M31 40l3 3 5-6" stroke="#2F95A9" strokeWidth="2.6" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
         </Link>
         <Link to="/retour" className="mh-cijfer mh-rt">
-          <span className="mh-ct"><small>Stoelen retour naar Wellco</small><b>{retouren ? rtWeg + RETOUR_EERDER : RETOUR_EERDER}</b><span>{rtMaand ? `${rtMaand} deze maand · ` : ""}{RETOUR_EERDER} eerder zonder framenummer</span></span>
+          <span className="mh-ct"><small>Stoelen retour naar Wellco</small><b>{retouren ? rtWeg + RETOUR_EERDER : RETOUR_EERDER}</b><span>{rtMaand ? `${rtMaand} deze maand · Wellco` : "Retour Wellco"}</span></span>
           <span className="mh-art mh-retour" aria-hidden="true"><svg viewBox="0 0 120 90">
             <path className="mh-rt-pijl" d="M96 30a34 34 0 1 0 4 34" fill="none" stroke="#5FC6CC" strokeWidth="6" strokeLinecap="round" strokeDasharray="6 9" />
             <path className="mh-rt-pijl" d="M104 18l-6 16-15-7z" fill="#5FC6CC" />
