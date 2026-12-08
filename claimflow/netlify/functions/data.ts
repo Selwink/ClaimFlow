@@ -217,6 +217,26 @@ export const handler = async (e: Verzoek) => {
         const lees = (t?: string) => { try { return t ? JSON.parse(t) : null; } catch { return null; } };
         return json(200, { inst: lees(r.inst), mut: lees(r.mut) });
       }
+      case "retouren": return json(200, { retouren: await db.retourLijst() });
+      case "retour": case "retourweg": {
+        // one chair at a time, merged into the stored list, so two people saving at once do not overwrite each other
+        if (!beheer()) return alleenBeheer();
+        const lijst = (await db.retourLijst()) as Array<Record<string, unknown>>;
+        if (actie === "retourweg") {
+          const id = String((body as Record<string, unknown>).id || "");
+          await db.bewaarRetourLijst(lijst.filter((x) => x.id !== id));
+          return json(200, { ok: true });
+        }
+        const r = (body as { retour?: Record<string, unknown> }).retour;
+        const tekst = (v: unknown, max: number) => String(v ?? "").trim().slice(0, max);
+        if (!r || !/^[a-z0-9-]{4,40}$/i.test(String(r.id || "")) || !tekst(r.frame, 60)) return fout(400, "Ongeldige retour");
+        const schoon = { id: String(r.id), frame: tekst(r.frame, 60), type: tekst(r.type, 80), voorziening: tekst(r.voorziening, 40), reden: tekst(r.reden, 300),
+          status: r.status === "verstuurd" ? "verstuurd" : "klaar", klaar: tekst(r.klaar, 10), verstuurd: tekst(r.verstuurd, 10), wie: tekst(r.wie, 60) };
+        const i = lijst.findIndex((x) => x.id === schoon.id);
+        if (i >= 0) lijst[i] = schoon; else { if (lijst.length >= 3000) return fout(400, "Lijst is vol"); lijst.push(schoon); }
+        await db.bewaarRetourLijst(lijst);
+        return json(200, { ok: true });
+      }
       case "handleidingen": case "handleiding": case "handleidingopslaan": case "handleidingweg": {
         // only the owner (Selwin) can see or change the manuals
         if (ik.naam.trim().toLowerCase() !== "selwin") return fout(403, "Geen toegang");

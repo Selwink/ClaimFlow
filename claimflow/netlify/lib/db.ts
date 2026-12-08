@@ -42,6 +42,8 @@ export const PUSH = "_push:";
 export const BON = "_bon:";
 /** Stock data from Medux, shared with the team: "_voorraad:inst" (min/max settings) and "_voorraad:mut" (usage summary). */
 export const VOORRAAD = "_voorraad:";
+/** Chairs sent back to Wellco, shared with the team: one row "_retour:wellco" holding the list as JSON. */
+export const RETOUR = "_retour:wellco";
 /** Manuals (pdf), only for the owner of the app. */
 export const HANDLEIDING = "_handleiding:";
 const GEEN_BIJLAGEN = `id=not.like.${q(`${FOTO}*`)}&id=not.like.${q(`${BON}*`)}&id=not.like.${q(`${BACKUP}*`)}&id=not.like.${q(`${GEBRUIKER}*`)}&id=not.like.${q(`${PUSH}*`)}&id=not.like.${q(`${VOORRAAD}*`)}&id=not.like.${q(`${HANDLEIDING}*`)}`;
@@ -194,6 +196,14 @@ export async function voorraadRijen(): Promise<Record<string, string>> {
 }
 export async function bewaarVoorraadRij(soort: "inst" | "mut", inhoud: string, datum: string): Promise<void> {
   await bewaar([{ id: `${VOORRAAD}${soort}`, onderdeel: "voorraad", leverancier: "", status: "nieuw", locatie: "binnen", periode: "", bijgewerkt: datum, bijzonderheden: inhoud } as Claim]);
+}
+
+export async function retourLijst(): Promise<unknown[]> {
+  const rows = await haal(`select=bijzonderheden&id=eq.${q(RETOUR)}`);
+  try { const v = JSON.parse(String(rows[0]?.bijzonderheden || "[]")); return Array.isArray(v) ? v : []; } catch { return []; }
+}
+export async function bewaarRetourLijst(lijst: unknown[]): Promise<void> {
+  await bewaar([{ id: RETOUR, onderdeel: "retour", nummer: String(lijst.length), leverancier: "Wellco", status: "nieuw", locatie: "binnen", periode: "", bijgewerkt: new Date().toISOString(), bijzonderheden: JSON.stringify(lijst) } as Claim]);
 }
 
 export async function handleidingen(): Promise<Array<{ id: string; titel: string; datum: string; grootte: number }>> {
