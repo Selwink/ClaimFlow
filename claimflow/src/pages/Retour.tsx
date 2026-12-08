@@ -11,12 +11,19 @@ const vandaag = () => new Date().toISOString().slice(0, 10);
 const nieuwId = () => `r-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
 const norm = (s?: string) => (s || "").replace(/[\s.-]/g, "").toLowerCase();
 const fotoSleutel = (id: string) => `retour-${id}`;
+const MAAT = 1000, KWALITEIT = 0.7;
+/** Saves one photo, with one retry; throws with the server's own message so the user can tell us what went wrong. */
+async function slaFotoOp(id: string, data: string, wie: string): Promise<Foto> {
+  try { return await bewaarFoto(fotoSleutel(id), data, wie, vandaag()); }
+  catch { await new Promise((k) => setTimeout(k, 800)); return bewaarFoto(fotoSleutel(id), data, wie, vandaag()); }
+}
+const reden = (e: unknown) => (e instanceof Error && e.message ? e.message : "onbekende fout");
 const wanneer = (r: RetourItem) => r.verstuurd || r.klaar;
 const MAANDEN = ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "oktober", "november", "december"];
 const maandNaam = (d: string) => (d ? `${MAANDEN[Number(d.slice(5, 7)) - 1] || ""} ${d.slice(0, 4)}` : "Zonder datum");
 
 /** Photo of a chair in the list: large when there is one, a small camera button when there is none. Loads once it scrolls into view. */
-function Duim({ r, open }: { r: RetourItem; open: (r: RetourItem) => void }) {
+function Duim({ r, open, kies }: { r: RetourItem; open: (r: RetourItem) => void; kies?: (r: RetourItem) => void }) {
   const [src, setSrc] = useState<string | null>(null);
   const [mis, setMis] = useState(false);
   const el = useRef<HTMLButtonElement>(null);
@@ -31,7 +38,7 @@ function Duim({ r, open }: { r: RetourItem; open: (r: RetourItem) => void }) {
     return () => { af = true; io.disconnect(); };
   }, [r.id, r.fotos]);
   if (!r.fotos) return (
-    <button ref={el} type="button" className="rt-duim" onClick={() => open(r)} aria-label={`Foto toevoegen bij frame ${r.frame}`}><Icon naam="camera" maat={20} /></button>
+    <button ref={el} type="button" className="rt-duim" onClick={() => (kies ? kies(r) : open(r))} aria-label={`Foto toevoegen bij frame ${r.frame}`}><Icon naam="camera" maat={20} /></button>
   );
   return (
     <button ref={el} type="button" className="rt-beeld" onClick={() => open(r)} aria-label={`Foto’s van frame ${r.frame}`}>
@@ -57,6 +64,7 @@ export function Retour() {
   const [groot, setGroot] = useState<Foto | null>(null);
   const kiesNieuw = useRef<HTMLInputElement>(null);
   const kiesErbij = useRef<HTMLInputElement>(null);
+  const doel = useRef<RetourItem | null>(null);
 
   useEffect(() => { haalRetouren().then(setLijst).catch((e: Error) => { setFout(e.message); setLijst([]); }); }, []);
 
@@ -77,8 +85,8 @@ export function Retour() {
   async function fotosKiezen(l: FileList | null) {
     const b = kiesBestanden(l);
     if (!b.length) return;
-    try { const d = await Promise.all(b.map((f) => verkleinFoto(f, 1200, 0.72))); setNieuweFotos((o) => [...o, ...d].slice(0, 6)); }
-    catch { toon("Foto kon niet worden gelezen"); }
+    try { const d = await Promise.all(b.map((f) => verkleinFoto(f, MAAT, KWALITEIT))); setNieuweFotos((o) => [...o, ...d].slice(0, 6)); }
+    catch (e) { toon(`Foto kon niet worden gelezen: ${reden(e)}`); }
   }
 
   async function verstuur() {
@@ -90,10 +98,10 @@ export function Retour() {
     setLijst([r, ...oud]);
     try {
       await bewaarRetour(r);
-      let n = 0;
-      for (const d of nieuweFotos) { try { await bewaarFoto(fotoSleutel(r.id), d, naam || "", vandaag()); n++; } catch { /* counted below */ } }
+      let n = 0, misser = "";
+      for (const d of nieuweFotos) { try { await slaFotoOp(r.id, d, naam || ""); n++; } catch (e) { misser = reden(e); } }
       if (n) { const met = { ...r, fotos: n }; await bewaarRetour(met); setLijst((o) => (o || []).map((x) => (x.id === r.id ? met : x))); }
-      if (n < nieuweFotos.length) toon(`Frame ${f} verstuurd, maar ${nieuweFotos.length - n} foto niet opgeslagen`);
+      if (misser) toon(`Frame ${f} is opgeslagen, maar de foto niet: ${misser}`);
       else toon(n ? `Frame ${f} verstuurd met ${n === 1 ? "foto" : `${n} foto’s`}` : `Frame ${f} verstuurd naar Wellco`);
       setFrame(""); setNieuweFotos([]);
     } catch (e) { setLijst(oud); toon(`Niet opgeslagen: ${(e as Error).message}`); }
@@ -102,7 +110,7 @@ export function Retour() {
 
   async function openFotos(r: RetourItem) {
     setGroot(null); setBekijk(r); setFotos(r.fotos && REMOTE ? null : []);
-    if (r.fotos && REMOTE) { try { setFotos(await haalFotos(fotoSleutel(r.id))); } catch { setFotos([]); toon("Foto’s konden niet worden geladen"); } }
+    if (r.fotos && REMOTE) { try { setFotos(await haalFotos(fotoSleutel(r.id))); } catch (e) { setFotos([]); toon(`Foto’s konden niet worden geladen: ${reden(e)}`); } }
   }
 
   async function telBij(r: RetourItem, n: number) {
@@ -112,20 +120,34 @@ export function Retour() {
     await bewaarRetour(met).catch(() => undefined);
   }
 
+  function kiesFotoVoor(r: RetourItem) { doel.current = r; kiesErbij.current?.click(); }
+
   async function fotoErbij(l: FileList | null) {
-    const r = bekijk; const b = kiesBestanden(l);
+    const r = doel.current; const b = kiesBestanden(l);
     if (!r || !b.length) return;
     setBezig(true);
     const nieuw: Foto[] = [];
-    for (const f of b) { try { nieuw.push(await bewaarFoto(fotoSleutel(r.id), await verkleinFoto(f, 1200, 0.72), naam || "", vandaag())); } catch { toon("Een foto kon niet worden opgeslagen"); } }
-    if (nieuw.length) { const alles = [...(fotos || []), ...nieuw]; setFotos(alles); await telBij(r, alles.length); toon("Foto opgeslagen"); }
+    for (const f of b) {
+      try { nieuw.push(await slaFotoOp(r.id, await verkleinFoto(f, MAAT, KWALITEIT), naam || "")); }
+      catch (e) { toon(`Foto niet opgeslagen: ${reden(e)}`); }
+    }
+    if (nieuw.length) {
+      const open = bekijk?.id === r.id;
+      const alles = [...(open ? fotos || [] : []), ...nieuw];
+      if (open) setFotos(alles);
+      const met = { ...r, fotos: (open ? alles.length : (r.fotos || 0) + nieuw.length) };
+      setLijst((o) => (o || []).map((x) => (x.id === r.id ? met : x)));
+      if (open) setBekijk(met);
+      try { await bewaarRetour(met); toon(nieuw.length === 1 ? "Foto opgeslagen" : `${nieuw.length} foto’s opgeslagen`); }
+      catch (e) { toon(`Foto staat er, maar de lijst is niet bijgewerkt: ${reden(e)}`); }
+    }
     setBezig(false);
   }
 
   async function fotoWeg(f: Foto) {
     const r = bekijk; if (!r) return;
     try { await verwijderFoto(f.id); const rest = (fotos || []).filter((x) => x.id !== f.id); setFotos(rest); setGroot(null); await telBij(r, rest.length); toon("Foto verwijderd"); }
-    catch { toon("Verwijderen mislukt"); }
+    catch (e) { toon(`Verwijderen mislukt: ${reden(e)}`); }
   }
 
   return (
@@ -172,7 +194,7 @@ export function Retour() {
             <ul className="rt-lijst">
               {rijen.map((r) => (
                 <li key={r.id} className={`kaart rt-item${r.fotos ? " rt-met-foto" : ""}`}>
-                  <Duim r={r} open={openFotos} />
+                  <Duim r={r} open={openFotos} kies={magBewerken ? kiesFotoVoor : undefined} />
                   <div className="rt-tekst">
                     <span className="rt-frame mono">{r.frame}</span>
                     <small className="rt-datum">Verstuurd {datum(wanneer(r))}{r.wie ? ` · ${r.wie}` : ""}</small>
@@ -185,8 +207,9 @@ export function Retour() {
         ))}
 
 
+      <input ref={kiesErbij} type="file" accept="image/*" multiple hidden onChange={(e) => { void fotoErbij(e.target.files); e.target.value = ""; }} />
       <Sheet titel={bekijk ? `Frame ${bekijk.frame}` : ""} open={!!bekijk} sluit={() => { setBekijk(null); setGroot(null); }}
-        voet={magBewerken ? <button type="button" className="knop knop-zacht" disabled={bezig} onClick={() => kiesErbij.current?.click()}><Icon naam="camera" maat={18} /> {bezig ? "Opslaan…" : "Foto toevoegen"}</button> : undefined}>
+        voet={magBewerken ? <button type="button" className="knop knop-zacht" disabled={bezig} onClick={() => bekijk && kiesFotoVoor(bekijk)}><Icon naam="camera" maat={18} /> {bezig ? "Opslaan…" : "Foto toevoegen"}</button> : undefined}>
         {groot ? (
           <div className="rt-groot">
             <img src={groot.data} alt={`Frame ${bekijk?.frame}`} />
@@ -199,7 +222,6 @@ export function Retour() {
           : fotos.length === 0 ? <p>Nog geen foto bij dit frame.</p>
           : <div className="rt-galerij">{fotos.map((f) => <button key={f.id} type="button" onClick={() => setGroot(f)}><img src={f.data} alt="" /></button>)}</div>}
         <p className="rt-sheet-sub">Verstuurd {bekijk ? datum(wanneer(bekijk)) : ""}{bekijk?.wie ? ` · ${bekijk.wie}` : ""}</p>
-        <input ref={kiesErbij} type="file" accept="image/*" multiple hidden onChange={(e) => { void fotoErbij(e.target.files); e.target.value = ""; }} />
       </Sheet>
 
       <Sheet titel="Uit de lijst halen?" open={!!weg} sluit={() => setWeg(null)}
