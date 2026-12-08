@@ -1620,6 +1620,8 @@ html[data-huis] .wp-balk .wp-print{background:#9E1B1F !important;color:#fff !imp
 .wp-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
 .wp-tabs a{padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.7);border:1px solid rgba(26,26,32,.1);color:#1A1A20;text-decoration:none;font-weight:600;font-size:.88rem}
 .wp-tabs a.aan{background:#1A1A20;color:#fff;border-color:#1A1A20}
+.wp-bordjes button{padding:7px 13px;border-radius:999px;background:#fff;border:2px solid rgba(26,26,32,.14);color:#1A1A20;font:inherit;font-weight:600;font-size:.85rem;cursor:pointer}
+.wp-bordjes button.aan{background:#D9291C;color:#fff;border-color:#D9291C}
 img.wp-beeld{padding:14px !important;height:auto;aspect-ratio:auto;object-fit:contain;display:block}
 @media print{html.wp-printen img.wp-beeld{width:100% !important;height:auto !important;max-height:271mm;padding:0 !important;object-fit:contain;display:block}}
 
@@ -1694,7 +1696,7 @@ html[data-huis] body .paginakop h1,html[data-huis] body .paginakop h1 *,html[dat
 }
 /* form tabs in one scrollable row */
 .wp-tabs{flex-wrap:nowrap !important;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
-.wp-tabs a{white-space:nowrap;flex:none}
+.wp-tabs a,.wp-tabs button{white-space:nowrap;flex:none}
 /* profile numbers: labels fit */
 html[data-huis] .mp-cijfers small,html[data-huis] .mp-cijfers span{overflow-wrap:anywhere;font-size:.68rem !important;letter-spacing:.04em !important}
 /* supplier initials avatars: crisp and on-brand */
