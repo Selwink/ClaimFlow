@@ -20,7 +20,7 @@ const BORDJES = [
   { id: "nog", titel: "Nog te claimen", beeld: "nog-te-claimen-liggend.png", pdf: "Nog-te-claimen-liggend.pdf", liggend: true },
   { id: "vak70", titel: "Vak 70", beeld: "vak-70-liggend.png", pdf: "Vak-70-liggend.pdf", liggend: true },
   { id: "pakketjes", titel: "Pakketjes Medipoint", beeld: "pakketjes-medipoint-liggend.png", pdf: "Pakketjes-Medipoint-liggend.pdf", liggend: true },
-  { id: "verzamel", titel: "Verzamelplaats speciale voorraad", beeld: "verzamelplaats-speciale-voorraad-liggend.png", pdf: "Verzamelplaats-speciale-voorraad-liggend.pdf", liggend: true },
+  { id: "special", titel: "Special voorraad", beeld: "special-voorraad-liggend.png", pdf: "Special-voorraad-liggend.pdf", liggend: true },
   { id: "vak70s", titel: "Vak 70", beeld: "vak-70.png", pdf: "Vak-70.pdf", liggend: false },
   { id: "vak71", titel: "Vak 71", beeld: "vak-71-liggend.png", pdf: "Vak-71-liggend.pdf", liggend: true },
   { id: "vak71s", titel: "Vak 71", beeld: "vak-71.png", pdf: "Vak-71.pdf", liggend: false },
