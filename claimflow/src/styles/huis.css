@@ -2029,3 +2029,7 @@ img.wp-beeld.wp-liggend{max-width:1123px;aspect-ratio:auto}
 .rt-knoppen{grid-column:1 / -1;display:flex;gap:8px;align-items:center}
 .rt-knoppen .knop{min-height:42px;flex:1}
 @media (min-width:700px){.rt-item{grid-template-columns:1fr auto auto;align-items:center}.rt-knoppen{grid-column:auto}.rt-knoppen .knop{flex:none}}
+.rt-invoer{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.rt-invoer .veld{flex:1 1 220px}
+.rt-invoer .rt-voeg{margin-top:26px}
+@media (max-width:520px){.rt-invoer .rt-voeg{margin-top:0;width:100%}}
