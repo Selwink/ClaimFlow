@@ -60,6 +60,11 @@ export const wijzigGebruiker = (sleutel: string, wat: "rol" | "keur" | "blokkeer
 export const haalAlles = () => vraag<{ rol: Rol; naam: string; claims: Claim[]; inst: Instellingen | null }>("alles");
 export const bewaarClaims = (claims: Claim[]) => vraag("bewaar", { body: { claims } }).then(() => undefined);
 export const verwijderClaim = (id: string) => vraag("verwijder", { body: { id } }).then(() => undefined);
+/** A chair sent back to Wellco because it is no longer used, tracked by frame number. */
+export interface Retour { id: string; frame: string; type: string; voorziening: string; reden: string; status: "klaar" | "verstuurd"; klaar: string; verstuurd: string; wie: string }
+export const haalRetouren = () => vraag<{ retouren: Retour[] }>("retouren").then((r) => r.retouren || []);
+export const bewaarRetour = (retour: Retour) => vraag("retour", { body: { retour } }).then(() => undefined);
+export const verwijderRetour = (id: string) => vraag("retourweg", { body: { id } }).then(() => undefined);
 export const bewaarInstellingen = (inst: Instellingen) => vraag("instellingen", { body: { inst } }).then(() => undefined);
 
 export interface Foto { id: string; claim: string; data: string; datum: string; wie: string }

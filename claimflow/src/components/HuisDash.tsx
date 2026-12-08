@@ -90,6 +90,7 @@ const TEGEL_ICOON: Record<string, JSX.Element> = {
   rap: <svg viewBox="0 0 90 62" fill="#fff"><rect x="10" y="34" width="12" height="22" rx="2" /><rect x="30" y="22" width="12" height="34" rx="2" /><rect x="50" y="28" width="12" height="28" rx="2" /><rect x="70" y="8" width="12" height="48" rx="2" /></svg>,
   zoek: <svg viewBox="0 0 90 62" fill="none" stroke="#fff" strokeWidth="3.6" strokeLinecap="round"><circle cx="40" cy="28" r="18" /><path d="M54 42l14 14" /></svg>,
   plus: <svg viewBox="0 0 90 62" fill="none" stroke="#fff" strokeWidth="3.6" strokeLinecap="round"><rect x="22" y="4" width="46" height="54" rx="6" /><path d="M45 19v24M33 31h24" /></svg>,
+  retour: <svg viewBox="0 0 90 62" fill="none" stroke="#fff" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round"><path d="M18 8h22c4 0 6 3 6 6v14H18z" fill="#fff" /><path d="M14 28h36v8H14z" fill="#fff" /><path d="M20 36l-4 14M44 36l4 14M12 50h40" /><path d="M58 22h16a10 10 0 0 1 0 20H62" /><path d="M64 14l-8 8 8 8" /></svg>,
   klok: <svg viewBox="0 0 90 62" fill="none" stroke="#fff" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round"><circle cx="45" cy="31" r="25" /><path d="M45 16v15l10 7" /></svg>,
 };
 
@@ -128,8 +129,8 @@ const Orb = ({ banen }: { banen?: boolean }) => (
 );
 
 /* tile colours: the site's icon squares */
-const TEGEL_KLEUR: Record<string, string> = { scan: "#D3261D", zoek: "#3FB2C6", claims: "#7C5AD6", bord: "#3FB2C6", uit: "#E8A91C", lev: "#1E9A5A", form: "#3E4A66", rap: "#1E9A5A", plus: "#D3261D", klok: "#E8A91C" };
-const TEGEL_SUB: Record<string, string> = { scan: "Foto of pdf, velden vullen zichzelf", zoek: "Naam, nummer of leverancier", claims: "Alle claims met hun termijn", bord: "Waar elke claim nu staat", uit: "Wat partners voor ons claimen", lev: "Contact en doorlooptijd", form: "Formulieren per leverancier", rap: "Wat er per maand terugkomt", plus: "Zelf een claim invullen", klok: "Het rapport van deze maand" };
+const TEGEL_KLEUR: Record<string, string> = { scan: "#D3261D", zoek: "#3FB2C6", claims: "#7C5AD6", bord: "#3FB2C6", uit: "#E8A91C", lev: "#1E9A5A", form: "#3E4A66", retour: "#2BA3AB", rap: "#1E9A5A", plus: "#D3261D", klok: "#E8A91C" };
+const TEGEL_SUB: Record<string, string> = { scan: "Foto of pdf, velden vullen zichzelf", zoek: "Naam, nummer of leverancier", claims: "Alle claims met hun termijn", bord: "Waar elke claim nu staat", uit: "Wat partners voor ons claimen", lev: "Contact en doorlooptijd", form: "Formulieren per leverancier", retour: "Stoelen terug op framenummer", rap: "Wat er per maand terugkomt", plus: "Zelf een claim invullen", klok: "Het rapport van deze maand" };
 
 /** Home in the Medipoint style with a premium finish: last claim, greeting, two banners, red "Direct naar" tiles, totals. */
 export function HuisDash() {
@@ -211,7 +212,7 @@ export function HuisDash() {
   const vandaag = new Date(), voornaam = (naam || "").split(" ")[0];
   const eerst: Claim | undefined = d.laat[0];
   const dg = eerst ? dagenOpen(eerst)?.dagen ?? 0 : 0;
-  const tegels: Array<{ to?: string; klik?: () => void; ic: string; t: string; n?: number }> = [
+  const tegels: Array<{ to?: string; klik?: () => void; ic: string; t: string; n?: number; breed?: boolean }> = [
     magBewerken ? { to: "/nieuw?bron=camera", ic: "scan", t: "LGAR scannen" } : { klik: openPalet, ic: "zoek", t: "Zoeken" },
     { to: "/claims", ic: "claims", t: "Claims", n: d.open.length },
     { to: "/bord", ic: "bord", t: "Flow-bord" },
@@ -220,6 +221,7 @@ export function HuisDash() {
     { to: "/formulieren", ic: "form", t: "Formulieren" },
     { to: "/rapportage", ic: "rap", t: "Rapportage" },
     magBewerken ? { to: "/nieuw", ic: "plus", t: "Nieuwe claim" } : { to: "/rapport", ic: "klok", t: "Maandrapport" },
+    { to: "/retour", ic: "retour", t: "Retour Wellco", breed: true },
   ];
 
   return (
@@ -355,7 +357,7 @@ export function HuisDash() {
       <nav className="sh-tegels" aria-label="Direct naar">
         {tegels.map((g) => {
           const inh = <><span className="sh-ic" style={{ background: TEGEL_KLEUR[g.ic] }}>{TEGEL_ICOON[g.ic]}</span><b>{g.t}</b><small>{TEGEL_SUB[g.ic]}</small>{g.n ? <span className="sh-n">{g.n}</span> : null}</>;
-          return g.to ? <Link key={g.t} to={g.to} className="sh-tegel sh-gl sh-rv">{inh}</Link> : <button key={g.t} type="button" onClick={g.klik} className="sh-tegel sh-gl sh-rv">{inh}</button>;
+          return g.to ? <Link key={g.t} to={g.to} className={`sh-tegel sh-gl sh-rv${g.breed ? " sh-tegel-breed" : ""}`}>{inh}</Link> : <button key={g.t} type="button" onClick={g.klik} className="sh-tegel sh-gl sh-rv">{inh}</button>;
         })}
       </nav>
 
