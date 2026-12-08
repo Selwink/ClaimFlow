@@ -10,6 +10,7 @@ import { claimMaand, geclaimdDezeMaand, geclaimdPerMaand, vorigeMaand } from "..
 import { IllKlok } from "./HomeIll";
 import { MaandDoel } from "./MaandDoel";
 import { openPalet } from "./Palet";
+import { haalRetouren, type Retour } from "../lib/api";
 import { metRegel } from "../lib/claims";
 import { laterDatum, laterTekst, VAM_GEVRAAGD, werkbak, type Taak } from "../lib/werkbak";
 
@@ -136,6 +137,11 @@ const TEGEL_SUB: Record<string, string> = { scan: "Foto of pdf, velden vullen zi
 export function HuisDash() {
   const { actief, inst, naam, magBewerken } = useStore();
   const wortel = useRef<HTMLElement>(null);
+  // frames sent back to Wellco, for the "Frame retour gestuurd" card
+  const [retouren, setRetouren] = useState<Retour[] | null>(null);
+  useEffect(() => { haalRetouren().then(setRetouren).catch(() => setRetouren(null)); }, []);
+  const rtWeg = (retouren || []).filter((r) => r.status === "verstuurd").length;
+  const rtKlaar = (retouren || []).filter((r) => r.status === "klaar").length;
   // 3D: tiles, banners and cards tilt toward the mouse, with a moving light spot
   useEffect(() => {
     const el = wortel.current; if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -276,6 +282,26 @@ export function HuisDash() {
         <Link to="/claims" className="mh-cijfer">
           <span className="mh-ct"><small>Geld terug onderweg</small><b data-tel={som(d.ingediend)}>€ {heel(som(d.ingediend))}</b><span>{d.ingediend.length} bij leveranciers</span></span>
           <span className="mh-art mh-terug" aria-hidden="true"><i className="mh-baan" /><i className="mh-munt mh-vlieg"><em>€</em></i><svg className="mh-kluis" viewBox="0 0 70 60"><rect x="4" y="14" width="62" height="42" rx="9" fill="#2F95A9" /><rect x="4" y="14" width="62" height="12" rx="6" fill="#5FC2D4" /><rect x="24" y="8" width="22" height="10" rx="3" fill="#1D6E7E" /><circle cx="35" cy="40" r="8" fill="#fff" /><path d="M31 40l3 3 5-6" stroke="#2F95A9" strokeWidth="2.6" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
+        </Link>
+        <Link to="/retour" className="mh-cijfer mh-rt">
+          <span className="mh-ct"><small>Frame retour gestuurd</small><b>{retouren ? rtWeg : "—"}</b><span>{retouren ? (rtKlaar ? `${rtKlaar} klaar om te sturen · Wellco` : "naar Wellco") : "Retour Wellco"}</span></span>
+          <span className="mh-art mh-retour" aria-hidden="true"><svg viewBox="0 0 120 90">
+            <path className="mh-rt-pijl" d="M96 30a34 34 0 1 0 4 34" fill="none" stroke="#5FC6CC" strokeWidth="6" strokeLinecap="round" strokeDasharray="6 9" />
+            <path className="mh-rt-pijl" d="M104 18l-6 16-15-7z" fill="#5FC6CC" />
+            <g className="mh-rt-doos">
+              <path d="M30 46l30-12 30 12-30 12z" fill="#E8C48E" />
+              <path d="M30 46v26l30 12V58z" fill="#C99A5B" />
+              <path d="M90 46v26L60 84V58z" fill="#B5864A" />
+              <path d="M45 40l30 12" stroke="#fff" strokeWidth="3" opacity=".7" />
+              <g transform="translate(47 4)" stroke="#3E4A63" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="7" y="0" width="13" height="14" rx="4" fill="#5FC6CC" />
+                <path d="M13.5 14v4" fill="none" />
+                <rect x="1" y="18" width="25" height="6" rx="3" fill="#F6CDD2" />
+                <path d="M13.5 24v8M5 34h17" fill="none" />
+              </g>
+            </g>
+            <g className="mh-rt-vink"><circle cx="96" cy="74" r="11" fill="#1E9A5A" /><path d="M91 74l3.5 3.5 6-7" stroke="#fff" strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round" /></g>
+          </svg></span>
         </Link>
       </section>
 
