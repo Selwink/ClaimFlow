@@ -20,6 +20,7 @@ import "./styles/splash2.css";
 import "./styles/login-home.css";
 import "./styles/stijl3d.css";
 import "./styles/stijl-g.css";
+import "./styles/stijl-m.css";
 
 document.documentElement.dataset.premium = "1";
 // achtergrond van de hele app: lichtrood (standaard) of pastel
@@ -30,6 +31,16 @@ try { document.documentElement.dataset.stijl = localStorage.getItem("claimflow-s
 try {
   if (localStorage.getItem("claimflow-g") !== "uit") {
     document.documentElement.dataset.gstijl = "1";
+  }
+} catch { /* geen opslag */ }
+// M · moderne stijl (voorbeeld: alleen aan met localStorage claimflow-modern = "aan")
+try {
+  const m = localStorage.getItem("claimflow-modern");
+  if (m === "aan" || m === "donker" || m === "zacht" || m === "strak") {
+    document.documentElement.dataset.mstijl = m === "aan" ? "1" : m;
+    const l = document.createElement("link"); l.rel = "stylesheet";
+    l.href = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap";
+    document.head.appendChild(l);
   }
 } catch { /* geen opslag */ }
 // premium 3D-stijl (voorbeeld: alleen aan met localStorage claimflow-3d = "aan")

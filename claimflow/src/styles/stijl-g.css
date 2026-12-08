@@ -185,3 +185,15 @@ html[data-gstijl][data-gstijl][data-gstijl][data-gstijl][data-gstijl][data-gstij
 html[data-gstijl][data-gstijl][data-gstijl][data-gstijl][data-gstijl][data-gstijl][data-gstijl] body .rt-zoek input.rt-zoek-in{border:0 !important;box-shadow:none !important;background:none !important;padding:0 !important;min-height:42px}
 html[data-gstijl][data-gstijl][data-gstijl][data-gstijl][data-gstijl][data-gstijl] body .inhoud .rt-item .rt-tekst small:not(#x){color:#5B5B60 !important;-webkit-text-fill-color:#5B5B60 !important}
 html[data-gstijl][data-gstijl][data-gstijl][data-gstijl][data-gstijl][data-gstijl] body .inhoud .rt-item .rt-tekst small.rt-datum:not(#x){color:#1D1D1F !important;-webkit-text-fill-color:#1D1D1F !important}
+
+/* Home: fourth total card "Frame retour gestuurd" */
+@media (min-width:700px){html body .mh.mh.mh .mh-cijfers.mh-cijfers{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
+.mh-retour{display:block;width:120px;height:90px}
+.mh-retour svg{width:100%;height:100%;overflow:visible}
+.mh-rt-doos{animation:mhRtDoos 3.2s ease-in-out infinite;transform-origin:60px 70px}
+.mh-rt-pijl{animation:mhRtPijl 6s linear infinite;transform-origin:62px 50px}
+.mh-rt-vink{animation:mhRtVink 3.2s ease-in-out infinite;transform-origin:96px 74px}
+@keyframes mhRtDoos{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes mhRtPijl{to{transform:rotate(-360deg)}}
+@keyframes mhRtVink{0%,60%,100%{transform:scale(1)}70%{transform:scale(1.18)}}
+@media (prefers-reduced-motion:reduce){.mh-rt-doos,.mh-rt-pijl,.mh-rt-vink{animation:none}}
