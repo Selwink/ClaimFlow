@@ -1,124 +1,219 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useStore } from "../state/Store";
 import { useToast } from "../state/Toast";
-import { haalRetouren, bewaarRetour, verwijderRetour, type Retour as RetourItem } from "../lib/api";
+import { REMOTE, RETOUR_EERDER, haalRetouren, bewaarRetour, verwijderRetour, bewaarFoto, haalFotos, verwijderFoto, type Foto, type Retour as RetourItem } from "../lib/api";
+import { verkleinFoto } from "../lib/foto";
 import { datum } from "../lib/format";
 import { Icon } from "../components/Icon";
 import { Leeg, PaginaKop, Sheet } from "../components/ui";
 
-type Tab = "klaar" | "verstuurd" | "alle";
 const vandaag = () => new Date().toISOString().slice(0, 10);
 const nieuwId = () => `r-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
 const norm = (s?: string) => (s || "").replace(/[\s.-]/g, "").toLowerCase();
+const fotoSleutel = (id: string) => `retour-${id}`;
+const wanneer = (r: RetourItem) => r.verstuurd || r.klaar;
+const MAANDEN = ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "oktober", "november", "december"];
+const maandNaam = (d: string) => (d ? `${MAANDEN[Number(d.slice(5, 7)) - 1] || ""} ${d.slice(0, 4)}` : "Zonder datum");
 
+/** Thumbnail of the first photo of a chair; only loads once it scrolls into view. */
+function Duim({ r, open }: { r: RetourItem; open: (r: RetourItem) => void }) {
+  const [src, setSrc] = useState<string | null>(null);
+  const el = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!r.fotos || !REMOTE || !el.current) return;
+    let af = false;
+    const io = new IntersectionObserver((e) => {
+      if (!e[0]?.isIntersecting) return;
+      io.disconnect();
+      haalFotos(fotoSleutel(r.id)).then((f) => { if (!af) setSrc(f[0]?.data || null); }).catch(() => undefined);
+    }, { rootMargin: "200px" });
+    io.observe(el.current);
+    return () => { af = true; io.disconnect(); };
+  }, [r.id, r.fotos]);
+  return (
+    <button ref={el} type="button" className={`rt-duim${r.fotos ? " heeft" : ""}`} onClick={() => open(r)} aria-label={r.fotos ? `Foto’s van frame ${r.frame}` : `Foto toevoegen bij frame ${r.frame}`}>
+      {src ? <img src={src} alt="" /> : <Icon naam="camera" maat={20} />}
+      {(r.fotos || 0) > 1 && <span className="rt-duim-n">{r.fotos}</span>}
+    </button>
+  );
+}
 
-/** Chairs we send back to Wellco because we no longer use them, tracked by frame number and shared with the team. */
+/** Chairs we send back to Wellco, by frame number. A chair goes out the moment it is entered, optionally with photos. */
 export function Retour() {
   const { naam, magBewerken } = useStore();
   const toon = useToast();
   const [lijst, setLijst] = useState<RetourItem[] | null>(null);
   const [fout, setFout] = useState("");
-  const [tab, setTab] = useState<Tab>("klaar");
   const [zoek, setZoek] = useState("");
   const [frame, setFrame] = useState("");
+  const [nieuweFotos, setNieuweFotos] = useState<string[]>([]);
   const [bezig, setBezig] = useState(false);
   const [weg, setWeg] = useState<RetourItem | null>(null);
+  const [bekijk, setBekijk] = useState<RetourItem | null>(null);
+  const [fotos, setFotos] = useState<Foto[] | null>(null);
+  const [groot, setGroot] = useState<Foto | null>(null);
+  const kiesNieuw = useRef<HTMLInputElement>(null);
+  const kiesErbij = useRef<HTMLInputElement>(null);
 
   useEffect(() => { haalRetouren().then(setLijst).catch((e: Error) => { setFout(e.message); setLijst([]); }); }, []);
 
-  const dubbel = useMemo(() => { const f = norm(frame); return f ? (lijst || []).find((r) => norm(r.frame) === f) : undefined; }, [lijst, frame]);
-
   const alle = lijst || [];
-  const tel = { klaar: alle.filter((r) => r.status === "klaar").length, verstuurd: alle.filter((r) => r.status === "verstuurd").length };
-  const zichtbaar = alle
-    .filter((r) => tab === "alle" || r.status === tab)
-    .filter((r) => { const z = zoek.trim().toLowerCase(); return !z || r.frame.toLowerCase().includes(z); })
-    .sort((a, b) => (b.verstuurd || b.klaar).localeCompare(a.verstuurd || a.klaar));
+  const dubbel = useMemo(() => { const f = norm(frame); return f ? alle.find((r) => norm(r.frame) === f) : undefined; }, [alle, frame]);
+  const maand = vandaag().slice(0, 7);
+  const dezeMaand = alle.filter((r) => wanneer(r).slice(0, 7) === maand).length;
+  const groepen = useMemo(() => {
+    const z = norm(zoek);
+    const rijen = alle.filter((r) => !z || norm(r.frame).includes(z)).sort((a, b) => wanneer(b).localeCompare(wanneer(a)));
+    const m = new Map<string, RetourItem[]>();
+    for (const r of rijen) { const k = wanneer(r).slice(0, 7); m.set(k, [...(m.get(k) || []), r]); }
+    return [...m.entries()];
+  }, [alle, zoek]);
 
-  async function bewaar(r: RetourItem, melding: string) {
-    const oud = lijst || [];
-    setLijst(oud.some((x) => x.id === r.id) ? oud.map((x) => (x.id === r.id ? r : x)) : [r, ...oud]);
-    try { await bewaarRetour(r); toon(melding); }
-    catch (e) { setLijst(oud); toon(`Niet opgeslagen: ${(e as Error).message}`); }
+  const kiesBestanden = (l: FileList | null) => [...(l || [])].filter((f) => f.type.startsWith("image/") || /\.(jpe?g|png|heic|heif|webp)$/i.test(f.name)).slice(0, 6);
+
+  async function fotosKiezen(l: FileList | null) {
+    const b = kiesBestanden(l);
+    if (!b.length) return;
+    try { const d = await Promise.all(b.map((f) => verkleinFoto(f, 1200, 0.72))); setNieuweFotos((o) => [...o, ...d].slice(0, 6)); }
+    catch { toon("Foto kon niet worden gelezen"); }
   }
 
-  async function voegToe() {
+  async function verstuur() {
     const f = frame.trim();
-    if (!f || dubbel) return;
+    if (!f || dubbel || bezig) return;
     setBezig(true);
-    await bewaar({ id: nieuwId(), frame: f, type: "", voorziening: "", reden: "", status: "klaar", klaar: vandaag(), verstuurd: "", wie: naam || "" }, `Frame ${f} staat klaar voor Wellco`);
-    setFrame(""); setTab("klaar"); setBezig(false);
+    const r: RetourItem = { id: nieuwId(), frame: f, type: "", voorziening: "", reden: "", status: "verstuurd", klaar: vandaag(), verstuurd: vandaag(), wie: naam || "", fotos: 0 };
+    const oud = alle;
+    setLijst([r, ...oud]);
+    try {
+      await bewaarRetour(r);
+      let n = 0;
+      for (const d of nieuweFotos) { try { await bewaarFoto(fotoSleutel(r.id), d, naam || "", vandaag()); n++; } catch { /* counted below */ } }
+      if (n) { const met = { ...r, fotos: n }; await bewaarRetour(met); setLijst((o) => (o || []).map((x) => (x.id === r.id ? met : x))); }
+      if (n < nieuweFotos.length) toon(`Frame ${f} verstuurd, maar ${nieuweFotos.length - n} foto niet opgeslagen`);
+      else toon(n ? `Frame ${f} verstuurd met ${n === 1 ? "foto" : `${n} foto’s`}` : `Frame ${f} verstuurd naar Wellco`);
+      setFrame(""); setNieuweFotos([]);
+    } catch (e) { setLijst(oud); toon(`Niet opgeslagen: ${(e as Error).message}`); }
+    setBezig(false);
   }
 
-  async function allesVerstuurd() {
-    const klaar = alle.filter((r) => r.status === "klaar"), oud = alle, d = vandaag();
-    setLijst(oud.map((r) => (r.status === "klaar" ? { ...r, status: "verstuurd", verstuurd: d } : r)));
-    try { for (const r of klaar) await bewaarRetour({ ...r, status: "verstuurd", verstuurd: d }); toon(`${klaar.length} stoelen op verstuurd gezet`); }
-    catch (e) { setLijst(oud); toon(`Niet opgeslagen: ${(e as Error).message}`); }
+  async function openFotos(r: RetourItem) {
+    setGroot(null); setBekijk(r); setFotos(r.fotos && REMOTE ? null : []);
+    if (r.fotos && REMOTE) { try { setFotos(await haalFotos(fotoSleutel(r.id))); } catch { setFotos([]); toon("Foto’s konden niet worden geladen"); } }
+  }
+
+  async function telBij(r: RetourItem, n: number) {
+    const met = { ...r, fotos: Math.max(0, n) };
+    setLijst((o) => (o || []).map((x) => (x.id === r.id ? met : x)));
+    setBekijk(met);
+    await bewaarRetour(met).catch(() => undefined);
+  }
+
+  async function fotoErbij(l: FileList | null) {
+    const r = bekijk; const b = kiesBestanden(l);
+    if (!r || !b.length) return;
+    setBezig(true);
+    const nieuw: Foto[] = [];
+    for (const f of b) { try { nieuw.push(await bewaarFoto(fotoSleutel(r.id), await verkleinFoto(f, 1200, 0.72), naam || "", vandaag())); } catch { toon("Een foto kon niet worden opgeslagen"); } }
+    if (nieuw.length) { const alles = [...(fotos || []), ...nieuw]; setFotos(alles); await telBij(r, alles.length); toon("Foto opgeslagen"); }
+    setBezig(false);
+  }
+
+  async function fotoWeg(f: Foto) {
+    const r = bekijk; if (!r) return;
+    try { await verwijderFoto(f.id); const rest = (fotos || []).filter((x) => x.id !== f.id); setFotos(rest); setGroot(null); await telBij(r, rest.length); toon("Foto verwijderd"); }
+    catch { toon("Verwijderen mislukt"); }
   }
 
   return (
     <div className="pagina pagina-smal rt">
       <PaginaKop boven="Wellco" titel="Retour Wellco" />
-      <p className="rt-uitleg">Stoelen die we niet meer gebruiken sturen we terug naar Wellco. We sturen alleen op framenummer: zet het framenummer hier, dan weet iedereen wat klaarstaat en wat al weg is.</p>
+      <p className="rt-uitleg">Stoelen die we niet meer gebruiken gaan direct retour naar Wellco. Vul het framenummer in, zet er eventueel een foto bij en hij staat meteen op verstuurd.</p>
 
       <div className="rt-tellers">
-        <button type="button" className={`rt-teller${tab === "klaar" ? " aan" : ""}`} onClick={() => setTab("klaar")}><b>{tel.klaar}</b><span>Klaar om te sturen</span></button>
-        <button type="button" className={`rt-teller${tab === "verstuurd" ? " aan" : ""}`} onClick={() => setTab("verstuurd")}><b>{tel.verstuurd}</b><span>Verstuurd</span></button>
-        <button type="button" className={`rt-teller${tab === "alle" ? " aan" : ""}`} onClick={() => setTab("alle")}><b>{alle.length}</b><span>Totaal</span></button>
+        <div className="rt-teller"><b>{lijst ? alle.length + RETOUR_EERDER : "—"}</b><span>Totaal verstuurd</span></div>
+        <div className="rt-teller"><b>{dezeMaand}</b><span>Deze maand</span></div>
+        <div className="rt-teller"><b>{RETOUR_EERDER}</b><span>Eerder, zonder framenummer</span></div>
       </div>
 
       {magBewerken && (
-        <section className="kaart rt-nieuw" aria-label="Stoel toevoegen">
-          <h2>Framenummer klaarzetten voor retour</h2>
-          <div className="rt-invoer">
-            <label className="veld"><span className="veld-label">Framenummer</span>
-              <input className="mono" value={frame} onChange={(e) => setFrame(e.target.value)} placeholder="Bijv. WC123456" autoComplete="off" onKeyDown={(e) => { if (e.key === "Enter") void voegToe(); }} />
-              {dubbel ? <span className="veld-hint rt-let">Dit frame staat al in de lijst ({dubbel.status === "verstuurd" ? `verstuurd ${datum(dubbel.verstuurd)}` : "klaar om te sturen"}).</span> : null}
-            </label>
-            <button type="button" className="knop knop-rood rt-voeg" disabled={!frame.trim() || !!dubbel || bezig} onClick={voegToe}><Icon naam="plus" maat={18} /> Klaarzetten</button>
+        <section className="kaart rt-nieuw" aria-label="Stoel retour sturen">
+          <h2>Stoel retour sturen</h2>
+          <label className="veld"><span className="veld-label">Framenummer</span>
+            <input className="mono" value={frame} onChange={(e) => setFrame(e.target.value)} placeholder="Bijv. WC123456" autoComplete="off" onKeyDown={(e) => { if (e.key === "Enter") void verstuur(); }} />
+            {dubbel ? <span className="veld-hint rt-let">Dit frame is al verstuurd op {datum(wanneer(dubbel))}.</span> : null}
+          </label>
+          <div className="rt-fotorij">
+            {nieuweFotos.map((d, i) => (
+              <span key={i} className="rt-nfoto"><img src={d} alt={`Foto ${i + 1}`} />
+                <button type="button" onClick={() => setNieuweFotos((o) => o.filter((_, j) => j !== i))} aria-label="Foto weghalen"><Icon naam="kruis" maat={14} /></button></span>
+            ))}
+            {nieuweFotos.length < 6 && (
+              <button type="button" className="rt-fotoknop" onClick={() => kiesNieuw.current?.click()}><Icon naam="camera" maat={22} /><span>{nieuweFotos.length ? "Nog een" : "Foto"}</span></button>
+            )}
+            <input ref={kiesNieuw} type="file" accept="image/*" multiple hidden onChange={(e) => { void fotosKiezen(e.target.files); e.target.value = ""; }} />
           </div>
+          <button type="button" className="knop knop-rood rt-voeg" disabled={!frame.trim() || !!dubbel || bezig} onClick={verstuur}>
+            <Icon naam="vink" maat={18} /> {bezig ? "Opslaan…" : "Verstuurd naar Wellco"}
+          </button>
         </section>
       )}
 
-      <div className="rt-balk">
-        <label className="rt-zoek"><Icon naam="zoek" maat={18} /><input className="rt-zoek-in" value={zoek} onChange={(e) => setZoek(e.target.value)} placeholder="Zoek op framenummer" aria-label="Zoeken" /></label>
-        {magBewerken && tab === "klaar" && tel.klaar > 1 && <button type="button" className="knop knop-zacht" onClick={allesVerstuurd}><Icon naam="vink" maat={18} /> Alles verstuurd</button>}
-      </div>
+      <label className="rt-zoek"><Icon naam="zoek" maat={18} /><input className="rt-zoek-in" value={zoek} onChange={(e) => setZoek(e.target.value)} placeholder="Zoek op framenummer" aria-label="Zoeken" /></label>
 
       {lijst === null ? <p className="rt-uitleg">Laden…</p>
         : fout ? <Leeg titel="De lijst kon niet worden geladen" tekst={fout} />
-        : zichtbaar.length === 0 ? <Leeg titel={zoek ? "Niets gevonden" : tab === "verstuurd" ? "Nog niets verstuurd" : "Niets klaar om te sturen"} tekst={magBewerken && !zoek ? "Zet hierboven een stoel klaar met zijn framenummer." : undefined} />
-        : (
-          <ul className="rt-lijst">
-            {zichtbaar.map((r) => (
-              <li key={r.id} className={`kaart rt-item rt-${r.status}`}>
-                <div className="rt-tekst">
-                  <span className="rt-frame mono">{r.frame}</span>
-                  <small className="rt-datum">{r.status === "verstuurd" ? `Verstuurd ${datum(r.verstuurd)}` : `Klaargezet ${datum(r.klaar)}`}{r.wie ? ` · ${r.wie}` : ""}</small>
-                </div>
-                <span className={`rt-pil rt-pil-${r.status}`}>{r.status === "verstuurd" ? "Verstuurd" : "Klaar"}</span>
-                {magBewerken && (
-                  <div className="rt-knoppen">
-                    {r.status === "klaar"
-                      ? <button type="button" className="knop knop-turk" onClick={() => bewaar({ ...r, status: "verstuurd", verstuurd: vandaag() }, `Frame ${r.frame} verstuurd`)}><Icon naam="vink" maat={16} /> Verstuurd</button>
-                      : <button type="button" className="knop knop-zacht" onClick={() => bewaar({ ...r, status: "klaar", verstuurd: "" }, `Frame ${r.frame} weer op klaar`)}><Icon naam="ongedaan" maat={16} /> Terug</button>}
-                    <button type="button" className="icoonknop icoonknop-rood" onClick={() => setWeg(r)} aria-label={`Frame ${r.frame} verwijderen`} title="Verwijderen"><Icon naam="prullenbak" maat={18} /></button>
+        : groepen.length === 0 ? <Leeg titel={zoek ? "Niets gevonden" : "Nog geen framenummers"} tekst={magBewerken && !zoek ? "Vul hierboven een framenummer in." : undefined} />
+        : groepen.map(([k, rijen]) => (
+          <section key={k} className="rt-groep">
+            <h3 className="rt-maand">{maandNaam(k)}<span>{rijen.length}</span></h3>
+            <ul className="rt-lijst">
+              {rijen.map((r) => (
+                <li key={r.id} className="kaart rt-item">
+                  <Duim r={r} open={openFotos} />
+                  <div className="rt-tekst">
+                    <span className="rt-frame mono">{r.frame}</span>
+                    <small className="rt-datum">Verstuurd {datum(wanneer(r))}{r.wie ? ` · ${r.wie}` : ""}</small>
                   </div>
-                )}
-              </li>
-            ))}
-          </ul>
-        )}
+                  {magBewerken && <button type="button" className="icoonknop icoonknop-rood" onClick={() => setWeg(r)} aria-label={`Frame ${r.frame} verwijderen`} title="Verwijderen"><Icon naam="prullenbak" maat={18} /></button>}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+
+      {!zoek && lijst && !fout && (
+        <div className="rt-eerder"><Icon naam="vink" maat={18} /><span><b>{RETOUR_EERDER} stoelen</b> zijn eerder al naar Wellco gegaan, zonder framenummer.</span></div>
+      )}
+
+      <Sheet titel={bekijk ? `Frame ${bekijk.frame}` : ""} open={!!bekijk} sluit={() => { setBekijk(null); setGroot(null); }}
+        voet={magBewerken ? <button type="button" className="knop knop-zacht" disabled={bezig} onClick={() => kiesErbij.current?.click()}><Icon naam="camera" maat={18} /> {bezig ? "Opslaan…" : "Foto toevoegen"}</button> : undefined}>
+        {groot ? (
+          <div className="rt-groot">
+            <img src={groot.data} alt={`Frame ${bekijk?.frame}`} />
+            <div className="rt-groot-k">
+              <button type="button" className="knop knop-zacht" onClick={() => setGroot(null)}>Terug</button>
+              {magBewerken && <button type="button" className="knop knop-zacht rt-let" onClick={() => fotoWeg(groot)}><Icon naam="prullenbak" maat={16} /> Foto weg</button>}
+            </div>
+          </div>
+        ) : fotos === null ? <p>Foto’s laden…</p>
+          : fotos.length === 0 ? <p>Nog geen foto bij dit frame.</p>
+          : <div className="rt-galerij">{fotos.map((f) => <button key={f.id} type="button" onClick={() => setGroot(f)}><img src={f.data} alt="" /></button>)}</div>}
+        <p className="rt-sheet-sub">Verstuurd {bekijk ? datum(wanneer(bekijk)) : ""}{bekijk?.wie ? ` · ${bekijk.wie}` : ""}</p>
+        <input ref={kiesErbij} type="file" accept="image/*" multiple hidden onChange={(e) => { void fotoErbij(e.target.files); e.target.value = ""; }} />
+      </Sheet>
 
       <Sheet titel="Uit de lijst halen?" open={!!weg} sluit={() => setWeg(null)}
         voet={<><button type="button" className="knop knop-zacht" onClick={() => setWeg(null)}>Annuleren</button>
           <button type="button" className="knop knop-rood" onClick={async () => {
             const r = weg; setWeg(null); if (!r) return; const oud = alle;
             setLijst(oud.filter((x) => x.id !== r.id));
-            try { await verwijderRetour(r.id); toon(`Frame ${r.frame} verwijderd`); } catch (e) { setLijst(oud); toon(`Niet verwijderd: ${(e as Error).message}`); }
+            try {
+              await verwijderRetour(r.id); toon(`Frame ${r.frame} verwijderd`);
+              if (r.fotos) haalFotos(fotoSleutel(r.id)).then((f) => Promise.all(f.map((x) => verwijderFoto(x.id)))).catch(() => undefined);
+            } catch (e) { setLijst(oud); toon(`Niet verwijderd: ${(e as Error).message}`); }
           }}>Verwijderen</button></>}>
-        <p>Frame {weg?.frame} verdwijnt uit de retourlijst.</p>
+        <p>Frame {weg?.frame} verdwijnt uit de retourlijst{weg?.fotos ? ", samen met de foto’s" : ""}.</p>
       </Sheet>
     </div>
   );
