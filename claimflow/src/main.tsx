@@ -21,6 +21,7 @@ import "./styles/login-home.css";
 import "./styles/stijl3d.css";
 import "./styles/stijl-g.css";
 import "./styles/stijl-m.css";
+import "./styles/retour-app.css";
 
 document.documentElement.dataset.premium = "1";
 // achtergrond van de hele app: lichtrood (standaard) of pastel

@@ -1,0 +1,47 @@
+/* Retourpagina in de stijl van de hele app: dezelfde kaarten, pillen, knoppen en letters.
+   Laden als laatste, zodat het de oudere retourstijl overschrijft. */
+.rt { display: grid; gap: 16px; }
+.rt-uitleg { margin: 0; color: var(--inkt-2); font-size: .92rem; max-width: 62ch; }
+
+/* tellers: two calm figures, as on the start page */
+.rt-tellers, .rt-tellers.rt-tellers-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; }
+.rt-teller { display: grid; gap: 6px; padding: 18px; border-radius: 22px; background: var(--papier); border: 1px solid var(--lijn); box-shadow: 0 1px 2px rgba(20, 21, 31, .04), 0 10px 26px -18px rgba(20, 21, 31, .25); color: var(--inkt); }
+.rt-teller b { font: 800 2rem/1 var(--display, inherit); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.rt-teller span { font: 500 .66rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--inkt-3, var(--inkt-2)); }
+
+/* the new-chair card */
+.rt-nieuw { padding: 20px; border-radius: 22px; background: var(--papier); border: 1px solid var(--lijn); box-shadow: 0 1px 2px rgba(20, 21, 31, .04), 0 10px 26px -18px rgba(20, 21, 31, .25); display: grid; gap: 16px; }
+.rt-nieuw-kop { display: flex; align-items: center; gap: 14px; margin: 0; }
+.rt-nieuw-kop h2 { margin: 0 !important; font: 700 1.1rem/1.2 var(--display); letter-spacing: -.02em; }
+.rt-nieuw-kop small { color: var(--inkt-2); font-size: .8rem; }
+.rt-nieuw-ic, .rt-ic { width: 46px; height: 46px; border-radius: 16px; display: grid; place-items: center; flex: 0 0 auto; background: linear-gradient(160deg, #F04B3E, #C4271B); color: #fff; box-shadow: 0 10px 22px -10px rgba(232, 56, 43, .7); }
+.rt-nieuw-ic svg, .rt-ic svg { width: 26px; height: 26px; }
+.rt-velden { display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 640px) { .rt-velden { grid-template-columns: 2fr 1fr 1.2fr; } }
+.rt .veld input { border-radius: 14px; min-height: 48px; background: #F7F8FB; border: 1px solid var(--lijn); }
+.rt .veld input:focus { border-color: var(--rood); background: #fff; box-shadow: 0 0 0 4px rgba(232, 56, 43, .14); outline: none; }
+.rt-let { color: var(--rood-2); font-weight: 600; font-size: .78rem; }
+.rt-voeg { width: 100%; min-height: 54px; border-radius: 999px; text-transform: uppercase; letter-spacing: .1em; font-size: .88rem; }
+
+/* search, as in the claim list */
+.rt-zoek { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 16px; border-radius: 16px; background: var(--papier); border: 1px solid var(--lijn); box-shadow: 0 1px 2px rgba(20, 21, 31, .04); color: var(--inkt-2); }
+.rt-zoek:focus-within { border-color: var(--rood); box-shadow: 0 0 0 4px rgba(232, 56, 43, .14); }
+.rt-zoek-in { flex: 1; min-width: 0; border: 0; background: transparent; font: inherit; color: var(--inkt); }
+.rt-zoek-in:focus { outline: none; }
+
+/* month groups */
+.rt-groep { display: grid; gap: 10px; }
+.rt-maand { display: flex; align-items: center; gap: 10px; margin: 6px 4px 0; font: 500 .68rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--inkt-2); }
+.rt-maand span { font: 700 .72rem/1 var(--body); letter-spacing: 0; text-transform: none; padding: 5px 9px; border-radius: 99px; background: var(--rood-zacht); color: var(--rood-2); }
+
+/* one chair */
+.rt-lijst { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.rt-item { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 14px 16px; border-radius: 20px; background: var(--papier); border: 1px solid var(--lijn); box-shadow: 0 1px 2px rgba(20, 21, 31, .04), 0 8px 20px -16px rgba(20, 21, 31, .25); }
+.rt-tekst { display: grid; gap: 6px; min-width: 0; }
+.rt-frame { font: 800 1.02rem/1.1 var(--display); letter-spacing: -.01em; overflow-wrap: anywhere; }
+.rt-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.rt-chip { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 99px; background: var(--creme, #F3F4F8); color: var(--inkt); font: 600 .72rem/1 var(--body); }
+.rt-chip-jaar { background: var(--aub-3, #2A2D42); color: #fff; }
+.rt-datum { color: var(--inkt-2); font-size: .74rem; }
+.rt .icoonknop { width: 40px; height: 40px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1px var(--lijn); }
+.rt .icoonknop-rood { color: var(--rood-2); }
