@@ -24,7 +24,6 @@ const laad = {
   Werkplaats: () => import("./pages/Werkplaats"),
   Assistent: () => import("./pages/Assistent"),
   Leveranciers: () => import("./pages/Leveranciers"),
-  Retour: () => import("./pages/Retour"),
 };
 const Bord = lazy(() => laad.Bord().then((m) => ({ default: m.Bord })));
 const ClaimDetail = lazy(() => laad.ClaimDetail().then((m) => ({ default: m.ClaimDetail })));
@@ -39,7 +38,6 @@ const Datums = lazy(() => laad.Datums().then((m) => ({ default: m.Datums })));
 const Werkplaats = lazy(() => laad.Werkplaats().then((m) => ({ default: m.Werkplaats })));
 const Assistent = lazy(() => laad.Assistent().then((m) => ({ default: m.Assistent })));
 const Leveranciers = lazy(() => laad.Leveranciers().then((m) => ({ default: m.Leveranciers })));
-const Retour = lazy(() => laad.Retour().then((m) => ({ default: m.Retour })));
 const LeverancierDetail = lazy(() => laad.Leveranciers().then((m) => ({ default: m.LeverancierDetail })));
 /** after the first screen is shown, fetch the other pages quietly so opening them is instant */
 if (typeof window !== "undefined") {
@@ -71,7 +69,6 @@ function AppRoutes() {
             <Route path="uitbesteed" element={<Uitbesteed />} />
             <Route path="beheer" element={<Beheer />} />
             <Route path="prullenbak" element={<Prullenbak />} />
-            <Route path="retour" element={<Retour />} />
             <Route path="datums" element={<Datums />} />
             <Route path="formulieren" element={<Werkplaats />} />
             <Route path="formulieren/:soort" element={<Werkplaats />} />
