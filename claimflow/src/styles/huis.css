@@ -2001,4 +2001,68 @@ img.wp-beeld.wp-liggend{max-width:1123px;aspect-ratio:auto}
 @page liggend{size:A4 landscape;margin:8mm}
 @media print{html.wp-printen img.wp-beeld.wp-liggend{page:liggend;max-height:192mm;width:100% !important}}
 
+/* ---- Retour Wellco ---- */
+.rt-uitleg{margin:-4px 0 16px;color:var(--inkt-2,#555);font-size:.95rem;line-height:1.45;max-width:62ch}
+.rt-tellers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 16px}
+.rt-teller{display:grid;gap:2px;align-content:start;text-align:left;padding:14px 16px;border-radius:16px;background:#fff;border:2px solid #DCDBD6;color:#1D1D1F}
+.rt-teller b{font-size:1.9rem;line-height:1;font-weight:800}
+.rt-teller span{font-size:.8rem;font-weight:600;color:#555}
+.rt-teller.aan{border-color:#1D1D1F;box-shadow:inset 0 -5px 0 #5FC6CC}
+.rt-nieuw{padding:18px !important;margin:0 0 16px}
+.rt-nieuw h2{font-size:1.1rem;margin:0 0 12px}
+.rt-voeg{margin-top:14px;min-height:48px}
+.rt-ok{color:#1E7A55 !important;font-weight:600}
+.rt-let{color:#B4231A !important;font-weight:600}
+.rt-balk{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 12px}
+.rt-zoek{flex:1 1 220px;display:flex;align-items:center;gap:8px;background:#fff;border:2px solid #1D1D1F;border-radius:999px;padding:0 16px;min-height:46px}
+.rt-zoek input{flex:1;border:0;outline:0;background:none;font:inherit;min-width:0}
+.rt-lijst{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.rt-item{display:grid;grid-template-columns:1fr auto;gap:10px 12px;align-items:start;padding:14px 16px !important;border-left:6px solid #F2B33D !important}
+.rt-item.rt-verstuurd{border-left-color:#5FC6CC !important}
+.rt-tekst{display:grid;gap:2px;min-width:0}
+.rt-frame{font-size:1.15rem;font-weight:700;letter-spacing:.02em;word-break:break-all}
+.rt-tekst small{color:#555;font-size:.85rem}
+.rt-datum{font-weight:600}
+.rt-pil{font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.rt-pil-klaar{background:#FDF0D4;color:#8A5A00}
+.rt-pil-verstuurd{background:#DDF3F4;color:#0E6B70}
+.rt-knoppen{grid-column:1 / -1;display:flex;gap:8px;align-items:center}
+.rt-knoppen .knop{min-height:42px;flex:1}
+@media (min-width:700px){.rt-item{grid-template-columns:1fr auto auto;align-items:center}.rt-knoppen{grid-column:auto}.rt-knoppen .knop{flex:none}}
+.rt-invoer{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.rt-invoer .veld{flex:1 1 220px}
+.rt-invoer .rt-voeg{margin-top:26px}
+@media (max-width:520px){.rt-invoer .rt-voeg{margin-top:0;width:100%}}
 
+/* Retour: direct verstuurd, met foto's */
+.rt-nieuw .veld{display:grid}
+.rt-fotorij{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
+.rt-fotoknop{width:76px;height:76px;border-radius:16px;border:2px dashed #B9B8B2;background:#FAFAF8;color:#555;display:grid;place-items:center;align-content:center;gap:2px;font:inherit;font-size:.78rem;font-weight:700;cursor:pointer}
+.rt-nfoto{position:relative;width:76px;height:76px;border-radius:16px;overflow:hidden;background:#eee}
+.rt-nfoto img{width:100%;height:100%;object-fit:cover;display:block}
+.rt-nfoto button{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.rt-voeg{width:100%}
+.rt-zoek{margin:0 0 6px}
+.rt-groep{margin:18px 0 0}
+.rt-maand{display:flex;align-items:center;gap:8px;font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#555;margin:0 0 8px}
+.rt-maand span{background:#DDF3F4;color:#0E6B70;border-radius:999px;padding:2px 9px;font-size:.75rem;letter-spacing:0}
+.rt-item.rt-item{grid-template-columns:auto 1fr auto;align-items:center;border-left-color:#5FC6CC !important}
+.rt-duim{width:56px;height:56px;border-radius:14px;border:2px dashed #C9C8C2;background:#FAFAF8;color:#8A8A90;display:grid;place-items:center;position:relative;overflow:hidden;cursor:pointer;padding:0}
+.rt-duim.heeft{border:0;background:#E9E8E4;color:#555}
+.rt-duim img{width:100%;height:100%;object-fit:cover;display:block}
+.rt-duim-n{position:absolute;right:3px;bottom:3px;background:rgba(0,0,0,.65);color:#fff;font-size:.7rem;font-weight:700;border-radius:999px;padding:1px 6px}
+.rt-eerder{display:flex;gap:10px;align-items:center;margin:18px 0 0;padding:14px 16px;border-radius:16px;background:#EEF8F8;color:#0E6B70;font-size:.92rem}
+.rt-galerij{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.rt-galerij button{padding:0;border:0;border-radius:12px;overflow:hidden;aspect-ratio:1;cursor:pointer;background:#eee}
+.rt-galerij img{width:100%;height:100%;object-fit:cover;display:block}
+.rt-groot img{width:100%;max-height:62vh;object-fit:contain;border-radius:14px;background:#111;display:block}
+.rt-groot-k{display:flex;gap:8px;margin-top:10px}
+.rt-sheet-sub{color:#666;font-size:.85rem;margin:12px 0 0}
+.rt-item.rt-item.rt-met-foto{grid-template-columns:1fr auto;padding:10px 10px 12px 12px !important}
+.rt-met-foto .rt-beeld{grid-column:1 / -1}
+.rt-beeld{position:relative;display:block;width:100%;aspect-ratio:4 / 3;max-height:360px;border:0;padding:0;border-radius:14px;overflow:hidden;background:#ECEBE7;cursor:pointer}
+.rt-beeld img{width:100%;height:100%;object-fit:cover;display:block}
+.rt-beeld-laad{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:6px;color:#77767C;font-size:.85rem;font-weight:600}
+.rt-beeld .rt-duim-n{right:10px;bottom:10px;display:flex;align-items:center;gap:4px;padding:4px 9px;font-size:.78rem}
+.rt-met-foto .rt-tekst{padding-left:4px}
+.rt-tellers.rt-tellers-2{grid-template-columns:repeat(2,minmax(0,1fr))}
