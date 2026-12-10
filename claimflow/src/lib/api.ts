@@ -61,7 +61,7 @@ export const haalAlles = () => vraag<{ rol: Rol; naam: string; claims: Claim[]; 
 export const bewaarClaims = (claims: Claim[]) => vraag("bewaar", { body: { claims } }).then(() => undefined);
 export const verwijderClaim = (id: string) => vraag("verwijder", { body: { id } }).then(() => undefined);
 /** A chair sent back to Wellco because it is no longer used, tracked by frame number. */
-export interface Retour { id: string; frame: string; type: string; voorziening: string; reden: string; status: "klaar" | "verstuurd"; klaar: string; verstuurd: string; wie: string; bouwjaar?: string; fotos?: number }
+export interface Retour { id: string; frame: string; type: string; voorziening: string; reden: string; status: "klaar" | "verstuurd"; klaar: string; verstuurd: string; wie: string; fotos?: number }
 /** Chairs that went back to Wellco before the list existed; their frame numbers are not known. */
 export const RETOUR_EERDER = 10;
 export const haalRetouren = () => vraag<{ retouren: Retour[] }>("retouren").then((r) => r.retouren || []);

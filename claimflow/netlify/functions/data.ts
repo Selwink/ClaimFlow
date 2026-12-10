@@ -231,7 +231,7 @@ export const handler = async (e: Verzoek) => {
         const tekst = (v: unknown, max: number) => String(v ?? "").trim().slice(0, max);
         if (!r || !/^[a-z0-9-]{4,40}$/i.test(String(r.id || "")) || !tekst(r.frame, 60)) return fout(400, "Ongeldige retour");
         const schoon = { id: String(r.id), frame: tekst(r.frame, 60), type: tekst(r.type, 80), voorziening: tekst(r.voorziening, 40), reden: tekst(r.reden, 300),
-          status: r.status === "verstuurd" ? "verstuurd" : "klaar", klaar: tekst(r.klaar, 10), verstuurd: tekst(r.verstuurd, 10), wie: tekst(r.wie, 60), bouwjaar: /^\d{4}$/.test(tekst(r.bouwjaar, 4)) ? tekst(r.bouwjaar, 4) : "", fotos: Math.max(0, Math.min(20, Math.floor(Number(r.fotos) || 0))) };
+          status: r.status === "verstuurd" ? "verstuurd" : "klaar", klaar: tekst(r.klaar, 10), verstuurd: tekst(r.verstuurd, 10), wie: tekst(r.wie, 60), fotos: Math.max(0, Math.min(20, Math.floor(Number(r.fotos) || 0))) };
         const i = lijst.findIndex((x) => x.id === schoon.id);
         if (i >= 0) lijst[i] = schoon; else { if (lijst.length >= 3000) return fout(400, "Lijst is vol"); lijst.push(schoon); }
         await db.bewaarRetourLijst(lijst);

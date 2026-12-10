@@ -2066,18 +2066,3 @@ img.wp-beeld.wp-liggend{max-width:1123px;aspect-ratio:auto}
 .rt-beeld .rt-duim-n{right:10px;bottom:10px;display:flex;align-items:center;gap:4px;padding:4px 9px;font-size:.78rem}
 .rt-met-foto .rt-tekst{padding-left:4px}
 .rt-tellers.rt-tellers-2{grid-template-columns:repeat(2,minmax(0,1fr))}
-/* Retour: type, bouwjaar, framenummer */
-.rt-nieuw-kop{display:flex;align-items:center;gap:12px;margin:0 0 14px}
-.rt-nieuw-kop h2{margin:0 !important}
-.rt-nieuw-kop small{color:#666;font-size:.85rem}
-.rt-nieuw-ic,.rt-ic{width:46px;height:46px;border-radius:14px;background:#DDF3F4;color:#1F8C93;display:grid;place-items:center;flex:none}
-.rt-nieuw-ic svg,.rt-ic svg{width:30px;height:30px}
-.rt-velden{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.rt-velden .veld{display:grid;margin:0}
-.rt-v-type,.rt-v-frame{grid-column:1 / -1}
-@media (min-width:700px){.rt-velden{grid-template-columns:2fr 1fr 2fr}.rt-v-type,.rt-v-frame{grid-column:auto}}
-.rt-v-frame input{font-size:1.1rem;letter-spacing:.03em}
-.rt-voeg{width:100%;margin-top:16px !important}
-.rt-chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 2px}
-.rt-chip{font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:999px;background:#F1F0EC;color:#333}
-.rt-chip-jaar{background:#FDF0D4;color:#7A5200}
