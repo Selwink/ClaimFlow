@@ -2,7 +2,7 @@
    Alle bestaande plaatjes blijven; alleen de omlijsting krijgt de stijl van medipoint.nl:
    Barlow, lichtgrijze achtergrond, witte kaarten met dunne rand, gekleurd streepje, schuine koppen,
    pilknoppen met een "drukrand" en 3D-binnenkomst/kantelen. */
-html[data-gstijl]{--g-rood:#D9291C;--g-turk:#5FC6CC;--g-navy:#3E4A63;--g-geel:#F2B33D;--g-roze:#F6CDD2;--g-ink:#1D1D1F;--g-lijn:#DCDBD6;--g-bg:#FBE4E0;--g-achter:radial-gradient(40% 32% at 84% 4%,rgba(206,30,20,.62),transparent 70%),radial-gradient(42% 36% at 4% 12%,rgba(226,52,34,.58),transparent 70%),radial-gradient(42% 36% at 96% 55%,rgba(214,38,26,.52),transparent 70%),radial-gradient(46% 40% at 8% 86%,rgba(230,70,44,.58),transparent 70%),linear-gradient(165deg,#F8CFC5,#EEB3A6);
+html[data-gstijl]{--g-rood:#D9291C;--g-turk:#5FC6CC;--g-navy:#3E4A63;--g-geel:#F2B33D;--g-roze:#F6CDD2;--g-ink:#1D1D1F;--g-lijn:#DCDBD6;--g-bg:#E1E8F5;--g-achter:radial-gradient(42% 34% at 88% 4%,rgba(62,74,99,.35),transparent 70%),radial-gradient(44% 36% at 4% 14%,rgba(110,140,200,.45),transparent 70%),radial-gradient(44% 38% at 96% 58%,rgba(80,110,170,.35),transparent 70%),#E6ECF7;
   --body:Barlow,system-ui,sans-serif !important;--display:Barlow,system-ui,sans-serif !important}
 
 /* achtergrond: rustig lichtgrijs i.p.v. de pastelwolken */
