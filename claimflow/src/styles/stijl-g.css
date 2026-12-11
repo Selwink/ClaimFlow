@@ -178,3 +178,16 @@ html[data-gstijl][data-gstijl][data-gstijl][data-gstijl] body .pf-band.pf-band.p
 /* claim detail: the button bar stays at the bottom of the screen, as wide as the cards, and never covers the last card */
 html[data-gstijl][data-gstijl][data-gstijl][data-gstijl][data-gstijl][data-gstijl] body .actiebalk.actiebalk{position:sticky !important;bottom:calc(env(safe-area-inset-bottom) + 10px) !important;top:auto !important;width:calc(100% - 32px) !important;max-width:calc(var(--max, 1180px) - 32px) !important;margin:16px auto 16px !important;padding:10px !important;border-radius:20px !important;box-sizing:border-box !important;left:auto !important;right:auto !important}
 
+
+/* claim preview on the right (computer): solid white card with dark text, easy to read */
+html[data-gstijl] body .cp-achter.cp-achter{background:rgba(29,29,31,.35) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+html[data-gstijl][data-gstijl][data-gstijl] body aside.cp.cp.cp{background:#fff !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;color:#1D1D1F !important;border:2px solid var(--g-lijn) !important;box-shadow:0 24px 60px -20px rgba(20,30,60,.45) !important;opacity:1 !important}
+html[data-gstijl][data-gstijl][data-gstijl] body aside.cp.cp.cp :is(h2,b,dd,span,a.knop-zacht):not(.pil):not([class*="pil"]):not(#x){color:#1D1D1F !important;-webkit-text-fill-color:#1D1D1F !important;text-shadow:none !important;opacity:1 !important}
+html[data-gstijl][data-gstijl][data-gstijl] body aside.cp.cp.cp .cp-kop h2:not(#x){font-family:Barlow,system-ui,sans-serif !important;font-style:normal !important;font-weight:800 !important}
+html[data-gstijl][data-gstijl][data-gstijl] body aside.cp.cp.cp :is(.cp-ey,dt,small,.cp-tl > b,.cd-stappen li span):not(#x){color:#5B5B60 !important;-webkit-text-fill-color:#5B5B60 !important;opacity:1 !important}
+html[data-gstijl][data-gstijl][data-gstijl] body aside.cp.cp.cp .cp-laat:not(#x){color:#B4231A !important;-webkit-text-fill-color:#B4231A !important}
+html[data-gstijl][data-gstijl][data-gstijl] body aside.cp.cp.cp :is(.cp-geld,.cp-feiten div,.cp-logo){background:#F5F6F9 !important;border:1px solid #E6E7EC !important}
+html[data-gstijl][data-gstijl][data-gstijl] body aside.cp.cp.cp .cp-sluit{background:#F5F6F9 !important;border:1px solid #DCDBD6 !important;color:#1D1D1F !important}
+html[data-gstijl][data-gstijl][data-gstijl] body aside.cp.cp.cp .cd-stappen li{opacity:1 !important}
+html[data-gstijl][data-gstijl][data-gstijl] body aside.cp.cp.cp .cp-voet{background:linear-gradient(rgba(255,255,255,0),#fff 40%) !important}
+html[data-gstijl][data-gstijl][data-gstijl] body aside.cp.cp.cp .cp-voet a.knop-zacht{background:#fff !important;border:2px solid var(--g-lijn) !important}
