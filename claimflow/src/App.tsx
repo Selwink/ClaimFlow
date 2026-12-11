@@ -16,6 +16,7 @@ const laad = {
   Bewerken: () => import("./pages/Bewerken"),
   NieuweClaim: () => import("./pages/NieuweClaim"),
   Rapportage: () => import("./pages/Rapportage"),
+  Monteurs: () => import("./pages/Monteurs"),
   Maandrapport: () => import("./pages/Maandrapport"),
   Uitbesteed: () => import("./pages/Uitbesteed"),
   Beheer: () => import("./pages/Beheer"),
@@ -30,6 +31,7 @@ const ClaimDetail = lazy(() => laad.ClaimDetail().then((m) => ({ default: m.Clai
 const Bewerken = lazy(() => laad.Bewerken().then((m) => ({ default: m.Bewerken })));
 const NieuweClaim = lazy(() => laad.NieuweClaim().then((m) => ({ default: m.NieuweClaim })));
 const Rapportage = lazy(() => laad.Rapportage().then((m) => ({ default: m.Rapportage })));
+const Monteurs = lazy(() => laad.Monteurs().then((m) => ({ default: m.Monteurs })));
 const Maandrapport = lazy(() => laad.Maandrapport().then((m) => ({ default: m.Maandrapport })));
 const Uitbesteed = lazy(() => laad.Uitbesteed().then((m) => ({ default: m.Uitbesteed })));
 const Beheer = lazy(() => laad.Beheer().then((m) => ({ default: m.Beheer })));
@@ -65,6 +67,7 @@ function AppRoutes() {
             <Route path="leveranciers" element={<Leveranciers />} />
             <Route path="leveranciers/:naam" element={<LeverancierDetail />} />
             <Route path="rapportage" element={<Rapportage />} />
+            <Route path="monteurs" element={<Monteurs />} />
             <Route path="rapport" element={<Maandrapport />} />
             <Route path="uitbesteed" element={<Uitbesteed />} />
             <Route path="beheer" element={<Beheer />} />

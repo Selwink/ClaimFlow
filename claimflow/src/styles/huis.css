@@ -1835,7 +1835,7 @@ html[data-huis] body .nc-kaart a,html[data-huis] body .nc-kaart .nc-kt > :last-c
 .mt-nr{width:26px;height:26px;border-radius:8px;background:#F6F4F0;color:#7A5E2A;font-weight:800;font-size:.75rem;display:grid;place-items:center;flex:none}
 .mt-lijst li:nth-child(-n+3) .mt-nr{background:linear-gradient(150deg,#E9D5A1,#B8924A);color:#fff}
 .mt-t{flex:1;min-width:0}.mt-t b{display:block;font-size:.88rem;font-weight:600;line-height:1.3}.mt-t small{display:block;font-size:.72rem;color:#6B6E7A;overflow-wrap:anywhere}
-.mt-balk{display:block;height:4px;border-radius:2px;background:rgba(20,22,40,.06);margin-top:6px;overflow:hidden}.mt-balk i{display:block;height:100%;background:linear-gradient(90deg,#C9A45C,#0D6F82)}
+.mt-deel{display:block;height:4px;border-radius:2px;background:rgba(20,22,40,.06);margin-top:6px;overflow:hidden}.mt-deel i{display:block;height:100%;background:linear-gradient(90deg,#C9A45C,#0D6F82)}
 .mt-pm{text-align:right;white-space:nowrap;flex:none}.mt-pm b{display:block;font-size:1.05rem;letter-spacing:-.02em}.mt-pm small{display:block;font-size:.66rem;color:#A9853F;font-weight:800;text-transform:uppercase;letter-spacing:.04em}.mt-pm em{font-style:normal;font-size:.7rem;color:#6B6E7A}
 .mt-meer{margin:12px auto 0;display:flex}
 .vr-pil.vr-krap{background:#FFF1DE;color:#9A5B0B}
@@ -2002,3 +2002,59 @@ img.wp-beeld.wp-liggend{max-width:1123px;aspect-ratio:auto}
 @media print{html.wp-printen img.wp-beeld.wp-liggend{page:liggend;max-height:192mm;width:100% !important}}
 
 
+/* ---- Binnen & buiten (monteurs) ---- */
+.mt{--mt-b:#2BA3AB;--mt-u:#3E4A63}
+.mt-uitleg{margin:-4px 0 14px;color:#555;font-size:.95rem;line-height:1.45;max-width:62ch}
+.mt-jaren{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.mt-jaren button{font:inherit;font-weight:700;font-size:.9rem;padding:8px 16px;border-radius:999px;border:2px solid #DCDBD6;background:#fff;color:#1D1D1F;cursor:pointer}
+.mt-jaren button.aan{background:#1D1D1F;border-color:#1D1D1F;color:#fff}
+.mt-binnen{background:var(--mt-b)}.mt-buiten{background:var(--mt-u)}
+.mt-stip{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 6px;vertical-align:middle}
+.mt-verdeling{padding:16px 18px !important;margin:0 0 14px}
+.mt-verd-kop{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:.9rem;margin:0 0 8px}
+.mt-verd-kop b{margin-left:4px}
+.mt-deel{display:flex;height:30px;border-radius:999px;overflow:hidden;background:#EEE}
+.mt-deel i{display:grid;place-items:center;color:#fff;font-style:normal;font-weight:800;font-size:.8rem;min-width:0;transition:width .5s}
+.mt-verdeling small{display:block;margin-top:8px;color:#666;font-size:.85rem}
+.mt-twee{display:grid;gap:14px}
+@media (min-width:860px){.mt-twee{grid-template-columns:1fr 1fr}}
+.mt-kant{padding:18px !important;border-top:6px solid var(--mt-b) !important}
+.mt-kant-buiten{border-top-color:var(--mt-u) !important}
+.mt-kant-kop{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.mt-kant-kop h2{margin:0 !important;font-size:1.15rem}
+.mt-ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff}
+.mt-ic svg{width:24px;height:24px}
+.mt-groot b{display:block;font-size:2.2rem;font-weight:800;line-height:1.05}
+.mt-groot span{color:#555;font-size:.9rem}
+.mt-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 6px}
+.mt-stats div{background:#F5F6F9;border-radius:14px;padding:10px 12px}
+.mt-stats dt{font-size:.75rem;font-weight:700;color:#666;text-transform:uppercase;letter-spacing:.04em}
+.mt-stats dd{margin:2px 0 0;font-size:1.15rem;font-weight:800;display:grid}
+.mt-stats dd small{font-size:.78rem;font-weight:500;color:#666}
+.mt-kant h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:#555;margin:16px 0 6px}
+.mt-top{list-style:none;margin:0;padding:0;display:grid;gap:4px;counter-reset:mt}
+.mt-top li{display:grid;grid-template-columns:auto 1fr auto auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid #EEE;font-size:.92rem;counter-increment:mt}
+.mt-top li::before{content:counter(mt);width:22px;height:22px;border-radius:50%;background:#F1F0EC;display:grid;place-items:center;font-size:.72rem;font-weight:800}
+.mt-top li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mt-top li small{color:#777}
+.mt-leeg{color:#777;font-size:.9rem;margin:4px 0}
+.mt-laatst{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.mt-laatst a{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #EEE;color:inherit;text-decoration:none}
+.mt-laatst a > span:first-child{display:grid;min-width:0}
+.mt-laatst a b{font-size:.92rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mt-laatst small{color:#777;font-size:.8rem}
+.mt-pil{font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:999px;background:#EEE;color:#444;white-space:nowrap}
+.mt-pil-ingediend{background:#FDF0D4;color:#8A5A00}.mt-pil-gehonoreerd{background:#DDF3F4;color:#0E6B70}.mt-pil-afgewezen{background:#FBE0DD;color:#A3241A}
+.mt-bedrag{font-size:.9rem}
+.mt-maanden{padding:18px !important;margin-top:14px}
+.mt-maanden-kop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:.85rem;font-weight:600}
+.mt-maanden-kop h2{margin:0 !important;font-size:1.1rem}
+.mt-grafiek{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;height:170px;margin-top:14px}
+.mt-mnd{display:grid;grid-template-rows:1fr auto;gap:4px;min-width:0}
+.mt-staven{display:flex;align-items:flex-end;justify-content:center;gap:2px;border-bottom:1px solid #DDD}
+.mt-staven i{width:42%;max-width:14px;border-radius:4px 4px 0 0;min-height:2px}
+.mt-mnd small{text-align:center;font-size:.68rem;color:#666}
+html body .mt.mt .mt-deel i.mt-binnen:not(#x),html body .mt.mt .mt-staven i.mt-binnen:not(#x){background:var(--mt-b) !important}
+html body .mt.mt .mt-deel i.mt-buiten:not(#x),html body .mt.mt .mt-staven i.mt-buiten:not(#x){background:var(--mt-u) !important}
+html[data-gstijl] body .inhoud .mt.mt :is(small,dt,.mt-groot span):not(#x){color:#5B5B60 !important;-webkit-text-fill-color:#5B5B60 !important}
+html[data-gstijl] body .inhoud .mt.mt .mt-verdeling small:not(#x){color:#5B5B60 !important}
