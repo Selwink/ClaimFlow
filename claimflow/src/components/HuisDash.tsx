@@ -267,7 +267,7 @@ export function HuisDash() {
 
       <section className="mh-cijfers mh-top sh-rv" aria-label="Totalen">
         <Link to="/rapportage" className="mh-cijfer">
-          <span className="mh-ct"><small>Totaal geclaimd {d.jaar}</small><b data-tel={d.eigenSom + d.uitSom}>€ {heel(d.eigenSom + d.uitSom)}</b><span>gehonoreerd € {heel(d.gehSom)} · {d.gehN} {d.gehN === 1 ? "claim" : "claims"}</span></span>
+          <span className="mh-ct"><small>Totaal gehonoreerd {d.jaar}</small><b data-tel={d.gehSom}>€ {heel(d.gehSom)}</b><span>{d.gehN} {d.gehN === 1 ? "claim" : "claims"} · geclaimd € {heel(d.eigenSom + d.uitSom)}</span></span>
           <span className="mh-art mh-munten" aria-hidden="true"><i className="mh-st s1" /><i className="mh-st s2" /><i className="mh-st s3" /><i className="mh-munt"><em>€</em></i></span>
         </Link>
         <Link to="/uitbesteed" className="mh-cijfer mh-r">
