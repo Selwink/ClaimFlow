@@ -189,6 +189,8 @@ export function HuisDash() {
     const uitL = ditJaar.filter((c) => c.uitbesteed);
     const eigenSom = som(ditJaar.filter((c) => !c.uitbesteed)), uitSom = som(uitL);
     const terug = som(actief.filter((c) => statusVan(c) === "gehonoreerd" && !c.uitbesteed && (afgehandeldOp(c) || claimMaand(c)).slice(0, 4) === jaar));
+    // everything honoured this year, own and outsourced claims together
+    const gehL = actief.filter((c) => statusVan(c) === "gehonoreerd" && (afgehandeldOp(c) || claimMaand(c) || "").slice(0, 4) === jaar);
     const doorl = actief.filter((c) => !c.uitbesteed).map(doorlooptijd).filter((x): x is number => x != null);
     const doorloop = doorl.length ? Math.round(doorl.reduce((a, b) => a + b, 0) / doorl.length) : null;
     const uitOpen = actief.filter((c) => c.uitbesteed && isOpen(c)).length;
@@ -205,7 +207,7 @@ export function HuisDash() {
     const vorige = geclaimdPerMaand(actief).get(vorigeMaand(maand))?.bedrag ?? 0;
     const beslist = actief.filter((c) => !c.uitbesteed && (statusVan(c) === "gehonoreerd" || statusVan(c) === "afgewezen"));
     const honorering = beslist.length ? Math.round((beslist.filter((c) => statusVan(c) === "gehonoreerd").length / beslist.length) * 100) : null;
-    return { honorering, volgende, langst, terugMaand: som(terugM), terugMaandN: terugM.length, vorige, jaar, terug, doorloop, open, ingediend, laat, eigenSom, uitSom, uitN: uitL.length, uitOpen, partners, n: actief.length, laatste, laatsteOp: laatste ? gemaakt(laatste) : "" };
+    return { gehSom: som(gehL), gehN: gehL.length, honorering, volgende, langst, terugMaand: som(terugM), terugMaandN: terugM.length, vorige, jaar, terug, doorloop, open, ingediend, laat, eigenSom, uitSom, uitN: uitL.length, uitOpen, partners, n: actief.length, laatste, laatsteOp: laatste ? gemaakt(laatste) : "" };
   }, [actief, inst.dagen]);
   const gm = geclaimdDezeMaand(actief);
   const uur = new Date().getHours(), groet = uur < 6 ? "Goedenacht" : uur < 12 ? "Goedemorgen" : uur < 18 ? "Goedemiddag" : "Goedenavond";
@@ -265,7 +267,7 @@ export function HuisDash() {
 
       <section className="mh-cijfers mh-top sh-rv" aria-label="Totalen">
         <Link to="/rapportage" className="mh-cijfer">
-          <span className="mh-ct"><small>Totaal geclaimd {d.jaar}</small><b data-tel={d.eigenSom + d.uitSom}>€ {heel(d.eigenSom + d.uitSom)}</b><span>eigen € {heel(d.eigenSom)}</span></span>
+          <span className="mh-ct"><small>Totaal geclaimd {d.jaar}</small><b data-tel={d.eigenSom + d.uitSom}>€ {heel(d.eigenSom + d.uitSom)}</b><span>gehonoreerd € {heel(d.gehSom)} · {d.gehN} {d.gehN === 1 ? "claim" : "claims"}</span></span>
           <span className="mh-art mh-munten" aria-hidden="true"><i className="mh-st s1" /><i className="mh-st s2" /><i className="mh-st s3" /><i className="mh-munt"><em>€</em></i></span>
         </Link>
         <Link to="/uitbesteed" className="mh-cijfer mh-r">
