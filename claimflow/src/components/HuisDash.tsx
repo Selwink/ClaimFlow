@@ -67,18 +67,6 @@ export function NuDoen() {
 const DAGEN = ["zondag", "maandag", "dinsdag", "woensdag", "donderdag", "vrijdag", "zaterdag"];
 const heel = (n: number) => new Intl.NumberFormat("nl-NL", { maximumFractionDigits: 0 }).format(Math.round(n));
 
-const BLOEM = Array.from({ length: 12 }, (_, i) => [50 + 33 * Math.cos((i * Math.PI) / 6), 50 + 33 * Math.sin((i * Math.PI) / 6)]);
-
-function Bloem({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="hd-bloem" aria-hidden="true">
-      <svg viewBox="0 0 100 100">{BLOEM.map(([x, y], i) => <circle key={i} cx={x} cy={y} r="14" fill="#DA2F24" />)}<circle cx="50" cy="50" r="36" fill="#DA2F24" /></svg>
-      <span>{children}</span>
-    </div>
-  );
-}
-
-/* white line icons for the "Direct naar" tiles (drawn on the red tile) */
 const R = "#C8281F";
 const TEGEL_ICOON: Record<string, JSX.Element> = {
   scan: <svg viewBox="0 0 90 62" fill="none" stroke="#fff" strokeWidth="3.4" strokeLinejoin="round" strokeLinecap="round"><rect x="20" y="6" width="40" height="50" rx="3" fill="#fff" stroke="none" /><path d="M28 18h24M28 26h24M28 34h14" stroke={R} /><path d="M4 14V6h10M86 14V6H76M4 48v8h10M86 48v8H76" /><path d="M10 31h70" /></svg>,
@@ -246,11 +234,6 @@ export function HuisDash() {
             {magBewerken ? <Link to="/nieuw?bron=camera" className="sh-btn">LGAR scannen</Link> : <button type="button" className="sh-btn" onClick={openPalet}>Zoeken</button>}
             <Link to="/claims" className="sh-btn sh-lt">Alle {d.n} claims</Link>
           </div>
-          <div className="sh-feiten">
-            <div><b data-tel={d.terug}>€ {heel(d.terug)}</b><small>teruggehaald {d.jaar}</small></div>
-            <div><b>{d.doorloop != null ? `${d.doorloop} dagen` : "—"}</b><small>gemiddelde doorloop</small></div>
-            {d.laat.length || d.honorering == null ? <div><b>{d.laat.length}</b><small>over termijn</small></div> : <div><b>{d.honorering}%</b><small>gehonoreerd</small></div>}
-          </div>
         </div>
         <div className="sh-beeld" aria-hidden="true">
           <div className="sh-gl sh-vlak" data-d="-.5" />
@@ -281,58 +264,8 @@ export function HuisDash() {
       </section>
 
 
-      <div className="mh-grootvak sh-rv">
-        <article className="hd-kaart hd-in aan mh-groot">
-          <div className="hd-beeld" aria-hidden="true">
-            <svg viewBox="0 0 600 300" preserveAspectRatio="xMidYMid slice">
-              <rect width="600" height="300" fill="#EFE7DC" />
-              <g className="hd-px hd-px1"><rect x="0" y="0" width="190" height="300" fill="#DCE9EE" /><rect x="20" y="30" width="150" height="170" fill="#F6FAFB" stroke="#C7D7DD" strokeWidth="6" /><path d="M95 30v170M20 115h150" stroke="#C7D7DD" strokeWidth="5" /></g>
-              <rect x="0" y="230" width="600" height="70" fill="#C99B6B" />
-              <g className="hd-px hd-px2"><rect x="210" y="150" width="200" height="90" rx="22" fill="#B87A4B" /><rect x="225" y="120" width="170" height="50" rx="18" fill="#C98C5C" /><circle cx="250" cy="150" r="20" fill="#F2B33D" /></g>
-              <g className="hd-px hd-px3"><g transform="translate(436 86) scale(0.72)" strokeLinecap="round" strokeLinejoin="round">
-                {/* Vela-style chair: backrest, seat, armrests, central column, five castors, lever */}
-                <ellipse cx="95" cy="206" rx="86" ry="7" fill="rgba(0,0,0,.13)" />
-                <rect x="66" y="40" width="9" height="50" rx="3" fill="#1F1F24" />
-                <rect x="46" y="-6" width="70" height="66" rx="24" fill="#3B3835" /><rect x="54" y="0" width="54" height="14" rx="7" fill="#4B4743" />
-                <path d="M38 88V60" stroke="#1F1F24" strokeWidth="6" /><rect x="18" y="52" width="44" height="10" rx="5" fill="#1F1F24" />
-                <rect x="72" y="104" width="44" height="14" rx="4" fill="#1F1F24" />
-                <rect x="36" y="80" width="122" height="28" rx="14" fill="#3B3835" /><rect x="44" y="82" width="106" height="9" rx="4.5" fill="#4B4743" />
-                <path d="M152 84V56" stroke="#1F1F24" strokeWidth="6" /><rect x="134" y="48" width="46" height="10" rx="5" fill="#1F1F24" />
-                <rect x="80" y="114" width="28" height="22" rx="4" fill="#1F1F24" /><rect x="84" y="134" width="20" height="44" rx="4" fill="#2A2A30" />
-                <g fill="none" stroke="#1F1F24" strokeWidth="9"><path d="M94 176L28 190" /><path d="M94 176L164 188" /><path d="M94 176L52 164" /><path d="M94 176L142 162" /><path d="M94 176L98 196" /></g>
-                {[[28, 196], [164, 194], [52, 170], [142, 168], [98, 202]].map(([x, y]) => <g key={`${x}`}><circle cx={x} cy={y} r="8" fill="#2A2A30" /><circle cx={x} cy={y} r="3" fill="#7A7D88" /></g>)}
-                <path d="M30 184C12 160 10 120 4 80" fill="none" stroke="#1F1F24" strokeWidth="4" /><circle cx="4" cy="74" r="7" fill="#1F1F24" />
-              </g></g>
-              <g className="hd-px hd-px4"><path d="M560 40c-30 10-40 40-30 70 20-10 35-40 30-70zM540 30c-25 0-45 20-50 45 25 0 45-20 50-45z" fill="#4FA56C" /></g>
-            </svg>
-          </div>
-          <Bloem><b className="hd-bl-b">{euroKort(gm.bedrag)}</b>deze maand</Bloem>
-          <div className="hd-t">
-            <span className="hd-ey">Garantie · {dezeMaand().slice(0, 4)}</span>
-            <h2>Claims<i>.</i></h2>
-            <div className="hd-tag">Wat kapot gaat, <em>komt terug.</em></div>
-            <p>Scan een LGAR-bon, dien de claim in bij de leverancier en ClaimFlow bewaakt de termijn van {inst.dagen} dagen. Deze maand al <b>{euroKort(gm.bedrag)}</b> geclaimd.</p>
-            <Link to="/claims" className="hd-pil">Bekijk alle {d.n} claims <span aria-hidden="true">→</span></Link>
-            <div className="hd-kpi">
-              <span><b className="hd-goud" data-tel={d.terug} data-voor="€ ">€ {heel(d.terug)}</b><small>teruggehaald dit jaar</small></span>
-              <span><b className="hd-goud">{d.doorloop != null ? `${d.doorloop} d` : "—"}</b><small>gemiddelde doorloop</small></span>
-              <span><b className="hd-goud">{d.laat.length}</b><small>over termijn</small></span>
-            </div>
-          </div>
-        </article>
-      </div>
 
-      <div className="mh-banners sh-rv">
-        <Link to={magBewerken ? "/nieuw?bron=camera" : "/claims"} className="mh-ban mh-teal">
-          <div className="mh-paneel">
-            <h2>Een LGAR-bon?<big>Scan hem.</big></h2>
-            <p>De velden vullen zichzelf in.</p>
-            <span className="mh-pil mh-pil-wit">LGAR inlezen</span>
-          </div>
-          <div className="mh-beeld mh-bonbeeld" aria-hidden="true"><svg viewBox="0 0 160 200"><g className="hd-bon"><rect x="15" y="10" width="130" height="176" rx="10" fill="#FBFAF6" stroke="#E2DED4" strokeWidth="2" /><text x="30" y="40" fontWeight="800" fontSize="14" fill="#C8281F">LGAR-bon</text>
-            <g fill="#DCD9CF"><rect x="30" y="56" width="100" height="7" rx="3" /><rect x="30" y="74" width="80" height="7" rx="3" /><rect x="30" y="92" width="95" height="7" rx="3" /><rect x="30" y="110" width="70" height="7" rx="3" /></g>
-            <text x="30" y="158" fontWeight="800" fontSize="18" fill="#151827">€ 780,00</text><rect className="hd-scan" x="22" y="54" width="116" height="3" fill="#55B8CC" /></g></svg></div>
-        </Link>
+      <div className="mh-banners mh-een sh-rv">
         {eerst ? (
           <Link to={`/claims/${eerst.id}`} className="mh-ban mh-rood">
             <div className="mh-paneel">
@@ -362,11 +295,6 @@ export function HuisDash() {
         })}
       </nav>
 
-      <div className="sh-slot sh-gl sh-glk sh-rv">
-        <Orb banen />
-        <div><h2>Met de juiste claims haal je <span className="sh-irid">elk onderdeel</span> terug.</h2><p>Flow kijkt elke dag naar alle claims en zegt wat je nu het beste kunt doen.</p></div>
-        <Link to="/claims" className="sh-btn">Bekijk alle {d.n} claims →</Link>
-      </div>
     </section>
   );
 }

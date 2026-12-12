@@ -199,3 +199,12 @@ html body .mh.mh.mh .kd-tip b{color:#1B1320}
 html body .mh.mh.mh .kd-pct{font-size:12px;font-weight:800;color:#fff;-webkit-text-fill-color:#fff;background:linear-gradient(135deg,#22B35E,#17803F);border-radius:99px;padding:4px 9px;white-space:nowrap}
 html body .mh.mh.mh .kd-gehaald{background:linear-gradient(100deg,rgba(255,255,255,.86),rgba(226,248,234,.72))}
 @media (max-width:700px){html body .mh.mh.mh .kd{flex-wrap:wrap;gap:8px 12px;padding:12px 16px}html body .mh.mh.mh .kd-weg{order:5;flex:1 1 100%;margin:4px 6px 2px}html body .mh.mh.mh .kd-tip{margin-left:auto;font-size:12px}html body .mh.mh.mh .kd-lab{display:none}html body .mh.mh.mh .kd-bd{font-size:18px}}
+/* one "Nu doen" banner across the full width */
+html body .mh.mh.mh .mh-banners.mh-een{grid-template-columns:1fr !important}
+html body .mh.mh.mh .mh-banners.mh-een .mh-ban{min-height:0 !important}
+html body .mh.mh.mh .mh-banners.mh-een .mh-paneel{min-height:170px !important;width:68% !important;padding:28px 70px 26px 32px !important}
+html body .mh.mh.mh .mh-banners.mh-een .mh-meld{align-self:flex-start !important;padding-top:18px !important}
+html body .mh.mh.mh .mh-banners.mh-een .mh-meld:not(#x){width:auto !important}
+@media (max-width:700px){html body .mh.mh.mh .mh-banners.mh-een .mh-paneel{width:100% !important;min-height:0 !important;padding:22px 22px 20px !important;border-radius:22px !important}html body .mh.mh.mh .mh-banners.mh-een .mh-beeld{display:none !important}}
+/* the task list lines up with the blocks above it */
+html[data-sitehome] .werkbak > :is(.wb-chips,section,div):not(.sh):not(.hd){max-width:1200px;margin-left:auto !important;margin-right:auto !important;box-sizing:border-box}
