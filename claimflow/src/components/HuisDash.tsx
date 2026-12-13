@@ -79,6 +79,7 @@ const TEGEL_ICOON: Record<string, JSX.Element> = {
   zoek: <svg viewBox="0 0 90 62" fill="none" stroke="#fff" strokeWidth="3.6" strokeLinecap="round"><circle cx="40" cy="28" r="18" /><path d="M54 42l14 14" /></svg>,
   plus: <svg viewBox="0 0 90 62" fill="none" stroke="#fff" strokeWidth="3.6" strokeLinecap="round"><rect x="22" y="4" width="46" height="54" rx="6" /><path d="M45 19v24M33 31h24" /></svg>,
   retour: <svg viewBox="0 0 90 62" fill="none" stroke="#fff" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round"><path d="M18 8h22c4 0 6 3 6 6v14H18z" fill="#fff" /><path d="M14 28h36v8H14z" fill="#fff" /><path d="M20 36l-4 14M44 36l4 14M12 50h40" /><path d="M58 22h16a10 10 0 0 1 0 20H62" /><path d="M64 14l-8 8 8 8" /></svg>,
+  mon: <svg viewBox="0 0 90 62" fill="none" stroke="#fff" strokeWidth="3.4" strokeLinecap="round"><circle cx="32" cy="22" r="9" /><path d="M16 52c2-10 8-15 16-15s14 5 16 15" /><circle cx="60" cy="24" r="7" /><path d="M52 38c3-2 5-3 8-3 7 0 12 5 14 15" /></svg>,
   klok: <svg viewBox="0 0 90 62" fill="none" stroke="#fff" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round"><circle cx="45" cy="31" r="25" /><path d="M45 16v15l10 7" /></svg>,
 };
 
@@ -117,8 +118,8 @@ const Orb = ({ banen }: { banen?: boolean }) => (
 );
 
 /* tile colours: the site's icon squares */
-const TEGEL_KLEUR: Record<string, string> = { scan: "#D3261D", zoek: "#3FB2C6", claims: "#7C5AD6", bord: "#3FB2C6", uit: "#E8A91C", lev: "#1E9A5A", form: "#3E4A66", retour: "#2BA3AB", rap: "#1E9A5A", plus: "#D3261D", klok: "#E8A91C" };
-const TEGEL_SUB: Record<string, string> = { scan: "Foto of pdf, velden vullen zichzelf", zoek: "Naam, nummer of leverancier", claims: "Alle claims met hun termijn", bord: "Waar elke claim nu staat", uit: "Wat partners voor ons claimen", lev: "Contact en doorlooptijd", form: "Formulieren per leverancier", retour: "Stoelen terug op framenummer", rap: "Wat er per maand terugkomt", plus: "Zelf een claim invullen", klok: "Het rapport van deze maand" };
+const TEGEL_KLEUR: Record<string, string> = { scan: "#D3261D", zoek: "#3FB2C6", claims: "#7C5AD6", bord: "#3FB2C6", uit: "#E8A91C", lev: "#1E9A5A", form: "#3E4A66", retour: "#2BA3AB", rap: "#1E9A5A", plus: "#D3261D", klok: "#E8A91C", mon: "#3E4A63" };
+const TEGEL_SUB: Record<string, string> = { mon: "Wat elke monteur claimt", scan: "Foto of pdf, velden vullen zichzelf", zoek: "Naam, nummer of leverancier", claims: "Alle claims met hun termijn", bord: "Waar elke claim nu staat", uit: "Wat partners voor ons claimen", lev: "Contact en doorlooptijd", form: "Formulieren per leverancier", retour: "Stoelen terug op framenummer", rap: "Wat er per maand terugkomt", plus: "Zelf een claim invullen", klok: "Het rapport van deze maand" };
 
 /** Home in the Medipoint style with a premium finish: last claim, greeting, two banners, red "Direct naar" tiles, totals. */
 export function HuisDash() {
@@ -202,19 +203,10 @@ export function HuisDash() {
   const vandaag = new Date(), voornaam = (naam || "").split(" ")[0];
   const eerst: Claim | undefined = d.laat[0];
   const dg = eerst ? dagenOpen(eerst)?.dagen ?? 0 : 0;
-  const tegels: Array<{ to?: string; klik?: () => void; ic: string; t: string; n?: number; breed?: boolean }> = [
-    magBewerken ? { to: "/nieuw?bron=camera", ic: "scan", t: "LGAR scannen" } : { klik: openPalet, ic: "zoek", t: "Zoeken" },
-    { to: "/claims", ic: "claims", t: "Claims", n: d.open.length },
-    { to: "/bord", ic: "bord", t: "Flow-bord" },
-    { to: "/uitbesteed", ic: "uit", t: "Uitbesteed", n: d.uitOpen },
-    { to: "/leveranciers", ic: "lev", t: "Leveranciers" },
-    { to: "/formulieren", ic: "form", t: "Formulieren" },
-    { to: "/rapportage", ic: "rap", t: "Rapportage" },
-    magBewerken ? { to: "/nieuw", ic: "plus", t: "Nieuwe claim" } : { to: "/rapport", ic: "klok", t: "Maandrapport" },
-  ];
 
   return (
     <section className="hd mh sh" ref={wortel} aria-label="Overzicht">
+      <div className="mh-strip">
       {d.laatste && (
         <Link to={`/claims/${d.laatste.id}`} className="mh-laatst" aria-label={`Laatst geclaimd: ${titelVan(d.laatste)}`}>
           <small>Laatst geclaimd</small>
@@ -224,6 +216,7 @@ export function HuisDash() {
         </Link>
       )}
       <MaandDoel />
+      </div>
 
       <div className="sh-hero">
         <div className="sh-tekst">
@@ -253,9 +246,9 @@ export function HuisDash() {
           <span className="mh-ct"><small>Totaal gehonoreerd {d.jaar}</small><b data-tel={d.gehSom}>€ {heel(d.gehSom)}</b><span>{d.gehN} {d.gehN === 1 ? "claim" : "claims"} · geclaimd € {heel(d.eigenSom + d.uitSom)}</span></span>
           <span className="mh-art mh-munten" aria-hidden="true"><i className="mh-st s1" /><i className="mh-st s2" /><i className="mh-st s3" /><i className="mh-munt"><em>€</em></i></span>
         </Link>
-        <Link to="/uitbesteed" className="mh-cijfer mh-r">
-          <span className="mh-ct"><small>Uitbesteed {d.jaar}</small><b data-tel={d.uitSom}>€ {heel(d.uitSom)}</b><span>{d.uitN} {d.uitN === 1 ? "claim" : "claims"}{d.partners.length ? ` · ${d.partners.join(" & ")}` : ""}</span></span>
-          <span className="mh-art mh-wagen" aria-hidden="true"><span className="mh-weg" /><svg className="mh-truck" viewBox="0 0 120 70"><rect x="4" y="10" width="68" height="40" rx="6" fill="#DE3A2E" /><rect x="4" y="10" width="68" height="8" rx="4" fill="#F06B5F" /><path d="M72 22h22l14 14v14H72z" fill="#B8231B" /><path d="M78 27h13l9 9H78z" fill="#CFEFF6" /><text x="38" y="38" textAnchor="middle" fontWeight="800" fontSize="16" fill="#fff">€</text><g className="mh-wiel"><circle cx="24" cy="54" r="10" fill="#151827" /><circle cx="24" cy="54" r="4" fill="#E9E2D2" /><path d="M24 46v16M16 54h16" stroke="#E9E2D2" strokeWidth="1.5" /></g><g className="mh-wiel mh-wiel2"><circle cx="92" cy="54" r="10" fill="#151827" /><circle cx="92" cy="54" r="4" fill="#E9E2D2" /><path d="M92 46v16M84 54h16" stroke="#E9E2D2" strokeWidth="1.5" /></g></svg></span>
+        <Link to="/claims" className="mh-cijfer mh-r">
+          <span className="mh-ct"><small>Open claims</small><b>{d.open.length}</b><span>{d.laat.length ? `${d.laat.length} over termijn` : "alles binnen de termijn"} · € {heel(som(d.open))} open</span></span>
+          <span className="mh-art mh-klok" aria-hidden="true"><IllKlok /></span>
         </Link>
         <Link to="/claims" className="mh-cijfer">
           <span className="mh-ct"><small>Geld terug onderweg</small><b data-tel={som(d.ingediend)}>€ {heel(som(d.ingediend))}</b><span>{d.ingediend.length} bij leveranciers</span></span>
@@ -265,36 +258,31 @@ export function HuisDash() {
 
 
 
-      <div className="mh-banners mh-een sh-rv">
-        {eerst ? (
-          <Link to={`/claims/${eerst.id}`} className="mh-ban mh-rood">
-            <div className="mh-paneel">
-              <h2>Nu doen?</h2>
-              <p>{titelVan(eerst)} staat {dg - inst.dagen} {dg - inst.dagen === 1 ? "dag" : "dagen"} over de termijn. Vraag het na bij VAM.</p>
-              <span className="mh-meld">Open de claim <span aria-hidden="true">→</span></span>
-            </div>
-            <div className="mh-beeld" aria-hidden="true"><div className="mh-kaartje"><small>{eerst.leverancier || "Leverancier"}{eerst.bedrag ? ` · € ${heel(Number(eerst.bedrag))}` : ""}</small><b>{titelVan(eerst)}</b><div className="mh-balk"><i /></div><em>{dg} van {inst.dagen} dagen</em></div></div>
-          </Link>
-        ) : (
-          <Link to="/claims" className="mh-ban mh-rood">
-            <div className="mh-paneel">
-              <h2>Alles op tijd.</h2>
-              <p>Geen claims over de termijn van {inst.dagen} dagen.</p>
-              <span className="mh-meld">Bekijk de claims <span aria-hidden="true">→</span></span>
-            </div>
-            <div className="mh-beeld" aria-hidden="true"><div className="mh-kaartje"><small>Termijnen</small><b>Alles op schema</b><div className="mh-balk mh-balk-ok"><i /></div><em>{d.open.length} open {d.open.length === 1 ? "claim" : "claims"}</em></div></div>
-          </Link>
-        )}
-      </div>
 
-      <h2 className="sh-h2 sh-rv">Direct <span className="sh-irid">naar</span></h2>
-      <nav className="sh-tegels" aria-label="Direct naar">
-        {tegels.map((g) => {
-          const inh = <><span className="sh-ic" style={{ background: TEGEL_KLEUR[g.ic] }}>{TEGEL_ICOON[g.ic]}</span><b>{g.t}</b><small>{TEGEL_SUB[g.ic]}</small>{g.n ? <span className="sh-n">{g.n}</span> : null}</>;
-          return g.to ? <Link key={g.t} to={g.to} className={`sh-tegel sh-gl sh-rv${g.breed ? " sh-tegel-breed" : ""}`}>{inh}</Link> : <button key={g.t} type="button" onClick={g.klik} className="sh-tegel sh-gl sh-rv">{inh}</button>;
-        })}
+    </section>
+  );
+}
+
+/** Shortcuts on Home, below the task list. Scan, new claim and all claims are already buttons at the top. */
+export function HuisTegels() {
+  const { actief } = useStore();
+  const uitOpen = useMemo(() => actief.filter((c) => c.uitbesteed && isOpen(c)).length, [actief]);
+  const tegels: Array<{ to: string; ic: string; t: string; n?: number }> = [
+    { to: "/bord", ic: "bord", t: "Flow-bord" },
+    { to: "/uitbesteed", ic: "uit", t: "Uitbesteed", n: uitOpen },
+    { to: "/leveranciers", ic: "lev", t: "Leveranciers" },
+    { to: "/formulieren", ic: "form", t: "Formulieren" },
+    { to: "/rapportage", ic: "rap", t: "Rapportage" },
+    { to: "/monteurs", ic: "mon", t: "Binnen & buiten" },
+  ];
+  return (
+    <section className="hd mh sh mh-los" aria-label="Direct naar">
+      <h2 className="sh-h2">Direct <span className="sh-irid">naar</span></h2>
+      <nav className="sh-tegels sh-zes">
+        {tegels.map((g) => (
+          <Link key={g.t} to={g.to} className="sh-tegel sh-gl"><span className="sh-ic" style={{ background: TEGEL_KLEUR[g.ic] }}>{TEGEL_ICOON[g.ic]}</span><b>{g.t}</b><small>{TEGEL_SUB[g.ic]}</small>{g.n ? <span className="sh-n">{g.n}</span> : null}</Link>
+        ))}
       </nav>
-
     </section>
   );
 }

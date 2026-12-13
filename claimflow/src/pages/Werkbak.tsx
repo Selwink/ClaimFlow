@@ -15,7 +15,7 @@ import { GlasDash } from "../components/GlasDash";
 import { MediDash } from "../components/MediDash";
 import { DiscDash } from "../components/DiscDash";
 import { PrimeDash } from "../components/PrimeDash";
-import { HuisDash } from "../components/HuisDash";
+import { HuisDash, HuisTegels } from "../components/HuisDash";
 import { ShowcaseKop } from "../components/Showcase";
 
 const BAKKEN: Array<{ id: Bak; label: string }> = [{ id: "nu", label: "Nu doen" }, { id: "week", label: "Deze week" }, { id: "wacht", label: "Wacht op lev." }];
@@ -168,6 +168,8 @@ export function Werkbak() {
         ))}
         {taken.length > 0 && <p className="hint">{meervoud(taken.length, "taak", "taken")} in totaal · claims binnen de termijn staan in <Link to="/claims">Claims</Link></p>}
       </div>
+
+      <HuisTegels />
 
       <section className="wb-maand" aria-label="Deze maand">
         <h2 className="wb-kop">Deze maand</h2>

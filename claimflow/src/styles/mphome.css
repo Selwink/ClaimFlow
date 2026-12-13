@@ -208,3 +208,22 @@ html body .mh.mh.mh .mh-banners.mh-een .mh-meld:not(#x){width:auto !important}
 @media (max-width:700px){html body .mh.mh.mh .mh-banners.mh-een .mh-paneel{width:100% !important;min-height:0 !important;padding:22px 22px 20px !important;border-radius:22px !important}html body .mh.mh.mh .mh-banners.mh-een .mh-beeld{display:none !important}}
 /* the task list lines up with the blocks above it */
 html[data-sitehome] .werkbak > :is(.wb-chips,section,div):not(.sh):not(.hd){max-width:1200px;margin-left:auto !important;margin-right:auto !important;box-sizing:border-box}
+/* last claimed and month goal side by side in one strip */
+html body .mh.mh.mh .mh-strip{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:14px;align-items:stretch;margin:0 0 18px}
+html body .mh.mh.mh .mh-strip > *{margin:0 !important;min-width:0}
+@media (max-width:900px){html body .mh.mh.mh .mh-strip{grid-template-columns:1fr;gap:10px}}
+/* open claims card: clock picture */
+html body .mh.mh.mh .mh-klok{display:grid;place-items:center}
+html body .mh.mh.mh .mh-klok svg{width:84px;height:84px}
+/* phone: no big chair picture, so the figures and tasks come sooner */
+@media (max-width:700px){html body .sh.sh.sh.sh .sh-beeld{display:none !important}}
+/* shortcuts below the task list: six in one row */
+html body .sh.sh.sh.sh.mh-los{padding-top:8px !important;padding-bottom:30px !important}
+html body .sh.sh.sh.sh .sh-tegels.sh-zes{grid-template-columns:repeat(6,minmax(0,1fr)) !important;gap:12px !important}
+html body .sh.sh.sh.sh .sh-zes .sh-tegel{padding:16px !important}
+@media (max-width:1000px){html body .sh.sh.sh.sh .sh-tegels.sh-zes{grid-template-columns:repeat(3,minmax(0,1fr)) !important}}
+@media (max-width:700px){html body .sh.sh.sh.sh .sh-zes .sh-tegel{padding:12px !important}html body .sh.sh.sh.sh .sh-zes .sh-tegel small{display:none !important}html body .sh.sh.sh.sh .sh-zes .sh-tegel b{font-size:13px !important;line-height:1.2 !important}}
+@media (max-width:700px){html[data-gstijl] body .sh.sh.sh.sh.sh .sh-hero .sh-beeld.sh-beeld,html body .sh.sh.sh.sh.sh .sh-hero .sh-beeld.sh-beeld{display:none !important}
+html body .sh.sh.sh.sh.sh .sh-tegels.sh-zes{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
+html body .mh.mh.mh .mh-cijfers.mh-top{margin-bottom:6px !important}
+html body .sh.sh.sh.sh.sh.hd:not(.mh-los){padding-bottom:8px !important}
