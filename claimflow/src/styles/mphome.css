@@ -227,3 +227,14 @@ html body .sh.sh.sh.sh .sh-zes .sh-tegel{padding:16px !important}
 html body .sh.sh.sh.sh.sh .sh-tegels.sh-zes{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
 html body .mh.mh.mh .mh-cijfers.mh-top{margin-bottom:6px !important}
 html body .sh.sh.sh.sh.sh.hd:not(.mh-los){padding-bottom:8px !important}
+/* the three figures sit right under the month goal: the whole overview at the top */
+html body .mh.mh.mh .mh-cijfers.mh-top{margin:0 0 18px !important}
+html body .mh.mh.mh .mh-top .mh-cijfer{padding:16px 16px 16px 20px !important}
+@media (max-width:700px){
+html body .mh.mh.mh .mh-cijfers.mh-top{grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:8px !important;margin:0 0 14px !important}
+html body .mh.mh.mh.mh .mh-top .mh-cijfer{padding:12px 10px !important;border-radius:14px !important;margin-bottom:4px !important}
+html body .mh.mh.mh.mh .mh-top .mh-art{display:none !important}
+html body .mh.mh.mh.mh .mh-top .mh-ct small{font-size:9.5px !important;letter-spacing:.04em !important;line-height:1.25 !important;display:block !important;min-height:2.5em}
+html body .mh.mh.mh.mh .mh-top .mh-ct b{font-size:19px !important;line-height:1.1 !important;margin:4px 0 2px !important;white-space:nowrap !important}
+html body .mh.mh.mh.mh .mh-top .mh-ct > span{font-size:11px !important;line-height:1.3 !important}
+}
