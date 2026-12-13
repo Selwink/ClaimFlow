@@ -218,6 +218,21 @@ export function HuisDash() {
       <MaandDoel />
       </div>
 
+      <section className="mh-cijfers mh-top" aria-label="Totalen">
+        <Link to="/rapportage" className="mh-cijfer">
+          <span className="mh-ct"><small>Totaal gehonoreerd {d.jaar}</small><b data-tel={d.gehSom}>€ {heel(d.gehSom)}</b><span>{d.gehN} {d.gehN === 1 ? "claim" : "claims"} · geclaimd € {heel(d.eigenSom + d.uitSom)}</span></span>
+          <span className="mh-art mh-munten" aria-hidden="true"><i className="mh-st s1" /><i className="mh-st s2" /><i className="mh-st s3" /><i className="mh-munt"><em>€</em></i></span>
+        </Link>
+        <Link to="/claims" className="mh-cijfer mh-r">
+          <span className="mh-ct"><small>Open claims</small><b>{d.open.length}</b><span>{d.laat.length ? `${d.laat.length} over termijn` : "alles binnen de termijn"} · € {heel(som(d.open))} open</span></span>
+          <span className="mh-art mh-klok" aria-hidden="true"><IllKlok /></span>
+        </Link>
+        <Link to="/claims" className="mh-cijfer">
+          <span className="mh-ct"><small>Geld terug onderweg</small><b data-tel={som(d.ingediend)}>€ {heel(som(d.ingediend))}</b><span>{d.ingediend.length} bij leveranciers</span></span>
+          <span className="mh-art mh-terug" aria-hidden="true"><i className="mh-baan" /><i className="mh-munt mh-vlieg"><em>€</em></i><svg className="mh-kluis" viewBox="0 0 70 60"><rect x="4" y="14" width="62" height="42" rx="9" fill="#2F95A9" /><rect x="4" y="14" width="62" height="12" rx="6" fill="#5FC2D4" /><rect x="24" y="8" width="22" height="10" rx="3" fill="#1D6E7E" /><circle cx="35" cy="40" r="8" fill="#fff" /><path d="M31 40l3 3 5-6" stroke="#2F95A9" strokeWidth="2.6" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
+        </Link>
+      </section>
+
       <div className="sh-hero">
         <div className="sh-tekst">
           <span className="sh-chip"><i />{DAGEN[vandaag.getDay()]} {vandaag.toLocaleDateString("nl-NL", { day: "numeric", month: "long" })} · {inst.vestiging || "Vestiging Meppel"}</span>
@@ -241,20 +256,6 @@ export function HuisDash() {
         </div>
       </div>
 
-      <section className="mh-cijfers mh-top sh-rv" aria-label="Totalen">
-        <Link to="/rapportage" className="mh-cijfer">
-          <span className="mh-ct"><small>Totaal gehonoreerd {d.jaar}</small><b data-tel={d.gehSom}>€ {heel(d.gehSom)}</b><span>{d.gehN} {d.gehN === 1 ? "claim" : "claims"} · geclaimd € {heel(d.eigenSom + d.uitSom)}</span></span>
-          <span className="mh-art mh-munten" aria-hidden="true"><i className="mh-st s1" /><i className="mh-st s2" /><i className="mh-st s3" /><i className="mh-munt"><em>€</em></i></span>
-        </Link>
-        <Link to="/claims" className="mh-cijfer mh-r">
-          <span className="mh-ct"><small>Open claims</small><b>{d.open.length}</b><span>{d.laat.length ? `${d.laat.length} over termijn` : "alles binnen de termijn"} · € {heel(som(d.open))} open</span></span>
-          <span className="mh-art mh-klok" aria-hidden="true"><IllKlok /></span>
-        </Link>
-        <Link to="/claims" className="mh-cijfer">
-          <span className="mh-ct"><small>Geld terug onderweg</small><b data-tel={som(d.ingediend)}>€ {heel(som(d.ingediend))}</b><span>{d.ingediend.length} bij leveranciers</span></span>
-          <span className="mh-art mh-terug" aria-hidden="true"><i className="mh-baan" /><i className="mh-munt mh-vlieg"><em>€</em></i><svg className="mh-kluis" viewBox="0 0 70 60"><rect x="4" y="14" width="62" height="42" rx="9" fill="#2F95A9" /><rect x="4" y="14" width="62" height="12" rx="6" fill="#5FC2D4" /><rect x="24" y="8" width="22" height="10" rx="3" fill="#1D6E7E" /><circle cx="35" cy="40" r="8" fill="#fff" /><path d="M31 40l3 3 5-6" stroke="#2F95A9" strokeWidth="2.6" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
-        </Link>
-      </section>
 
 
 
