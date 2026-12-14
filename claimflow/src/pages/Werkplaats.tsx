@@ -9,6 +9,7 @@ const MAP = `${import.meta.env.BASE_URL}werkplaats/`;
 const FORMULIEREN = {
   garantie: { titel: "Garantie- & bestelformulier", tekst: "Eén formulier voor garantie én bestellen. De monteur vult stap 1 t/m 3 in.", pdf: `${MAP}Garantie-en-bestelformulier.pdf` },
   keuring: { titel: "Keuring bedden", tekst: "Keuringsformulier voor bedden: visueel, functioneel, technisch en NEN 3140.", pdf: `${MAP}Keuringsformulier-bedden.pdf` },
+  vak69: { titel: "Bordje Vak 69", tekst: "A4-bordje: Vak 69 · Goederen ontvangst. Print liggend (A4).", pdf: `${MAP}Vak-69-liggend.pdf` },
   rapportage: { titel: "Technische rapportage", tekst: "Reparatievoorstel aan de zorgverzekeraar. De monteur vult stap 1 t/m 3 in. Print liggend (A4).", pdf: `${MAP}Technische-rapportage.pdf` },
 } as const;
 type Soort = keyof typeof FORMULIEREN;
@@ -51,7 +52,7 @@ function Vel() {
 /** Forms: printable sheets for the workshop. */
 export function Werkplaats() {
   const { soort: param } = useParams();
-  const soort: Soort = param === "keuring" || param === "rapportage" ? param : "garantie";
+  const soort: Soort = param === "keuring" || param === "rapportage" || param === "vak69" ? param : "garantie";
   const f = FORMULIEREN[soort];
   const [aantal, setAantal] = useState(1);
   // print only the sheets: the class switches off the app background while printing from this page
@@ -81,6 +82,8 @@ export function Werkplaats() {
       </div>
       <div className="wp-vellen">{Array.from({ length: aantal }, (_, i) => soort === "keuring"
         ? <img key={i} className="wp-vel wp-beeld" src={`${MAP}keuring-bedden.png`} alt="Keuringsformulier bedden" />
+        : soort === "vak69"
+        ? <img key={i} className="wp-vel wp-beeld wp-liggend" src={`${MAP}vak-69-liggend.png`} alt="Bordje Vak 69, Goederen ontvangst" />
         : soort === "rapportage"
           ? <img key={i} className="wp-vel wp-beeld wp-liggend" src={`${MAP}technische-rapportage.png`} alt="Technische rapportage" />
           : <Vel key={i} />)}</div>
