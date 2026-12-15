@@ -2058,3 +2058,35 @@ html body .mt.mt .mt-deel i.mt-binnen:not(#x),html body .mt.mt .mt-staven i.mt-b
 html body .mt.mt .mt-deel i.mt-buiten:not(#x),html body .mt.mt .mt-staven i.mt-buiten:not(#x){background:var(--mt-u) !important}
 html[data-gstijl] body .inhoud .mt.mt :is(small,dt,.mt-groot span):not(#x){color:#5B5B60 !important;-webkit-text-fill-color:#5B5B60 !important}
 html[data-gstijl] body .inhoud .mt.mt .mt-verdeling small:not(#x){color:#5B5B60 !important}
+/* Bordje maken: type the text, see the A4 sign at once, print it */
+.bj-invul{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;background:#fff;border:1px solid rgba(26,26,32,.1);border-radius:16px;padding:16px;margin:0 0 14px}
+.bj-invul label{display:grid;gap:5px;font-weight:700;font-size:.85rem}
+.bj-invul label span{color:#45454D}
+.bj-invul input{font:inherit;font-weight:600;font-size:1.05rem;padding:11px 13px;border:2px solid rgba(26,26,32,.16);border-radius:12px;background:#fff;color:#1A1A20;min-width:0}
+.bj-invul input:focus{outline:none;border-color:#D9291C}
+.bj-breed{grid-column:1/-1}
+.bj-keus{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.bj-keus button{padding:9px 16px;border-radius:999px;background:#fff;border:2px solid rgba(26,26,32,.16);color:#1A1A20;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
+.bj-keus button.aan{background:#D9291C;border-color:#D9291C;color:#fff}
+@media (max-width:700px){.bj-invul{grid-template-columns:1fr}}
+.bj-plek{position:relative;width:100%;max-width:1123px;margin:6px auto 30px}
+.bj-schaal{position:absolute;top:0;left:0;transform-origin:0 0}
+.bj-schaal .bj-vel{box-shadow:0 18px 40px -18px rgba(21,24,39,.45),0 0 0 1px rgba(21,24,39,.08)}
+.bj-print{display:none}
+.bj-vel{position:relative;display:flex;flex-direction:column;overflow:hidden;background:#fff;color:#1D1D1F;font-family:Barlow,system-ui,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.bj-streep{display:flex;height:9mm;flex:none}
+.bj-streep i{flex:1}.bj-streep i:nth-child(1){background:#F6CDD2}.bj-streep i:nth-child(2){background:#5FC6CC}.bj-streep i:nth-child(3){background:#3E4A63}.bj-streep i:nth-child(4){background:#F2B33D}.bj-streep i:nth-child(5){background:#D9291C;flex:6}
+.bj-tekst{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:16mm 20mm;min-height:0}
+.bj-tekst :is(.bj-r1,.bj-r2,.bj-onder){display:block;white-space:nowrap;max-width:none}
+.bj-r1{font-weight:800;line-height:.9;letter-spacing:-.02em;color:#1D1D1F}
+.bj-r2{font-weight:800;font-style:italic;line-height:.85;letter-spacing:-.02em;color:#D9291C;margin-top:2mm;margin-left:-1.5mm;padding-right:3mm}
+.bj-lijn{display:block;width:60mm;height:3mm;background:#D9291C;margin-top:10mm;flex:none}
+.bj-onder{font-weight:800;line-height:1;letter-spacing:-.01em;margin-top:8mm;font-style:normal}
+@media print{
+  html.bj-printen .bj-plek{display:none !important}
+  html.bj-printen .bj-print{display:block !important}
+  html.bj-printen .bj-print .bj-vel{break-after:page;page-break-after:always;box-shadow:none}
+  html.bj-printen .bj-print .bj-vel.bj-liggend{height:209mm !important}
+  html.bj-printen .bj-print .bj-vel:not(.bj-liggend){height:296mm !important}
+  html.bj-printen .bj-print .bj-vel:last-child{break-after:auto;page-break-after:auto}
+}

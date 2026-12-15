@@ -23,9 +23,11 @@ const laad = {
   Prullenbak: () => import("./pages/Prullenbak"),
   Datums: () => import("./pages/Datums"),
   Werkplaats: () => import("./pages/Werkplaats"),
+  Bordje: () => import("./pages/Bordje"),
   Assistent: () => import("./pages/Assistent"),
   Leveranciers: () => import("./pages/Leveranciers"),
 };
+const Bordje = lazy(() => laad.Bordje().then((m) => ({ default: m.Bordje })));
 const Bord = lazy(() => laad.Bord().then((m) => ({ default: m.Bord })));
 const ClaimDetail = lazy(() => laad.ClaimDetail().then((m) => ({ default: m.ClaimDetail })));
 const Bewerken = lazy(() => laad.Bewerken().then((m) => ({ default: m.Bewerken })));
@@ -74,6 +76,7 @@ function AppRoutes() {
             <Route path="prullenbak" element={<Prullenbak />} />
             <Route path="datums" element={<Datums />} />
             <Route path="formulieren" element={<Werkplaats />} />
+            <Route path="formulieren/bordje" element={<Bordje />} />
             <Route path="formulieren/:soort" element={<Werkplaats />} />
             <Route path="werkplaats" element={<Navigate to="/formulieren" replace />} />
             <Route path="onderdelen" element={<Navigate to="/" replace />} />

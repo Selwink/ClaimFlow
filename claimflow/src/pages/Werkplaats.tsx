@@ -64,6 +64,7 @@ export function Werkplaats() {
           {(Object.keys(FORMULIEREN) as Soort[]).map((k) => (
             <Link key={k} to={k === "garantie" ? "/formulieren" : `/formulieren/${k}`} className={k === soort ? "aan" : ""} aria-current={k === soort ? "page" : undefined}>{FORMULIEREN[k].titel}</Link>
           ))}
+          <Link to="/formulieren/bordje">Bordje maken</Link>
         </nav>
         <section className="wp-balk">
           <div className="wp-balk-tekst">
