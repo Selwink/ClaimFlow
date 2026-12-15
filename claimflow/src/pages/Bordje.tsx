@@ -5,7 +5,7 @@ import { PaginaKop } from "../components/ui";
 
 /** An A4 sign you type yourself: black first line, red slanted second line, red rule, optional line below. */
 interface Tekst { r1: string; r2: string; onder: string; liggend: boolean }
-/** A sign for a part of an adapted chair: which part and depot place, then brand, version, size, lumbar and colour. No order number. */
+/** A sign for a part of an adapted chair: which part and depot place, then version, size and colour. No order number. */
 interface Stoel { deel: string; depotnr: string; merk: string; type: string; onderdeel: string; lengte: string; breedte: string; hardheid: string; lumbaal: string; kleurStd: string; kleurAfw: string; opmerking: string }
 type Soort = "vrij" | "stoel";
 
@@ -16,17 +16,15 @@ const DELEN = ["Rugleuning", "Nekkussen", "Zitting", "Hoezen", "Overig"];
 const STOEL_VELDEN: Array<{ k: keyof Stoel; l: string; p: string; kort?: boolean; lijst?: string[] }> = [
   { k: "deel", l: "Soort onderdeel", p: "Bijv. Rugleuning", lijst: DELEN },
   { k: "depotnr", l: "Depotnr.", p: "Bijv. 12", kort: true },
-  { k: "merk", l: "Merk", p: "Bijv. Fitform" },
   { k: "onderdeel", l: "Uitvoering", p: "Bijv. ILP Extra" },
   { k: "lengte", l: "Lengte (cm)", p: "Bijv. 72", kort: true },
   { k: "breedte", l: "Breedte (cm)", p: "Bijv. 45", kort: true },
-  { k: "lumbaal", l: "Lumbaal", p: "Ja of nee", lijst: ["Ja", "Nee"] },
   { k: "kleurAfw", l: "Kleur (afwijkend)", p: "Bijv. Sarkotex zwart" },
 ];
 /** The details printed under the title, only the ones filled in. */
 function details(s: Stoel): Array<[string, string]> {
   const maat = [s.lengte.trim(), s.breedte.trim()].filter(Boolean).join(" × ");
-  const rij: Array<[string, string]> = [["Merk", s.merk], ["Uitvoering", s.onderdeel], ["Maat", maat ? `${maat} cm` : ""], ["Lumbaal", s.lumbaal], ["Kleur (afwijkend)", s.kleurAfw]];
+  const rij: Array<[string, string]> = [["Uitvoering", s.onderdeel], ["Maat", maat ? `${maat} cm` : ""], ["Kleur (afwijkend)", s.kleurAfw]];
   return rij.filter(([, v]) => v.trim()) as Array<[string, string]>;
 }
 const PX_PER_MM = 96 / 25.4;
